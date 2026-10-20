@@ -19,7 +19,8 @@ interface ContactsIndexProps {
 }
 
 export default function ContactsIndex({ contacts }: ContactsIndexProps) {
-  const { company } = usePage<SharedProps>().props;
+  const { company, auth } = usePage<SharedProps>().props;
+  const canManage = auth.permissions.includes('contacts.manage');
   const baseCurrency = company?.base_currency || 'NGN';
 
   const [activeTab, setActiveTab] = useState<'all' | 'customer' | 'supplier'>('all');
@@ -36,6 +37,7 @@ export default function ContactsIndex({ contacts }: ContactsIndexProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!canManage) return;
     form.post('/contacts', {
       onSuccess: () => {
         setShowAddModal(false);
@@ -57,7 +59,7 @@ export default function ContactsIndex({ contacts }: ContactsIndexProps) {
       <Title
         title="Contacts & Directory"
         sub="Manage customers, suppliers, and trading partners with currency preferences."
-        actions={
+        actions={canManage &&
           <button
             type="button"
             className="btn btn-primary"
@@ -98,7 +100,7 @@ export default function ContactsIndex({ contacts }: ContactsIndexProps) {
           <EmptyState
             title="No Contacts Found"
             description="Add your first customer or supplier to link with sales invoices and purchase bills."
-            action={
+            action={canManage &&
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
@@ -176,7 +178,7 @@ export default function ContactsIndex({ contacts }: ContactsIndexProps) {
 
       {/* Add Contact Modal */}
       <Modal
-        isOpen={showAddModal}
+        isOpen={showAddModal && canManage}
         onClose={() => setShowAddModal(false)}
         title="Add New Contact"
       >

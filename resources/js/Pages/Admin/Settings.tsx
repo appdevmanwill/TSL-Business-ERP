@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Head, useForm, router } from '@inertiajs/react';
+import { Head, useForm, router, usePage } from '@inertiajs/react';
+import { SharedProps } from '@/types';
 import AppLayout from '@/Layouts/AppLayout';
 import { Card, Title, StatusBadge, ErrorSummary, FieldError } from '@/Components/UI';
 
@@ -41,6 +42,9 @@ export default function Settings({
     canManagePlatformRegistration = false,
     aiAvailableModes = ['off', 'chat', 'assist'],
 }: Props) {
+    const {auth} = usePage<SharedProps>().props;
+    const canManageAI = auth.permissions.includes('ai.manage');
+    const canManageRegistration = canManagePlatformRegistration && auth.permissions.includes('auth.manage');
     const [activeTab, setActiveTab] = useState<'general' | 'localization' | 'mail' | 'pwa' | 'ai' | 'registration'>('general');
 
     // General Settings Form
@@ -115,6 +119,7 @@ export default function Settings({
 
     const submitAi = (e: React.FormEvent) => {
         e.preventDefault();
+        if (!canManageAI) return;
         aiForm.put('/admin/settings/ai');
     };
 
@@ -165,11 +170,12 @@ export default function Settings({
                     <button
                         type="button"
                         className={`btn ${activeTab === 'ai' ? 'primary' : 'secondary'}`}
+                        disabled={!canManageAI}
                         onClick={() => setActiveTab('ai')}
                     >
                         AI Policy
                     </button>
-                    {canManagePlatformRegistration && (
+                    {canManageRegistration && (
                         <button
                             type="button"
                             className={`btn ${activeTab === 'registration' ? 'primary' : 'secondary'}`}
@@ -481,7 +487,7 @@ export default function Settings({
                 )}
 
                 {/* Platform Registration Tab */}
-                {canManagePlatformRegistration && activeTab === 'registration' && (
+                {canManageRegistration && activeTab === 'registration' && (
                     <Card title="Global Platform Registration Control">
                         <ErrorSummary errors={regForm.errors} />
                         <form className="form stack" onSubmit={submitRegistration}>

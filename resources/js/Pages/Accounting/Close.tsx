@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Head, router, Link } from '@inertiajs/react';
+import { Head, router, Link, usePage } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
 import {
   Title,
@@ -11,7 +11,7 @@ import {
   FieldError,
   EmptyState,
 } from '@/Components/UI';
-import { Period, CloseItem } from '@/types';
+import { Period, CloseItem, SharedProps } from '@/types';
 import {
   FileCheck2,
   Lock,
@@ -29,6 +29,9 @@ interface ClosePageProps {
 }
 
 export default function AccountingClose({ periods = [] }: ClosePageProps) {
+  const {auth, errors} = usePage<SharedProps>().props;
+  const canReview = auth.permissions.includes('periods.manage');
+  const canLock = auth.permissions.includes('periods.lock');
   // Active period selection
   const [selectedPeriodId, setSelectedPeriodId] = useState<number | null>(() => {
     return periods.length > 0 ? periods[0].id : null;
@@ -80,7 +83,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
           setSubmittingChecklist(false);
         },
         onError: errs => {
-          setEvidenceError(errs.message || errs.evidence || 'Failed to update checklist item.');
+          setEvidenceError(errs.accounting || errs.message || errs.evidence || 'Failed to update checklist item.');
           setSubmittingChecklist(false);
         },
       }
@@ -94,10 +97,8 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
       `/accounting/close/${selectedPeriod.id}/lock`,
       {},
       {
-        onFinish: () => {
-          setProcessingAction(false);
-          setShowConfirmLock(false);
-        },
+        onSuccess: () => setShowConfirmLock(false),
+        onFinish: () => setProcessingAction(false),
       }
     );
   };
@@ -109,10 +110,8 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
       `/accounting/close/${selectedPeriod.id}/reopen`,
       {},
       {
-        onFinish: () => {
-          setProcessingAction(false);
-          setShowConfirmReopen(false);
-        },
+        onSuccess: () => setShowConfirmReopen(false),
+        onFinish: () => setProcessingAction(false),
       }
     );
   };
@@ -127,11 +126,11 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
       `/accounting/fiscal-years/${selectedPeriod.fiscal_year_id}/close`,
       { confirmation: 'CLOSE FISCAL YEAR' },
       {
-        onFinish: () => {
-          setProcessingAction(false);
+        onSuccess: () => {
           setShowCloseFYModal(false);
           setCloseFYConfirmation('');
         },
+        onFinish: () => setProcessingAction(false),
       }
     );
   };
@@ -220,6 +219,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
                   className="btn btn-outline btn-sm"
                   style={{ width: '100%' }}
                   onClick={() => setShowCloseFYModal(true)}
+                  disabled={!canLock || processingAction}
                 >
                   Close Fiscal Year #{selectedPeriod.fiscal_year_id}
                 </button>
@@ -251,6 +251,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
                         type="button"
                         className="btn btn-danger btn-sm"
                         onClick={() => setShowConfirmReopen(true)}
+                        disabled={!canLock || processingAction}
                       >
                         <Unlock size={13} /> Reopen Period
                       </button>
@@ -259,7 +260,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
                         type="button"
                         className="btn btn-primary btn-sm"
                         onClick={() => setShowConfirmLock(true)}
-                        disabled={!isAllComplete}
+                        disabled={!isAllComplete || !canLock || processingAction}
                         title={
                           !isAllComplete
                             ? 'All 9 checklist tasks must be completed with evidence first'
@@ -312,9 +313,11 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
                 {/* Checklist Items */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {items.map(item => (
-                    <div
+                    <button
+                      type="button"
                       key={item.id}
-                      onClick={() => !isPeriodLocked && handleOpenItem(item)}
+                      disabled={isPeriodLocked || !canReview}
+                      onClick={() => handleOpenItem(item)}
                       style={{
                         display: 'flex',
                         alignItems: 'center',
@@ -327,6 +330,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
                           : 'var(--tsl-surface)',
                         cursor: isPeriodLocked ? 'default' : 'pointer',
                         transition: 'all var(--tsl-transition)',
+                        textAlign:'left', width:'100%', color:'inherit', font:'inherit',
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -378,7 +382,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
                           </span>
                         )}
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </Card>
@@ -501,6 +505,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
         onClose={() => setShowCloseFYModal(false)}
         title={`Close Fiscal Year #${selectedPeriod?.fiscal_year_id}`}
       >
+        <ErrorSummary errors={errors}/>
         <form onSubmit={handleCloseFiscalYear} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div
             style={{

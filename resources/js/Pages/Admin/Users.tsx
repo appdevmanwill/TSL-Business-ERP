@@ -26,7 +26,8 @@ export default function AdminUsers({
   roles = [],
   permissions = [],
 }: UsersPageProps) {
-  const { auth, company } = usePage<SharedProps>().props;
+  const { auth, company, errors } = usePage<SharedProps>().props;
+  const assignableRoles = roles.filter(role => role.permissions.every(permission => auth.permissions.includes(permission.slug)));
   const currentUserId = auth.user?.id;
 
   const [showAddModal, setShowAddModal] = useState(false);
@@ -63,10 +64,8 @@ export default function AdminUsers({
       `/admin/users/${statusUser.id}/status`,
       { status: newStatus },
       {
-        onFinish: () => {
-          setUpdatingStatus(false);
-          setStatusUser(null);
-        },
+        onSuccess: () => setStatusUser(null),
+        onFinish: () => setUpdatingStatus(false),
       }
     );
   };
@@ -326,7 +325,7 @@ export default function AdminUsers({
                 required
               >
                 <option value="">Select company role</option>
-                {roles.map(r => (
+                {assignableRoles.map(r => (
                   <option key={r.id} value={r.id}>
                     {r.name}
                   </option>
@@ -361,6 +360,7 @@ export default function AdminUsers({
         onClose={() => setStatusUser(null)}
         title={`Change Membership Status: ${statusUser?.name || ''}`}
       >
+        <ErrorSummary errors={errors}/>
         {statusUser && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div className="text-muted" style={{ fontSize: 13 }}>

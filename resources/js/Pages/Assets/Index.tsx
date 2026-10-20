@@ -24,15 +24,18 @@ export default function AssetsIndex({
   assets = [],
   accounts = [],
 }: AssetsIndexProps) {
-  const { company } = usePage<SharedProps>().props;
+  const { company, auth } = usePage<SharedProps>().props;
+  const canManage = auth.permissions.includes('assets.manage');
+  const canPost = auth.permissions.includes('assets.post');
   const baseCurrency = company?.base_currency || 'NGN';
 
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [depreciatingAsset, setDepreciatingAsset] = useState<FixedAsset | null>(null);
 
   // Filter asset accounts
-  const assetAccounts = accounts.filter(a => a.type === 'asset');
-  const expenseAccounts = accounts.filter(a => a.type === 'expense');
+  const assetAccounts = accounts.filter(a => a.type === 'asset' && !!a.active);
+  const contraAccounts = assetAccounts.filter(a => a.subtype === 'accumulated_depreciation' && a.normal_balance === 'credit');
+  const expenseAccounts = accounts.filter(a => a.type === 'expense' && !!a.active);
 
   // Create Asset Form
   const form = useForm({
@@ -49,6 +52,7 @@ export default function AssetsIndex({
 
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!canManage) return;
     form.post('/assets', {
       onSuccess: () => {
         setShowCreateModal(false);
@@ -64,7 +68,7 @@ export default function AssetsIndex({
 
   const handleDepreciate = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!depreciatingAsset) return;
+    if (!depreciatingAsset || !canPost) return;
 
     deprForm.post(`/assets/${depreciatingAsset.id}/depreciate`, {
       onSuccess: () => {
@@ -89,7 +93,7 @@ export default function AssetsIndex({
       <Title
         title="Fixed Asset Register"
         sub="Track physical assets, acquisition costs, useful lives, and deterministic straight-line depreciation."
-        actions={
+        actions={canManage &&
           <button
             type="button"
             className="btn btn-primary"
@@ -128,7 +132,7 @@ export default function AssetsIndex({
           <EmptyState
             title="No Fixed Assets Registered"
             description="Add equipment, vehicles, buildings or furniture to track monthly straight-line depreciation."
-            action={
+            action={canManage &&
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
@@ -183,6 +187,7 @@ export default function AssetsIndex({
                           type="button"
                           className="btn btn-secondary btn-sm"
                           onClick={() => setDepreciatingAsset(a)}
+                          disabled={!canPost || a.status !== 'active'}
                           title="Preview and post deterministic monthly depreciation"
                         >
                           <TrendingDown size={13} /> Depreciate
@@ -199,7 +204,7 @@ export default function AssetsIndex({
 
       {/* Create Asset Modal */}
       <Modal
-        isOpen={showCreateModal}
+        isOpen={showCreateModal && canManage}
         onClose={() => setShowCreateModal(false)}
         title="Add Fixed Asset"
         size="large"
@@ -305,7 +310,7 @@ export default function AssetsIndex({
                 required
               >
                 <option value="">Select asset account (1500)</option>
-                {assetAccounts.map(a => (
+                {assetAccounts.filter(a => a.subtype !== 'accumulated_depreciation').map(a => (
                   <option key={a.id} value={a.id}>
                     {a.code} · {a.name}
                   </option>
@@ -323,7 +328,7 @@ export default function AssetsIndex({
                 required
               >
                 <option value="">Select contra account (1510)</option>
-                {assetAccounts.map(a => (
+                {contraAccounts.map(a => (
                   <option key={a.id} value={a.id}>
                     {a.code} · {a.name}
                   </option>
@@ -372,7 +377,7 @@ export default function AssetsIndex({
 
       {/* Depreciate Confirmation Modal */}
       <Modal
-        isOpen={depreciatingAsset !== null}
+        isOpen={depreciatingAsset !== null && canPost}
         onClose={() => setDepreciatingAsset(null)}
         title={`Post Depreciation: ${depreciatingAsset?.name || ''}`}
       >
