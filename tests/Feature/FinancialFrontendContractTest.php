@@ -5,6 +5,9 @@ namespace Tests\Feature;
 use App\Models\Account;
 use App\Models\BankAccount;
 use App\Models\Company;
+use App\Models\Contact;
+use App\Models\JournalEntry;
+use App\Models\JournalLine;
 use App\Models\Permission;
 use App\Models\TaxCode;
 use App\Models\User;
@@ -115,5 +118,49 @@ final class FinancialFrontendContractTest extends TestCase
         }
         $this->get('/documents/invoice/create')->assertOk();
         $this->get('/documents/sales_credit/create')->assertForbidden();
+    }
+
+    public function test_ui_string_ids_support_two_document_partial_final_and_cross_currency_settlements(): void
+    {
+        [, $company, $account] = $this->fixture();
+        $contact = Contact::create(['company_id' => $company->id, 'name' => 'Synthetic UI Contact', 'type' => 'both']);
+        $documents = app(DocumentService::class);
+        $make = fn (string $currency = 'NGN', string $rate = '1', int $net = 10000) => $documents->post($documents->create($company->id, [
+            'type' => 'invoice', 'contact_id' => $contact->id, 'issue_date' => '2026-10-20', 'currency' => $currency, 'exchange_rate' => $rate,
+            'lines' => [['description' => 'Synthetic real-form settlement fixture', 'quantity' => '1', 'unit_price_minor' => $net]],
+        ]));
+        $first = $make();
+        $second = $make();
+        $payload = ['direction' => 'receipt', 'contact_id' => (string) $contact->id, 'payment_date' => '2026-10-20',
+            'currency' => 'NGN', 'exchange_rate' => '1.00000000', 'cash_account_id' => (string) $account('1000')->id];
+        $this->post('/payments', $payload + ['amount' => '50.00', 'allocations' => [
+            ['document_id' => (string) $first->id, 'document_amount' => '20.00', 'payment_amount' => '20.00'],
+            ['document_id' => (string) $second->id, 'document_amount' => '30.00', 'payment_amount' => '30.00'],
+        ]])->assertRedirect()->assertSessionHasNoErrors();
+        self::assertSame(8000, (int) $first->fresh()->balance_minor);
+        self::assertSame(7000, (int) $second->fresh()->balance_minor);
+        $this->post('/payments', $payload + ['amount' => '150.00', 'allocations' => [
+            ['document_id' => (string) $first->id, 'document_amount' => '80.00', 'payment_amount' => '80.00'],
+            ['document_id' => (string) $second->id, 'document_amount' => '70.00', 'payment_amount' => '70.00'],
+        ]])->assertRedirect()->assertSessionHasNoErrors();
+        foreach ([$first, $second] as $document) {
+            self::assertSame('paid', $document->fresh()->status);
+            self::assertSame(0, (int) $document->fresh()->balance_minor);
+            self::assertSame(0, $document->fresh()->metadata['base_balance_minor']);
+        }
+        $foreign = $make('USD', '1500', 1000);
+        $this->post('/payments', $payload + ['amount' => '15000.00', 'allocations' => [
+            ['document_id' => (string) $foreign->id, 'document_amount' => '10.00', 'payment_amount' => '15000.00'],
+        ]])->assertRedirect()->assertSessionHasNoErrors();
+        self::assertSame('paid', $foreign->fresh()->status);
+        self::assertSame(0, (int) $foreign->fresh()->balance_minor);
+        $allocation = $foreign->allocations()->firstOrFail();
+        self::assertSame(1500000, (int) $allocation->base_allocated_minor);
+        self::assertSame(0, (int) $allocation->fx_gain_loss_minor);
+        self::assertSame(0, (int) JournalLine::where('account_id', $account('1100')->id)->selectRaw('SUM(debit_minor-credit_minor) balance')->value('balance'));
+        self::assertSame(6, JournalEntry::count());
+        foreach (JournalEntry::with('lines')->get() as $entry) {
+            self::assertSame((int) $entry->lines->sum('debit_minor'), (int) $entry->lines->sum('credit_minor'));
+        }
     }
 }
