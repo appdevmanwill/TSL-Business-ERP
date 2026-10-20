@@ -10,7 +10,7 @@ class Company extends Model
 
     protected function casts(): array
     {
-        return ['financial_year_start' => 'date', 'active' => 'boolean'];
+        return ['financial_year_start' => 'date:Y-m-d', 'active' => 'boolean'];
     }
 
     public function users()

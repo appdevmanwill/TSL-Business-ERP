@@ -1,2 +1,20 @@
 <?php
-namespace App\Models; use Illuminate\Database\Eloquent\Model; class Contact extends Model{protected $fillable=['company_id','type','name','email','phone','address','tax_id','currency','payment_terms_days','credit_limit_minor','metadata'];protected function casts():array{return ['metadata'=>'array'];}public function documents(){return $this->hasMany(BusinessDocument::class);}}
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Contact extends Model
+{
+    protected $fillable = ['company_id', 'type', 'name', 'email', 'phone', 'address', 'tax_id', 'currency', 'payment_terms_days', 'credit_limit_minor', 'metadata'];
+
+    protected function casts(): array
+    {
+        return ['metadata' => 'array'];
+    }
+
+    public function documents()
+    {
+        return $this->hasMany(BusinessDocument::class);
+    }
+}
