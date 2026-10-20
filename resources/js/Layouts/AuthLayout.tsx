@@ -21,29 +21,29 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </h1>
           <p>
             Nigeria and Africa's rule-first financial intelligence platform.
-            Enterprise-grade double-entry accounting, automated tax compliance,
-            deterministic provenance, and safe AI assistance.
+            Double-entry accounting, configurable VAT, ledger provenance,
+            and optional AI explanations.
           </p>
 
           <div style={{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
               <CheckCircle2 size={18} className="text-success" />
-              <span>Full deterministic general ledger & management reports</span>
+              <span>Ledger-derived balances and management reports</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
               <CheckCircle2 size={18} className="text-success" />
-              <span>Universal Excel/CSV/PDF historical financial migration</span>
+              <span>Reviewed workbook and CSV trial-balance imports</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
               <CheckCircle2 size={18} className="text-success" />
-              <span>Rules-first accounting — AI never posts without approval</span>
+              <span>AI explains; accounting rules authorize financial posting</span>
             </div>
           </div>
         </div>
 
         <footer className="auth-hero-footer">
           <span>© 2026 TSL Business</span>
-          <span>Security & Audit Certified</span>
+          <span>Privacy and access controls</span>
           <span>Privacy & Tenant Isolation</span>
         </footer>
       </section>

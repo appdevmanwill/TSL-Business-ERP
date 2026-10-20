@@ -35,4 +35,8 @@ const badges = loadSegment('export const StatusBadge:', '/* --------------------
 for (const [status, expected] of [['active','badge-success'],['inactive','badge-warning'],['balanced','badge-success'],['unbalanced','badge-danger'],['incomplete','badge-warning'],['unmapped','badge-warning']]) {
   assert.match(renderToStaticMarkup(React.createElement(badges.StatusBadge,{value:status})), new RegExp(expected));
 }
-console.log('PASS: 18 monetary-formatting, input-validation and financial-status semantic assertions.');
+const pagination = loadSegment('export const Pagination:', '/* -------------------------------------------------------------\n * Accessible Modal', ['Link'], [({children,...props})=>React.createElement('a',props,children)]);
+const markup=renderToStaticMarkup(React.createElement(pagination.Pagination,{p:{last_page:2,links:[{url:'/reports?page=2',active:false,label:'<img src=x onerror=alert(1)>'},{url:null,active:false,label:'<script>alert(1)</script>'}]}}));
+assert.ok(!markup.includes('<img') && !markup.includes('<script>'));
+assert.ok(markup.includes('&lt;img') && markup.includes('&lt;script&gt;'));
+console.log('PASS: 20 monetary-formatting, input-validation, financial-status and plain-text pagination assertions.');
