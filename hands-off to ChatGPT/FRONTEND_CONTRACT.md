@@ -2,17 +2,19 @@
 
 ## Evidence and scope
 
-**VERIFIED (static source):** the route, controller, model, service and React inventory below was read from commit `8fba6ed17def1f69203ab21cead7d6b1d13eb65d` on isolated branch `codex/contracts`. This document is an interface inventory, not a claim that the application or browser flows passed. Codex is repairing the backend concurrently on separate branches. Additions explicitly marked **INTEGRATION PENDING** must be checked against the final integrated route list and tests before UI acceptance. Final runtime/test status belongs in `TEST_RESULTS.md` and `BLOCKERS.md`.
+**VERIFIED (static source):** reconciled on 20 October 2026 against the integrated primary checkout `C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel`, HEAD `48b93df0ca2b6a12392b6f9f3ec4fbbab12caec6` plus the working backend additions inspected at that time. The original inventory used `8fba6ed17def1f69203ab21cead7d6b1d13eb65d`; descriptions below reflect the newer source. This document is an interface inventory, not a claim that all application or browser acceptance passed. Final commit/source hashes and runtime/test status belong in `SOURCE_HASHES.sha256`, `TEST_RESULTS.md` and `BLOCKERS.md`. Recheck the integrator's committed source before starting the UI branch.
 
 The newest owner instruction and verified source take priority over statements inside reference documents. The UI ZIP is a design reference; its prototype is not production source. No production deployment is authorized. The authentic FY2023 workbook remains a separate acceptance dependency; synthetic examples below do not replace it.
 
 ## Transport, validation and shared props
 
-- This is React 19 / TypeScript / Inertia 2 over Laravel web session routes. Use `useForm`, `router` and `Link` from `@inertiajs/react`. There is no financial JSON REST API. Web mutations normally redirect back, or redirect to a created document/migration page; Inertia then reloads props. Do not expect `{success:true, data:...}`.
+- This is React 19 / TypeScript / Inertia 2 over Laravel web session routes. Use `useForm`, `router` and `Link` from `@inertiajs/react`. Web mutations normally redirect back, or redirect to a created document/migration page; Inertia then reloads props. Explicit JSON exceptions are deterministic `/reports/explain`, fiscal-close evidence and attachment upload with `Accept: application/json`. Do not assume a general financial REST API or `{success:true, data:...}` envelope.
 - All business routes require authenticated session and selected company. Permission middleware is the authority. Never submit or trust `company_id`, user identity, a role name, a computed tax total, or journal totals from the browser. Company switching uses the explicit membership-checked route below.
 - Keep CSRF/session handling provided by Laravel/Inertia. Field validation errors are available as `form.errors` / `page.props.errors`, with nested keys such as `lines.0.quantity`. Render an error summary and field errors, keep input values, focus the first error, and disable repeated submission while `processing`.
-- For a JSON request Laravel validation uses the usual HTTP 422 `{message, errors: Record<string,string[]>}` envelope. Inertia requests receive redirect/session validation. Authorization failures can be 403, foreign resources 404, invalid lifecycle transitions 409 or validation errors. **Baseline defect:** unhandled `DomainException`/AI `RuntimeException` can become 500; Codex owns conversion into controlled validation/fallback. Do not hide an unexpected failure or parse HTML as JSON.
+- The latest integrated routes apply `posting.idempotent` to POST `/transactions`, `/documents/{type}`, `/payments`, `/accounting/journals` and `/accounting/journals/{journal}/reverse`. The approved UI must send a UUID in `Idempotency-Key` or `idempotency_key`, retain it across identical retries until success and generate a fresh key for the next deliberate operation. Same key + changed values is rejected; an exact completed replay returns the recorded redirect with `X-Idempotent-Replay:true`. Legacy requests without a key remain accepted, so disabling a button alone is insufficient. This is request retry protection, not offline posting authorization.
+- For JSON Laravel field validation uses HTTP 422 `{message, errors: Record<string,string[]>}`. Domain accounting failures use HTTP 422 `{message:string}` for JSON, or redirect with `errors.accounting` for web/Inertia. Authorization can fail with 403, foreign resources 404, invalid migration lifecycle 409, and throttling 429. AI off/unavailable feedback uses redirect `errors.message`. Render field and accounting errors; do not hide unexpected failures or parse HTML as JSON.
 - Request decimal amounts are strings such as `"1000.00"`; `amount`, `unit_price`, `debit`, `credit`, allocation amounts, budgets and costs are major units. Returned `*_minor` amounts are integer minor units. `exchange_rate`, quantity, tax rate and confidence can serialize as decimal strings. Use returned amounts for authoritative display; client previews must be labeled estimates. Do not calculate statutory reports in React.
+- Financial currency choices are restricted to the two-decimal allowlist `NGN`, `USD`, `GBP`, `EUR`, `CAD`, `AUD`, `GHS`, `ZAR`, `KES`, `EGP`, `CHF`. Functional-currency rate must equal one; foreign rates must be positive with at most eight decimal places. Maximum magnitude is `9007199254740991` minor units. Scientific notation and malformed numbers are rejected. Do not offer unsupported zero/three-decimal currencies.
 - Request dates use `YYYY-MM-DD`. Eloquent cast dates may serialize as ISO timestamps; format the date component without unintended browser-timezone shifts. Use company timezone for date defaults. Page through server `links`, preserving filter queries.
 - File uploads use `forceFormData:true`. Downloads use ordinary authenticated links; do not render untrusted uploaded HTML inline or expose storage paths.
 - Props can contain additional model fields; the stable UI fields are defined below. Do not rely on private storage paths, raw session payloads, secrets or internal metadata as public contracts.
@@ -49,7 +51,7 @@ type TaxCode={id:Id;code:string;name:string;rate:Decimal;kind:string;
   output_account_id:Id|null;input_account_id:Id|null;active:boolean|number};
 type Project={id:Id;code:string;name:string;contact_id:Id|null;status:string;currency:string;
   budget_minor:Minor;contract_value_minor:Minor};
-type Attachment={id:Id;original_name:string;mime_type:string|null;size:number;sha256:string};
+type Attachment={id:Id;original_name:string;mime_type:string|null;size:number;sha256:string;download_url:string};
 type DocumentLine={id:Id;description:string;account_id:Id|null;tax_code_id:Id|null;
   uom:string|null;brand:string|null;quantity:Decimal;unit_price_minor:Minor;discount_rate:Decimal;
   subtotal_minor:Minor;tax_minor:Minor;total_minor:Minor;tax_code?:TaxCode|null};
@@ -65,11 +67,15 @@ type Payment={id:Id;payment_no:string;direction:'receipt'|'payment';payment_date
   currency:string;exchange_rate:Decimal;amount_minor:Minor;unallocated_minor:Minor;status:string;
   allocations:{id:Id;business_document_id:Id;document_amount_minor:Minor;payment_amount_minor:Minor;
     base_allocated_minor:Minor;fx_gain_loss_minor:Minor;document:BusinessDocument}[]};
-type TrialBalanceRow={account_id:Id;code:string;name:string;type:string;
+type TrialBalanceRow={account_id:Id;code:string;name:string;type:string;normal_balance:'debit'|'credit';
   debit_minor:Minor;credit_minor:Minor;balance_minor:Minor};
 type Income={rev:TrialBalanceRow[];exp:TrialBalanceRow[];revenue:Minor;expenses:Minor;profit_minor:Minor};
 type Balance={asset:TrialBalanceRow[];liability:TrialBalanceRow[];equity:TrialBalanceRow[];
-  current_earnings_minor:Minor;assets_minor:Minor;liabilities_minor:Minor;equity_minor:Minor;balanced:boolean};
+  current_earnings_minor:Minor;prior_earnings_minor:Minor;unclosed_earnings_minor:Minor;
+  assets_minor:Minor;liabilities_minor:Minor;equity_minor:Minor;balanced:boolean};
+type Cashflow={operating:Minor;investing:Minor;financing:Minor;unclassified:Minor;net_change_minor:Minor;
+  opening_cash_minor:Minor;closing_cash_minor:Minor;reconciled:boolean;classification_complete:boolean;
+  unclassified_entries:number};
 type Health={score:number;balanced:boolean;profit_margin:number;
   issues:{severity:'critical'|'warning'|string;message:string}[]};
 type Period={id:Id;fiscal_year_id:Id;name:string;starts_on:DateValue;ends_on:DateValue;
@@ -77,7 +83,8 @@ type Period={id:Id;fiscal_year_id:Id;name:string;starts_on:DateValue;ends_on:Dat
 type CloseItem={id:Id;key:string;label:string;completed:boolean;completed_by:Id|null;
   completed_at:string|null;evidence:string|null};
 type JournalEntry={id:Id;entry_no:string;entry_date:DateValue;description:string;status:string;
-  source_type:string|null;source_id:Id|null;reverses_entry_id:Id|null;posted_at:string|null};
+  source_type:string|null;source_id:Id|null;reverses_entry_id:Id|null;posted_at:string|null;
+  lines:{id:Id;account_id:Id;debit_minor:Minor;credit_minor:Minor;memo:string|null;account:Account}[]};
 type BankAccount={id:Id;ledger_account_id:Id;name:string;bank_name:string|null;
   account_number:string|null;currency:string;ledger_balance_minor:Minor};
 type BankTransaction={id:Id;transaction_date:DateValue;description:string;reference:string|null;
@@ -89,7 +96,7 @@ type MigrationItem={id:Id;source_section:string|null;source_location:string|null
 type MigrationJob={id:Id;uuid:string;name:string;status:string;source_type:string|null;
   source_filename:string|null;source_sha256:string|null;detected_periods:number[]|null;
   summary:null|{sheet_count?:number;sheets?:{title:string;kind:string;rows:number;columns:string}[];
-    years?:number[];broken_references?:string[];broken_reference_count?:number;
+    years?:number[];warnings?:string[];broken_references?:string[];broken_reference_count?:number;
     trial_balance_items?:number;requires_review?:boolean;message?:string;error?:string;
     text_preview?:string;scanned_or_low_text?:boolean};
   items?:MigrationItem[];items_count?:number;approved_at:string|null;approved_by:Id|null};
@@ -119,8 +126,8 @@ Every page also gets shared props above. Permission names below are exact route 
 | `/forgot-password` | `Auth/ForgotPassword` | none | guest |
 | `/reset-password/{token}?email=...` | `Auth/ResetPassword` | `token`, `email` | guest |
 | `/` | redirect `/dashboard` | — | auth/company |
-| `/dashboard?from=...&to=...` | `Dashboard` | `income:Income`, `balance:Balance`, `health:Health`, `overdue:BusinessDocument[]` (up to 6 with contact), `recentTransactions:QuickTransaction[]` (up to 8), `projects:Project[]` (up to 5) | `dashboard.view` |
-| `/profile` | `Profile/Edit` | `sessions:[]` for current user; only display safe session metadata | auth/company |
+| `/dashboard?from=...&to=...` | `Dashboard` | `from`, `to`, `income:Income`, `balance:Balance`, `health:Health`, `overdue:BusinessDocument[]` (up to 6 with contact), `recentTransactions:QuickTransaction[]` (up to 8), `projects:Project[]` (up to 5) | `dashboard.view` |
+| `/profile` | `Profile/Edit` | `sessions:{ip_address,user_agent,last_activity}[]` for current user; no session payload/token | auth/company |
 | `/transactions` | `Transactions/Index` | `transactions:PageList<QuickTransaction>` (40), `contacts`, active `projects`, `cashAccounts` (cash/bank), `incomeAccounts` (income/other_income), `expenseAccounts` (expense/cost_of_sales), active `taxCodes` | `transactions.view` |
 | `/documents/{type}` | `Documents/Index` | `type:DocType`, `documents:PageList<BusinessDocument>` (30; contact loaded) | `documents.view` |
 | `/documents/{type}/create` | `Documents/Form` | `type`, `contacts` (supplier/both for bill or purchase credit, otherwise customer/both), `projects`, active `accounts`, active `taxCodes`, `sourceDocuments:BusinessDocument[]`, `preselectedSourceId:Id|null` from query `source_document_id` | `documents.create` |
@@ -130,7 +137,8 @@ Every page also gets shared props above. Permission names below are exact route 
 | `/banking?bank_account={id}` | `Banking/Index` | `bankAccounts` with `ledger_balance_minor`, `selected:Id|null`, `transactions:PageList<BankTransaction>|null` (50), `ledgerAccounts` (cash/bank) | `banking.view` |
 | `/accounting?to=...` | `Accounting/Index` | `accounts`, `journals:PageList<JournalEntry>` (25), `trialBalance:TrialBalanceRow[]`, `periods:Period[]`, `to:string` | `accounting.view` |
 | `/accounting/close` | `Accounting/Close` | `periods:Period[]` with checklist initialized and loaded | `periods.manage` |
-| `/reports?from=...&to=...` | `Reports/Index` | `from`, `to`, `income`, `balance`, `cashflow:{operating,investing,financing,net_change_minor}` (minor units), `trialBalance`, `health` | `reports.view` |
+| `/reports?from=...&to=...` | `Reports/Index` | `from`, `to`, `income`, `balance`, `cashflow:Cashflow`, `trialBalance`, `health` | `reports.view` |
+| `/reports/explain?metric=...&from=...&to=...` | deterministic JSON | P0 provenance contract below; metrics `revenue`, `expenses`, `profit`, `assets`, `cash` | `reports.view` |
 | `/reports/management.pdf?from=...&to=...` | PDF download | filename `TSL-Management-Accounts-{to}.pdf` | `reports.export` |
 | `/reports/management.xlsx?from=...&to=...` | XLSX download | filename `TSL-Management-Accounts-{to}.xlsx` | `reports.export` |
 | `/reports/management.csv?from=...&to=...` | CSV download | filename `TSL-Trial-Balance-{to}.csv` | `reports.export` |
@@ -139,13 +147,15 @@ Every page also gets shared props above. Permission names below are exact route 
 | `/projects` | `Projects/Index` | `projects:Project[]`, `customers:Contact[]` | `projects.view` |
 | `/assets` | `Assets/Index` | `assets:FixedAsset[]`, `accounts` | `assets.view` |
 | `/tax` | `Tax/Index` | `returns:TaxReturn[]`, `regimes:TaxRegime[]`, `activeRegime:TaxRegime|null` | `tax.view` |
-| `/ai` | `AI/Index` | baseline `mode:string`, `activity:AIActivity[]` (up to 30); see hard-off integration requirement below | `ai.chat` |
-| `/admin/users` | `Admin/Users` | `users:PageList<User>` (50, company-scoped roles), `roles:Role[]` with permissions, `permissions:Permission[]` | `users.manage` |
-| `/admin/settings` | `Admin/Settings` | `settings:Record<string,unknown>`, `global:Record<string,unknown>`, `companyRecord:Company` | `settings.manage` |
+| `/ai` | `AI/Index` | effective `mode:off\|chat\|assist`, `activity:AIActivity[]` (up to 30; safe fields only) | `ai.chat` |
+| `/admin/users` | `Admin/Users` | `users:PageList<User>` (50; company roles, membership `status`, global `account_status`), company-only non-super-admin `roles:Role[]` with permissions, `permissions:PermissionRecord[]` | `users.manage` |
+| `/admin/settings` | `Admin/Settings` | typed safe `settings`, `global` (registration key for platform administrator; otherwise `{}`), `companyRecord`, `canManagePlatformRegistration:boolean`, `aiAvailableModes:['off','chat','assist']` | `settings.manage` |
+| `/accounting/fiscal-years/{year}/close-report` | JSON attachment | Reproducible close snapshot below | `periods.manage` |
+| `/attachments/{attachment}/download` | private file download | parent existence + tenant + parent view permission checked | parent view permission |
 | `/api/v1/status` | JSON | `{"product":"TSL Business","api":"v1","status":"ok"}` | public status only |
 | `/up` | Laravel health | infrastructure health, not accounting correctness | framework health |
 
-`from`/`to` default to current year start/current date in baseline controllers. Dashboard baseline does not echo filters as props, so preserve URL state. No read route currently provides full journal lines, a general-ledger drill-down, a KPI provenance API, document PDF, reconciliation history, approval queue or audit timeline.
+`from`/`to` default to current year start/current date. Dashboard/reports echo filters and validate `YYYY-MM-DD` with `to >= from`. Accounting journals now include `lines.account`; `/reports/explain` supplies P0 KPI provenance. No complete general-ledger filter API, document PDF, reconciliation history, approval queue or audit timeline endpoint exists.
 
 ## Existing mutation payloads
 
@@ -160,49 +170,71 @@ Every page also gets shared props above. Permission names below are exact route 
 | POST `/logout` | none | session invalidation; login redirect |
 | POST `/companies/{company}/switch` | none | auth/company membership; dashboard redirect |
 | PUT `/profile` | `name`, `username`, `email`, `display_name?`, `phone?`, `job_title?`, `experience_mode?:simple\|professional`, `theme?:light\|dark\|system` | current user |
-| PUT `/profile/password` | `current_password`, `password` (min 10), `password_confirmation` | current user |
+| PUT `/profile/password` | `current_password`, `password` (10–255), `password_confirmation` | current user; other device sessions revoked, current session regenerated |
 | POST `/contacts` | `type:customer\|supplier\|both`, `name`, `email?`, `phone?`, `address?`, `currency?:3-char string` | `contacts.manage` |
 | POST `/transactions` | `type:income\|expense`, `transaction_date`, `currency:3-char`, `exchange_rate:numeric>=0.00000001`, `cash_account_id:int`, `category_account_id:int`, `tax_code_id?:int`, `contact_id?:int`, `project_id?:int`, `amount:numeric>=.01`, `description`, `reference?` | `transactions.post`; posts immediately |
-| POST `/documents/{type}` | `contact_id?:int`, `source_document_id?:int`, `project_id?:int`, `issue_date`, `due_date?`, `currency:3-char`, `exchange_rate>=0.00000001`, `reference?`, `notes?`, `terms?`, `lines:[{description,account_id?:int,tax_code_id?:int,quantity>=.0001,unit_price>=0,discount_rate?:0..1,uom?,brand?}]` (min 1) | `documents.create`; draft creation, redirect `/documents/view/{id}` |
+| POST `/documents/{type}` | `contact_id?:int`, `source_document_id?:int`, `project_id?:int`, `issue_date`, `due_date?`, `currency:3-char`, `exchange_rate>=0.00000001`, `reference?`, `notes?`, `terms?`, `lines:[{description,account_id?:int,tax_code_id?:int,quantity>=.0001,unit_price>=0,discount_rate?:0..1,uom?,brand?}]` (1–500) | `documents.create`; draft creation, redirect `/documents/view/{id}` |
 | POST `/documents/view/{document}/post` | none | `documents.post`; explicit posting/quote approval |
-| POST `/payments` | `direction:receipt\|payment`, `contact_id?:int`, `payment_date`, `currency:3-char`, `exchange_rate>=0.00000001`, `amount>=.01`, `cash_account_id:int`, `reference?`, `allocations?:[{document_id:int,document_amount:decimal,payment_amount?:decimal}]` | `payments.post`; posts immediately; both allocation amounts are major units |
-| POST `/banking/accounts` | `ledger_account_id:int`, `name`, `bank_name?`, `account_number?`, `currency:3-char` | `banking.manage`; cash/bank ledger account only |
-| POST `/banking/{bank}/import` | multipart `file` (baseline max 20 MB), supported CSV/QIF/OFX/QFX/QBO | `banking.import`; flash imported/duplicate counts |
-| POST `/banking/{bank}/reconcile` | `period_end`, `statement_balance:numeric` (major units, signed) | `banking.reconcile`; compares statement vs ledger; does not match statement rows |
-| POST `/accounting/accounts` | `code`, `name`, `type`, `subtype?`, `normal_balance:debit\|credit` | `accounting.manage` |
-| POST `/accounting/journals` | `date`, `description`, `lines:[{account_id:int,debit?:decimal,credit?:decimal}]` (min 2) | `journals.post`; immediately posts a balanced journal |
+| POST `/payments` | `direction:receipt\|payment`, `contact_id?:int`, `payment_date`, `currency:3-char`, `exchange_rate>=0.00000001`, `amount>=.01`, `cash_account_id:int`, `reference?`, `allocations?:[{document_id:int,document_amount>=.01,payment_amount?:decimal>=.01}]` (max200, distinct documents) | `payments.post`; posts immediately; both allocation amounts major units; same-currency allocated amounts must match |
+| POST `/banking/accounts` | `ledger_account_id:int`, `name`, `bank_name?`, `account_number?`, `currency:3-char` | `banking.manage`; cash/bank account; currency must equal company functional currency |
+| POST `/banking/{bank}/import` | multipart `file` (max 20 MB), CSV/QIF/OFX/QFX/QBO; 1–20,000 rows | `banking.import`; ISO dates; flash imported/duplicate counts |
+| POST `/banking/{bank}/reconcile` | `period_end`, `statement_balance:numeric` (major units, signed) | `banking.reconcile`; functional currency only; compares statement vs ledger, does not match statement rows |
+| POST `/accounting/accounts` | `code` (max32, unique within company), `name` (max255), `type:asset\|liability\|equity\|income\|other_income\|expense\|cost_of_sales`, `subtype?` (max64), `normal_balance:debit\|credit` | `accounting.manage` |
+| POST `/accounting/journals` | `date:YYYY-MM-DD`, `description` (max255), `lines:[{account_id:int,debit?:decimal,credit?:decimal,memo?:string(max255)}]` (2–500); nonnegative amounts max2 decimal places | `journals.post`; active company accounts; immediately posts balanced journal |
 | POST `/accounting/journals/{journal}/reverse` | `date`, `reason:string` (8–500 characters) | `journals.post`; creates reversing journal; no destructive edit |
 | POST `/accounting/close/{period}/lock` | none | `periods.lock`; all checklist entries required |
 | POST `/accounting/close/{period}/reopen` | none | `periods.lock`; explicit warning/confirmation required in UI |
-| POST `/migration` | multipart `file` (baseline max 50 MB) | `migration.create`; redirect `/migration/{uuid}` |
+| POST `/migration` | multipart `file` (max50 MB): XLSX/XLS/ODS/CSV/TSV/DOCX/PDF | `migration.create`; redirect `/migration/{uuid}` |
 | PUT `/migration/items/{item}` | `mapped_account_id:int` (active company account) | `migration.map`; only while job is `review` |
 | POST `/migration/{uuid}/import` | `date`, `confirmation:"IMPORT HISTORICAL BALANCES"` | `migration.post`; exact phrase required; all mapped and balanced; one import only |
 | POST `/projects` | `code`, `name`, `contact_id?:int`, `currency:3-char`, `budget?:numeric`, `contract_value?:numeric` | `projects.manage` |
 | POST `/assets` | `name`, `category`, `asset_account_id:int`, `accum_depr_account_id:int`, `depr_expense_account_id:int`, `acquired_on`, `cost:numeric`, `residual_value?:numeric`, `useful_life_months:int>=1` | `assets.manage` |
 | POST `/assets/{a}/depreciate` | `date` | `assets.post`; deterministic posting, preview/confirm first |
 | POST `/ai` | `message:string` (max 10,000) | `ai.chat`; untrusted response in `flash.ai_response`; no financial mutations |
-| POST `/admin/users` | `name`, unique `username:alpha_dash`, unique `email`, `password` (min 10), `role_id?:int` | `users.manage`; new company member |
-| PUT `/admin/users/{u}/status` | `status:active\|suspended\|banned\|inactive` | `users.manage`; **security behavior under repair**, see below |
-| PUT `/admin/settings` | `group:string`, `settings:Record<string,unknown>` | `settings.manage`; allowed keys are backend-owned; never provide arbitrary secret editor |
-| PUT `/admin/settings/ai` | baseline `ai_mode:off\|chat\|assist\|agent`, `ai_chat_enabled?:boolean`, `agent_require_confirmation?:boolean`, `agent_amount_threshold?:numeric` | `ai.manage`; final deployment hard ceiling and disabled agent apply |
-| PUT `/admin/settings/registration` | `registration_enabled:boolean` | `auth.manage`; global control, not ordinary tenant authority; security repair must be verified |
+| POST `/admin/users` | `name`, unique `username:alpha_dash`, unique `email`, `password` (10–255), required `role_id:int` | `users.manage`; role must belong to company, exclude super_admin, grant no permission actor lacks |
+| PUT `/admin/users/{u}/status` | `status:active\|suspended\|banned\|inactive` | `users.manage`; company membership only; self/last-owner protections below |
+| PUT `/admin/settings` | `group:general\|mail\|localization\|pwa`, `settings` safe typed allowlist below | `settings.manage`; arbitrary keys rejected |
+| PUT `/admin/settings/ai` | `ai_mode:off\|chat\|assist`, `ai_chat_enabled?:boolean` | `ai.manage`; server ceiling enforced; Agent rejected |
+| PUT `/admin/settings/registration` | required `registration_enabled:boolean` | `auth.manage` AND platform administrator; company owner alone cannot change global policy |
 
-For bank CSV, supported baseline headings are `date` or `transaction date`; `description` or `narration`; `reference`; either signed `amount` or `credit` and `debit`. Present a preview of dates/sign conventions and import result. Do not claim XLSX bank import, transaction matching or direct bank feeds.
+For bank CSV, supported headings are `date` or `transaction date`; `description` or `narration`; `reference`; either signed `amount` or `credit`/`debit` (absent side means zero). Dates must be valid ISO `YYYY-MM-DD`; QIF input also requires this date convention and incomplete trailing QIF records are rejected. Repeated identical rows retain occurrence identity; repeat imports skip known occurrences. Present date/sign requirements, import confirmation and actual imported/duplicate counts. Do not claim XLSX bank import, foreign-currency reconciliation, transaction matching or direct bank feeds.
 
-## Additive contracts — integration pending
+## Implemented additive contracts
 
-These exact interfaces were selected by the Codex integrator. They were absent at the inventory commit above; do not mark them runtime-verified until the integrated source/tests prove them.
+These routes/controllers/services exist in the integrated source inspected for this revision. This verifies their contracts, not final browser acceptance or production state.
 
 | Method / route | Request | Rules / expected result |
 |---|---|---|
 | POST `/accounting/fiscal-years` | `{name:string (max100),starts_on:"YYYY-MM-DD",ends_on:"YYYY-MM-DD"}` | `periods.manage`; end >= start; max 371 days; no overlapping company FY; creates monthly open periods; redirect back |
-| PUT `/accounting/close/{period}/checklist` | `{key:string,completed:boolean,evidence?:string (max5000)}` | `periods.manage`; allowlisted checklist key; company-scoped open period; completion identity/time server-owned; redirect back |
-| POST `/attachments/{type}/{id}` | multipart `file`; type is `documents` or `transactions` | parent permission and tenant checked; private storage; actual final MIME/size allowlist must be read from integrated controller before setting `accept`/help text; redirect back |
-| GET `/attachments/{attachment}/download` | none | parent view permission and tenant checked; authenticated download; never direct `/storage/...` |
+| PUT `/accounting/close/{period}/checklist` | `{key:string,completed:boolean,evidence?:string (max5000)}` | `periods.manage`; open period; recognized key; nonblank evidence required when completing; server records actor/time; redirect back |
+| POST `/accounting/fiscal-years/{year}/close` | `{confirmation:"CLOSE FISCAL YEAR"}` | `periods.lock`; open FY, every period locked, continuous full coverage, balanced TB; closes year and writes auditable snapshot; redirect back |
+| GET `/accounting/fiscal-years/{year}/close-report` | none | `periods.manage`; existing closed-year snapshot JSON download; missing snapshot 404 |
+| POST `/attachments/{type}/{id}` | multipart `file`; type `documents` or `transactions`; max10 MB, PDF/JPG/JPEG/PNG/WEBP/TXT/CSV/XLSX/DOCX | upload requires `documents.create` or `transactions.post`; tenant parent checked. Web redirects back; JSON returns HTTP201 `{attachment:Attachment}` |
+| GET `/attachments/{attachment}/download` | none | `documents.view` or `transactions.view` for original parent; tenant/existing parent checked; private no-store forced attachment download; never direct `/storage/...` |
 
-AI settings are constrained by deployment `AI_MODE=off` by default. Company settings cannot activate AI above that ceiling; `agent` remains disabled because no approved tool registry exists. POST `/ai` must produce controlled unavailable/validation feedback with AI off, missing configuration or timeout and must not leak provider error bodies/tokens. Final effective mode/availability prop names need reconciliation with integrated `AIController`; do not invent them. Hide/disable send while off, keep all accounting navigation/forms working, and make fallback actionable.
+Fiscal-close report JSON is `{company_id,fiscal_year_id,starts_on,ends_on,period_count,journal_count,trial_balance:TrialBalanceRow[],trial_balance_sha256,closed_by,closed_at,notice}`. The notice identifies reproducible local evidence, not signed professional certification. Closing does not manufacture retained-earnings ledger entries. A closed FY has no reopen endpoint; period reopen is only permitted while its FY remains open. Current accounting page supplies period `fiscal_year_id` values, but does not supply a separate fiscal-year list prop; report that UI data dependency if a full year selector/status list is needed.
 
-Baseline user status changes mutate the global `users.status` field even when invoked by a company manager; this is **DEFECT FOUND**, not a safe tenant suspension contract. Codex is enforcing scoped member status security. Confirm final returned member status and action rules before wiring status selectors. Prevent self-lockout and loss of last company owner as server rules require. Global registration settings must similarly remain platform controlled.
+AI deployment `AI_MODE=off` is the default hard ceiling. `AI/Index.mode` is the effective mode after company policy and `ai_chat_enabled`; company settings cannot enable a mode above the ceiling. Agent is unsupported and rejected. POST `/ai` redirects with `errors.message` when off/missing configuration/timeout. Success places `{answer:string,model:string,provider:string,paid:boolean,untrusted:true,notice:string}` in `flash.ai_response`; render safe text, not HTML. No automatic retries or provider error body/secret exposure; no financial mutation. Hide/disable send while off and keep accounting available. Settings `aiAvailableModes` lists supported choices, not a guarantee server policy enables them; show server validation if a requested mode is disabled.
+
+User status updates now change only `company_user.status`. In admin props, `user.status` is that membership status, `user.account_status` is global account status; `auth.user.status` remains global status. Changing one's own membership is rejected; the last active owner cannot be suspended. Company choices only include active memberships/companies. Role options are company-scoped and exclude super_admin; delegated administrators cannot grant permissions they lack. No role CRUD endpoint exists. Platform registration requires both route permission and `isPlatformAdministrator()`; only show its form if `canManagePlatformRegistration` is true.
+
+Settings accepts only `default_theme`, `pwa_name`, `menu_configuration`, `locale`, `timezone`, `smtp_host`, `smtp_port`, `smtp_username`, `smtp_password`, `from_email`, `from_name`. Theme is light/dark/system; PWA name max100; menu max50 objects `{href,label,visible?,order?}` with local `/` href max150, label max60, boolean visible and order0–100; locale max20; timezone valid; SMTP host/username max255, port1–65535; password max1000; from email max255/from name max100. Empty/null SMTP password preserves the current secret. It is never returned; props expose `smtp_password_configured:boolean`. Do not submit that indicator as a settings key or put secrets in local storage/evidence. Mail runtime delivery acceptance remains separate from saving configuration.
+
+### Deterministic Explain This Number
+
+Fetch `/reports/explain` as same-origin authenticated JSON, preserving selected dates and supplying `metric:revenue|expenses|profit|assets|cash` plus optional valid `from`/`to` (`to >= from`). Response:
+
+```ts
+type ExplainResponse={metric:'revenue'|'expenses'|'profit'|'assets'|'cash';currency:string;
+  from:string|null;to:string;total_minor:Minor;calculation:string;ai_used:false;
+  lines:PageList<{id:Id;journal_id:Id;entry_no:string;entry_date:DateValue;description:string;
+    source_type:string|null;source_id:Id|null;account_id:Id;code:string;account_name:string;
+    debit_minor:Minor;credit_minor:Minor;memo:string|null}>};
+```
+
+`lines` paginates at50 and preserves query filters. `revenue` sums income/other-income credits minus debits; `expenses` sums expense/cost-of-sales debits minus credits; `profit` sums credits minus debits across both categories. `assets` and `cash` are cumulative through `to`, ignore `from` and return `from:null`; cash restricts asset subtype cash/bank. Display calculation, date scope, total and source/account rows. Source references provide provenance; only link to an existing authorized document page when appropriate. This works with AI off. No unsupported KPI, journal-detail route or fabricated financial narrative should be invented.
+
+Cash-flow props separately disclose `unclassified`, `unclassified_entries`, `classification_complete` and `reconciled`, plus opening/closing cash. Mixed or unknown category entries remain unclassified. Show an investigation/partial-classification state when false; never label a reconciled net movement as fully classified statutory cash flow.
 
 ## Approval and confirmation flows
 
@@ -210,14 +242,14 @@ The `approvals` table/model is a scaffold. No approval request/decision/queue ro
 
 1. **Quick income/expense:** input → deterministic preview (currency/rate, net, VAT, gross, category/cash, date/period) → explicit Record & Post. No draft endpoint exists. Refresh props on success; errors preserve input.
 2. **Invoice/bill:** create draft → inspect persisted totals and line tax → explicit Post to Ledger confirmation. Draft creation does not authorize ledger posting. Quotes/proformas use the same post endpoint but become `approved` without a ledger posting; label the action appropriately.
-3. **Source credits:** choose posted invoice for `sales_credit` or posted bill for `purchase_credit`; service binds original contact/currency/rate. Review credit amount and source outstanding balance → save draft → explicit post. Credits above outstanding source balance are rejected; a paid source with zero balance cannot be refunded by this flow. Refunds/credit on account have no endpoint. Add both sales and purchase credit entry points.
+3. **Source credits:** choose outstanding posted invoice for `sales_credit` or bill for `purchase_credit`; service binds original contact/currency/rate. Source choices in current props can also include paid records: filter/disable those because service rejects them. Review source date/outstanding balance and original account buckets → save draft → explicit post. Credits may not exceed source subtotal/VAT/account buckets; functional carrying/tax/detail rounding follows original posted amounts with audited metadata. Credit dates cannot precede source dates. Fully paid/overbalance refunds and credit on account have no endpoint. Add both sales and purchase credit entry points.
 4. **Payments:** select receipt/invoice or payment/bill; select matching contact; choose document allocations and show amount in each document currency and payment currency; show unallocated deposit/advance. Review payment date, FX, allocations, residual balances → explicit Post Payment. Never silently allocate all outstanding documents. Do not submit `*_minor` values in allocation request fields.
-5. **Manual journals:** show company functional currency and open date; each line has exactly one debit/credit; preview equal totals; post confirmation. Server balance/period/account checks remain authoritative. No draft/manual edit endpoint exists.
-6. **Reversal:** open posted journal action → choose reversal date and mandatory 8–500 character reason → show reversing effect → confirm. Original journal remains; show the new reference if supplied. No delete or overwrite.
-7. **Close:** nine checklist tasks with evidence → mark complete via additive route → inspect all complete → Lock Period confirmation showing period name/dates. Locked periods cannot accept ordinary financial posting. Reopen requires a separate clear confirmation; do not auto-reopen after a posting error.
-8. **Historical migration:** upload → inspect source checksum, sheets, mixed years/broken references → map every item → review debit/credit difference and provenance → choose an existing open historical period (create FY through additive endpoint if authorized) → exact phrase `IMPORT HISTORICAL BALANCES` → import once. No automatic import from analysis or AI suggestions. Disable mapping/import for imported jobs and render duplicate rejection visibly.
+5. **Manual journals:** show company functional currency and open date; each line has exactly one debit/credit; preview equal totals; post confirmation. Server balance/period/account checks remain authoritative. No draft/manual edit endpoint exists. Posted entries/lines are immutable.
+6. **Reversal:** only manual/source-null posted journals can use direct reversal; source documents/payments/other workflow journals are rejected to protect operational balances. Choose date and mandatory 8–500 character reason → show reversing effect → confirm. Original remains; no delete/overwrite/repeated reversal.
+7. **Close:** nine checklist tasks with nonblank evidence → mark complete → inspect all complete → Lock Period confirmation showing name/dates. Locked periods prevent ordinary financial posting. Reopen requires explicit confirmation and an open FY; it resets all checklist completion attestations, preserving audit evidence. To close the FY, every period must be locked and coverage continuous; require exact `CLOSE FISCAL YEAR`, then offer the reproducible JSON close report. Do not auto-reopen on posting errors or imply year close can be undone via a period button.
+8. **Historical migration:** upload → inspect original source checksum, sheets, years/broken references/warnings → explicitly confirm every mapping (suggestions remain `pending`, even with an account prefilled) → review debit/credit difference/provenance → choose open historical period (create FY if authorized) → exact `IMPORT HISTORICAL BALANCES` → import once. CSV/TSV now stage actual DR/CR rows. Multiple TB tabs or multiple debit/credit periods, broken references, nonzero unlabeled rows and invalid amounts block safe import; obtain a corrected single-period source. Import rechecks retained original checksum and rejects that checksum already imported anywhere in this company, including a separate job. Disable mapping/import for imported jobs; no automatic AI import or summary-inferred transactions.
 9. **Bank import/reconciliation:** file format/date/sign preview and Import confirmation; show duplicate counts. Reconciliation compares specified statement balance at period end against ledger and exposes difference. It does not currently match individual bank rows.
-10. **Depreciation:** choose date and show asset/cost/life/current accumulated balance → confirm posting. Root is validating duplicate-period rules; do not show arbitrary repeated one-click posting.
+10. **Depreciation:** choose date and show asset/cost/life/current accumulated balance → confirm posting. Server validates posting accounts, acquisition date, straight-line life, period locks, month duplicate identity and cumulative rounding; do not show arbitrary repeated one-click posting.
 11. **User/role/settings changes:** display affected company, person and permission change; explicit confirmation for access suspension, role choice and global controls. No role/permission editor write routes exist. UI visibility uses current `auth.permissions`, never grants access. Clear permissions and cached props after company switch.
 12. **AI:** Off is always available; Chat/Assist are optional and subject to effective deployment policy. Responses/suggestions are untrusted explanations, never authoritative numbers. No agent execution, financial action, approval queue or hidden automatic submission exists.
 
@@ -302,16 +334,16 @@ For a supplier bill use the invoice payload shape with supplier contact, expense
 | Quick transactions | Backend accepts contact/project/currency/rate/reference; form omits those controls and all field-error output. Add explicit posting preview/confirmation, attachments after record ID is known and server-error recovery. |
 | Documents | Form omits project/rate/reference/notes/terms/discount/UOM/brand controls; source selection does not fully synchronize all source fields. No safe preview/confirmation or attachments UI. Detail lacks source-credit balance explanation and purchase-credit entry point. No draft edit/delete, invoice PDF, send email, recurring or conversion endpoint. |
 | Payments | `allocations` is always submitted empty; contact/documents/rate/currency/reference inputs are absent. Add actual partial/full allocation editor and residual display. No standalone refund or post-payment allocation endpoint. |
-| Accounting/close | Lists only; journal/account create and reversal routes have no UI. Close checklist is read-only in source; wire additive update and FY routes only after integration. No journal-line detail or ledger-drilldown endpoint: log dependency for true Explain This Number. |
+| Accounting/close | Existing React remains basic lists/read-only checklist. Implement journal/account forms, permitted manual reversals, loaded journal lines, checklist evidence/update, FY creation/close/report. Use `/reports/explain` for supported KPI provenance; a complete general-ledger filter/page API remains deferred. |
 | Banking | Import/list only; add bank create and reconciliation forms. Do not represent imported unmatched rows as reconciled. No match/transfer/history endpoints. |
-| Reports/dashboard | Existing reports show income rows and basic KPIs; add existing balance/cashflow/TB props, filters and downloads. Explain This Number is descriptive text, not drill-down. No report builder, comparative data, notes/equity statement or signed certificate endpoint. Baseline cash-flow classification is heuristic; integrator owns accounting correction and final label. |
-| Migration | Add source SHA, detected years/sheets/broken refs/confidence/provenance, failed-job errors and post-import immutable state. CSV/TSV baseline only stages evidence, not TB rows; scanned/OCR and authentic workbook acceptance remain unfinished. No certificate or multi-file job endpoint. |
+| Reports/dashboard | Add complete supplied balance/cashflow/TB display, returned from/to filters/downloads and real `/reports/explain` JSON drill-down. Show unclassified cash-flow amount/count and classification state honestly. No report builder, comparative data, notes/equity statement or signed professional certificate endpoint; FY JSON snapshot is available. |
+| Migration | Add source SHA, years/sheets/broken refs/warnings/confidence/provenance, failed-job feedback, explicit review of every mapping, source-hash/duplicate errors and immutable imported state. CSV/TSV now extract actual DR/CR trial balances; DOCX/PDF retain narrative evidence only. Scanned OCR/authentic workbook acceptance remain unfinished. No certificate or multi-file job endpoint. |
 | Projects/assets/tax | Project and asset creation forms absent; depreciation is immediate one-click with no date review. Use existing endpoints and supplied accounts. No asset disposal/project profitability detail or tax submission/calculation write routes. Tax regime display is a foundation, not legal certification. |
-| Admin | User create exists; status security is being corrected. Permission matrix is read-only data; role CRUD/write routes absent. General settings UI only exposes default theme/PWA name. SMTP, backup, menu manager, security, integrations are not completed by architecture text; request exact safe keys/endpoint contracts before activation. |
-| AI | Baseline prints raw response JSON, offers Agent as if supported, has no graceful fallback. Render effective Off/Chat/Assist honestly, safe text and activity provenance. No agent execution controls or auto-posting. |
+| Admin | Wire membership status/last-owner/self protections, constrained company role creation assignment, safe typed settings/menu/mail forms and platform-only registration flag. Permission matrix read-only; role CRUD absent. No backup/restore, API-key/webhook/security-policy editor endpoints; do not imply complete system administration. Saved mail configuration is not proof of delivery. |
+| AI | Existing React prints response JSON and offers Agent; replace it with effective Off/Chat/Assist, safe answer/provenance/notice, controlled unavailable errors and safe activity fields. No agent execution/approval controls or auto-posting. |
 | PWA/accessibility | Verify actual manifest/SW/update/offline behavior and keyboard/contrast/focus across widths. Do not cache private financial pages or replay ledger writes without a separately implemented safe protocol. Offline financial posting and background jobs/progress are not supplied contracts. |
 | Deferred foundations | Inventory, payroll, portals, approval inbox, comments/mentions, MFA/email verification, live feeds, external APIs/webhooks, forecast/scenario/benchmark, complete Report Studio and autonomous Agent have no complete baseline flows. Mark unavailable/deferred. |
 
 ## Integration acceptance handback
 
-Antigravity returns one isolated frontend branch, actual commit IDs, feature-parity map, build/typecheck outputs, desktop/tablet/mobile screenshots, keyboard/errors/offline checks and named browser workflow results under `hands-off to ChatGPT/`. Missing contracts become one consolidated dependency list; no invented endpoints or backend financial edits. Codex then reviews changes, reconciles this document against integrated routes/props, runs final cross-stack/accounting/security tests and records the release verdict. A ready UI branch has not been verified at this contract's baseline.
+Antigravity returns one isolated frontend branch, actual commit IDs, feature-parity map, build/typecheck outputs, desktop/tablet/mobile screenshots, keyboard/errors/offline checks and named browser workflow results under `hands-off to ChatGPT/`. Missing contracts become one consolidated dependency list; no invented endpoints/backend financial edits. Codex reviews/integrates, runs final cross-stack/accounting/security tests and records the verdict. A complete UI batch is not verified by this document. The integrator has passed a current build separately; use its actual evidence log for commands/results, and do not infer final test counts or future browser passes.
