@@ -1,85 +1,76 @@
-// TSL Business Service Worker
-// Financial safety rule: NEVER cache private financial ledgers, POST requests, or mutate offline without safe protocol.
+/* Public assets only. Accounting pages and writes always require the server. */
+const CACHE_PREFIX = 'tsl-business-';
+const CACHE_NAME = `${CACHE_PREFIX}public-v2`;
+const PUBLIC_ASSETS = ['/offline.html', '/favicon.svg'];
+const BUILD_ASSET = /^\/build\/assets\/[A-Za-z0-9_-]+-[A-Za-z0-9_-]{8,}\.(js|css)$/;
 
-const CACHE_NAME = 'tsl-business-static-v1';
-const STATIC_ASSETS = [
-    '/',
-    '/manifest.json',
-    '/favicon.ico',
-];
+function publicAsset(url) {
+    return url.origin === self.location.origin && !url.search &&
+        (PUBLIC_ASSETS.includes(url.pathname) || BUILD_ASSET.test(url.pathname));
+}
+
+function safeResponse(url, response) {
+    if (!response || response.status !== 200 || response.redirected || response.type !== 'basic') return false;
+    if (!response.url || new URL(response.url).href !== url.href) return false;
+    // Cache Storage ignores HTTP cache controls, so enforce them explicitly.
+    if (/(?:private|no-store|no-cache)/i.test(response.headers.get('Cache-Control') || '')) return false;
+    if (response.headers.has('Set-Cookie') || response.headers.get('X-Inertia')) return false;
+    const type = (response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+    if (url.pathname === '/offline.html') return type === 'text/html';
+    if (url.pathname === '/favicon.svg') return type === 'image/svg+xml';
+    return url.pathname.endsWith('.css') ? type === 'text/css' : ['text/javascript', 'application/javascript'].includes(type);
+}
+
+async function fetchPublic(url, event) {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(url.href);
+    if (cached && safeResponse(url, cached)) return cached;
+    const response = await fetch(new Request(url.href, { credentials: 'omit', redirect: 'error', cache: 'reload' }));
+    if (safeResponse(url, response)) event.waitUntil(cache.put(url.href, response.clone()));
+    return response;
+}
 
 self.addEventListener('install', (event) => {
-    event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => {
-            return cache.addAll(STATIC_ASSETS);
-        })
-    );
-    self.skipWaiting();
+    event.waitUntil((async () => {
+        const cache = await caches.open(CACHE_NAME);
+        for (const path of PUBLIC_ASSETS) {
+            const url = new URL(path, self.location.origin);
+            const response = await fetch(new Request(url.href, { credentials: 'omit', redirect: 'error', cache: 'reload' }));
+            if (!safeResponse(url, response)) throw new Error('Public offline asset is unavailable or unsafe.');
+            await cache.put(url.href, response);
+        }
+        await self.skipWaiting();
+    })());
 });
 
 self.addEventListener('activate', (event) => {
-    event.waitUntil(
-        caches.keys().then((keys) => {
-            return Promise.all(
-                keys.map((key) => {
-                    if (key !== CACHE_NAME) {
-                        return caches.delete(key);
-                    }
-                })
-            );
-        })
-    );
-    self.clients.claim();
+    event.waitUntil((async () => {
+        // Remove unsafe v1 root cache and superseded TSL caches, only.
+        await Promise.all((await caches.keys()).filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME).map(name => caches.delete(name)));
+        const cache = await caches.open(CACHE_NAME);
+        for (const request of await cache.keys()) {
+            const url = new URL(request.url);
+            if (!publicAsset(url) || !safeResponse(url, await cache.match(request))) await cache.delete(request);
+        }
+        await self.clients.claim();
+    })());
 });
 
 self.addEventListener('fetch', (event) => {
     const request = event.request;
-
-    // Only intercept GET requests
-    if (request.method !== 'GET') {
-        return;
-    }
-
     const url = new URL(request.url);
-
-    // Never cache attachment downloads, API endpoints, or financial JSON
-    if (
-        url.pathname.startsWith('/attachments/') ||
-        url.pathname.startsWith('/reports/explain') ||
-        url.pathname.endsWith('.pdf') ||
-        url.pathname.endsWith('.xlsx') ||
-        url.pathname.endsWith('.csv') ||
-        url.pathname.includes('/close-report')
-    ) {
+    if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+    if (request.mode === 'navigate') {
+        event.respondWith(fetch(request).catch(async () => {
+            const cache = await caches.open(CACHE_NAME);
+            const offline = await cache.match(new URL('/offline.html', self.location.origin).href);
+            return new Response(offline ? await offline.text() : 'You are offline. Reconnect to use TSL Business.', {
+                status: 503,
+                headers: { 'Content-Type': offline ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" },
+            });
+        }));
         return;
     }
-
-    // Network-first strategy for pages, falling back to cache if offline
-    event.respondWith(
-        fetch(request)
-            .then((response) => {
-                // If it's a valid static asset (build files), clone to cache
-                if (response && response.status === 200 && url.pathname.startsWith('/build/')) {
-                    const responseClone = response.clone();
-                    caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
-                }
-                return response;
-            })
-            .catch(() => {
-                return caches.match(request).then((cachedResponse) => {
-                    if (cachedResponse) {
-                        return cachedResponse;
-                    }
-                    // If navigation request fails, return standard offline response
-                    if (request.mode === 'navigate') {
-                        return caches.match('/');
-                    }
-                    return new Response('Network unavailable. Financial actions paused offline.', {
-                        status: 503,
-                        statusText: 'Service Unavailable',
-                        headers: new Headers({ 'Content-Type': 'text/plain' }),
-                    });
-                });
-            })
-    );
+    // No catch-all cache lookup: JSON, Inertia, auth, reports, downloads bypass storage.
+    if (!request.headers.has('X-Inertia') && publicAsset(url)) event.respondWith(fetchPublic(url, event));
 });

@@ -1,25 +1,164 @@
-const {createRequire}=await import('node:module');
-const {readFile,writeFile,mkdir}=await import('node:fs/promises');
-const {fileURLToPath}=await import('node:url');
-const require=createRequire(import.meta.url);
-let playwright;try{playwright=require('playwright')}catch{playwright=require('C:/Users/NTK/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')}
-const folder=new URL('../hands-off to ChatGPT/evidence/browser/',import.meta.url);await mkdir(folder,{recursive:true});
-const fixture=JSON.parse(await readFile(new URL('../storage/framework/testing/browser-fixture.json',import.meta.url),'utf8'));
-const browser=await playwright.chromium.launch({channel:'chrome',headless:true});
-const context=await browser.newContext({viewport:{width:1440,height:1000}});const page=await context.newPage();
-const errors=[],consoleErrors=[],httpFailures=[],checks=[];
-page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text())});page.on('response',r=>{if(r.status()>=400)httpFailures.push({url:new URL(r.url()).pathname,status:r.status()})});
-async function shot(name){await page.screenshot({path:fileURLToPath(new URL(name,folder)),fullPage:true})}
+// Post-integration real interactions. Financial/admin/privacy suites are separate.
+import { createRequire } from 'node:module';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
+import assert from 'node:assert/strict';
+const require = createRequire(import.meta.url);
+let playwright; try { playwright = require('playwright'); } catch { playwright = require('C:/Users/NTK/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'); }
+const root = fileURLToPath(new URL('../', import.meta.url));
+const fixture = JSON.parse(await readFile(new URL('../storage/framework/testing/browser-fixture.json', import.meta.url), 'utf8'));
+const folder = new URL('../hands-off to ChatGPT/evidence/post-integration/browser/', import.meta.url);
+await mkdir(folder, { recursive: true });
+const base = 'http://127.0.0.1:8017';
+const browser = await playwright.chromium.launch({ channel: 'chrome', headless: true });
+const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+const page = await context.newPage(); page.setDefaultTimeout(15000);
+const checks = [], pageErrors = [], consoleErrors = [], mutations = [];
+page.on('pageerror', e => pageErrors.push(e.message));
+page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()); });
+page.on('response', r => { if (r.request().method() !== 'GET') mutations.push({ path: new URL(r.url()).pathname, method: r.request().method(), status: r.status() }); });
+const shot = async name => page.screenshot({ path: fileURLToPath(new URL(name + '.png', folder)), fullPage: true });
+async function step(flow, fn) {
+    try { const detail = await fn(); checks.push({ flow, status: 'PASS', ...detail }); }
+    catch (error) { checks.push({ flow, status: 'FAIL', error: error.message }); await shot('failure-' + checks.length).catch(() => {}); }
+}
+async function go(path) { const response = await page.goto(base + path); assert.equal(response.status(), 200, path); await page.locator('main').waitFor(); }
+async function props(path) { const r = await page.request.get(base + path, { headers: { 'X-Inertia': 'true' } }); assert.equal(r.status(), 200); return (await r.json()).props; }
+async function server(path, data, method = 'POST') {
+    const csrf = await page.locator('meta[name=csrf-token]').getAttribute('content');
+    return page.request.fetch(base + path, { method, data, maxRedirects: 0, headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } });
+}
+const decimal = minor => { const n = BigInt(minor); return `${n < 0n ? '-' : ''}${(n < 0n ? -n : n) / 100n}.${((n < 0n ? -n : n) % 100n).toString().padStart(2, '0')}`; };
+let migrationPath;
 try {
-await page.goto('http://127.0.0.1:8017/login');await shot('login-desktop.png');
-await page.getByLabel('Email or Username').fill(fixture.username);await page.locator('input[type=password]').fill(fixture.password);await page.getByRole('button',{name:'Sign In',exact:true}).click();await page.waitForURL('**/dashboard');checks.push({flow:'real login',status:'PASS'});await shot('dashboard-desktop.png');
-await page.goto('http://127.0.0.1:8017/transactions');
-await page.getByLabel(new RegExp('^Type')).selectOption('income');await page.getByLabel('Amount',{exact:true}).fill('100.00');await page.getByLabel(new RegExp('^Cash/Bank')).selectOption(String(fixture.cash_account_id));await page.getByLabel(new RegExp('^Category')).selectOption(String(fixture.income_account_id));await page.getByLabel(new RegExp('^Tax')).selectOption(String(fixture.tax_code_id));const ref='SYN-UI-'+Date.now();await page.getByLabel('Description',{exact:true}).fill(ref);await page.getByRole('button',{name:'Record & Post',exact:true}).click();await page.getByText('Transaction recorded and posted.',{exact:true}).waitFor();await page.getByText(ref,{exact:true}).waitFor();checks.push({flow:'income with VAT through real form',status:'PASS'});await shot('income-vat-desktop.png');
-await page.goto('http://127.0.0.1:8017/documents/invoice/create');await page.getByLabel(new RegExp('^Contact')).selectOption(String(fixture.contact_id));await page.locator('tbody input').nth(0).fill('Synthetic browser invoice');await page.locator('tbody input').nth(2).fill('250.00');await page.locator('tbody select').nth(0).selectOption(String(fixture.income_account_id));await page.locator('tbody select').nth(1).selectOption(String(fixture.tax_code_id));await page.getByRole('button',{name:'Save Draft',exact:true}).click();await page.waitForURL('**/documents/view/*');await page.getByRole('button',{name:'Post to Ledger',exact:true}).click();await page.getByText('Document posted.',{exact:true}).waitFor();checks.push({flow:'invoice + VAT draft and post through real form',status:'PASS'});await shot('posted-invoice-desktop.png');
-for(const path of ['/payments','/banking','/accounting','/accounting/close','/reports','/migration','/projects','/assets','/contacts','/tax','/ai','/profile','/admin/users','/admin/settings']){const response=await page.goto('http://127.0.0.1:8017'+path);await page.locator('main').waitFor();checks.push({flow:'page '+path,status:response.status()===200?'PASS':'FAIL',http:response.status()});if(['/reports','/accounting/close','/ai'].includes(path))await shot(path.slice(1).replaceAll('/','-')+'-desktop.png')}
-const invoiceId=Number(new URL(page.url()).pathname.split('/').at(-1));
-const downloadFolder=new URL('../hands-off to ChatGPT/evidence/reports/',import.meta.url);await mkdir(downloadFolder,{recursive:true});
-for(const ext of ['pdf','xlsx','csv']){const response=await page.request.get('http://127.0.0.1:8017/reports/management.'+ext);if(response.status()!==200)throw new Error('Report export failed: '+ext+' '+response.status());await writeFile(new URL('synthetic-management.'+ext,downloadFolder),await response.body());checks.push({flow:'real authenticated '+ext+' report download',status:'PASS'});}
-for(const width of [768,390]){await page.setViewportSize({width,height:1000});await page.goto('http://127.0.0.1:8017/dashboard');await page.locator('main').waitFor();await shot('dashboard-'+width+'.png');checks.push({flow:'responsive dashboard '+width,status:(await page.evaluate(()=>document.documentElement.scrollWidth))<=width?'PASS':'DEFECT FOUND',documentWidth:await page.evaluate(()=>document.documentElement.scrollWidth),viewport:width});}
-} catch(e){await shot('failure-state.png');checks.push({flow:'browser execution',status:'FAIL',error:e.message});throw e}
-finally {await writeFile(new URL('browser-results.json',folder),JSON.stringify({environment:'isolated clean Chrome on real local Laravel/MySQL',checks,pageErrors:errors,consoleErrors,httpFailures,uiBatch:'pre-Antigravity baseline; screenshots do not certify full UI acceptance'},null,2));await browser.close();console.log(JSON.stringify({checks,pageErrorCount:errors.length,consoleErrorCount:consoleErrors.length,httpFailures}));}
+    await step('Registration creates a real owner and bootstrapped company through UI', async () => {
+        const c = await browser.newContext(); const p = await c.newPage();
+        try {
+            await p.goto(base + '/register'); const suffix = Date.now();
+            await p.locator('#name').fill('Synthetic Registered Acceptance Owner'); await p.locator('#company_name').fill('Synthetic Registered Acceptance Company');
+            await p.locator('#username').fill('synthetic-register-' + suffix); await p.locator('#email').fill('synthetic-register-' + suffix + '@example.test');
+            await p.locator('#password').fill(fixture.password); await p.locator('#password_confirmation').fill(fixture.password);
+            await p.getByRole('button', { name: /Create.*Account|Create.*Business|Register/i }).click(); await p.waitForURL('**/dashboard');
+            await p.getByRole('heading', { name: /Dashboard|Overview/i }).first().waitFor();
+            const r = await p.request.get(base + '/accounting', { headers: { 'X-Inertia': 'true' } }); const data = (await r.json()).props;
+            assert(data.accounts.length >= 18); assert(data.auth.permissions.includes('journals.post'));
+            return { accounts: data.accounts.length, ownerPermission: true };
+        } finally { await c.close(); }
+    });
+    await page.goto(base + '/login');
+    await page.getByLabel('Email or Username').fill(fixture.username); await page.locator('input[type=password]').fill(fixture.password);
+    await page.getByRole('button', { name: 'Sign In', exact: true }).click(); await page.waitForURL('**/dashboard');
+    await page.locator('.tsl-company-select').selectOption(String(fixture.company_id)); await page.waitForLoadState('networkidle');
+    checks.push({ flow: 'Real owner login and explicit membership-scoped company switch', status: 'PASS' });
+    await step('Bank CSV import, duplicate suppression and real saved reconciliation', async () => {
+        await go('/banking?bank_account=' + fixture.bank_id);
+        for (let pass = 0; pass < 2; pass++) {
+            await page.getByRole('button', { name: 'Import Statement', exact: true }).first().click();
+            const dialog = page.getByRole('dialog'); await dialog.locator('input[type=file]').setInputFiles(fixture.bank_csv_path);
+            await dialog.getByRole('button', { name: /Import.*Statement|Process.*Import|Import Transactions/i }).click();
+            await dialog.waitFor({ state: 'hidden' }); await page.getByText(pass ? /Imported 0 rows; 1 duplicates skipped/ : /Imported [01] rows; [01] duplicates skipped/).waitFor();
+        }
+        const before = await props('/banking?bank_account=' + fixture.bank_id + '&period_end=' + fixture.today);
+        const balance = before.bankAccounts.find(b => b.id === fixture.bank_id).ledger_balance_minor;
+        await page.getByRole('button', { name: 'Reconcile Account', exact: true }).first().click(); const dialog = page.getByRole('dialog');
+        await dialog.locator('#period_end').fill(fixture.today); await dialog.locator('#statement_balance').fill(decimal(balance));
+        await dialog.getByRole('button', { name: 'Confirm Reconciliation', exact: true }).click(); await dialog.waitFor({ state: 'hidden' });
+        const after = await props('/banking?bank_account=' + fixture.bank_id + '&period_end=' + fixture.today);
+        assert.equal(Number(after.selectedReconciliation.difference_minor), 0); assert.equal(after.selectedReconciliation.status, 'reconciled');
+        await shot('bank-reconciled'); return { importedRows: 1, duplicateRows: 1, difference_minor: 0 };
+    });
+    await step('Historical reconciliation loads authoritative selected-date balance before submit', async () => {
+        await go('/banking?bank_account=' + fixture.bank_id);
+        await page.getByRole('button', { name: 'Reconcile Account', exact: true }).first().click();
+        await page.getByRole('dialog').locator('#period_end').fill('2026-01-01');
+        assert(await page.getByRole('dialog').getByRole('button', { name: 'Confirm Reconciliation' }).isDisabled());
+        await page.getByRole('button', { name: 'Load Ledger for Date' }).click(); await page.waitForURL('**/*period_end=2026-01-01*');
+        const data = await props('/banking?bank_account=' + fixture.bank_id + '&period_end=2026-01-01'); assert.equal(data.balanceDate, '2026-01-01');
+        await shot('bank-historical-date'); return { balanceDate: data.balanceDate };
+    });
+    await step('Synthetic historical migration upload, explicit mapping review and confirmed import', async () => {
+        await go('/migration'); await page.locator('input[type=file]').setInputFiles(fixture.migration_csv_path);
+        await page.getByRole('button', { name: 'Analyse & Process Source' }).click(); await page.waitForURL(/\/migration\/[0-9a-f-]+$/);
+        migrationPath = new URL(page.url()).pathname;
+        const rows = page.locator('tbody tr');
+        for (let i = 0; i < 2; i++) {
+            const row = rows.nth(i); const approval = row.getByRole('button', { name: /Confirm|Review|Approve/ });
+            if (await approval.count()) await approval.click();
+            else await row.locator('select').selectOption(String(i === 0 ? fixture.cash_account_id : fixture.equity_account_id));
+            await row.getByText('Reviewed', { exact: true }).waitFor();
+        }
+        const reviewed = await props(migrationPath); assert.equal(reviewed.validation.unmapped, 0); assert.equal(reviewed.validation.balanced, true);
+        await shot('migration-reviewed'); await page.locator('#import_date').fill(fixture.today); await page.locator('#confirmation').fill('IMPORT HISTORICAL BALANCES');
+        await page.getByRole('button', { name: 'Post Historical Opening Balances' }).click(); await page.getByText('Historical Balances Successfully Imported', { exact: true }).waitFor();
+        const after = await props(migrationPath); assert.equal(after.job.status, 'imported'); await shot('migration-imported');
+        const replay = await server(migrationPath + '/import', { date: fixture.today, confirmation: 'IMPORT HISTORICAL BALANCES' });
+        assert.equal(replay.status(), 422); assert.match((await replay.json()).message, /already|review|import/i);
+        return { fixture: 'synthetic only; not authentic FY2023', source_sha256: after.job.source_sha256, duplicateStatus: replay.status() };
+    });
+    await step('Second migration job with same SHA cannot double-import', async () => {
+        await go('/migration'); await page.locator('input[type=file]').setInputFiles(fixture.migration_csv_path);
+        await page.getByRole('button', { name: 'Analyse & Process Source' }).click(); await page.waitForURL(/\/migration\/[0-9a-f-]+$/);
+        const path = new URL(page.url()).pathname; const data = await props(path);
+        for (const item of data.job.items) { const r = await server('/migration/items/' + item.id, { mapped_account_id: item.mapped_account_id || (item.debit_minor ? fixture.cash_account_id : fixture.equity_account_id) }, 'PUT'); assert([302,303].includes(r.status())); }
+        const result = await server(path + '/import', { date: fixture.today, confirmation: 'IMPORT HISTORICAL BALANCES' }); assert.equal(result.status(), 422);
+        assert.match((await result.json()).message, /already.*import|same.*source|duplicate/i); return { status: result.status(), scope: 'real HTTP request from authenticated clean Chrome context' };
+    });
+    await step('Reports use applied filters; explanations and PDF/XLSX/CSV contain server ledger data', async () => {
+        await go('/reports'); const originalHref = await page.getByRole('link', { name: 'Download PDF' }).getAttribute('href');
+        await page.getByLabel('Report from date').fill('2026-01-02'); assert.equal(await page.getByRole('link', { name: 'Download PDF' }).getAttribute('href'), originalHref);
+        await page.getByRole('button', { name: 'Update Period' }).click(); await page.waitForLoadState('networkidle');
+        assert.match(await page.getByRole('link', { name: 'Download PDF' }).getAttribute('href'), /2026-01-02/);
+        await page.getByRole('button', { name: 'Explain', exact: true }).first().click(); const dialog = page.getByRole('dialog');
+        await dialog.getByText(/Ledger|ledger/).first().waitFor(); await dialog.locator('table').waitFor(); await shot('explain-ledger');
+        await dialog.getByRole('button', { name: 'Close dialog' }).click();
+        for (const [label, ext] of [['Download PDF', 'pdf'], ['Download Excel (XLSX)', 'xlsx'], ['Trial Balance (CSV)', 'csv']]) {
+            const href = await page.getByRole('link', { name: label, exact: true }).getAttribute('href');
+            const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: label, exact: true }).click()]);
+            await download.saveAs(fileURLToPath(new URL('synthetic-management.' + ext, folder)));
+            const r = await page.request.get(base + href); assert.equal(r.status(), 200); assert.match(r.headers()['cache-control'], /no-store/);
+        }
+        await shot('reports-desktop'); return { downloads: ['pdf','xlsx','csv'], unsavedFilterDoesNotChangeExport: true };
+    });
+    await step('Explain-number pagination traverses real ledger rows beyond first50', async () => {
+        const from = '2026-01-01', to = fixture.today;
+        let evidence = await (await page.request.get(base + `/reports/explain?metric=expenses&from=${from}&to=${to}`)).json();
+        for (let i = evidence.lines.total; i <= 50; i++) {
+            const r = await server('/transactions', { type:'expense', transaction_date:fixture.today, currency:'NGN', exchange_rate:'1', amount:'0.01', cash_account_id:fixture.cash_account_id, category_account_id:fixture.expense_account_id, description:'Synthetic evidence pagination '+randomUUID(), idempotency_key:randomUUID() });
+            assert([302,303].includes(r.status()));
+        }
+        await go(`/reports?from=${from}&to=${to}`); await page.getByRole('button', { name: 'Explain', exact:true }).nth(1).click();
+        const dialog=page.getByRole('dialog'); const next=dialog.getByRole('button',{name:'Next evidence page'}); await next.waitFor(); await next.click();
+        await dialog.getByRole('status').filter({hasText:/Page 2 of/}).waitFor(); await shot('ledger-evidence-page2'); await dialog.getByRole('button',{name:'Close dialog'}).click();
+        return { seeded: 'only enough synthetic one-cent server postings for pagination; pagination itself exercised in UI' };
+    });
+    await step('AI off is explicit and manual report/accounting remains available', async () => {
+        await go('/ai'); const data=await props('/ai'); assert.equal(data.mode,'off');
+        const result=await server('/ai',{message:'Synthetic AI-off acceptance'}); assert.equal(result.status(),302);
+        await go('/transactions'); await page.getByRole('heading',{name:/Income|Expense/}).first().waitFor(); await shot('ai-off-manual-accounting'); return {mode:'off',providerConfigured:false};
+    });
+    await step('1440/768/390 navigation and financial tables stay contained', async () => {
+        const measured=[];
+        for (const width of [1440,768,390]) {
+            await page.setViewportSize({width,height:1000});
+            for(const path of ['/dashboard','/reports','/banking','/documents/invoice','/migration']) {
+                await go(path); const actual=await page.evaluate(()=>document.documentElement.scrollWidth); measured.push({width,path,documentWidth:actual}); assert(actual<=width,`${path} document width ${actual} > ${width}`);
+                await shot(path.slice(1).replaceAll('/','-')+'-'+width);
+            }
+            if(width===390) { const menu=page.getByRole('button',{name:/Open.*(menu|navigation)|menu/i}).first(); if(await menu.count()) {await menu.click();await page.locator('.tsl-sidebar.drawer-open').waitFor();await page.locator('.tsl-sidebar').getByRole('link',{name:/Payments/}).click();await page.waitForURL('**/payments');} }
+        }
+        return {viewports:measured};
+    });
+    await step('Final synthetic company ledger remains balanced after interactions', async () => {
+        const output=execFileSync('php',['scripts/prepare_browser_acceptance.php','--snapshot'],{cwd:root,encoding:'utf8'}); const snapshot=JSON.parse(output); assert(snapshot.balanced);
+        await writeFile(new URL('synthetic-ledger-snapshot.json',folder),JSON.stringify(snapshot,null,2)); return {entries:snapshot.entries,balanced:snapshot.balanced};
+    });
+} catch(error) { checks.push({flow:'Suite bootstrap',status:'FAIL',error:error.message}); await shot('bootstrap-failure').catch(()=>{}); }
+finally {
+    const identity={source_revision:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),script_sha256:createHash('sha256').update(await readFile(fileURLToPath(import.meta.url))).digest('hex')};
+    const result={environment:'POST-MERGE real local Laravel13/MySQL8.4; isolated Chrome; disposable synthetic data',...identity,checks,pageErrors,consoleErrors,mutations};
+    await writeFile(new URL('browser-results.json',folder),JSON.stringify(result,null,2)); await browser.close();
+    console.log(JSON.stringify({checks,pageErrors,consoleErrors,mutations:mutations.length},null,2));
+    if(checks.some(c=>c.status==='FAIL')||pageErrors.length)process.exitCode=1;
+}

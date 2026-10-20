@@ -7,3 +7,9 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [L]
 </IfModule>
+# Always revalidate the privacy-sensitive worker when a candidate is updated.
+<IfModule mod_headers.c>
+<Files "sw.js">
+Header set Cache-Control "no-cache, no-store, must-revalidate"
+</Files>
+</IfModule>
