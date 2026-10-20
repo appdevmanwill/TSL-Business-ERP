@@ -1,1 +1,765 @@
-import React from'react';import{Head,usePage}from'@inertiajs/react';import L from'@/Layouts/AppLayout';import{Card,Title,money}from'@/Components/UI';export default function P(p:any){const c=usePage<any>().props.company?.base_currency||'NGN';const q=`?from=${p.from}&to=${p.to}`;return <L><Head title="Reports"/><Title title="Financial Statements & Report Studio" sub="Ledger-derived management reporting." actions={<><a className="btn secondary" href={'/reports/management.pdf'+q}>PDF</a><a className="btn secondary" href={'/reports/management.xlsx'+q}>Excel</a><a className="btn secondary" href={'/reports/management.csv'+q}>CSV</a></>}/><div className="grid g4"><div className="stat"><span>Revenue</span><strong>{money(p.income.revenue,c)}</strong></div><div className="stat"><span>Expenses</span><strong>{money(p.income.expenses,c)}</strong></div><div className="stat"><span>Profit</span><strong>{money(p.income.profit_minor,c)}</strong></div><div className="stat"><span>Health</span><strong>{p.health.score}/100</strong></div></div><Card title="Statement of Comprehensive Income"><div className="table"><table><tbody>{p.income.rev.map((x:any)=><tr><td>{x.code} {x.name}</td><td className="money">{money(x.balance_minor,c)}</td></tr>)}{p.income.exp.map((x:any)=><tr><td>{x.code} {x.name}</td><td className="money">({money(x.balance_minor,c)})</td></tr>)}</tbody></table></div></Card><Card title="Explain This Number"><p>Every value is derived from posted journal lines. The report layer never uses a second transaction calculator.</p><p className="panel">Balance sheet integrity: {p.balance.balanced?'Balanced':'Requires investigation'}.</p></Card></L>}
+import React, { useState } from 'react';
+import { Head, router, usePage } from '@inertiajs/react';
+import AppLayout from '@/Layouts/AppLayout';
+import {
+  Title,
+  Card,
+  StatCard,
+  Money,
+  StatusBadge,
+  ExplainModal,
+  EmptyState,
+} from '@/Components/UI';
+import {
+  Income,
+  Balance,
+  Cashflow,
+  TrialBalanceRow,
+  Health,
+  SharedProps,
+} from '@/types';
+import {
+  BarChart3,
+  Download,
+  Calendar,
+  Sparkles,
+  FileSpreadsheet,
+  FileText,
+  CheckCircle2,
+  AlertTriangle,
+  AlertCircle,
+  Scale,
+  ShieldCheck,
+} from 'lucide-react';
+
+interface ReportsPageProps {
+  from: string;
+  to: string;
+  income: Income;
+  balance: Balance;
+  cashflow: Cashflow;
+  trialBalance: TrialBalanceRow[];
+  health: Health;
+}
+
+export default function ReportsIndex({
+  from,
+  to,
+  income,
+  balance,
+  cashflow,
+  trialBalance = [],
+  health,
+}: ReportsPageProps) {
+  const { company } = usePage<SharedProps>().props;
+  const baseCurrency = company?.base_currency || 'NGN';
+
+  const [activeTab, setActiveTab] = useState<
+    'pack' | 'income' | 'balance' | 'cashflow' | 'trial' | 'health'
+  >('pack');
+
+  const [fromDate, setFromDate] = useState(from || '');
+  const [toDate, setToDate] = useState(to || '');
+  const [explainMetric, setExplainMetric] = useState<
+    'revenue' | 'expenses' | 'profit' | 'assets' | 'cash' | null
+  >(null);
+
+  const queryParams = `?from=${fromDate}&to=${toDate}`;
+
+  const handleDateFilter = (e: React.FormEvent) => {
+    e.preventDefault();
+    router.get(
+      '/reports',
+      { from: fromDate, to: toDate },
+      { preserveState: true, preserveScroll: true }
+    );
+  };
+
+  return (
+    <AppLayout>
+      <Head title="Financial Statements & Management Reports — TSL Business" />
+
+      <Title
+        title="Financial Statements & Reports"
+        sub="Statutory and management financial accounts derived deterministically from the general ledger."
+        actions={
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <a
+              href={`/reports/management.pdf${queryParams}`}
+              className="btn btn-secondary"
+              download
+            >
+              <FileText size={14} /> Download PDF
+            </a>
+            <a
+              href={`/reports/management.xlsx${queryParams}`}
+              className="btn btn-secondary"
+              download
+            >
+              <FileSpreadsheet size={14} /> Download Excel (XLSX)
+            </a>
+            <a
+              href={`/reports/management.csv${queryParams}`}
+              className="btn btn-outline"
+              download
+            >
+              <Download size={14} /> Trial Balance (CSV)
+            </a>
+          </div>
+        }
+      />
+
+      {/* Date Filter Bar */}
+      <div
+        className="card"
+        style={{
+          padding: '12px 18px',
+          marginBottom: 20,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 12,
+        }}
+      >
+        <form
+          onSubmit={handleDateFilter}
+          style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}
+        >
+          <span className="text-muted font-medium" style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
+            <Calendar size={15} /> Reporting Period:
+          </span>
+          <input
+            type="date"
+            value={fromDate}
+            onChange={e => setFromDate(e.target.value)}
+            style={{ width: 140, minHeight: 34, padding: '4px 8px', fontSize: 12 }}
+            aria-label="Report from date"
+          />
+          <span className="text-muted">to</span>
+          <input
+            type="date"
+            value={toDate}
+            onChange={e => setToDate(e.target.value)}
+            style={{ width: 140, minHeight: 34, padding: '4px 8px', fontSize: 12 }}
+            aria-label="Report to date"
+          />
+          <button type="submit" className="btn btn-secondary btn-sm">
+            Update Period
+          </button>
+        </form>
+
+        <div style={{ fontSize: 12, color: 'var(--tsl-text-muted)' }}>
+          Company: <strong>{company?.name}</strong> · Base Currency: <strong>{baseCurrency}</strong>
+        </div>
+      </div>
+
+      {/* Primary KPIs */}
+      <div className="grid grid-cols-4" style={{ marginBottom: 20 }}>
+        <StatCard
+          label="Total Revenue"
+          value={income.revenue}
+          currency={baseCurrency}
+          onExplain={() => setExplainMetric('revenue')}
+        />
+        <StatCard
+          label="Total Expenses"
+          value={income.expenses}
+          currency={baseCurrency}
+          onExplain={() => setExplainMetric('expenses')}
+        />
+        <StatCard
+          label="Net Profit (Loss)"
+          value={income.profit_minor}
+          currency={baseCurrency}
+          onExplain={() => setExplainMetric('profit')}
+        />
+        <StatCard
+          label="Closing Cash Position"
+          value={cashflow.closing_cash_minor}
+          currency={baseCurrency}
+          onExplain={() => setExplainMetric('cash')}
+        />
+      </div>
+
+      {/* Report Tabs */}
+      <div className="tabs-header">
+        <button
+          type="button"
+          className={`tab-btn ${activeTab === 'pack' ? 'active' : ''}`}
+          onClick={() => setActiveTab('pack')}
+        >
+          Management Report Pack
+        </button>
+        <button
+          type="button"
+          className={`tab-btn ${activeTab === 'income' ? 'active' : ''}`}
+          onClick={() => setActiveTab('income')}
+        >
+          Statement of Comprehensive Income
+        </button>
+        <button
+          type="button"
+          className={`tab-btn ${activeTab === 'balance' ? 'active' : ''}`}
+          onClick={() => setActiveTab('balance')}
+        >
+          Statement of Financial Position
+        </button>
+        <button
+          type="button"
+          className={`tab-btn ${activeTab === 'cashflow' ? 'active' : ''}`}
+          onClick={() => setActiveTab('cashflow')}
+        >
+          Statement of Cash Flows
+        </button>
+        <button
+          type="button"
+          className={`tab-btn ${activeTab === 'trial' ? 'active' : ''}`}
+          onClick={() => setActiveTab('trial')}
+        >
+          Trial Balance
+        </button>
+        <button
+          type="button"
+          className={`tab-btn ${activeTab === 'health' ? 'active' : ''}`}
+          onClick={() => setActiveTab('health')}
+        >
+          Integrity & Health Check
+        </button>
+      </div>
+
+      {/* 1. Management Report Pack */}
+      {activeTab === 'pack' && (
+        <div className="grid grid-cols-2">
+          {/* Income Summary */}
+          <Card
+            title="Income Summary (P&L)"
+            subtitle={`Period: ${fromDate} to ${toDate}`}
+            actions={
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => setExplainMetric('profit')}
+              >
+                <Sparkles size={12} /> Explain Net Profit
+              </button>
+            }
+          >
+            <div className="table-wrapper">
+              <table>
+                <tbody>
+                  <tr>
+                    <td className="font-semibold">Gross Operating Revenue</td>
+                    <td className="text-right font-bold tabular">
+                      <Money amount={income.revenue} currency={baseCurrency} />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="text-muted">Total Cost of Sales & Expenses</td>
+                    <td className="text-right font-medium tabular text-danger">
+                      (<Money amount={income.expenses} currency={baseCurrency} />)
+                    </td>
+                  </tr>
+                  <tr style={{ background: 'var(--tsl-surface-soft)', fontSize: 15, fontWeight: 700 }}>
+                    <td>Net Operating Profit / (Loss)</td>
+                    <td className={`text-right font-bold tabular ${income.profit_minor >= 0 ? 'text-success' : 'text-danger'}`}>
+                      <Money amount={income.profit_minor} currency={baseCurrency} />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </Card>
+
+          {/* Balance Sheet Summary */}
+          <Card
+            title="Balance Sheet Summary"
+            subtitle={`As at ${toDate}`}
+            actions={
+              <span className={`badge ${balance.balanced ? 'badge-success' : 'badge-danger'}`}>
+                {balance.balanced ? '✓ Balanced' : '⚠ Out of Balance'}
+              </span>
+            }
+          >
+            <div className="table-wrapper">
+              <table>
+                <tbody>
+                  <tr>
+                    <td className="font-semibold">Total Assets</td>
+                    <td className="text-right font-bold tabular">
+                      <Money amount={balance.assets_minor} currency={baseCurrency} />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Total Liabilities</td>
+                    <td className="text-right font-medium tabular">
+                      <Money amount={balance.liabilities_minor} currency={baseCurrency} />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Total Equity & Reserves</td>
+                    <td className="text-right font-medium tabular">
+                      <Money amount={balance.equity_minor} currency={baseCurrency} />
+                    </td>
+                  </tr>
+                  <tr style={{ background: 'var(--tsl-surface-soft)', fontSize: 15, fontWeight: 700 }}>
+                    <td>Total Liabilities & Equity</td>
+                    <td className="text-right font-bold tabular">
+                      <Money amount={balance.liabilities_minor + balance.equity_minor} currency={baseCurrency} />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        </div>
+      )}
+
+      {/* 2. Statement of Comprehensive Income */}
+      {activeTab === 'income' && (
+        <Card
+          title="Statement of Comprehensive Income"
+          subtitle={`For the period ${fromDate} to ${toDate}`}
+        >
+          <div className="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Account Category / Line Item</th>
+                  <th className="text-right">Debit</th>
+                  <th className="text-right">Credit</th>
+                  <th className="text-right">Amount ({baseCurrency})</th>
+                </tr>
+              </thead>
+              <tbody>
+                {/* Revenue Section */}
+                <tr style={{ background: 'var(--tsl-surface-soft)', fontWeight: 700 }}>
+                  <td colSpan={5}>Revenue & Income</td>
+                </tr>
+                {income.rev.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="text-muted" style={{ paddingLeft: 24 }}>
+                      No revenue transactions recorded.
+                    </td>
+                  </tr>
+                ) : (
+                  income.rev.map(row => (
+                    <tr key={row.account_id}>
+                      <td className="font-semibold">{row.code}</td>
+                      <td>{row.name}</td>
+                      <td className="text-right tabular text-muted">
+                        {row.debit_minor > 0 ? <Money amount={row.debit_minor} currency={baseCurrency} /> : '—'}
+                      </td>
+                      <td className="text-right tabular text-muted">
+                        {row.credit_minor > 0 ? <Money amount={row.credit_minor} currency={baseCurrency} /> : '—'}
+                      </td>
+                      <td className="text-right font-semibold tabular">
+                        <Money amount={row.balance_minor} currency={baseCurrency} />
+                      </td>
+                    </tr>
+                  ))
+                )}
+                <tr style={{ fontWeight: 700, borderTop: '1px solid var(--tsl-border)' }}>
+                  <td colSpan={4} style={{ textAlign: 'right' }}>Total Revenue:</td>
+                  <td className="text-right font-bold">
+                    <Money amount={income.revenue} currency={baseCurrency} />
+                  </td>
+                </tr>
+
+                {/* Expenses Section */}
+                <tr style={{ background: 'var(--tsl-surface-soft)', fontWeight: 700 }}>
+                  <td colSpan={5}>Operating Expenses & Cost of Sales</td>
+                </tr>
+                {income.exp.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="text-muted" style={{ paddingLeft: 24 }}>
+                      No expense transactions recorded.
+                    </td>
+                  </tr>
+                ) : (
+                  income.exp.map(row => (
+                    <tr key={row.account_id}>
+                      <td className="font-semibold">{row.code}</td>
+                      <td>{row.name}</td>
+                      <td className="text-right tabular text-muted">
+                        {row.debit_minor > 0 ? <Money amount={row.debit_minor} currency={baseCurrency} /> : '—'}
+                      </td>
+                      <td className="text-right tabular text-muted">
+                        {row.credit_minor > 0 ? <Money amount={row.credit_minor} currency={baseCurrency} /> : '—'}
+                      </td>
+                      <td className="text-right font-semibold tabular text-danger">
+                        (<Money amount={row.balance_minor} currency={baseCurrency} />)
+                      </td>
+                    </tr>
+                  ))
+                )}
+                <tr style={{ fontWeight: 700, borderTop: '1px solid var(--tsl-border)' }}>
+                  <td colSpan={4} style={{ textAlign: 'right' }}>Total Operating Expenses:</td>
+                  <td className="text-right font-bold text-danger">
+                    (<Money amount={income.expenses} currency={baseCurrency} />)
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr style={{ fontSize: 16, color: 'var(--tsl-blue)' }}>
+                  <td colSpan={4} style={{ textAlign: 'right', fontWeight: 800 }}>
+                    Net Profit / (Loss):
+                  </td>
+                  <td className="text-right font-bold">
+                    <Money amount={income.profit_minor} currency={baseCurrency} />
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      {/* 3. Statement of Financial Position */}
+      {activeTab === 'balance' && (
+        <Card
+          title="Statement of Financial Position (Balance Sheet)"
+          subtitle={`As at ${toDate}`}
+          actions={
+            <span className={`badge ${balance.balanced ? 'badge-success' : 'badge-danger'}`}>
+              {balance.balanced ? '✓ Verified in Balance' : '⚠ Imbalance Detected'}
+            </span>
+          }
+        >
+          <div className="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Category / Account</th>
+                  <th className="text-right">Debit</th>
+                  <th className="text-right">Credit</th>
+                  <th className="text-right">Balance ({baseCurrency})</th>
+                </tr>
+              </thead>
+              <tbody>
+                {/* Assets */}
+                <tr style={{ background: 'var(--tsl-surface-soft)', fontWeight: 700 }}>
+                  <td colSpan={5}>Assets</td>
+                </tr>
+                {balance.asset.map(row => (
+                  <tr key={row.account_id}>
+                    <td className="font-semibold">{row.code}</td>
+                    <td>{row.name}</td>
+                    <td className="text-right tabular text-muted">
+                      {row.debit_minor > 0 ? <Money amount={row.debit_minor} currency={baseCurrency} /> : '—'}
+                    </td>
+                    <td className="text-right tabular text-muted">
+                      {row.credit_minor > 0 ? <Money amount={row.credit_minor} currency={baseCurrency} /> : '—'}
+                    </td>
+                    <td className="text-right font-semibold tabular">
+                      <Money amount={row.balance_minor} currency={baseCurrency} />
+                    </td>
+                  </tr>
+                ))}
+                <tr style={{ fontWeight: 700 }}>
+                  <td colSpan={4} style={{ textAlign: 'right' }}>Total Assets:</td>
+                  <td className="text-right font-bold">
+                    <Money amount={balance.assets_minor} currency={baseCurrency} />
+                  </td>
+                </tr>
+
+                {/* Liabilities */}
+                <tr style={{ background: 'var(--tsl-surface-soft)', fontWeight: 700 }}>
+                  <td colSpan={5}>Liabilities</td>
+                </tr>
+                {balance.liability.map(row => (
+                  <tr key={row.account_id}>
+                    <td className="font-semibold">{row.code}</td>
+                    <td>{row.name}</td>
+                    <td className="text-right tabular text-muted">
+                      {row.debit_minor > 0 ? <Money amount={row.debit_minor} currency={baseCurrency} /> : '—'}
+                    </td>
+                    <td className="text-right tabular text-muted">
+                      {row.credit_minor > 0 ? <Money amount={row.credit_minor} currency={baseCurrency} /> : '—'}
+                    </td>
+                    <td className="text-right font-semibold tabular">
+                      <Money amount={row.balance_minor} currency={baseCurrency} />
+                    </td>
+                  </tr>
+                ))}
+                <tr style={{ fontWeight: 700 }}>
+                  <td colSpan={4} style={{ textAlign: 'right' }}>Total Liabilities:</td>
+                  <td className="text-right font-bold">
+                    <Money amount={balance.liabilities_minor} currency={baseCurrency} />
+                  </td>
+                </tr>
+
+                {/* Equity */}
+                <tr style={{ background: 'var(--tsl-surface-soft)', fontWeight: 700 }}>
+                  <td colSpan={5}>Equity & Reserves</td>
+                </tr>
+                {balance.equity.map(row => (
+                  <tr key={row.account_id}>
+                    <td className="font-semibold">{row.code}</td>
+                    <td>{row.name}</td>
+                    <td className="text-right tabular text-muted">
+                      {row.debit_minor > 0 ? <Money amount={row.debit_minor} currency={baseCurrency} /> : '—'}
+                    </td>
+                    <td className="text-right tabular text-muted">
+                      {row.credit_minor > 0 ? <Money amount={row.credit_minor} currency={baseCurrency} /> : '—'}
+                    </td>
+                    <td className="text-right font-semibold tabular">
+                      <Money amount={row.balance_minor} currency={baseCurrency} />
+                    </td>
+                  </tr>
+                ))}
+                <tr>
+                  <td>—</td>
+                  <td className="font-medium">Current Period Earnings</td>
+                  <td colSpan={2}></td>
+                  <td className="text-right font-semibold tabular">
+                    <Money amount={balance.current_earnings_minor} currency={baseCurrency} />
+                  </td>
+                </tr>
+                <tr style={{ fontWeight: 700 }}>
+                  <td colSpan={4} style={{ textAlign: 'right' }}>Total Equity:</td>
+                  <td className="text-right font-bold">
+                    <Money amount={balance.equity_minor} currency={baseCurrency} />
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr style={{ fontSize: 15, fontWeight: 800 }}>
+                  <td colSpan={4} style={{ textAlign: 'right' }}>
+                    Total Liabilities & Equity:
+                  </td>
+                  <td className="text-right font-bold">
+                    <Money amount={balance.liabilities_minor + balance.equity_minor} currency={baseCurrency} />
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      {/* 4. Statement of Cash Flows */}
+      {activeTab === 'cashflow' && (
+        <Card
+          title="Statement of Cash Flows"
+          subtitle={`For the period ${fromDate} to ${toDate}`}
+        >
+          {/* Honest Unclassified Disclosure Banner */}
+          {!cashflow.classification_complete && (
+            <div
+              style={{
+                background: 'var(--tsl-warning-soft)',
+                color: 'var(--tsl-warning-dark)',
+                padding: 14,
+                borderRadius: 'var(--tsl-radius-card)',
+                marginBottom: 16,
+                fontSize: 13,
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: 12,
+              }}
+            >
+              <AlertTriangle size={20} style={{ flexShrink: 0, marginTop: 2 }} />
+              <div>
+                <div className="font-bold">Partial Classification Disclosed</div>
+                <div>
+                  This statement contains{' '}
+                  <strong>{cashflow.unclassified_entries} unclassified cash movements</strong> totaling{' '}
+                  <strong>
+                    <Money amount={cashflow.unclassified} currency={baseCurrency} />
+                  </strong>
+                  . Reconciled net movements are not falsely labeled as complete statutory cash flow
+                  until every contributing entry is mapped.
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cash Flow Activity</th>
+                  <th className="text-right">Net Movement ({baseCurrency})</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="font-medium">Opening Cash & Cash Equivalents</td>
+                  <td className="text-right font-bold tabular">
+                    <Money amount={cashflow.opening_cash_minor} currency={baseCurrency} />
+                  </td>
+                </tr>
+                <tr>
+                  <td>Cash flows from Operating Activities</td>
+                  <td className="text-right font-medium tabular">
+                    <Money amount={cashflow.operating} currency={baseCurrency} />
+                  </td>
+                </tr>
+                <tr>
+                  <td>Cash flows from Investing Activities</td>
+                  <td className="text-right font-medium tabular">
+                    <Money amount={cashflow.investing} currency={baseCurrency} />
+                  </td>
+                </tr>
+                <tr>
+                  <td>Cash flows from Financing Activities</td>
+                  <td className="text-right font-medium tabular">
+                    <Money amount={cashflow.financing} currency={baseCurrency} />
+                  </td>
+                </tr>
+                <tr>
+                  <td className="text-muted">Unclassified Cash Movements (Requires Investigation)</td>
+                  <td className="text-right font-medium tabular text-warning">
+                    <Money amount={cashflow.unclassified} currency={baseCurrency} />
+                  </td>
+                </tr>
+                <tr style={{ background: 'var(--tsl-surface-soft)', fontWeight: 700 }}>
+                  <td>Net Increase / (Decrease) in Cash</td>
+                  <td className="text-right font-bold tabular">
+                    <Money amount={cashflow.net_change_minor} currency={baseCurrency} />
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr style={{ fontSize: 15, fontWeight: 800, color: 'var(--tsl-blue)' }}>
+                  <td>Closing Cash & Cash Equivalents:</td>
+                  <td className="text-right font-bold">
+                    <Money amount={cashflow.closing_cash_minor} currency={baseCurrency} />
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      {/* 5. Trial Balance */}
+      {activeTab === 'trial' && (
+        <Card title="Detailed Trial Balance" subtitle={`As at ${toDate}`}>
+          <div className="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Account</th>
+                  <th>Type</th>
+                  <th className="text-right">Debit</th>
+                  <th className="text-right">Credit</th>
+                  <th className="text-right">Net Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {trialBalance.map(row => (
+                  <tr key={row.account_id}>
+                    <td className="font-semibold">{row.code}</td>
+                    <td>{row.name}</td>
+                    <td><span className="badge badge-neutral uppercase">{row.type}</span></td>
+                    <td className="text-right tabular font-medium">
+                      {row.debit_minor > 0 ? <Money amount={row.debit_minor} currency={baseCurrency} /> : '—'}
+                    </td>
+                    <td className="text-right tabular font-medium">
+                      {row.credit_minor > 0 ? <Money amount={row.credit_minor} currency={baseCurrency} /> : '—'}
+                    </td>
+                    <td className="text-right tabular font-bold">
+                      <Money amount={row.balance_minor} currency={baseCurrency} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      {/* 6. Health & Compliance Check */}
+      {activeTab === 'health' && (
+        <Card title="Financial Health & Integrity Audit" subtitle="Rule-first statutory checks">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 20 }}>
+            <div
+              style={{
+                width: 80,
+                height: 80,
+                borderRadius: '50%',
+                background: health.score >= 80 ? 'var(--tsl-success-soft)' : 'var(--tsl-warning-soft)',
+                border: `3px solid ${health.score >= 80 ? 'var(--tsl-success)' : 'var(--tsl-warning)'}`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexDirection: 'column',
+              }}
+            >
+              <span style={{ fontSize: 26, fontWeight: 800 }}>{health.score}</span>
+              <span style={{ fontSize: 10, color: 'var(--tsl-text-muted)' }}>/ 100</span>
+            </div>
+            <div>
+              <h3 style={{ margin: 0, fontSize: 18 }}>
+                {health.score >= 80 ? 'Statutory Integrity Verified' : 'Compliance Attention Required'}
+              </h3>
+              <p className="text-muted" style={{ margin: '4px 0 0', fontSize: 13 }}>
+                Trial balance is {health.balanced ? 'balanced' : 'unbalanced'}. Operating profit
+                margin is {(health.profit_margin * 100).toFixed(1)}%.
+              </p>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {health.issues && health.issues.length > 0 ? (
+              health.issues.map((iss, i) => (
+                <div
+                  key={i}
+                  style={{
+                    padding: 12,
+                    borderRadius: 'var(--tsl-radius-input)',
+                    background:
+                      iss.severity === 'critical'
+                        ? 'var(--tsl-danger-soft)'
+                        : 'var(--tsl-warning-soft)',
+                    color:
+                      iss.severity === 'critical'
+                        ? 'var(--tsl-danger-dark)'
+                        : 'var(--tsl-warning-dark)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    fontSize: 13,
+                  }}
+                >
+                  <AlertCircle size={18} />
+                  <span>{iss.message}</span>
+                </div>
+              ))
+            ) : (
+              <div
+                style={{
+                  padding: 14,
+                  borderRadius: 'var(--tsl-radius-input)',
+                  background: 'var(--tsl-success-soft)',
+                  color: 'var(--tsl-success-dark)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  fontSize: 13,
+                }}
+              >
+                <CheckCircle2 size={18} />
+                <span>Zero integrity defects detected across double-entry lines and statutory statements.</span>
+              </div>
+            )}
+          </div>
+        </Card>
+      )}
+
+      {/* Deterministic Explain This Number Modal */}
+      <ExplainModal
+        metric={explainMetric}
+        from={fromDate}
+        to={toDate}
+        isOpen={explainMetric !== null}
+        onClose={() => setExplainMetric(null)}
+      />
+    </AppLayout>
+  );
+}

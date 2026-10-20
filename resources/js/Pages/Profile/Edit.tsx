@@ -1,1 +1,284 @@
-import React from'react';import{Head,useForm,usePage}from'@inertiajs/react';import L from'@/Layouts/AppLayout';import{Card,Title}from'@/Components/UI';export default function P(){const u=usePage<any>().props.auth.user;const f=useForm({name:u.name,display_name:u.display_name||'',username:u.username,email:u.email,phone:u.phone||'',job_title:u.job_title||'',experience_mode:u.preferences?.experience_mode||'professional',theme:u.preferences?.theme||'system'});const p=useForm({current_password:'',password:'',password_confirmation:''});return <L><Head title="Profile"/><Title title="My Profile & Security"/><div className="grid g2"><Card title="Profile"><form className="form" onSubmit={e=>{e.preventDefault();f.put('/profile')}}>{['name','display_name','username','email','phone','job_title'].map(k=><label>{k.replace('_',' ')}<input value={(f.data as any)[k]} onChange={e=>f.setData(k as any,e.target.value)}/></label>)}<label>Experience Mode<select value={f.data.experience_mode} onChange={e=>f.setData('experience_mode',e.target.value)}><option value="simple">Simple</option><option value="professional">Professional</option></select></label><label>Theme<select value={f.data.theme} onChange={e=>f.setData('theme',e.target.value)}><option>system</option><option>light</option><option>dark</option></select></label><button className="btn">Update Profile</button></form></Card><Card title="Change Password"><form className="stack" onSubmit={e=>{e.preventDefault();p.put('/profile/password')}}><label>Current<input type="password" value={p.data.current_password} onChange={e=>p.setData('current_password',e.target.value)}/></label><label>New<input type="password" value={p.data.password} onChange={e=>p.setData('password',e.target.value)}/></label><label>Confirm<input type="password" value={p.data.password_confirmation} onChange={e=>p.setData('password_confirmation',e.target.value)}/></label><button className="btn">Change Password</button></form></Card></div></L>}
+import React from 'react';
+import { Head, useForm, usePage } from '@inertiajs/react';
+import AppLayout from '@/Layouts/AppLayout';
+import { Card, Title, StatusBadge, ErrorSummary, FieldError } from '@/Components/UI';
+import { SharedProps } from '@/types';
+
+interface SessionItem {
+    ip_address: string;
+    user_agent: string;
+    last_activity: number;
+}
+
+interface Props {
+    sessions: SessionItem[];
+}
+
+export default function ProfileEdit({ sessions = [] }: Props) {
+    const { auth } = usePage<SharedProps>().props;
+    const user = auth.user;
+
+    const profileForm = useForm({
+        name: user?.name || '',
+        display_name: user?.display_name || '',
+        username: user?.username || '',
+        email: user?.email || '',
+        phone: user?.phone || '',
+        job_title: user?.job_title || '',
+        experience_mode: (user?.preferences?.experience_mode || 'professional') as 'simple' | 'professional',
+        theme: (user?.preferences?.theme || 'system') as 'light' | 'dark' | 'system',
+    });
+
+    const passwordForm = useForm({
+        current_password: '',
+        password: '',
+        password_confirmation: '',
+    });
+
+    const submitProfile = (e: React.FormEvent) => {
+        e.preventDefault();
+        profileForm.put('/profile');
+    };
+
+    const submitPassword = (e: React.FormEvent) => {
+        e.preventDefault();
+        passwordForm.put('/profile/password', {
+            onSuccess: () => {
+                passwordForm.reset();
+            },
+        });
+    };
+
+    const formatActivity = (timestamp: number) => {
+        try {
+            return new Date(timestamp * 1000).toLocaleString();
+        } catch {
+            return String(timestamp);
+        }
+    };
+
+    return (
+        <AppLayout>
+            <Head title="Profile & Security" />
+            <div className="stack" style={{ gap: '1.5rem' }}>
+                <Title
+                    title="User Profile & Security"
+                    sub="Manage your personal contact details, UI experience mode, theme preferences, and credentials."
+                />
+
+                <div className="grid g2" style={{ alignItems: 'start' }}>
+                    {/* Profile Information Form */}
+                    <Card title="Personal Information & Preferences">
+                        <ErrorSummary errors={profileForm.errors} />
+                        <form className="form stack" onSubmit={submitProfile}>
+                            <div className="grid g2">
+                                <label>
+                                    Full Legal Name
+                                    <input
+                                        type="text"
+                                        required
+                                        value={profileForm.data.name}
+                                        onChange={(e) => profileForm.setData('name', e.target.value)}
+                                    />
+                                    <FieldError message={profileForm.errors.name} />
+                                </label>
+
+                                <label>
+                                    Display Name
+                                    <input
+                                        type="text"
+                                        value={profileForm.data.display_name}
+                                        placeholder="Optional preferred name"
+                                        onChange={(e) => profileForm.setData('display_name', e.target.value)}
+                                    />
+                                    <FieldError message={profileForm.errors.display_name} />
+                                </label>
+                            </div>
+
+                            <div className="grid g2">
+                                <label>
+                                    Username
+                                    <input
+                                        type="text"
+                                        required
+                                        value={profileForm.data.username}
+                                        onChange={(e) => profileForm.setData('username', e.target.value)}
+                                    />
+                                    <FieldError message={profileForm.errors.username} />
+                                </label>
+
+                                <label>
+                                    Email Address
+                                    <input
+                                        type="email"
+                                        required
+                                        value={profileForm.data.email}
+                                        onChange={(e) => profileForm.setData('email', e.target.value)}
+                                    />
+                                    <FieldError message={profileForm.errors.email} />
+                                </label>
+                            </div>
+
+                            <div className="grid g2">
+                                <label>
+                                    Phone Number
+                                    <input
+                                        type="text"
+                                        value={profileForm.data.phone}
+                                        placeholder="+234..."
+                                        onChange={(e) => profileForm.setData('phone', e.target.value)}
+                                    />
+                                    <FieldError message={profileForm.errors.phone} />
+                                </label>
+
+                                <label>
+                                    Job Title
+                                    <input
+                                        type="text"
+                                        value={profileForm.data.job_title}
+                                        placeholder="e.g. Chief Accountant, Finance Manager"
+                                        onChange={(e) => profileForm.setData('job_title', e.target.value)}
+                                    />
+                                    <FieldError message={profileForm.errors.job_title} />
+                                </label>
+                            </div>
+
+                            <div className="grid g2">
+                                <label>
+                                    Experience Mode
+                                    <select
+                                        value={profileForm.data.experience_mode}
+                                        onChange={(e) =>
+                                            profileForm.setData('experience_mode', e.target.value as 'simple' | 'professional')
+                                        }
+                                    >
+                                        <option value="simple">Simple (Core Daily Business Workflows)</option>
+                                        <option value="professional">Professional (Full Double-Entry Financial Suite)</option>
+                                    </select>
+                                    <FieldError message={profileForm.errors.experience_mode} />
+                                </label>
+
+                                <label>
+                                    Interface Theme
+                                    <select
+                                        value={profileForm.data.theme}
+                                        onChange={(e) =>
+                                            profileForm.setData('theme', e.target.value as 'light' | 'dark' | 'system')
+                                        }
+                                    >
+                                        <option value="system">Follow System Preference</option>
+                                        <option value="light">Light Theme</option>
+                                        <option value="dark">Dark Theme</option>
+                                    </select>
+                                    <FieldError message={profileForm.errors.theme} />
+                                </label>
+                            </div>
+
+                            <div>
+                                <button type="submit" className="btn primary" disabled={profileForm.processing}>
+                                    {profileForm.processing ? 'Saving...' : 'Update Profile'}
+                                </button>
+                            </div>
+                        </form>
+                    </Card>
+
+                    {/* Change Password Form */}
+                    <Card title="Change Password">
+                        <ErrorSummary errors={passwordForm.errors} />
+                        <form className="form stack" onSubmit={submitPassword}>
+                            <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
+                                Changing your password will automatically sign out all other browser sessions across desktop and mobile devices.
+                            </p>
+
+                            <label>
+                                Current Password
+                                <input
+                                    type="password"
+                                    required
+                                    value={passwordForm.data.current_password}
+                                    autoComplete="current-password"
+                                    onChange={(e) => passwordForm.setData('current_password', e.target.value)}
+                                />
+                                <FieldError message={passwordForm.errors.current_password} />
+                            </label>
+
+                            <label>
+                                New Password
+                                <input
+                                    type="password"
+                                    required
+                                    minLength={10}
+                                    value={passwordForm.data.password}
+                                    autoComplete="new-password"
+                                    onChange={(e) => passwordForm.setData('password', e.target.value)}
+                                />
+                                <FieldError message={passwordForm.errors.password} />
+                                <small style={{ color: 'var(--text-muted)' }}>Minimum 10 characters.</small>
+                            </label>
+
+                            <label>
+                                Confirm New Password
+                                <input
+                                    type="password"
+                                    required
+                                    minLength={10}
+                                    value={passwordForm.data.password_confirmation}
+                                    autoComplete="new-password"
+                                    onChange={(e) => passwordForm.setData('password_confirmation', e.target.value)}
+                                />
+                                <FieldError message={passwordForm.errors.password_confirmation} />
+                            </label>
+
+                            <div>
+                                <button type="submit" className="btn primary" disabled={passwordForm.processing}>
+                                    {passwordForm.processing ? 'Updating...' : 'Update Password'}
+                                </button>
+                            </div>
+                        </form>
+                    </Card>
+                </div>
+
+                {/* Active Sessions Card */}
+                <Card title="Active Browser Sessions">
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: '1rem' }}>
+                        Devices currently or recently authenticated with your account.
+                    </p>
+                    {sessions.length === 0 ? (
+                        <p style={{ color: 'var(--text-muted)' }}>No additional session data recorded.</p>
+                    ) : (
+                        <div className="table-responsive">
+                            <table className="table">
+                                <thead>
+                                    <tr>
+                                        <th>IP Address</th>
+                                        <th>User Agent / Device</th>
+                                        <th>Last Active</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {sessions.map((sess, idx) => (
+                                        <tr key={idx}>
+                                            <td style={{ fontFamily: 'monospace' }}>{sess.ip_address}</td>
+                                            <td style={{ maxWidth: '350px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={sess.user_agent}>
+                                                {sess.user_agent}
+                                            </td>
+                                            <td>{formatActivity(sess.last_activity)}</td>
+                                            <td>
+                                                {idx === 0 ? (
+                                                    <StatusBadge status="active" label="Current Session" />
+                                                ) : (
+                                                    <StatusBadge status="info" label="Other Device" />
+                                                )}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </Card>
+            </div>
+        </AppLayout>
+    );
+}

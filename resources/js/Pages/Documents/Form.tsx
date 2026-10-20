@@ -1,1 +1,525 @@
-import React from'react';import{Head,useForm}from'@inertiajs/react';import L from'@/Layouts/AppLayout';import{Card,Title}from'@/Components/UI';export default function P(p:any){const src=p.sourceDocuments.find((x:any)=>String(x.id)===String(p.preselectedSourceId));const f=useForm<any>({contact_id:src?.contact_id||'',source_document_id:src?.id||'',project_id:'',issue_date:new Date().toISOString().slice(0,10),due_date:'',currency:src?.currency||'NGN',exchange_rate:src?.exchange_rate||1,reference:'',notes:'',terms:'',lines:[{description:'',account_id:'',tax_code_id:'',quantity:1,unit_price:'0.00',discount_rate:0,uom:'',brand:''}]});const line=(i:number,k:string,v:any)=>{const x=[...f.data.lines];x[i]={...x[i],[k]:v};f.setData('lines',x)};return <L><Head title={'New '+p.type}/><Title title={'Create '+p.type.replace('_',' ')} sub="Save as draft first; posting is controlled separately."/><form onSubmit={e=>{e.preventDefault();f.post(`/documents/${p.type}`)}}><Card title="Document Details"><div className="form">{p.sourceDocuments.length>0&&<label className="wide">Originating Document<select value={f.data.source_document_id} onChange={e=>f.setData('source_document_id',e.target.value)}><option value="">Select</option>{p.sourceDocuments.map((d:any)=><option value={d.id}>{d.number}</option>)}</select></label>}<label>Contact<select value={f.data.contact_id} onChange={e=>f.setData('contact_id',e.target.value)}><option value="">Select</option>{p.contacts.map((c:any)=><option value={c.id}>{c.name}</option>)}</select></label><label>Issue Date<input type="date" value={f.data.issue_date} onChange={e=>f.setData('issue_date',e.target.value)}/></label><label>Due Date<input type="date" value={f.data.due_date} onChange={e=>f.setData('due_date',e.target.value)}/></label><label>Currency<input value={f.data.currency} onChange={e=>f.setData('currency',e.target.value)}/></label></div></Card><Card title="Line Items"><div className="table"><table><thead><tr><th>Description</th><th>Account</th><th>Qty</th><th>Unit Price</th><th>Tax</th></tr></thead><tbody>{f.data.lines.map((l:any,i:number)=><tr key={i}><td><input value={l.description} onChange={e=>line(i,'description',e.target.value)}/></td><td><select value={l.account_id} onChange={e=>line(i,'account_id',e.target.value)}><option value="">Default</option>{p.accounts.map((a:any)=><option value={a.id}>{a.code} · {a.name}</option>)}</select></td><td><input type="number" value={l.quantity} onChange={e=>line(i,'quantity',e.target.value)}/></td><td><input type="number" step=".01" value={l.unit_price} onChange={e=>line(i,'unit_price',e.target.value)}/></td><td><select value={l.tax_code_id} onChange={e=>line(i,'tax_code_id',e.target.value)}><option value="">None</option>{p.taxCodes.map((t:any)=><option value={t.id}>{t.name}</option>)}</select></td></tr>)}</tbody></table></div><button type="button" className="btn secondary" onClick={()=>f.setData('lines',[...f.data.lines,{description:'',account_id:'',tax_code_id:'',quantity:1,unit_price:'0.00',discount_rate:0}])}>Add Item</button> <button className="btn">Save Draft</button></Card></form></L>}
+import React, { useState, useMemo } from 'react';
+import { Head, useForm, usePage, Link } from '@inertiajs/react';
+import AppLayout from '@/Layouts/AppLayout';
+import {
+  Title,
+  Card,
+  Money,
+  ErrorSummary,
+  FieldError,
+  generateUUID,
+} from '@/Components/UI';
+import {
+  Contact,
+  Account,
+  TaxCode,
+  Project,
+  BusinessDocument,
+  DocType,
+  SharedProps,
+  ALLOWED_CURRENCIES,
+} from '@/types';
+import { Plus, Trash2, ArrowLeft, AlertCircle } from 'lucide-react';
+
+interface DocumentsFormProps {
+  type: DocType;
+  contacts: Contact[];
+  projects: Project[];
+  accounts: Account[];
+  taxCodes: TaxCode[];
+  sourceDocuments: BusinessDocument[];
+  preselectedSourceId: number | null;
+}
+
+export default function DocumentsForm({
+  type,
+  contacts = [],
+  projects = [],
+  accounts = [],
+  taxCodes = [],
+  sourceDocuments = [],
+  preselectedSourceId,
+}: DocumentsFormProps) {
+  const { company } = usePage<SharedProps>().props;
+  const baseCurrency = company?.base_currency || 'NGN';
+
+  const initialSource = sourceDocuments.find(
+    s => String(s.id) === String(preselectedSourceId)
+  );
+
+  const [idempotencyKey] = useState(() => generateUUID());
+
+  const form = useForm({
+    contact_id: initialSource?.contact_id ? String(initialSource.contact_id) : '',
+    source_document_id: initialSource ? String(initialSource.id) : '',
+    project_id: initialSource?.project_id ? String(initialSource.project_id) : '',
+    issue_date: new Date().toISOString().slice(0, 10),
+    due_date: '',
+    currency: initialSource?.currency || baseCurrency,
+    exchange_rate: initialSource?.exchange_rate ? String(initialSource.exchange_rate) : '1.00000000',
+    reference: '',
+    notes: '',
+    terms: '',
+    idempotency_key: idempotencyKey,
+    lines: [
+      {
+        description: '',
+        account_id: '',
+        quantity: '1',
+        unit_price: '0.00',
+        tax_code_id: '',
+        discount_rate: '0',
+        uom: '',
+        brand: '',
+      },
+    ],
+  });
+
+  const handleSourceChange = (srcId: string) => {
+    form.setData('source_document_id', srcId);
+    if (!srcId) return;
+    const doc = sourceDocuments.find(d => String(d.id) === String(srcId));
+    if (doc) {
+      if (doc.contact_id) form.setData('contact_id', String(doc.contact_id));
+      if (doc.currency) form.setData('currency', doc.currency);
+      if (doc.exchange_rate) form.setData('exchange_rate', String(doc.exchange_rate));
+      if (doc.project_id) form.setData('project_id', String(doc.project_id));
+    }
+  };
+
+  const updateLine = (index: number, field: string, value: string) => {
+    const updated = [...form.data.lines];
+    updated[index] = { ...updated[index], [field]: value };
+    form.setData('lines', updated);
+  };
+
+  const addLine = () => {
+    form.setData('lines', [
+      ...form.data.lines,
+      {
+        description: '',
+        account_id: '',
+        quantity: '1',
+        unit_price: '0.00',
+        tax_code_id: '',
+        discount_rate: '0',
+        uom: '',
+        brand: '',
+      },
+    ]);
+  };
+
+  const removeLine = (index: number) => {
+    if (form.data.lines.length <= 1) return;
+    const updated = form.data.lines.filter((_, i) => i !== index);
+    form.setData('lines', updated);
+  };
+
+  // Live client estimate calculation
+  const clientEstimate = useMemo(() => {
+    let subtotal = 0;
+    let taxTotal = 0;
+
+    form.data.lines.forEach(line => {
+      const qty = parseFloat(line.quantity) || 0;
+      const price = parseFloat(line.unit_price) || 0;
+      const disc = parseFloat(line.discount_rate) || 0;
+      const lineSub = qty * price * (1 - disc);
+      subtotal += lineSub;
+
+      if (line.tax_code_id) {
+        const tc = taxCodes.find(t => String(t.id) === String(line.tax_code_id));
+        if (tc) {
+          const rate = parseFloat(String(tc.rate)) || 0;
+          taxTotal += lineSub * rate;
+        }
+      }
+    });
+
+    return {
+      subtotal,
+      tax: taxTotal,
+      total: subtotal + taxTotal,
+    };
+  }, [form.data.lines, taxCodes]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    form.post(`/documents/${type}`, {
+      headers: {
+        'Idempotency-Key': idempotencyKey,
+      },
+    });
+  };
+
+  const titleNames: Record<DocType, string> = {
+    invoice: 'Sales Invoice',
+    bill: 'Purchase Bill',
+    quote: 'Quotation',
+    proforma: 'Proforma Invoice',
+    sales_credit: 'Sales Credit Note',
+    purchase_credit: 'Purchase Debit Note',
+  };
+
+  const isCredit = type === 'sales_credit' || type === 'purchase_credit';
+
+  return (
+    <AppLayout>
+      <Head title={`New ${titleNames[type]} — TSL Business`} />
+
+      <Title
+        title={`Create ${titleNames[type]}`}
+        sub="Draft creation only; ledger posting requires explicit confirmation."
+        actions={
+          <Link href={`/documents/${type}`} className="btn btn-secondary">
+            <ArrowLeft size={14} /> Back to List
+          </Link>
+        }
+      />
+
+      <ErrorSummary errors={form.errors} />
+
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        {/* Source Document for Credit Notes */}
+        {isCredit && (
+          <Card
+            title="Originating Source Document"
+            subtitle="Credit notes bind original contact, currency, and tax accounts"
+          >
+            <div className="form-group">
+              <label htmlFor="source_document_id">Select Posted Source Document</label>
+              <select
+                id="source_document_id"
+                value={form.data.source_document_id}
+                onChange={e => handleSourceChange(e.target.value)}
+                required
+              >
+                <option value="">Choose source document to credit</option>
+                {sourceDocuments.map(src => (
+                  <option key={src.id} value={src.id}>
+                    {src.number} · {src.contact?.name || 'Walk-in'} (Balance:{' '}
+                    {(src.balance_minor / 100).toFixed(2)} {src.currency})
+                  </option>
+                ))}
+              </select>
+              <FieldError error={form.errors.source_document_id} />
+              <div className="field-hint">
+                Note: Credits may not exceed the outstanding source balance or original tax buckets.
+              </div>
+            </div>
+          </Card>
+        )}
+
+        {/* General Details */}
+        <Card title="Document Details">
+          <div className="grid grid-cols-2">
+            <div className="form-group">
+              <label htmlFor="contact_id">Contact</label>
+              <select
+                id="contact_id"
+                value={form.data.contact_id}
+                onChange={e => form.setData('contact_id', e.target.value)}
+                className={form.errors.contact_id ? 'is-invalid' : ''}
+              >
+                <option value="">Select contact (customer / supplier)</option>
+                {contacts.map(c => (
+                  <option key={c.id} value={c.id}>
+                    {c.name} {c.email ? `(${c.email})` : ''}
+                  </option>
+                ))}
+              </select>
+              <FieldError error={form.errors.contact_id} />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="project_id">Project (Optional)</label>
+              <select
+                id="project_id"
+                value={form.data.project_id}
+                onChange={e => form.setData('project_id', e.target.value)}
+                className={form.errors.project_id ? 'is-invalid' : ''}
+              >
+                <option value="">No Project</option>
+                {projects.map(p => (
+                  <option key={p.id} value={p.id}>
+                    {p.code} · {p.name}
+                  </option>
+                ))}
+              </select>
+              <FieldError error={form.errors.project_id} />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-4">
+            <div className="form-group">
+              <label htmlFor="issue_date">Issue Date</label>
+              <input
+                id="issue_date"
+                type="date"
+                value={form.data.issue_date}
+                onChange={e => form.setData('issue_date', e.target.value)}
+                className={form.errors.issue_date ? 'is-invalid' : ''}
+                required
+              />
+              <FieldError error={form.errors.issue_date} />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="due_date">Due Date (Optional)</label>
+              <input
+                id="due_date"
+                type="date"
+                value={form.data.due_date}
+                onChange={e => form.setData('due_date', e.target.value)}
+                className={form.errors.due_date ? 'is-invalid' : ''}
+              />
+              <FieldError error={form.errors.due_date} />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="currency">Currency</label>
+              <select
+                id="currency"
+                value={form.data.currency}
+                onChange={e => {
+                  const c = e.target.value;
+                  form.setData('currency', c);
+                  if (c === baseCurrency) form.setData('exchange_rate', '1.00000000');
+                }}
+                className={form.errors.currency ? 'is-invalid' : ''}
+              >
+                {ALLOWED_CURRENCIES.map(curr => (
+                  <option key={curr} value={curr}>
+                    {curr}
+                  </option>
+                ))}
+              </select>
+              <FieldError error={form.errors.currency} />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="exchange_rate">Exchange Rate to {baseCurrency}</label>
+              <input
+                id="exchange_rate"
+                type="number"
+                step="0.00000001"
+                min="0.00000001"
+                value={form.data.exchange_rate}
+                onChange={e => form.setData('exchange_rate', e.target.value)}
+                className={form.errors.exchange_rate ? 'is-invalid' : ''}
+                required
+              />
+              <FieldError error={form.errors.exchange_rate} />
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="reference">Customer / Supplier Reference (Optional)</label>
+            <input
+              id="reference"
+              type="text"
+              value={form.data.reference}
+              onChange={e => form.setData('reference', e.target.value)}
+              className={form.errors.reference ? 'is-invalid' : ''}
+              placeholder="e.g. PO-88392, Quotation Ref"
+            />
+            <FieldError error={form.errors.reference} />
+          </div>
+        </Card>
+
+        {/* Line Items Table */}
+        <Card
+          title="Line Items"
+          subtitle="Tax codes apply rule-based rates to determine ledger entries"
+          actions={
+            <button type="button" className="btn btn-secondary btn-sm" onClick={addLine}>
+              <Plus size={14} /> Add Line
+            </button>
+          }
+        >
+          <div className="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th style={{ width: '30%' }}>Description</th>
+                  <th style={{ width: '22%' }}>Account</th>
+                  <th style={{ width: '12%' }}>Qty</th>
+                  <th style={{ width: '16%' }}>Unit Price</th>
+                  <th style={{ width: '16%' }}>Tax Code</th>
+                  <th style={{ width: '4%' }}></th>
+                </tr>
+              </thead>
+              <tbody>
+                {form.data.lines.map((line, idx) => (
+                  <tr key={idx}>
+                    <td>
+                      <input
+                        type="text"
+                        value={line.description}
+                        onChange={e => updateLine(idx, 'description', e.target.value)}
+                        placeholder="Item or service description"
+                        required
+                      />
+                    </td>
+                    <td>
+                      <select
+                        value={line.account_id}
+                        onChange={e => updateLine(idx, 'account_id', e.target.value)}
+                      >
+                        <option value="">Default Account</option>
+                        {accounts.map(acc => (
+                          <option key={acc.id} value={acc.id}>
+                            {acc.code} · {acc.name}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                    <td>
+                      <input
+                        type="number"
+                        step="any"
+                        min="0.0001"
+                        value={line.quantity}
+                        onChange={e => updateLine(idx, 'quantity', e.target.value)}
+                        required
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        value={line.unit_price}
+                        onChange={e => updateLine(idx, 'unit_price', e.target.value)}
+                        required
+                      />
+                    </td>
+                    <td>
+                      <select
+                        value={line.tax_code_id}
+                        onChange={e => updateLine(idx, 'tax_code_id', e.target.value)}
+                      >
+                        <option value="">No Tax (0%)</option>
+                        {taxCodes.map(tc => (
+                          <option key={tc.id} value={tc.id}>
+                            {tc.name} ({((parseFloat(String(tc.rate)) || 0) * 100).toFixed(1)}%)
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                    <td style={{ textAlign: 'center' }}>
+                      {form.data.lines.length > 1 && (
+                        <button
+                          type="button"
+                          className="btn-ghost"
+                          onClick={() => removeLine(idx)}
+                          title="Remove item"
+                          style={{ padding: 4, color: 'var(--tsl-danger)' }}
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Client Estimate Summary */}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'flex-end',
+              marginTop: 16,
+            }}
+          >
+            <div
+              style={{
+                width: 320,
+                background: 'var(--tsl-surface-soft)',
+                padding: 16,
+                borderRadius: 'var(--tsl-radius-card)',
+                border: '1px solid var(--tsl-border)',
+                fontSize: 13,
+              }}
+            >
+              <div className="text-muted" style={{ fontSize: 11, marginBottom: 8, fontStyle: 'italic' }}>
+                Client Preview Estimate (Server calculated totals are authoritative on persist):
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                <span>Subtotal:</span>
+                <span className="font-semibold tabular">
+                  <Money amount={clientEstimate.subtotal} currency={form.data.currency} isMinor={false} />
+                </span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                <span>Estimated Tax:</span>
+                <span className="font-semibold tabular text-muted">
+                  <Money amount={clientEstimate.tax} currency={form.data.currency} isMinor={false} />
+                </span>
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  paddingTop: 8,
+                  marginTop: 4,
+                  borderTop: '2px solid var(--tsl-border)',
+                  fontSize: 15,
+                  fontWeight: 700,
+                  color: 'var(--tsl-blue)',
+                }}
+              >
+                <span>Estimated Total:</span>
+                <span className="tabular">
+                  <Money amount={clientEstimate.total} currency={form.data.currency} isMinor={false} />
+                </span>
+              </div>
+            </div>
+          </div>
+        </Card>
+
+        {/* Notes & Terms */}
+        <Card title="Notes & Terms (Optional)">
+          <div className="grid grid-cols-2">
+            <div className="form-group">
+              <label htmlFor="notes">Customer / Supplier Notes</label>
+              <textarea
+                id="notes"
+                rows={3}
+                value={form.data.notes}
+                onChange={e => form.setData('notes', e.target.value)}
+                placeholder="Notes visible to the contact on printed documents..."
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="terms">Terms & Conditions</label>
+              <textarea
+                id="terms"
+                rows={3}
+                value={form.data.terms}
+                onChange={e => form.setData('terms', e.target.value)}
+                placeholder="Payment terms, bank details, delivery timeline..."
+              />
+            </div>
+          </div>
+        </Card>
+
+        {/* Action Buttons */}
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
+          <Link href={`/documents/${type}`} className="btn btn-secondary">
+            Cancel
+          </Link>
+          <button
+            type="submit"
+            className="btn btn-primary btn-lg"
+            disabled={form.processing}
+          >
+            {form.processing ? 'Saving Draft...' : 'Save Draft'}
+          </button>
+        </div>
+      </form>
+    </AppLayout>
+  );
+}
