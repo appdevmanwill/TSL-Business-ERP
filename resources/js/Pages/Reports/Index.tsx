@@ -51,7 +51,8 @@ export default function ReportsIndex({
   trialBalance = [],
   health,
 }: ReportsPageProps) {
-  const { company } = usePage<SharedProps>().props;
+  const { company, auth } = usePage<SharedProps>().props;
+  const canExport = auth.permissions.includes('reports.export');
   const baseCurrency = company?.base_currency || 'NGN';
 
   const [activeTab, setActiveTab] = useState<
@@ -64,7 +65,8 @@ export default function ReportsIndex({
     'revenue' | 'expenses' | 'profit' | 'assets' | 'cash' | null
   >(null);
 
-  const queryParams = `?from=${fromDate}&to=${toDate}`;
+  const queryParams = `?${new URLSearchParams({ from, to }).toString()}`;
+  const filtersChanged = fromDate !== from || toDate !== to;
 
   const handleDateFilter = (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,27 +86,27 @@ export default function ReportsIndex({
         sub="Statutory and management financial accounts derived deterministically from the general ledger."
         actions={
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <a
+            {canExport && <a
               href={`/reports/management.pdf${queryParams}`}
               className="btn btn-secondary"
               download
             >
               <FileText size={14} /> Download PDF
-            </a>
-            <a
+            </a>}
+            {canExport && <a
               href={`/reports/management.xlsx${queryParams}`}
               className="btn btn-secondary"
               download
             >
               <FileSpreadsheet size={14} /> Download Excel (XLSX)
-            </a>
-            <a
+            </a>}
+            {canExport && <a
               href={`/reports/management.csv${queryParams}`}
               className="btn btn-outline"
               download
             >
               <Download size={14} /> Trial Balance (CSV)
-            </a>
+            </a>}
           </div>
         }
       />
@@ -153,6 +155,8 @@ export default function ReportsIndex({
           Company: <strong>{company?.name}</strong> · Base Currency: <strong>{baseCurrency}</strong>
         </div>
       </div>
+
+      {filtersChanged && <p role="status" className="field-hint">Date edits are not applied yet. Tables, downloads and explanations still use {from} to {to}; select Update Period to apply your changes.</p>}
 
       {/* Primary KPIs */}
       <div className="grid grid-cols-4" style={{ marginBottom: 20 }}>
@@ -512,11 +516,15 @@ export default function ReportsIndex({
                 ))}
                 <tr>
                   <td>—</td>
-                  <td className="font-medium">Current Period Earnings</td>
+                  <td className="font-medium">Current Fiscal Year Earnings</td>
                   <td colSpan={2}></td>
                   <td className="text-right font-semibold tabular">
                     <Money amount={balance.current_earnings_minor} currency={baseCurrency} />
                   </td>
+                </tr>
+                <tr>
+                  <td>—</td><td className="font-medium">Unclosed Prior Fiscal Year Earnings</td><td colSpan={2}></td>
+                  <td className="text-right font-semibold tabular"><Money amount={balance.prior_earnings_minor} currency={baseCurrency} /></td>
                 </tr>
                 <tr style={{ fontWeight: 700 }}>
                   <td colSpan={4} style={{ textAlign: 'right' }}>Total Equity:</td>
@@ -755,8 +763,8 @@ export default function ReportsIndex({
       {/* Deterministic Explain This Number Modal */}
       <ExplainModal
         metric={explainMetric}
-        from={fromDate}
-        to={toDate}
+        from={from}
+        to={to}
         isOpen={explainMetric !== null}
         onClose={() => setExplainMetric(null)}
       />

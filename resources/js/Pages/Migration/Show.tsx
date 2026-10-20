@@ -41,7 +41,10 @@ export default function MigrationShow({
   validation,
   accounts = [],
 }: MigrationShowProps) {
-  const { company } = usePage<SharedProps>().props;
+  const { company, auth, errors } = usePage<SharedProps>().props;
+  const canMap = auth.permissions.includes('migration.map');
+  const canImport = auth.permissions.includes('migration.post');
+  const [mappingBusy, setMappingBusy] = useState<number | null>(null);
   const baseCurrency = company?.base_currency || 'NGN';
 
   const isImported = job.status === 'imported';
@@ -52,17 +55,18 @@ export default function MigrationShow({
   });
 
   const handleMapAccount = (itemId: number, accountId: string) => {
-    if (isImported) return;
+    if (job.status !== 'review' || !canMap || !accountId) return;
+    setMappingBusy(itemId);
     router.put(
       `/migration/items/${itemId}`,
       { mapped_account_id: accountId },
-      { preserveScroll: true }
+      { preserveScroll: true, onFinish: () => setMappingBusy(null) }
     );
   };
 
   const handleImport = (e: React.FormEvent) => {
     e.preventDefault();
-    if (importForm.data.confirmation !== 'IMPORT HISTORICAL BALANCES') return;
+    if (!canImport || importForm.data.confirmation !== 'IMPORT HISTORICAL BALANCES') return;
 
     importForm.post(`/migration/${job.uuid}/import`);
   };
@@ -88,7 +92,7 @@ export default function MigrationShow({
         }
       />
 
-      <ErrorSummary errors={importForm.errors} />
+      <ErrorSummary errors={{ ...errors, ...importForm.errors }} />
 
       {/* Warnings & Broken References Notice */}
       {(brokenRefs > 0 || warnings.length > 0) && (
@@ -235,16 +239,24 @@ export default function MigrationShow({
                         <select
                           value={item.mapped_account_id || ''}
                           onChange={e => handleMapAccount(item.id, e.target.value)}
-                          disabled={isImported}
+                          disabled={job.status !== 'review' || !canMap || mappingBusy !== null}
                           style={{ minHeight: 32, padding: '4px 8px', fontSize: 12 }}
                         >
                           <option value="">Select target chart account...</option>
-                          {accounts.map(acc => (
+                          {accounts.filter(acc => acc.active).map(acc => (
                             <option key={acc.id} value={acc.id}>
                               {acc.code} · {acc.name} ({acc.type})
                             </option>
                           ))}
                         </select>
+                        {item.validation_status !== 'mapped' && <div className="field-hint">Suggested account; review is still required.</div>}
+                        {job.status === 'review' && canMap && item.mapped_account_id && item.validation_status !== 'mapped' && (
+                          <button type="button" className="btn btn-secondary btn-sm" disabled={mappingBusy !== null}
+                            onClick={() => handleMapAccount(item.id, String(item.mapped_account_id))}>
+                            {mappingBusy === item.id ? 'Confirming...' : 'Confirm This Mapping'}
+                          </button>
+                        )}
+                        {item.validation_status === 'mapped' && <span className="badge badge-success">Reviewed</span>}
                       </td>
                     </tr>
                   );
@@ -364,6 +376,7 @@ export default function MigrationShow({
                 className="btn btn-primary btn-lg"
                 disabled={
                   importForm.processing ||
+                  !canImport || job.status !== 'review' ||
                   !validation.balanced ||
                   validation.unmapped > 0 ||
                   importForm.data.confirmation !== 'IMPORT HISTORICAL BALANCES'

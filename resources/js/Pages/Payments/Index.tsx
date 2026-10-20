@@ -11,6 +11,9 @@ import {
   FieldError,
   generateUUID,
   EmptyState,
+  ConfirmDialog,
+  minorToDecimal,
+  decimalToMinor,
 } from '@/Components/UI';
 import {
   Payment,
@@ -44,14 +47,20 @@ export default function PaymentsIndex({
   cashAccounts = [],
   documents = [],
 }: PaymentsIndexProps) {
-  const { company } = usePage<SharedProps>().props;
+  const page = usePage<SharedProps>();
+  const { company, auth } = page.props;
+  const canPost = auth.permissions.includes('payments.post');
   const baseCurrency = company?.base_currency || 'NGN';
+  const initialQuery = new URLSearchParams(page.url.split('?')[1] || '');
+  const initialDocument = documents.find(doc => String(doc.id) === initialQuery.get('document_id'));
+  const initialContact = initialDocument?.contact_id || contacts.find(contact => String(contact.id) === initialQuery.get('contact_id'))?.id;
 
   const [idempotencyKey, setIdempotencyKey] = useState(() => generateUUID());
+  const [showConfirm, setShowConfirm] = useState(false);
 
   const form = useForm({
-    direction: 'receipt' as 'receipt' | 'payment',
-    contact_id: '',
+    direction: (initialDocument?.type === 'bill' || initialQuery.get('direction') === 'payment' ? 'payment' : 'receipt') as 'receipt' | 'payment',
+    contact_id: initialContact ? String(initialContact) : '',
     payment_date: new Date().toISOString().slice(0, 10),
     currency: baseCurrency,
     exchange_rate: '1.00000000',
@@ -90,46 +99,56 @@ export default function PaymentsIndex({
   }, [documents, form.data.direction, form.data.contact_id]);
 
   // Update allocation for a document
-  const handleAllocationChange = (docId: number, docAmount: string) => {
-    const existing = form.data.allocations.filter(a => a.document_id !== docId);
-    const num = parseFloat(docAmount);
-    if (!isNaN(num) && num > 0) {
-      existing.push({
-        document_id: docId,
-        document_amount: docAmount,
-        payment_amount: docAmount,
-      });
+  const handleAllocationChange = (doc: BusinessDocument, field: 'document_amount' | 'payment_amount', value: string) => {
+    const previous = form.data.allocations.find(a => a.document_id === doc.id);
+    const allocation = { document_id: doc.id, document_amount: previous?.document_amount || '', payment_amount: previous?.payment_amount || '', [field]: value };
+    if (doc.currency === form.data.currency) {
+      allocation.document_amount = value;
+      allocation.payment_amount = value;
     }
+    const existing = form.data.allocations.filter(a => a.document_id !== doc.id);
+    if (allocation.document_amount !== '' || allocation.payment_amount !== '') existing.push(allocation);
     form.setData('allocations', existing);
   };
 
   const allocateFull = (doc: BusinessDocument) => {
-    const fullBal = (doc.balance_minor / 100).toFixed(2);
-    handleAllocationChange(doc.id, fullBal);
+    handleAllocationChange(doc, 'document_amount', minorToDecimal(doc.balance_minor));
   };
 
   // Compute total allocated and unallocated amount
   const allocationSummary = useMemo(() => {
-    const paymentTotal = parseFloat(form.data.amount) || 0;
-    let totalAllocated = 0;
-    form.data.allocations.forEach(a => {
-      totalAllocated += parseFloat(a.document_amount) || 0;
-    });
-    const unallocated = paymentTotal - totalAllocated;
+    const paymentTotal = decimalToMinor(form.data.amount);
+    let totalAllocated = BigInt(0);
+    let valid = paymentTotal !== null && paymentTotal > BigInt(0);
+    for (const allocation of form.data.allocations) {
+      const amount = decimalToMinor(allocation.payment_amount);
+      const documentAmount = decimalToMinor(allocation.document_amount);
+      if (amount === null || documentAmount === null || amount <= BigInt(0) || documentAmount <= BigInt(0)) valid = false;
+      totalAllocated += amount || BigInt(0);
+    }
+    const unallocated = (paymentTotal || BigInt(0)) - totalAllocated;
     return {
-      paymentTotal,
-      totalAllocated,
-      unallocated: Math.max(0, unallocated),
+      paymentTotal: (paymentTotal || BigInt(0)).toString(),
+      totalAllocated: totalAllocated.toString(),
+      unallocated: unallocated.toString(),
+      valid: valid && unallocated >= BigInt(0),
     };
   }, [form.data.amount, form.data.allocations]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!canPost || !allocationSummary.valid) return;
+    setShowConfirm(true);
+  };
+
+  const postPayment = () => {
+    if (!canPost || !allocationSummary.valid) return;
     form.post('/payments', {
       headers: {
         'Idempotency-Key': idempotencyKey,
       },
       onSuccess: () => {
+        setShowConfirm(false);
         const nextKey = generateUUID();
         setIdempotencyKey(nextKey);
         form.reset('amount', 'reference', 'allocations');
@@ -156,6 +175,7 @@ export default function PaymentsIndex({
           subtitle="Settlement without revenue reposting or ledger duplication"
         >
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <fieldset disabled={!canPost || form.processing} style={{ border: 0, padding: 0, margin: 0, display: 'contents' }}>
             <div className="grid grid-cols-2">
               <div className="form-group">
                 <label htmlFor="direction">Direction</label>
@@ -164,6 +184,7 @@ export default function PaymentsIndex({
                   value={form.data.direction}
                   onChange={e => {
                     form.setData('direction', e.target.value as any);
+                    form.setData('contact_id', '');
                     form.setData('allocations', []);
                   }}
                   required
@@ -233,6 +254,7 @@ export default function PaymentsIndex({
                   onChange={e => {
                     const c = e.target.value;
                     form.setData('currency', c);
+                    form.setData('allocations', []);
                     if (c === baseCurrency) form.setData('exchange_rate', '1.00000000');
                   }}
                 >
@@ -262,6 +284,15 @@ export default function PaymentsIndex({
                 </select>
                 <FieldError error={form.errors.cash_account_id} />
               </div>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="exchange_rate">Exchange Rate: 1 {form.data.currency} in {baseCurrency}</label>
+              <input id="exchange_rate" type="number" step="0.00000001" min="0.00000001" required
+                readOnly={form.data.currency === baseCurrency} value={form.data.exchange_rate}
+                onChange={e => form.setData('exchange_rate', e.target.value)} />
+              <FieldError error={form.errors.exchange_rate} />
+              <p className="field-hint">Review the actual settlement rate. Original document carrying values and realized FX are calculated by the server.</p>
             </div>
 
             <div className="form-group">
@@ -305,7 +336,8 @@ export default function PaymentsIndex({
                         <th>Document</th>
                         <th>Date</th>
                         <th className="text-right">Balance</th>
-                        <th style={{ width: 140 }}>Allocate ({form.data.currency})</th>
+                        <th style={{ width: 140 }}>Document Amount</th>
+                        <th style={{ width: 140 }}>Payment Amount ({form.data.currency})</th>
                         <th></th>
                       </tr>
                     </thead>
@@ -333,12 +365,21 @@ export default function PaymentsIndex({
                                 type="number"
                                 step="0.01"
                                 min="0.01"
-                                max={(doc.balance_minor / 100).toFixed(2)}
+                                max={minorToDecimal(doc.balance_minor)}
                                 value={currentVal}
-                                onChange={e => handleAllocationChange(doc.id, e.target.value)}
+                                onChange={e => handleAllocationChange(doc, 'document_amount', e.target.value)}
+                                aria-label={`Amount settled on ${doc.number} in ${doc.currency}`}
                                 placeholder="0.00"
                                 style={{ minHeight: 32, padding: '4px 8px' }}
                               />
+                              <small>{doc.currency}</small>
+                            </td>
+                            <td>
+                              <input type="number" step="0.01" min="0.01" value={alloc?.payment_amount || ''}
+                                readOnly={doc.currency === form.data.currency}
+                                onChange={e => handleAllocationChange(doc, 'payment_amount', e.target.value)}
+                                aria-label={`Payment amount for ${doc.number} in ${form.data.currency}`}
+                                placeholder="0.00" style={{ minHeight: 32, padding: '4px 8px' }} />
                             </td>
                             <td>
                               <button
@@ -372,13 +413,13 @@ export default function PaymentsIndex({
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                 <span>Payment Total:</span>
                 <span className="font-semibold tabular">
-                  <Money amount={allocationSummary.paymentTotal} currency={form.data.currency} isMinor={false} />
+                  <Money amount={allocationSummary.paymentTotal} currency={form.data.currency} />
                 </span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                 <span>Total Allocated to Documents:</span>
                 <span className="font-semibold tabular text-primary">
-                  <Money amount={allocationSummary.totalAllocated} currency={form.data.currency} isMinor={false} />
+                  <Money amount={allocationSummary.totalAllocated} currency={form.data.currency} />
                 </span>
               </div>
               <div
@@ -392,7 +433,7 @@ export default function PaymentsIndex({
               >
                 <span>Unallocated Balance (Deposit / Advance):</span>
                 <span className="font-semibold tabular">
-                  <Money amount={allocationSummary.unallocated} currency={form.data.currency} isMinor={false} />
+                  <Money amount={allocationSummary.unallocated} currency={form.data.currency} />
                 </span>
               </div>
             </div>
@@ -400,11 +441,14 @@ export default function PaymentsIndex({
             <button
               type="submit"
               className="btn btn-primary btn-lg"
-              disabled={form.processing}
+              disabled={form.processing || !canPost || !allocationSummary.valid}
               style={{ width: '100%', marginTop: 6 }}
             >
-              {form.processing ? 'Posting Payment...' : 'Post Payment'}
+              {form.processing ? 'Posting Payment...' : 'Review & Post Payment'}
             </button>
+            {!canPost && <p role="status">Your role can view payments but cannot post them.</p>}
+            {!allocationSummary.valid && <p className="field-hint">Enter positive payment and allocation amounts. Allocations in payment currency cannot exceed the payment total.</p>}
+            </fieldset>
           </form>
         </Card>
 
@@ -479,6 +523,14 @@ export default function PaymentsIndex({
           )}
         </Card>
       </div>
+      <ConfirmDialog isOpen={showConfirm} onClose={() => !form.processing && setShowConfirm(false)} onConfirm={postPayment}
+        title="Confirm Payment Posting" confirmLabel="Post Payment" isLoading={form.processing}
+        message={<div><ErrorSummary errors={form.errors} /><p>Post <Money amount={allocationSummary.paymentTotal} currency={form.data.currency} /> on {form.data.payment_date} at rate {form.data.exchange_rate} {baseCurrency} per {form.data.currency}.</p>
+          <ul>{form.data.allocations.map(allocation => {
+            const document = documents.find(item => item.id === allocation.document_id);
+            return <li key={allocation.document_id}>{document?.number || `Document #${allocation.document_id}`}: settle <Money amount={allocation.document_amount} currency={document?.currency} isMinor={false} /> using <Money amount={allocation.payment_amount} currency={form.data.currency} isMinor={false} />.</li>;
+          })}</ul>
+          <p>Unallocated deposit or advance: <Money amount={allocationSummary.unallocated} currency={form.data.currency} />. The server validates carrying values and realized FX before posting.</p></div>} />
     </AppLayout>
   );
 }

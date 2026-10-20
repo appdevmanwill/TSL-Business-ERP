@@ -12,6 +12,8 @@ import {
   ErrorSummary,
   FieldError,
   generateUUID,
+  decimalToMinor,
+  minorToDecimal,
   EmptyState,
 } from '@/Components/UI';
 import {
@@ -52,7 +54,8 @@ export default function AccountingIndex({
   periods = [],
   to,
 }: AccountingIndexProps) {
-  const { company } = usePage<SharedProps>().props;
+  const { company, auth } = usePage<SharedProps>().props;
+  const can = (permission: string) => auth.permissions.includes(permission);
   const baseCurrency = company?.base_currency || 'NGN';
 
   const [activeTab, setActiveTab] = useState<'trial' | 'journals' | 'accounts' | 'periods'>('trial');
@@ -79,6 +82,7 @@ export default function AccountingIndex({
 
   const handleCreateAccount = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!can('accounting.manage')) return;
     accountForm.post('/accounting/accounts', {
       onSuccess: () => {
         setShowCreateAccount(false);
@@ -121,24 +125,29 @@ export default function AccountingIndex({
 
   // Live balancing check
   const journalTotals = useMemo(() => {
-    let debits = 0;
-    let credits = 0;
+    let debits = BigInt(0);
+    let credits = BigInt(0);
+    let valid = true;
     journalForm.data.lines.forEach(l => {
-      debits += parseFloat(l.debit) || 0;
-      credits += parseFloat(l.credit) || 0;
+      const debit = decimalToMinor(l.debit || '0');
+      const credit = decimalToMinor(l.credit || '0');
+      if (debit === null || credit === null || debit < BigInt(0) || credit < BigInt(0)
+        || (debit > BigInt(0)) === (credit > BigInt(0))) valid = false;
+      debits += debit || BigInt(0);
+      credits += credit || BigInt(0);
     });
-    const diff = Math.abs(debits - credits);
+    const diff = debits >= credits ? debits - credits : credits - debits;
     return {
-      debits,
-      credits,
-      diff,
-      isBalanced: diff < 0.001 && debits > 0,
+      debits: debits.toString(),
+      credits: credits.toString(),
+      diff: diff.toString(),
+      isBalanced: valid && diff === BigInt(0) && debits > BigInt(0),
     };
   }, [journalForm.data.lines]);
 
   const handleCreateJournal = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!journalTotals.isBalanced) return;
+    if (!journalTotals.isBalanced || !can('journals.post')) return;
 
     journalForm.post('/accounting/journals', {
       headers: {
@@ -163,7 +172,7 @@ export default function AccountingIndex({
 
   const handleReverseJournal = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!reversingJournal) return;
+    if (!reversingJournal || !can('journals.post')) return;
 
     reverseForm.post(`/accounting/journals/${reversingJournal.id}/reverse`, {
       headers: {
@@ -188,6 +197,7 @@ export default function AccountingIndex({
 
   const handleCreateFY = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!can('periods.manage')) return;
     fyForm.post('/accounting/fiscal-years', {
       onSuccess: () => {
         setShowCreateFY(false);
@@ -223,20 +233,20 @@ export default function AccountingIndex({
             <button
               type="button"
               className="btn btn-primary"
-              onClick={() => setShowCreateJournal(true)}
+              disabled={!can('journals.post')} onClick={() => setShowCreateJournal(true)}
             >
               <Plus size={14} /> New Journal Entry
             </button>
             <button
               type="button"
               className="btn btn-secondary"
-              onClick={() => setShowCreateAccount(true)}
+              disabled={!can('accounting.manage')} onClick={() => setShowCreateAccount(true)}
             >
               <Plus size={14} /> Add Account
             </button>
-            <Link href="/accounting/close" className="btn btn-outline">
+            {can('periods.manage') && <Link href="/accounting/close" className="btn btn-outline">
               <FileCheck2 size={14} /> Close Workspace
-            </Link>
+            </Link>}
           </div>
         }
       />
@@ -366,7 +376,7 @@ export default function AccountingIndex({
             <button
               type="button"
               className="btn btn-primary btn-sm"
-              onClick={() => setShowCreateJournal(true)}
+              disabled={!can('journals.post')} onClick={() => setShowCreateJournal(true)}
             >
               <Plus size={13} /> New Journal Entry
             </button>
@@ -396,7 +406,7 @@ export default function AccountingIndex({
                   <tbody>
                     {journals.data.map(j => {
                       const isExpanded = expandedJournal === j.id;
-                      const canReverse = !j.source_type && !j.reverses_entry_id;
+                      const canReverse = can('journals.post') && j.status === 'posted' && (!j.source_type || j.source_type === 'manual_journal') && !j.reverses_entry_id;
 
                       return (
                         <React.Fragment key={j.id}>
@@ -510,7 +520,7 @@ export default function AccountingIndex({
             <button
               type="button"
               className="btn btn-primary btn-sm"
-              onClick={() => setShowCreateAccount(true)}
+              disabled={!can('accounting.manage')} onClick={() => setShowCreateAccount(true)}
             >
               <Plus size={13} /> Add Account
             </button>
@@ -562,7 +572,7 @@ export default function AccountingIndex({
             <button
               type="button"
               className="btn btn-secondary btn-sm"
-              onClick={() => setShowCreateFY(true)}
+              disabled={!can('periods.manage')} onClick={() => setShowCreateFY(true)}
             >
               <Plus size={13} /> Create Fiscal Year
             </button>
@@ -576,7 +586,7 @@ export default function AccountingIndex({
                 <button
                   type="button"
                   className="btn btn-primary btn-sm"
-                  onClick={() => setShowCreateFY(true)}
+                  disabled={!can('periods.manage')} onClick={() => setShowCreateFY(true)}
                 >
                   Create Fiscal Year
                 </button>
@@ -713,7 +723,7 @@ export default function AccountingIndex({
             <button
               type="submit"
               className="btn btn-primary"
-              disabled={accountForm.processing}
+              disabled={accountForm.processing || !can('accounting.manage')}
             >
               {accountForm.processing ? 'Saving...' : 'Add Account'}
             </button>
@@ -835,10 +845,10 @@ export default function AccountingIndex({
                 <tr>
                   <td style={{ textAlign: 'right', fontWeight: 700 }}>Totals:</td>
                   <td className="text-right font-bold tabular">
-                    <Money amount={journalTotals.debits} currency={baseCurrency} isMinor={false} />
+                    <Money amount={journalTotals.debits} currency={baseCurrency} />
                   </td>
                   <td className="text-right font-bold tabular">
-                    <Money amount={journalTotals.credits} currency={baseCurrency} isMinor={false} />
+                    <Money amount={journalTotals.credits} currency={baseCurrency} />
                   </td>
                   <td colSpan={2}>
                     <span
@@ -848,7 +858,7 @@ export default function AccountingIndex({
                     >
                       {journalTotals.isBalanced
                         ? '✓ Balanced'
-                        : `Difference: ${(journalTotals.diff).toFixed(2)}`}
+                        : `Difference: ${minorToDecimal(journalTotals.diff)}; use one positive debit or credit per line.`}
                     </span>
                   </td>
                 </tr>
@@ -876,7 +886,7 @@ export default function AccountingIndex({
             <button
               type="submit"
               className="btn btn-primary"
-              disabled={journalForm.processing || !journalTotals.isBalanced}
+              disabled={journalForm.processing || !journalTotals.isBalanced || !can('journals.post')}
             >
               {journalForm.processing ? 'Posting...' : 'Post Balanced Journal'}
             </button>
@@ -943,7 +953,7 @@ export default function AccountingIndex({
             <button
               type="submit"
               className="btn btn-danger"
-              disabled={reverseForm.processing || reverseForm.data.reason.trim().length < 8}
+              disabled={reverseForm.processing || reverseForm.data.reason.trim().length < 8 || !can('journals.post')}
             >
               {reverseForm.processing ? 'Reversing...' : 'Post Reversing Journal'}
             </button>
@@ -1013,7 +1023,7 @@ export default function AccountingIndex({
             <button
               type="submit"
               className="btn btn-primary"
-              disabled={fyForm.processing}
+              disabled={fyForm.processing || !can('periods.manage')}
             >
               {fyForm.processing ? 'Creating...' : 'Create Fiscal Year'}
             </button>

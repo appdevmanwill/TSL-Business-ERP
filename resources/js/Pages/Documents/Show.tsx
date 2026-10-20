@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
 import {
   Title,
@@ -8,8 +8,9 @@ import {
   StatusBadge,
   ConfirmDialog,
   AttachmentSection,
+  ErrorSummary,
 } from '@/Components/UI';
-import { BusinessDocument, DocType } from '@/types';
+import { BusinessDocument, DocType, SharedProps } from '@/types';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -27,6 +28,8 @@ interface DocumentsShowProps {
 }
 
 export default function DocumentsShow({ document }: DocumentsShowProps) {
+  const { auth, errors } = usePage<SharedProps>().props;
+  const can = (permission: string) => auth.permissions.includes(permission);
   const [showConfirmPost, setShowConfirmPost] = useState(false);
   const [isPosting, setIsPosting] = useState(false);
 
@@ -47,15 +50,14 @@ export default function DocumentsShow({ document }: DocumentsShowProps) {
   const docTypeName = typeLabels[document.type] || document.type;
 
   const handlePost = () => {
+    if (!can('documents.post')) return;
     setIsPosting(true);
     router.post(
       `/documents/view/${document.id}/post`,
       {},
       {
-        onFinish: () => {
-          setIsPosting(false);
-          setShowConfirmPost(false);
-        },
+        onFinish: () => setIsPosting(false),
+        onSuccess: () => setShowConfirmPost(false),
       }
     );
   };
@@ -74,7 +76,7 @@ export default function DocumentsShow({ document }: DocumentsShowProps) {
             </Link>
 
             {/* Post button for draft */}
-            {isDraft && (
+            {isDraft && can('documents.post') && (
               <button
                 type="button"
                 className="btn btn-primary"
@@ -87,20 +89,20 @@ export default function DocumentsShow({ document }: DocumentsShowProps) {
             {/* Payment & Credit Note buttons for posted documents with balance */}
             {!isDraft && document.balance_minor > 0 && isInvoiceOrBill && (
               <>
-                <Link
-                  href={`/payments?contact_id=${document.contact_id || ''}`}
+                {can('payments.post') && <Link
+                  href={`/payments?contact_id=${document.contact_id || ''}&direction=${document.type === 'bill' ? 'payment' : 'receipt'}&document_id=${document.id}`}
                   className="btn btn-primary"
                 >
                   <CreditCard size={14} /> Record Payment
-                </Link>
-                <Link
+                </Link>}
+                {can('documents.create') && <Link
                   href={`/documents/${
                     document.type === 'invoice' ? 'sales_credit' : 'purchase_credit'
                   }/create?source_document_id=${document.id}`}
                   className="btn btn-secondary"
                 >
                   <FileText size={14} /> Issue Credit Note
-                </Link>
+                </Link>}
               </>
             )}
           </div>
@@ -110,11 +112,12 @@ export default function DocumentsShow({ document }: DocumentsShowProps) {
       {/* Confirmation Dialog for Posting */}
       <ConfirmDialog
         isOpen={showConfirmPost}
-        onClose={() => setShowConfirmPost(false)}
+        onClose={() => !isPosting && setShowConfirmPost(false)}
         onConfirm={handlePost}
         title={isQuoteOrProforma ? 'Approve Quotation' : 'Confirm Ledger Posting'}
         message={
           <div>
+            <ErrorSummary errors={errors} />
             <p style={{ margin: '0 0 8px' }}>
               Are you sure you want to {isQuoteOrProforma ? 'approve' : 'post'}{' '}
               <strong>{document.number}</strong> for total amount{' '}
@@ -321,7 +324,7 @@ export default function DocumentsShow({ document }: DocumentsShowProps) {
         type="documents"
         id={document.id}
         attachments={document.attachments}
-        canUpload={true}
+        canUpload={can('documents.create')}
       />
     </AppLayout>
   );
