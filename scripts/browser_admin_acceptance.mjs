@@ -97,6 +97,7 @@ try {
   assert.equal(await page.evaluate(()=>document.querySelector('[role="dialog"]').contains(document.activeElement)),true);check('modal Tab remains inside dialog');
   await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});assert.equal(await add.evaluate(el=>el===document.activeElement),true);check('modal Escape restores invoking control focus');
   await add.click();await page.getByRole('dialog').getByRole('button',{name:'Create User',exact:true}).click();await success(page,'User created.');check('company user creation with limited non-owner role');
+  const memberPage=await currentProps(page,'/admin/users');if(memberPage.users.last_page>1)await go(page,'/admin/users?page='+memberPage.users.last_page);
   await status(page,'suspended');check('company member suspension');await shot(page,'member-suspended.png');await status(page,'active');check('company member reactivation');
 
   limited=await browser.newContext({viewport:{width:390,height:844}});const limitedPage=await limited.newPage();activePage=limitedPage;limitedPage.on('pageerror',error=>pageErrors.push(safeError(error)));await login(limitedPage,qaUsername,qaPassword);
