@@ -25,7 +25,11 @@ async function step(flow, fn) {
     catch (error) { checks.push({ flow, status: 'FAIL', error: error.message }); await shot('failure-' + checks.length).catch(() => {}); }
 }
 async function go(path) { const response = await page.goto(base + path); assert.equal(response.status(), 200, path); await page.locator('main').waitFor(); }
-async function props(path) { const r = await page.request.get(base + path, { headers: { 'X-Inertia': 'true' } }); assert.equal(r.status(), 200); return (await r.json()).props; }
+async function props(path) {
+    const initial = JSON.parse(await page.locator('[data-page]').getAttribute('data-page'));
+    const r = await page.request.get(base + path, { headers: { 'X-Inertia': 'true', 'X-Inertia-Version': initial.version || '', Accept: 'text/html' } });
+    assert.equal(r.status(), 200); return (await r.json()).props;
+}
 async function server(path, data, method = 'POST') {
     const csrf = await page.locator('meta[name=csrf-token]').getAttribute('content');
     return page.request.fetch(base + path, { method, data, maxRedirects: 0, headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } });
