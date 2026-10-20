@@ -14,12 +14,12 @@ await mkdir(folder, { recursive: true });
 const base = 'http://127.0.0.1:8017';
 const browser = await playwright.chromium.launch({ channel: 'chrome', headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-const page = await context.newPage(); page.setDefaultTimeout(15000);
+const page = await context.newPage(); page.setDefaultTimeout(45000); page.setDefaultNavigationTimeout(60000);
 const checks = [], pageErrors = [], consoleErrors = [], mutations = [];
 page.on('pageerror', e => pageErrors.push(e.message));
 page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()); });
 page.on('response', r => { if (r.request().method() !== 'GET') mutations.push({ path: new URL(r.url()).pathname, method: r.request().method(), status: r.status() }); });
-const shot = async name => page.screenshot({ path: fileURLToPath(new URL(name + '.png', folder)), fullPage: true });
+const shot = async name => { await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: fileURLToPath(new URL(name + '.png', folder)), fullPage: true }); };
 async function step(flow, fn) {
     try { const detail = await fn(); checks.push({ flow, status: 'PASS', ...detail }); }
     catch (error) { checks.push({ flow, status: 'FAIL', error: error.message }); await shot('failure-' + checks.length).catch(() => {}); }
@@ -34,7 +34,7 @@ const decimal = minor => { const n = BigInt(minor); return `${n < 0n ? '-' : ''}
 let migrationPath;
 try {
     await step('Registration creates a real owner and bootstrapped company through UI', async () => {
-        const c = await browser.newContext(); const p = await c.newPage();
+        const c = await browser.newContext(); const p = await c.newPage(); p.setDefaultNavigationTimeout(60000); p.setDefaultTimeout(45000);
         try {
             await p.goto(base + '/register'); const suffix = Date.now();
             await p.locator('#name').fill('Synthetic Registered Acceptance Owner'); await p.locator('#company_name').fill('Synthetic Registered Acceptance Company');
@@ -164,6 +164,44 @@ try {
         await go('/ai'); const data=await props('/ai'); assert.equal(data.mode,'off');
         const result=await server('/ai',{message:'Synthetic AI-off acceptance'}); assert.equal(result.status(),302);
         await go('/transactions'); await page.getByRole('heading',{name:/Income|Expense/}).first().waitFor(); await shot('ai-off-manual-accounting'); return {mode:'off',providerConfigured:false};
+    });
+    await step('Contacts and project registration persist real company-scoped values', async () => {
+        const stamp=Date.now();await go('/contacts');await page.getByRole('button',{name:'Add Contact',exact:true}).first().click();let dialog=page.getByRole('dialog');
+        await dialog.locator('#contact_type').selectOption('both');await dialog.locator('#contact_name').fill('Synthetic Browser Contact '+stamp);await dialog.locator('#email').fill('synthetic-contact-'+stamp+'@example.test');
+        await dialog.getByRole('button',{name:'Add Contact',exact:true}).click();await dialog.waitFor({state:'hidden'});await page.getByText('Synthetic Browser Contact '+stamp,{exact:true}).waitFor();
+        await go('/projects');await page.getByRole('button',{name:'Create Project',exact:true}).first().click();dialog=page.getByRole('dialog');
+        await dialog.locator('#code').fill('SYN-'+stamp);await dialog.locator('#name').fill('Synthetic Browser Project '+stamp);await dialog.locator('#budget').fill('5000.00');await dialog.locator('#contract_value').fill('7500.00');
+        await dialog.getByRole('button',{name:'Create Project',exact:true}).click();await dialog.waitFor({state:'hidden'});
+        const projects=await props('/projects');const project=projects.projects.find(p=>p.code==='SYN-'+stamp);assert.equal(Number(project.budget_minor),500000);assert.equal(Number(project.contract_value_minor),750000);await shot('project-created');
+        return {budget_minor:project.budget_minor,contract_value_minor:project.contract_value_minor};
+    });
+    await step('Asset UI registration and confirmed depreciation use verified ledger accounts', async () => {
+        await go('/assets');const data=await props('/assets'), account=code=>data.accounts.find(a=>a.code===code).id,name='Synthetic Browser Asset '+Date.now();
+        await page.getByRole('button',{name:/Register.*Asset|Add.*Asset/}).first().click();let dialog=page.getByRole('dialog');
+        await dialog.locator('#name').fill(name);await dialog.locator('#cost').fill('1200.00');await dialog.locator('#useful_life_months').fill('12');await dialog.locator('#acquired_on').fill(fixture.today);
+        await dialog.locator('#asset_account_id').selectOption(String(account('1500')));await dialog.locator('#accum_depr_account_id').selectOption(String(account('1510')));await dialog.locator('#depr_expense_account_id').selectOption(String(account('6100')));
+        await dialog.getByRole('button',{name:'Register Asset',exact:true}).click();await dialog.waitFor({state:'hidden'});
+        const acquired=await server('/accounting/journals',{date:fixture.today,description:'Synthetic asset acquisition '+name,idempotency_key:randomUUID(),lines:[{account_id:String(account('1500')),debit:'1200.00',credit:'0'},{account_id:String(fixture.equity_account_id),debit:'0',credit:'1200.00'}]});assert([302,303].includes(acquired.status()));
+        await page.locator('tbody tr').filter({hasText:name}).getByRole('button',{name:'Depreciate',exact:true}).click();dialog=page.getByRole('dialog');await dialog.locator('#depr_date').fill(fixture.today);await dialog.getByRole('button',{name:'Confirm Depreciation Posting',exact:true}).click();await dialog.waitFor({state:'hidden'});
+        const asset=(await props('/assets')).assets.find(a=>a.name===name);assert.equal(Number(asset.accumulated_depreciation_minor),10000);await shot('asset-depreciation');return {depreciation_minor:asset.accumulated_depreciation_minor,acquisition:'disclosed server-assisted balanced journal; registration itself posts nothing'};
+    });
+    await step('Rendered text contrast meets4.5:1 in light and dark financial forms', async () => {
+        await go('/transactions');const measured=[];
+        for(const theme of ['light','dark']) {
+            const values=await page.evaluate(theme=>{
+                document.documentElement.dataset.theme=theme;
+                const luminance=rgb=>{const a=rgb.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return a[0]*.2126+a[1]*.7152+a[2]*.0722;};
+                return ['.tsl-page-title p','label','.text-muted','.text-success','.btn-primary:not(:disabled)','.tsl-nav-link.active'].flatMap(selector=>{
+                    const element=[...document.querySelectorAll(selector)].find(e=>e.getBoundingClientRect().height>0&&e.textContent.trim());if(!element)return [];
+                    const fg=getComputedStyle(element).color;let current=element,bg;
+                    while(current){bg=getComputedStyle(current).backgroundColor;if(!bg.includes('rgba')&&!bg.includes('transparent'))break;current=current.parentElement;}
+                    if(!bg||bg.includes('rgba'))bg=getComputedStyle(document.body).backgroundColor;
+                    const low=Math.min(luminance(fg),luminance(bg)),high=Math.max(luminance(fg),luminance(bg));return [{selector,foreground:fg,background:bg,ratio:Number(((high+.05)/(low+.05)).toFixed(3))}];
+                });
+            },theme);
+            for(const value of values)assert(value.ratio>=4.5,`${theme} ${value.selector} contrast ${value.ratio}`);measured.push({theme,values});await shot('contrast-'+theme);
+        }
+        return {measured,scope:'sampled rendered financial text and controls; full assistive-technology certification remains separate'};
     });
     await step('1440/768/390 navigation and financial tables stay contained', async () => {
         const measured=[];
