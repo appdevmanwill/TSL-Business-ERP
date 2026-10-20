@@ -47,6 +47,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
         $request->session()->forget('company_id');
         $user->update(['last_login_at' => now()]);
+        Inertia::clearHistory();
 
         return redirect()->intended('/dashboard');
     }
@@ -78,6 +79,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
         $request->session()->put('company_id', $company->id);
+        Inertia::clearHistory();
 
         return redirect('/dashboard');
     }
@@ -110,6 +112,9 @@ class AuthController extends Controller
             });
             event(new PasswordReset($user));
         });
+        if ($status === Password::PASSWORD_RESET) {
+            Inertia::clearHistory();
+        }
 
         return $status === Password::PASSWORD_RESET
             ? redirect('/login')->with('success', 'Password reset. Sign in again on your devices.')
@@ -121,6 +126,8 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+        // clearHistory uses the session, so it must follow invalidation.
+        Inertia::clearHistory();
 
         return redirect('/login');
     }

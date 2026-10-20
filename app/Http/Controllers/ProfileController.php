@@ -30,10 +30,14 @@ class ProfileController extends Controller
         $preferences['experience_mode'] = $data['experience_mode'] ?? ($preferences['experience_mode'] ?? 'professional');
         $preferences['theme'] = $data['theme'] ?? ($preferences['theme'] ?? 'system');
         unset($data['experience_mode'], $data['theme']);
+        $identityChanged = $data['email'] !== $user->email || $data['username'] !== $user->username;
         if ($data['email'] !== $user->email) {
             $user->email_verified_at = null;
         }
         $user->update($data + ['preferences' => $preferences]);
+        if ($identityChanged) {
+            Inertia::clearHistory();
+        }
 
         return back()->with('success', 'Profile updated.');
     }
@@ -49,6 +53,7 @@ class ProfileController extends Controller
             DB::table('sessions')->where('user_id', $request->user()->id)->where('id', '!=', $request->session()->getId())->delete();
         });
         $request->session()->regenerate();
+        Inertia::clearHistory();
 
         return back()->with('success', 'Password changed. Other device sessions were signed out.');
     }

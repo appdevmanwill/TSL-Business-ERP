@@ -4,12 +4,33 @@ namespace App\Http\Middleware;
 
 use App\Services\CompanyContext;
 use App\Services\SettingService;
+use Closure;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
     protected $rootView = 'app';
+
+    public function handle(Request $request, Closure $next)
+    {
+        // Browser history contains complete financial props. Encrypt every page and
+        // invalidate prior keys whenever an unauthenticated page is loaded.
+        Inertia::encryptHistory();
+        if (! $request->user() || $request->user()->status !== 'active') {
+            Inertia::clearHistory();
+        }
+
+        $response = parent::handle($request, $next);
+        // This web middleware also covers authenticated JSON, exports, redirects,
+        // and errors. Public static assets are served separately by the web server.
+        $response->headers->set('Cache-Control', 'private, no-store, no-cache, must-revalidate, max-age=0');
+        $response->headers->set('Pragma', 'no-cache');
+        $response->headers->set('Expires', '0');
+
+        return $response;
+    }
 
     public function share(Request $request): array
     {
