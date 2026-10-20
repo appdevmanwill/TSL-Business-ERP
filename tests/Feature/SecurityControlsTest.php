@@ -88,6 +88,7 @@ final class SecurityControlsTest extends TestCase
         self::assertSame('active', $sharedUser->fresh()->status);
         self::assertFalse($sharedUser->isCompanyMember($company->id));
         self::assertTrue($sharedUser->isCompanyMember($otherCompany->id));
+        $this->flushSession();
         $this->actingAs($sharedUser)->withSession(['company_id' => $company->id])->get('/dashboard')->assertForbidden();
         $this->withSession(['company_id' => $otherCompany->id])->get('/dashboard')->assertOk();
     }
@@ -191,6 +192,7 @@ final class SecurityControlsTest extends TestCase
         $attachment = Attachment::firstOrFail();
         Storage::disk('local')->assertExists($attachment->path);
         $this->get('/attachments/'.$attachment->id.'/download')->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->flushSession();
         $this->actingAs($otherOwner)->withSession(['company_id' => $otherCompany->id])
             ->get('/attachments/'.$attachment->id.'/download')->assertNotFound();
     }

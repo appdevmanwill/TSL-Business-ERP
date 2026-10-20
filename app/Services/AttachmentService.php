@@ -27,10 +27,12 @@ class AttachmentService
         if (!$path) {
             throw new \RuntimeException('The attachment could not be stored.');
         }
+        $originalName = basename(str_replace('\\', '/', $file->getClientOriginalName()));
+        $originalName = preg_replace('/[\\x00-\\x1f\\x7f]/u', '', $originalName) ?: 'attachment';
         try {
             return Attachment::create(['company_id' => $company, 'attachable_type' => get_class($model),
                 'attachable_id' => $model->getKey(), 'disk' => 'local', 'path' => $path,
-                'original_name' => mb_substr(basename(str_replace('\\', '/', $file->getClientOriginalName())), 0, 200),
+                'original_name' => mb_substr($originalName, 0, 200),
                 'mime_type' => $mime, 'size' => $file->getSize(), 'sha256' => hash_file('sha256', $file->getRealPath()), 'uploaded_by' => $user]);
         } catch (\Throwable $exception) {
             Storage::disk('local')->delete($path);
