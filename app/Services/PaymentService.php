@@ -55,7 +55,8 @@ class PaymentService
             }
             $payment = Payment::create([
                 'company_id' => $companyId,
-                'contact_id' => $data['contact_id'] ?? null,
+                // Validated HTML select values remain strings; compare normalized foreign IDs.
+                'contact_id' => isset($data['contact_id']) ? (int) $data['contact_id'] : null,
                 'payment_no' => $this->seq->next($companyId, 'payment:'.$data['direction'], $data['direction'] === 'receipt' ? 'RCT-' : 'PAY-'),
                 'direction' => $data['direction'],
                 'payment_date' => $data['payment_date'],
