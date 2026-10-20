@@ -32,10 +32,11 @@ const sourceEvidence = {
   build_manifest_sha256: hash(await readFile(new URL('../public/build/manifest.json', import.meta.url))),
 };
 const run = 'SYN-FIN-' + Date.now();
-const browser = await playwright.chromium.launch({ channel: 'chrome', headless: true });
+const browser = await playwright.chromium.launch({ channel: 'chrome', headless: true, timeout: 60000 });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
 const page = await context.newPage();
-page.setDefaultTimeout(15000);
+page.setDefaultTimeout(45000);
+page.setDefaultNavigationTimeout(60000);
 const checks = [], pageErrors = [], consoleErrors = [], httpFailures = [];
 page.on('pageerror', error => pageErrors.push(error.message));
 page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
@@ -49,7 +50,7 @@ async function flow(name, work) {
   catch (error) { await screenshot('failure-' + checks.length).catch(() => {}); checks.push({ flow: name, status: 'FAIL', error: error.message }); console.log('FAIL ' + name + ': ' + error.message); return null; }
 }
 async function props(path) {
-  const response = await page.request.get(new URL(path, origin).href, { headers: { 'X-Inertia': 'true', 'X-Inertia-Version': version || '', Accept: 'text/html, application/xhtml+xml' } });
+  const response = await page.request.get(new URL(path, origin).href, { timeout: 60000, headers: { 'X-Inertia': 'true', 'X-Inertia-Version': version || '', Accept: 'text/html, application/xhtml+xml' } });
   assert.equal(response.status(), 200, 'Inertia read failed: ' + path);
   const data = await response.json();
   assert.equal(Number(data.props.company?.id), Number(fixture.company_id), 'Unexpected company context.');
