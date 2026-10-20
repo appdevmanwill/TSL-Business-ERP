@@ -26,9 +26,10 @@ import {
 
 interface ClosePageProps {
   periods: Period[];
+  fiscalYears: {id:number;name:string;starts_on:string;ends_on:string;status:'open'|'closed'}[];
 }
 
-export default function AccountingClose({ periods = [] }: ClosePageProps) {
+export default function AccountingClose({ periods = [], fiscalYears = [] }: ClosePageProps) {
   const {auth, errors} = usePage<SharedProps>().props;
   const canReview = auth.permissions.includes('periods.manage');
   const canLock = auth.permissions.includes('periods.lock');
@@ -39,6 +40,11 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
 
   const selectedPeriod =
     periods.find(p => p.id === selectedPeriodId) || periods[0] || null;
+  const selectedYear = fiscalYears.find(year => year.id === selectedPeriod?.fiscal_year_id);
+  const yearOpen = selectedYear?.status === 'open';
+  const yearClosed = selectedYear?.status === 'closed';
+  const yearPeriods = periods.filter(period => period.fiscal_year_id === selectedYear?.id);
+  const allYearPeriodsLocked = yearPeriods.length > 0 && yearPeriods.every(period => period.status === 'locked');
 
   // Complete Checklist Item Modal
   const [activeChecklistItem, setActiveChecklistItem] = useState<CloseItem | null>(null);
@@ -55,13 +61,14 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
 
   // Open checklist item completion dialog
   const handleOpenItem = (item: CloseItem) => {
+    if (!yearOpen || !canReview) return;
     setActiveChecklistItem(item);
     setEvidenceText(item.evidence || '');
     setEvidenceError(null);
   };
 
   const handleSaveChecklistItem = (completed: boolean) => {
-    if (!selectedPeriod || !activeChecklistItem) return;
+    if (!selectedPeriod || !activeChecklistItem || !yearOpen || !canReview) return;
 
     if (completed && !evidenceText.trim()) {
       setEvidenceError('Mandatory audit evidence is required when completing a close item.');
@@ -91,7 +98,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
   };
 
   const handleLockPeriod = () => {
-    if (!selectedPeriod) return;
+    if (!selectedPeriod || !yearOpen || !canLock) return;
     setProcessingAction(true);
     router.post(
       `/accounting/close/${selectedPeriod.id}/lock`,
@@ -104,7 +111,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
   };
 
   const handleReopenPeriod = () => {
-    if (!selectedPeriod) return;
+    if (!selectedPeriod || !yearOpen || !canLock) return;
     setProcessingAction(true);
     router.post(
       `/accounting/close/${selectedPeriod.id}/reopen`,
@@ -118,7 +125,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
 
   const handleCloseFiscalYear = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedPeriod) return;
+    if (!selectedPeriod || !yearOpen || !canLock || !allYearPeriodsLocked) return;
     if (closeFYConfirmation !== 'CLOSE FISCAL YEAR') return;
 
     setProcessingAction(true);
@@ -214,22 +221,25 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
 
             {selectedPeriod && (
               <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--tsl-border)' }}>
+                <p>{selectedYear?.name || `Fiscal year #${selectedPeriod.fiscal_year_id}`} · <StatusBadge value={selectedYear?.status || 'unverified'}/></p>
+                {yearClosed && <p className="text-muted">This fiscal year is closed. Periods and close attestations cannot be reopened or changed.</p>}
                 <button
                   type="button"
                   className="btn btn-outline btn-sm"
                   style={{ width: '100%' }}
                   onClick={() => setShowCloseFYModal(true)}
-                  disabled={!canLock || processingAction}
+                  disabled={!canLock || processingAction || !yearOpen || !allYearPeriodsLocked}
+                  title={!allYearPeriodsLocked ? 'Lock every period in this fiscal year before closing it.' : undefined}
                 >
                   Close Fiscal Year #{selectedPeriod.fiscal_year_id}
                 </button>
-                <a
+                {yearClosed && <a
                   href={`/accounting/fiscal-years/${selectedPeriod.fiscal_year_id}/close-report`}
                   className="btn btn-ghost btn-sm"
                   style={{ width: '100%', marginTop: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
                 >
                   <Download size={13} /> Download JSON Close Report
-                </a>
+                </a>}
               </div>
             )}
           </Card>
@@ -251,7 +261,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
                         type="button"
                         className="btn btn-danger btn-sm"
                         onClick={() => setShowConfirmReopen(true)}
-                        disabled={!canLock || processingAction}
+                        disabled={!canLock || processingAction || !yearOpen}
                       >
                         <Unlock size={13} /> Reopen Period
                       </button>
@@ -260,7 +270,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
                         type="button"
                         className="btn btn-primary btn-sm"
                         onClick={() => setShowConfirmLock(true)}
-                        disabled={!isAllComplete || !canLock || processingAction}
+                        disabled={!isAllComplete || !canLock || processingAction || !yearOpen}
                         title={
                           !isAllComplete
                             ? 'All 9 checklist tasks must be completed with evidence first'
@@ -316,7 +326,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
                     <button
                       type="button"
                       key={item.id}
-                      disabled={isPeriodLocked || !canReview}
+                      disabled={isPeriodLocked || !canReview || !yearOpen}
                       onClick={() => handleOpenItem(item)}
                       style={{
                         display: 'flex',
@@ -373,7 +383,7 @@ export default function AccountingClose({ periods = [] }: ClosePageProps) {
                             {item.completed_at.slice(0, 10)}
                           </span>
                         )}
-                        {!isPeriodLocked && (
+                        {!isPeriodLocked && yearOpen && (
                           <span
                             className="btn btn-ghost btn-sm"
                             style={{ padding: '4px 8px', fontSize: 11 }}
