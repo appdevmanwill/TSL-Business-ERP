@@ -57,6 +57,7 @@ export default function Dashboard({
   projects = [],
 }: DashboardProps) {
   const { auth, company } = usePage<SharedProps>().props;
+  const can = (permission: string) => auth.permissions.includes(permission);
   const baseCurrency = company?.base_currency || 'NGN';
   const experienceMode = auth.user?.preferences?.experience_mode || 'professional';
 
@@ -115,15 +116,15 @@ export default function Dashboard({
         }
         actions={
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <Link className="btn btn-primary" href="/documents/invoice/create">
+            {can('documents.create') && <Link className="btn btn-primary" href="/documents/invoice/create">
               <ReceiptText size={15} />
               New Invoice
-            </Link>
-            <Link className="btn btn-secondary" href="/transactions">
+            </Link>}
+            {can('transactions.view') && can('transactions.post') && <Link className="btn btn-secondary" href="/transactions">
               <WalletCards size={15} />
               Quick Income / Expense
-            </Link>
-            {experienceMode === 'professional' && (
+            </Link>}
+            {experienceMode === 'professional' && can('migration.view') && (
               <Link className="btn btn-outline" href="/migration">
                 <Upload size={14} />
                 Migration
@@ -197,7 +198,7 @@ export default function Dashboard({
           label={experienceMode === 'simple' ? 'Total Sales / Revenue' : 'Revenue (Income)'}
           value={income.revenue}
           currency={baseCurrency}
-          onExplain={() => setExplainMetric('revenue')}
+          onExplain={can('reports.view') ? () => setExplainMetric('revenue') : undefined}
           meta={
             <span className="text-success" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
               <ArrowUpRight size={13} />
@@ -210,7 +211,7 @@ export default function Dashboard({
           label={experienceMode === 'simple' ? 'Money Spent / Expenses' : 'Operating Expenses'}
           value={income.expenses}
           currency={baseCurrency}
-          onExplain={() => setExplainMetric('expenses')}
+          onExplain={can('reports.view') ? () => setExplainMetric('expenses') : undefined}
           meta={
             <span className="text-danger" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
               <ArrowDownLeft size={13} />
@@ -223,7 +224,7 @@ export default function Dashboard({
           label={experienceMode === 'simple' ? 'Net Profit (What You Kept)' : 'Net Profit (Loss)'}
           value={income.profit_minor}
           currency={baseCurrency}
-          onExplain={() => setExplainMetric('profit')}
+          onExplain={can('reports.view') ? () => setExplainMetric('profit') : undefined}
           meta={
             <span
               style={{
@@ -240,7 +241,7 @@ export default function Dashboard({
           label={experienceMode === 'simple' ? 'Total Business Assets' : 'Total Assets'}
           value={balance.assets_minor}
           currency={baseCurrency}
-          onExplain={() => setExplainMetric('assets')}
+          onExplain={can('reports.view') ? () => setExplainMetric('assets') : undefined}
           meta={
             <span className="text-muted">
               {balance.balanced ? '✓ Ledger in balance' : '⚠ Balance check required'}
@@ -332,7 +333,7 @@ export default function Dashboard({
               }}
             >
               <CheckCircle2 size={15} />
-              <span>All statutory accounting controls and debit/credit rules are satisfied.</span>
+              <span>The ledger balance-sheet check passes for this date. Review source records and close evidence separately.</span>
             </div>
           )}
         </Card>
@@ -341,7 +342,7 @@ export default function Dashboard({
         <Card
           title="Overdue Receivables"
           subtitle="Invoices past their payment due date"
-          actions={
+          actions={can('documents.view') &&
             <Link href="/documents/invoice" className="btn btn-secondary btn-sm">
               View All Invoices
             </Link>
@@ -369,9 +370,9 @@ export default function Dashboard({
                   {overdue.map(doc => (
                     <tr key={doc.id}>
                       <td className="font-semibold">
-                        <Link href={`/documents/view/${doc.id}`} className="text-primary">
+                        {can('documents.view') ? <Link href={`/documents/view/${doc.id}`} className="text-primary">
                           {doc.number}
-                        </Link>
+                        </Link> : doc.number}
                       </td>
                       <td>{doc.contact?.name || 'Walk-in Customer'}</td>
                       <td className="text-right font-medium">
@@ -381,12 +382,12 @@ export default function Dashboard({
                         <StatusBadge value={doc.status} />
                       </td>
                       <td>
-                        <Link
+                        {can('documents.view') && <Link
                           href={`/documents/view/${doc.id}`}
                           className="btn btn-outline btn-sm"
                         >
                           View
-                        </Link>
+                        </Link>}
                       </td>
                     </tr>
                   ))}
@@ -403,7 +404,7 @@ export default function Dashboard({
         <Card
           title="Recent Quick Transactions"
           subtitle="Cash & bank postings"
-          actions={
+          actions={can('transactions.view') &&
             <Link href="/transactions" className="btn btn-secondary btn-sm">
               All Transactions
             </Link>
@@ -413,7 +414,7 @@ export default function Dashboard({
             <EmptyState
               title="No Recent Transactions"
               description="Record a quick sale or expense to see immediate ledger impact."
-              action={
+              action={can('transactions.view') && can('transactions.post') &&
                 <Link href="/transactions" className="btn btn-primary btn-sm">
                   Record Transaction
                 </Link>
@@ -473,7 +474,7 @@ export default function Dashboard({
         <Card
           title="Active Projects"
           subtitle="Cost and revenue tracking"
-          actions={
+          actions={can('projects.view') &&
             <Link href="/projects" className="btn btn-secondary btn-sm">
               Projects Center
             </Link>
@@ -483,7 +484,7 @@ export default function Dashboard({
             <EmptyState
               title="No Active Projects"
               description="Track revenue and direct expenses against project contracts."
-              action={
+              action={can('projects.view') && can('projects.manage') &&
                 <Link href="/projects" className="btn btn-secondary btn-sm">
                   Create Project
                 </Link>

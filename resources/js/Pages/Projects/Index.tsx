@@ -24,7 +24,8 @@ export default function ProjectsIndex({
   projects = [],
   customers = [],
 }: ProjectsIndexProps) {
-  const { company } = usePage<SharedProps>().props;
+  const { company, auth } = usePage<SharedProps>().props;
+  const canManage = auth.permissions.includes('projects.manage');
   const baseCurrency = company?.base_currency || 'NGN';
 
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -40,6 +41,7 @@ export default function ProjectsIndex({
 
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!canManage) return;
     form.post('/projects', {
       onSuccess: () => {
         setShowCreateModal(false);
@@ -49,11 +51,12 @@ export default function ProjectsIndex({
   };
 
   // Aggregates
-  let totalContract = 0;
-  let totalBudget = 0;
+  const totals = new Map<string,{contract:bigint;budget:bigint}>();
   projects.forEach(p => {
-    totalContract += p.contract_value_minor;
-    totalBudget += p.budget_minor;
+    const group = totals.get(p.currency) || {contract:0n,budget:0n};
+    group.contract += BigInt(p.contract_value_minor);
+    group.budget += BigInt(p.budget_minor);
+    totals.set(p.currency, group);
   });
 
   return (
@@ -63,7 +66,7 @@ export default function ProjectsIndex({
       <Title
         title="Projects & Contracts"
         sub="Track revenue, direct expenses, and profitability across client engagements."
-        actions={
+        actions={canManage &&
           <button
             type="button"
             className="btn btn-primary"
@@ -83,18 +86,8 @@ export default function ProjectsIndex({
           isMoney={false}
           meta={<span className="text-muted">Ongoing client engagements</span>}
         />
-        <StatCard
-          label="Total Contract Pipeline"
-          value={totalContract}
-          currency={baseCurrency}
-          meta={<span className="text-muted">Gross agreed contract value</span>}
-        />
-        <StatCard
-          label="Total Allocated Budget"
-          value={totalBudget}
-          currency={baseCurrency}
-          meta={<span className="text-muted">Operating and cost allowance</span>}
-        />
+        <Card title="Contract Values by Currency">{Array.from(totals, ([currency,total]) => <p key={currency}><Money amount={total.contract.toString()} currency={currency}/></p>)}</Card>
+        <Card title="Budgets by Currency">{Array.from(totals, ([currency,total]) => <p key={currency}><Money amount={total.budget.toString()} currency={currency}/></p>)}</Card>
       </div>
 
       <Card>
@@ -102,7 +95,7 @@ export default function ProjectsIndex({
           <EmptyState
             title="No Projects Configured"
             description="Create projects to track time, direct expenses, and invoices against client milestones."
-            action={
+            action={canManage &&
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
@@ -153,7 +146,7 @@ export default function ProjectsIndex({
 
       {/* Create Project Modal */}
       <Modal
-        isOpen={showCreateModal}
+        isOpen={showCreateModal && canManage}
         onClose={() => setShowCreateModal(false)}
         title="Create New Project"
       >

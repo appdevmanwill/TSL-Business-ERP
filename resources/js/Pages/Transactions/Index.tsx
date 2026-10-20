@@ -11,6 +11,7 @@ import {
   FieldError,
   generateUUID,
   EmptyState,
+  ConfirmDialog,
 } from '@/Components/UI';
 import {
   QuickTransaction,
@@ -51,7 +52,9 @@ export default function TransactionsIndex({
   expenseAccounts = [],
   taxCodes = [],
 }: TransactionsPageProps) {
-  const { company } = usePage<SharedProps>().props;
+  const { company, auth } = usePage<SharedProps>().props;
+  const canPost = auth.permissions.includes('transactions.post');
+  const [reviewOpen, setReviewOpen] = useState(false);
   const baseCurrency = company?.base_currency || 'NGN';
 
   // Retain idempotency key per operation
@@ -62,7 +65,7 @@ export default function TransactionsIndex({
     transaction_date: new Date().toISOString().slice(0, 10),
     currency: baseCurrency,
     exchange_rate: '1.00000000',
-    amount: '100.00',
+    amount: '',
     cash_account_id: '',
     category_account_id: '',
     tax_code_id: '',
@@ -95,11 +98,16 @@ export default function TransactionsIndex({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (canPost) setReviewOpen(true);
+  };
+  const postTransaction = () => {
+    if (!canPost || form.processing) return;
     form.post('/transactions', {
       headers: {
         'Idempotency-Key': idempotencyKey,
       },
       onSuccess: () => {
+        setReviewOpen(false);
         // Reset form and generate fresh idempotency key
         const nextKey = generateUUID();
         setIdempotencyKey(nextKey);
@@ -122,7 +130,7 @@ export default function TransactionsIndex({
 
       <div className="grid grid-cols-2" style={{ alignItems: 'flex-start' }}>
         {/* Record Transaction Form */}
-        <Card
+        {canPost && <Card
           title="Record Transaction"
           subtitle="Direct posting to cash/bank and category accounts"
         >
@@ -354,7 +362,7 @@ export default function TransactionsIndex({
               }}
             >
               <div style={{ fontWeight: 600, color: 'var(--tsl-text-muted)', marginBottom: 6 }}>
-                Deterministic Posting Preview:
+                Client estimate — server amounts are authoritative:
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                 <span>Subtotal (Net):</span>
@@ -397,7 +405,7 @@ export default function TransactionsIndex({
               {form.processing ? 'Posting to Ledger...' : 'Record & Post'}
             </button>
           </form>
-        </Card>
+        </Card>}
 
         {/* Recent Transactions List */}
         <Card
@@ -472,6 +480,9 @@ export default function TransactionsIndex({
           )}
         </Card>
       </div>
+      <ConfirmDialog isOpen={reviewOpen} onClose={() => setReviewOpen(false)} onConfirm={postTransaction}
+        title="Review transaction before posting" confirmLabel="Confirm & Post Transaction" isLoading={form.processing}
+        message={<div><p>{form.data.description}</p><p>{form.data.type === 'income' ? 'Income' : 'Expense'} on {form.data.transaction_date} · {form.data.currency} · exchange rate {form.data.exchange_rate}</p><p>Estimated total: <Money amount={preview.gross} currency={form.data.currency} isMinor={false}/></p><p>Cash/bank: {cashAccounts.find(a => String(a.id) === form.data.cash_account_id)?.name}. Category: {categories.find(a => String(a.id) === form.data.category_account_id)?.name}.</p><p>This posts an immutable journal. Review the amount, VAT and selected accounts before confirming.</p></div>}/>
     </AppLayout>
   );
 }

@@ -30,6 +30,7 @@ import {
   FileCheck2,
 } from 'lucide-react';
 import { SharedProps } from '../types';
+import { ErrorSummary } from '@/Components/UI';
 
 interface NavItem {
   href: string;
@@ -44,6 +45,7 @@ const ALL_NAV_ITEMS: NavItem[] = [
   { href: '/transactions', label: 'Income & Expenses', icon: WalletCards, permission: 'transactions.view', simpleAllowed: true },
   { href: '/documents/invoice', label: 'Sales & Invoices', icon: ReceiptText, permission: 'documents.view', simpleAllowed: true },
   { href: '/documents/bill', label: 'Bills & Purchases', icon: ShoppingCart, permission: 'documents.view', simpleAllowed: true },
+  { href: '/payments', label: 'Payments & Allocations', icon: WalletCards, permission: 'payments.view', simpleAllowed: true },
   { href: '/banking', label: 'Banking & Cash', icon: Landmark, permission: 'banking.view', simpleAllowed: true },
   { href: '/accounting', label: 'Accounting Core', icon: BookOpen, permission: 'accounting.view', simpleAllowed: false },
   { href: '/accounting/close', label: 'Financial Close', icon: FileCheck2, permission: 'periods.manage', simpleAllowed: false },
@@ -59,24 +61,28 @@ const ALL_NAV_ITEMS: NavItem[] = [
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const { auth, company, companies, flash, menuConfig } = usePage<SharedProps>().props;
+  const { auth, company, companies, flash, menuConfig, errors } = usePage<SharedProps>().props;
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
 
   // Theme management: light / dark / system
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window === 'undefined') return 'light';
-    const saved = localStorage.getItem('tsl-theme');
-    if (saved === 'dark' || saved === 'light') return saved;
-    return auth.user?.preferences?.theme === 'dark' ? 'dark' : 'light';
-  });
+  const preferenceTheme = auth.user?.preferences?.theme || 'system';
+  const [theme, setTheme] = useState<'light' | 'dark' | 'system'>(preferenceTheme);
+  const [systemDark, setSystemDark] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const effectiveTheme = theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;
+  useEffect(() => setTheme(preferenceTheme), [preferenceTheme, auth.user?.id]);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const changed = () => setSystemDark(media.matches);
+    changed(); media.addEventListener('change', changed);
+    return () => media.removeEventListener('change', changed);
+  }, []);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem('tsl-theme', theme);
-  }, [theme]);
+    document.documentElement.dataset.theme = effectiveTheme;
+  }, [effectiveTheme]);
 
   // Online / Offline monitor for PWA
   useEffect(() => {
@@ -116,7 +122,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   // Filter allowed navigation links
   const userPermissions = auth.permissions || [];
-  const isSuperAdmin = auth.roles?.includes('super_admin');
   const cfg = menuConfig || [];
 
   const visibleNavItems = ALL_NAV_ITEMS.map((item, index) => {
@@ -130,7 +135,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   })
     .filter(item => {
       if (!item.visible) return false;
-      const hasPerm = isSuperAdmin || userPermissions.includes(item.permission);
+      const hasPerm = userPermissions.includes(item.permission);
       if (!hasPerm) return false;
       if (experienceMode === 'simple' && !item.simpleAllowed) return false;
       return true;
@@ -203,24 +208,19 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               className="tsl-btn-icon"
-              style={{ display: 'none' }}
               onClick={() => setDrawerOpen(!drawerOpen)}
               aria-label="Toggle navigation menu"
             >
               {drawerOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
 
-            <div className="tsl-search-bar" role="search">
+            <div className="tsl-search-bar">
               <span className="text-muted">⌕</span>
               <input
                 type="text"
-                placeholder="Search invoices, contacts, reports, journals…"
-                aria-label="Global search"
-                onKeyDown={e => {
-                  if (e.key === 'Enter') {
-                    // search interaction
-                  }
-                }}
+                placeholder="Global search is not available yet"
+                aria-label="Global search unavailable"
+                disabled
               />
             </div>
           </div>
@@ -256,11 +256,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               className="tsl-btn-icon"
-              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-              title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Theme`}
+              onClick={() => setTheme(theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light')}
+              title={`Theme: ${theme}. Choose ${theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light'}`}
               aria-label="Toggle theme"
             >
-              {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+              {effectiveTheme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
             </button>
 
             {/* User Dropdown */}
@@ -317,6 +317,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
         {/* Content Canvas */}
         <main className="tsl-content">
+          <ErrorSummary errors={errors} />
           {/* Flash Messages */}
           {flash?.success && (
             <div className="flash-banner success" role="status">
@@ -337,34 +338,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
       {/* Mobile Bottom Navigation (< 640px) */}
       <nav className="mobile-bottom-nav" aria-label="Mobile Navigation">
-        <Link
-          href="/dashboard"
-          className={`mobile-nav-item ${currentPath === '/dashboard' || currentPath === '/' ? 'active' : ''}`}
-        >
-          <LayoutDashboard size={18} />
-          <span>Home</span>
-        </Link>
-        <Link
-          href="/transactions"
-          className={`mobile-nav-item ${currentPath.startsWith('/transactions') ? 'active' : ''}`}
-        >
-          <WalletCards size={18} />
-          <span>Income</span>
-        </Link>
-        <Link
-          href="/documents/invoice"
-          className={`mobile-nav-item ${currentPath.startsWith('/documents') ? 'active' : ''}`}
-        >
-          <ReceiptText size={18} />
-          <span>Sales</span>
-        </Link>
-        <Link
-          href="/reports"
-          className={`mobile-nav-item ${currentPath.startsWith('/reports') ? 'active' : ''}`}
-        >
-          <BarChart3 size={18} />
-          <span>Reports</span>
-        </Link>
+        {visibleNavItems.filter(item => ['/dashboard','/transactions','/documents/invoice','/reports'].includes(item.href)).map(item => <Link key={item.href} href={item.href} className={`mobile-nav-item ${currentPath === item.href ? 'active' : ''}`}><item.icon size={18}/><span>{item.href === '/dashboard' ? 'Home' : item.href === '/transactions' ? 'Income' : item.href === '/documents/invoice' ? 'Sales' : 'Reports'}</span></Link>)}
         <button
           type="button"
           className="mobile-nav-item"
