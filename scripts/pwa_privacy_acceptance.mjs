@@ -5,6 +5,8 @@
  */
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +14,18 @@ if (process.env.TSL_PRIVACY_ACCEPTANCE_READY !== '1') {
   throw new Error('Privacy acceptance requires the integrator to confirm the merged local build is ready.');
 }
 const origin = 'http://127.0.0.1:8017';
+const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+async function sourceIdentity() {
+  return {
+    source_revision: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: projectRoot, encoding: 'utf8' }).trim(),
+    script: 'scripts/pwa_privacy_acceptance.mjs',
+    script_sha256: sha256(await readFile(fileURLToPath(import.meta.url))),
+    worker_sha256: sha256(await readFile(new URL('../public/sw.js', import.meta.url))),
+    build_manifest_sha256: sha256(await readFile(new URL('../public/build/manifest.json', import.meta.url))),
+  };
+}
+const identity = await sourceIdentity();
 const output = new URL('../hands-off to ChatGPT/evidence/post-integration/privacy/', import.meta.url);
 const fixture = JSON.parse(await readFile(new URL('../storage/framework/testing/browser-fixture.json', import.meta.url), 'utf8'));
 const require = createRequire(import.meta.url);
@@ -117,6 +131,9 @@ try {
   await run('legacy private cache removal, unrelated cache retention and activated controller', async () => {
     // Public static document has no app bundle, so seed the old cache before any SW registration.
     await page.goto(origin + '/offline.html', { waitUntil: 'domcontentloaded' });
+    const servedWorker = await context.request.get(origin + '/sw.js');
+    assert.equal(servedWorker.status(), 200, 'The candidate service worker was not served.');
+    assert.equal(sha256(await servedWorker.body()), identity.worker_sha256, 'Served service worker differs from the recorded candidate source.');
     await page.evaluate(async ({ legacyMarker, unrelated }) => {
       await (await caches.open('tsl-business-static-v1')).put('/', new Response(legacyMarker, { headers: { 'Content-Type': 'text/html' } }));
       await (await caches.open(unrelated)).put('/synthetic-sentinel', new Response('retain'));
@@ -287,9 +304,15 @@ try {
   await context.setOffline(false).catch(() => {});
   await shot('privacy-failure.png').catch(() => {});
 } finally {
+  const endIdentity = await sourceIdentity().catch(() => null);
+  if (!endIdentity || Object.keys(identity).some(key => identity[key] !== endIdentity[key])) {
+    record('candidate source remains unchanged during privacy acceptance', 'FAIL', 'Source revision, script, worker or build manifest changed during the run.');
+    executionError ??= new Error('Candidate source changed during privacy acceptance.');
+  }
   const status = executionError ? 'FAIL' : checks.some(check => check.status === 'BLOCKED') ? 'PARTIAL' : 'PASS';
   await writeFile(new URL('privacy-results.json', output), JSON.stringify({
-    status, environment: 'isolated clean Chrome; real localhost Laravel at 127.0.0.1:8017; synthetic data only',
+    status, ...identity, end_identity: endIdentity,
+    environment: 'isolated clean Chrome; real localhost Laravel at 127.0.0.1:8017; synthetic data only',
     checks, pageErrors, error: executionError ? sanitize(executionError.message) : null,
     limitations: ['Offline POST absence is verified in the displayed latest transaction page and worker sync tags; this script does not certify arbitrary offline ledger replay.',
       'Already visible information cannot be remotely revoked while a device remains disconnected; boundary events protect cooperating open tabs and later navigation.'],
