@@ -1,1 +1,380 @@
-import React,{useEffect,useState}from'react';import{Link,router,usePage}from'@inertiajs/react';import{LayoutDashboard,WalletCards,ReceiptText,ShoppingCart,Landmark,BookOpen,BarChart3,Upload,FolderKanban,Boxes,Calculator,Users,Bot,Settings,Menu,Moon,Sun}from'lucide-react';const nav=[['/dashboard','Dashboard',LayoutDashboard,'dashboard.view'],['/transactions','Income & Expenses',WalletCards,'transactions.view'],['/documents/invoice','Sales',ReceiptText,'documents.view'],['/documents/bill','Purchases',ShoppingCart,'documents.view'],['/banking','Banking',Landmark,'banking.view'],['/accounting','Accounting',BookOpen,'accounting.view'],['/reports','Reports',BarChart3,'reports.view'],['/migration','Migration',Upload,'migration.view'],['/projects','Projects',FolderKanban,'projects.view'],['/assets','Assets',Boxes,'assets.view'],['/tax','Tax',Calculator,'tax.view'],['/contacts','Contacts',Users,'contacts.view'],['/ai','AI Assistant',Bot,'ai.chat'],['/admin/settings','Settings',Settings,'settings.manage']]as const;export default function Layout({children}:{children:React.ReactNode}){const{auth,company,companies,flash,menuConfig}=usePage<any>().props;const[open,setOpen]=useState(false);const[theme,setTheme]=useState<any>(()=>localStorage.getItem('tsl-theme')||'light');useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('tsl-theme',theme)},[theme]);const exp=auth.user?.preferences?.experience_mode||'professional';const cfg=menuConfig||[];const advanced=new Set(['/accounting','/migration','/assets','/tax']);const allowed=nav.map((x,i)=>{const c=cfg.find((v:any)=>v.href===x[0]);return[x[0],c?.label||x[1],x[2],x[3],c?.visible!==false,c?.order??i]as any}).filter((x:any)=>x[4]&&(auth.permissions.includes(x[3])||auth.roles.includes('super_admin'))&&(exp==='professional'||!advanced.has(x[0]))).sort((a:any,b:any)=>a[5]-b[5]);return <div className="shell"><aside className={open?'open':''}><div className="brand"><b>▥ TSL Business</b><small>{exp==='simple'?'Simple Business View':'Professional Accounting'}</small></div><nav>{allowed.map(([h,l,I]:any)=><Link key={h} href={h} className={location.pathname.startsWith(h)?'active':''}><I size={17}/>{l}</Link>)}</nav></aside><main><header><button className="icon mobile" onClick={()=>setOpen(!open)}><Menu/></button><div className="search">Search invoices, contacts, reports…</div><select value={company?.id||''} onChange={e=>router.post(`/companies/${e.target.value}/switch`)}>{companies?.map((c:any)=><option key={c.id} value={c.id}>{c.name}</option>)}</select><button className="icon" onClick={()=>setTheme(theme==='light'?'dark':'light')}>{theme==='light'?<Moon/>:<Sun/>}</button><Link href="/profile" className="user">{auth.user?.display_name||auth.user?.name}</Link></header><div className="content">{flash?.success&&<div className="flash">{flash.success}</div>}{children}</div></main></div>}
+import React, { useEffect, useState } from 'react';
+import { Link, router, usePage } from '@inertiajs/react';
+import {
+  LayoutDashboard,
+  WalletCards,
+  ReceiptText,
+  ShoppingCart,
+  Landmark,
+  BookOpen,
+  BarChart3,
+  Upload,
+  FolderKanban,
+  Boxes,
+  Calculator,
+  Users,
+  Bot,
+  Settings,
+  Menu,
+  Moon,
+  Sun,
+  X,
+  LogOut,
+  User,
+  ShieldCheck,
+  ChevronDown,
+  Sparkles,
+  WifiOff,
+  CheckCircle2,
+  AlertCircle,
+  FileCheck2,
+} from 'lucide-react';
+import { SharedProps } from '../types';
+
+interface NavItem {
+  href: string;
+  label: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  permission: string;
+  simpleAllowed: boolean;
+}
+
+const ALL_NAV_ITEMS: NavItem[] = [
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, permission: 'dashboard.view', simpleAllowed: true },
+  { href: '/transactions', label: 'Income & Expenses', icon: WalletCards, permission: 'transactions.view', simpleAllowed: true },
+  { href: '/documents/invoice', label: 'Sales & Invoices', icon: ReceiptText, permission: 'documents.view', simpleAllowed: true },
+  { href: '/documents/bill', label: 'Bills & Purchases', icon: ShoppingCart, permission: 'documents.view', simpleAllowed: true },
+  { href: '/banking', label: 'Banking & Cash', icon: Landmark, permission: 'banking.view', simpleAllowed: true },
+  { href: '/accounting', label: 'Accounting Core', icon: BookOpen, permission: 'accounting.view', simpleAllowed: false },
+  { href: '/accounting/close', label: 'Financial Close', icon: FileCheck2, permission: 'periods.manage', simpleAllowed: false },
+  { href: '/reports', label: 'Reports & Statements', icon: BarChart3, permission: 'reports.view', simpleAllowed: true },
+  { href: '/migration', label: 'Migration Studio', icon: Upload, permission: 'migration.view', simpleAllowed: false },
+  { href: '/projects', label: 'Projects', icon: FolderKanban, permission: 'projects.view', simpleAllowed: true },
+  { href: '/assets', label: 'Fixed Assets', icon: Boxes, permission: 'assets.view', simpleAllowed: false },
+  { href: '/tax', label: 'Tax & Compliance', icon: Calculator, permission: 'tax.view', simpleAllowed: false },
+  { href: '/contacts', label: 'Contacts', icon: Users, permission: 'contacts.view', simpleAllowed: true },
+  { href: '/ai', label: 'AI Assistant', icon: Bot, permission: 'ai.chat', simpleAllowed: true },
+  { href: '/admin/users', label: 'Users & Roles', icon: ShieldCheck, permission: 'users.manage', simpleAllowed: false },
+  { href: '/admin/settings', label: 'Settings', icon: Settings, permission: 'settings.manage', simpleAllowed: false },
+];
+
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const { auth, company, companies, flash, menuConfig } = usePage<SharedProps>().props;
+
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const [isOnline, setIsOnline] = useState(true);
+
+  // Theme management: light / dark / system
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const saved = localStorage.getItem('tsl-theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return auth.user?.preferences?.theme === 'dark' ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('tsl-theme', theme);
+  }, [theme]);
+
+  // Online / Offline monitor for PWA
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    setIsOnline(navigator.onLine);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
+  const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
+  const experienceMode = auth.user?.preferences?.experience_mode || 'professional';
+
+  // Toggle Experience Mode
+  const toggleExperienceMode = () => {
+    const nextMode = experienceMode === 'simple' ? 'professional' : 'simple';
+    router.put(
+      '/profile',
+      {
+        name: auth.user?.name,
+        username: auth.user?.username,
+        email: auth.user?.email,
+        experience_mode: nextMode,
+      },
+      { preserveScroll: true }
+    );
+  };
+
+  const handleCompanySwitch = (companyId: string) => {
+    if (!companyId) return;
+    router.post(`/companies/${companyId}/switch`);
+  };
+
+  // Filter allowed navigation links
+  const userPermissions = auth.permissions || [];
+  const isSuperAdmin = auth.roles?.includes('super_admin');
+  const cfg = menuConfig || [];
+
+  const visibleNavItems = ALL_NAV_ITEMS.map((item, index) => {
+    const customConfig = cfg.find(c => c.href === item.href);
+    return {
+      ...item,
+      label: customConfig?.label || item.label,
+      visible: customConfig?.visible !== false,
+      order: customConfig?.order ?? index,
+    };
+  })
+    .filter(item => {
+      if (!item.visible) return false;
+      const hasPerm = isSuperAdmin || userPermissions.includes(item.permission);
+      if (!hasPerm) return false;
+      if (experienceMode === 'simple' && !item.simpleAllowed) return false;
+      return true;
+    })
+    .sort((a, b) => a.order - b.order);
+
+  return (
+    <div className="tsl-shell">
+      {/* Offline Status Banner */}
+      {!isOnline && (
+        <div className="offline-banner">
+          <WifiOff size={14} />
+          <span>You are currently offline. Ledger modifications require an active connection.</span>
+        </div>
+      )}
+
+      {/* Desktop / Drawer Sidebar */}
+      <aside className={`tsl-sidebar ${drawerOpen ? 'drawer-open' : ''}`}>
+        <div className="tsl-brand">
+          <div className="tsl-brand-title">
+            <span style={{ fontSize: 20 }}>▥</span>
+            <span>TSL Business</span>
+          </div>
+          <span className="tsl-brand-badge">
+            {experienceMode === 'simple' ? 'Simple View' : 'Professional Accounting'}
+          </span>
+        </div>
+
+        <nav className="tsl-nav-group" aria-label="Main Navigation">
+          <div className="tsl-nav-heading">Main Modules</div>
+          {visibleNavItems.map(item => {
+            const Icon = item.icon;
+            const isActive =
+              item.href === '/dashboard'
+                ? currentPath === '/dashboard' || currentPath === '/'
+                : currentPath.startsWith(item.href);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`tsl-nav-link ${isActive ? 'active' : ''}`}
+                onClick={() => setDrawerOpen(false)}
+              >
+                <Icon size={18} />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="tsl-sidebar-footer">
+          <button
+            type="button"
+            onClick={toggleExperienceMode}
+            className={`tsl-exp-toggle ${experienceMode === 'simple' ? 'simple' : 'pro'}`}
+            title="Switch between Simple Mode and Professional Double-Entry Mode"
+          >
+            <Sparkles size={12} />
+            <span>Mode: {experienceMode === 'simple' ? 'Simple' : 'Professional'}</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="tsl-main">
+        {/* Sticky Top Header */}
+        <header className="tsl-header">
+          <div className="tsl-header-left">
+            <button
+              type="button"
+              className="tsl-btn-icon"
+              style={{ display: 'none' }}
+              onClick={() => setDrawerOpen(!drawerOpen)}
+              aria-label="Toggle navigation menu"
+            >
+              {drawerOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+
+            <div className="tsl-search-bar" role="search">
+              <span className="text-muted">⌕</span>
+              <input
+                type="text"
+                placeholder="Search invoices, contacts, reports, journals…"
+                aria-label="Global search"
+                onKeyDown={e => {
+                  if (e.key === 'Enter') {
+                    // search interaction
+                  }
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="tsl-header-right">
+            {/* Experience Mode Toggle */}
+            <button
+              type="button"
+              onClick={toggleExperienceMode}
+              className={`tsl-exp-toggle ${experienceMode === 'simple' ? 'simple' : 'pro'}`}
+            >
+              <Sparkles size={12} />
+              <span>{experienceMode === 'simple' ? 'Simple' : 'Pro Mode'}</span>
+            </button>
+
+            {/* Company Switcher */}
+            {companies && companies.length > 0 && (
+              <select
+                className="tsl-company-select"
+                value={company?.id || ''}
+                onChange={e => handleCompanySwitch(e.target.value)}
+                aria-label="Switch active company"
+              >
+                {companies.map(c => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            )}
+
+            {/* Theme Toggle Button */}
+            <button
+              type="button"
+              className="tsl-btn-icon"
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+              title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Theme`}
+              aria-label="Toggle theme"
+            >
+              {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+            </button>
+
+            {/* User Dropdown */}
+            <div className="tsl-user-menu">
+              <button
+                type="button"
+                className="tsl-user-badge"
+                onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+                aria-expanded={userDropdownOpen}
+              >
+                <div className="tsl-avatar-circle">
+                  {(auth.user?.display_name || auth.user?.name || 'U').charAt(0).toUpperCase()}
+                </div>
+                <span>{auth.user?.display_name || auth.user?.name}</span>
+                <ChevronDown size={14} className="text-muted" />
+              </button>
+
+              {userDropdownOpen && (
+                <div
+                  className="tsl-user-dropdown"
+                  onMouseLeave={() => setUserDropdownOpen(false)}
+                >
+                  <Link
+                    href="/profile"
+                    onClick={() => setUserDropdownOpen(false)}
+                  >
+                    <User size={15} />
+                    Profile & Preferences
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUserDropdownOpen(false);
+                      toggleExperienceMode();
+                    }}
+                  >
+                    <Sparkles size={15} />
+                    Switch to {experienceMode === 'simple' ? 'Professional' : 'Simple'}
+                  </button>
+                  <hr style={{ border: 'none', borderTop: '1px solid var(--tsl-border)', margin: '4px 0' }} />
+                  <button
+                    type="button"
+                    onClick={() => router.post('/logout')}
+                    className="text-danger"
+                  >
+                    <LogOut size={15} />
+                    Sign Out
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </header>
+
+        {/* Content Canvas */}
+        <main className="tsl-content">
+          {/* Flash Messages */}
+          {flash?.success && (
+            <div className="flash-banner success" role="status">
+              <CheckCircle2 size={18} />
+              <span>{flash.success}</span>
+            </div>
+          )}
+          {flash?.error && (
+            <div className="flash-banner error" role="alert">
+              <AlertCircle size={18} />
+              <span>{flash.error}</span>
+            </div>
+          )}
+
+          {children}
+        </main>
+      </div>
+
+      {/* Mobile Bottom Navigation (< 640px) */}
+      <nav className="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <Link
+          href="/dashboard"
+          className={`mobile-nav-item ${currentPath === '/dashboard' || currentPath === '/' ? 'active' : ''}`}
+        >
+          <LayoutDashboard size={18} />
+          <span>Home</span>
+        </Link>
+        <Link
+          href="/transactions"
+          className={`mobile-nav-item ${currentPath.startsWith('/transactions') ? 'active' : ''}`}
+        >
+          <WalletCards size={18} />
+          <span>Income</span>
+        </Link>
+        <Link
+          href="/documents/invoice"
+          className={`mobile-nav-item ${currentPath.startsWith('/documents') ? 'active' : ''}`}
+        >
+          <ReceiptText size={18} />
+          <span>Sales</span>
+        </Link>
+        <Link
+          href="/reports"
+          className={`mobile-nav-item ${currentPath.startsWith('/reports') ? 'active' : ''}`}
+        >
+          <BarChart3 size={18} />
+          <span>Reports</span>
+        </Link>
+        <button
+          type="button"
+          className="mobile-nav-item"
+          onClick={() => setDrawerOpen(true)}
+          style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}
+        >
+          <Menu size={18} />
+          <span>More</span>
+        </button>
+      </nav>
+    </div>
+  );
+}
