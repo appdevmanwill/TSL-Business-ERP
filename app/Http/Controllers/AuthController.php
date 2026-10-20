@@ -1,3 +1,112 @@
 <?php
-namespace App\Http\Controllers; use App\Models\{Company,User};use App\Services\{CompanyBootstrapService,SettingService};use Illuminate\Http\Request;use Illuminate\Support\Facades\{Auth,Hash,Password,RateLimiter};use Illuminate\Support\Str;use Illuminate\Support\Facades\DB;use Inertia\Inertia;
-class AuthController extends Controller{public function loginForm(){return Inertia::render('Auth/Login',['registrationEnabled'=>(bool)app(SettingService::class)->get(null,'registration_enabled',config('tsl.registration_enabled'))]);}public function login(Request$r){$d=$r->validate(['login'=>'required|string','password'=>'required|string','remember'=>'boolean']);$key=Str::lower($d['login']).'|'.$r->ip();if(RateLimiter::tooManyAttempts($key,5))return back()->withErrors(['login'=>'Too many attempts.']);$field=filter_var($d['login'],FILTER_VALIDATE_EMAIL)?'email':'username';$u=User::where($field,$d['login'])->first();if(!$u||$u->status!=='active'||!Hash::check($d['password'],$u->password)){RateLimiter::hit($key,60);return back()->withErrors(['login'=>'Invalid credentials or unavailable account.']);}Auth::login($u,(bool)($d['remember']??false));$r->session()->regenerate();$u->update(['last_login_at'=>now()]);return redirect()->intended('/dashboard');}public function registerForm(){abort_unless((bool)app(SettingService::class)->get(null,'registration_enabled',config('tsl.registration_enabled')),404);return Inertia::render('Auth/Register');}public function register(Request$r){abort_unless((bool)app(SettingService::class)->get(null,'registration_enabled',config('tsl.registration_enabled')),404);$d=$r->validate(['name'=>'required|string','company_name'=>'required|string','username'=>'required|alpha_dash|unique:users,username','email'=>'required|email|unique:users,email','password'=>'required|min:10|confirmed']);[$u,$c]=DB::transaction(function()use($d){$u=User::create(['name'=>$d['name'],'username'=>$d['username'],'email'=>$d['email'],'password'=>$d['password'],'status'=>'active']);$c=Company::create(['name'=>$d['company_name'],'legal_name'=>$d['company_name'],'slug'=>Str::slug($d['company_name']).'-'.Str::lower(Str::random(5)),'email'=>$d['email'],'country_code'=>'NG','base_currency'=>'NGN','timezone'=>'Africa/Lagos','financial_year_start'=>now()->startOfYear()]);app(CompanyBootstrapService::class)->bootstrap($c,$u);return[$u,$c];});Auth::login($u);$r->session()->put('company_id',$c->id);return redirect('/dashboard');}public function forgotForm(){return Inertia::render('Auth/ForgotPassword');}public function forgot(Request$r){$r->validate(['email'=>'required|email']);Password::sendResetLink($r->only('email'));return back()->with('success','If the address exists, a reset link has been sent.');}public function resetForm(Request$r,string$token){return Inertia::render('Auth/ResetPassword',['token'=>$token,'email'=>$r->string('email')]);}public function reset(Request$r){$d=$r->validate(['token'=>'required','email'=>'required|email','password'=>'required|min:10|confirmed']);$status=Password::reset($d,function($u,$p){$u->update(['password'=>$p]);});return $status===Password::PASSWORD_RESET?redirect('/login')->with('success','Password reset.'):back()->withErrors(['email'=>'Reset failed.']);}public function logout(Request$r){Auth::logout();$r->session()->invalidate();$r->session()->regenerateToken();return redirect('/login');}}
+
+namespace App\Http\Controllers;
+
+use App\Models\{Company, User};
+use App\Services\{CompanyBootstrapService, SettingService};
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\{Auth, DB, Hash, Password, RateLimiter};
+use Illuminate\Support\Str;
+use Inertia\Inertia;
+
+class AuthController extends Controller
+{
+    private function registrationEnabled(): bool
+    {
+        return (bool) app(SettingService::class)->get(null, 'registration_enabled', config('tsl.registration_enabled'));
+    }
+
+    public function loginForm()
+    {
+        return Inertia::render('Auth/Login', ['registrationEnabled' => $this->registrationEnabled()]);
+    }
+
+    public function login(Request $request)
+    {
+        $data = $request->validate(['login' => 'required|string|max:255', 'password' => 'required|string|max:255', 'remember' => 'sometimes|boolean']);
+        $key = Str::lower($data['login']).'|'.$request->ip();
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            return back()->withErrors(['login' => 'Too many attempts. Try again shortly.']);
+        }
+        $field = filter_var($data['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $user = User::where($field, $data['login'])->first();
+        if (!$user || $user->status !== 'active' || !Hash::check($data['password'], $user->password)) {
+            RateLimiter::hit($key, 60);
+            return back()->withErrors(['login' => 'Invalid credentials or unavailable account.']);
+        }
+        RateLimiter::clear($key);
+        Auth::login($user, (bool) ($data['remember'] ?? false));
+        $request->session()->regenerate();
+        $request->session()->forget('company_id');
+        $user->update(['last_login_at' => now()]);
+        return redirect()->intended('/dashboard');
+    }
+
+    public function registerForm()
+    {
+        abort_unless($this->registrationEnabled(), 404);
+        return Inertia::render('Auth/Register');
+    }
+
+    public function register(Request $request)
+    {
+        abort_unless($this->registrationEnabled(), 404);
+        $data = $request->validate([
+            'name' => 'required|string|max:255', 'company_name' => 'required|string|max:255',
+            'username' => 'required|alpha_dash|max:255|unique:users,username',
+            'email' => 'required|email|max:255|unique:users,email', 'password' => 'required|string|min:10|max:255|confirmed',
+        ]);
+        [$user, $company] = DB::transaction(function () use ($data) {
+            $user = User::create(['name' => $data['name'], 'username' => $data['username'], 'email' => $data['email'], 'password' => $data['password'], 'status' => 'active']);
+            $company = Company::create(['name' => $data['company_name'], 'legal_name' => $data['company_name'],
+                'slug' => Str::slug($data['company_name']).'-'.Str::lower(Str::random(12)), 'email' => $data['email'],
+                'country_code' => 'NG', 'base_currency' => 'NGN', 'timezone' => 'Africa/Lagos', 'financial_year_start' => now()->startOfYear()]);
+            app(CompanyBootstrapService::class)->bootstrap($company, $user);
+            return [$user, $company];
+        });
+        Auth::login($user);
+        $request->session()->regenerate();
+        $request->session()->put('company_id', $company->id);
+        return redirect('/dashboard');
+    }
+
+    public function forgotForm()
+    {
+        return Inertia::render('Auth/ForgotPassword');
+    }
+
+    public function forgot(Request $request)
+    {
+        $request->validate(['email' => 'required|email|max:255']);
+        Password::sendResetLink($request->only('email'));
+        return back()->with('success', 'If the address exists, a reset link has been sent.');
+    }
+
+    public function resetForm(Request $request, string $token)
+    {
+        return Inertia::render('Auth/ResetPassword', ['token' => $token, 'email' => (string) $request->string('email')]);
+    }
+
+    public function reset(Request $request)
+    {
+        $data = $request->validate(['token' => 'required|string', 'email' => 'required|email|max:255', 'password' => 'required|string|min:10|max:255|confirmed']);
+        $status = Password::reset($data, function (User $user, string $password) {
+            DB::transaction(function () use ($user, $password) {
+                $user->forceFill(['password' => $password, 'remember_token' => Str::random(60)])->save();
+                DB::table('sessions')->where('user_id', $user->id)->delete();
+            });
+            event(new \Illuminate\Auth\Events\PasswordReset($user));
+        });
+        return $status === Password::PASSWORD_RESET
+            ? redirect('/login')->with('success', 'Password reset. Sign in again on your devices.')
+            : back()->withErrors(['email' => 'Reset failed or the link has expired.']);
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect('/login');
+    }
+}

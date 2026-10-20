@@ -1,2 +1,52 @@
 <?php
-namespace App\Http\Controllers;use Illuminate\Http\Request;use Illuminate\Support\Facades\Hash;use Inertia\Inertia;class ProfileController extends Controller{public function edit(Request$r){return Inertia::render('Profile/Edit',['sessions'=>\DB::table('sessions')->where('user_id',$r->user()->id)->orderByDesc('last_activity')->get()]);}public function update(Request$r){$u=$r->user();$d=$r->validate(['name'=>'required|string','display_name'=>'nullable|string','username'=>'required|alpha_dash|unique:users,username,'.$u->id,'email'=>'required|email|unique:users,email,'.$u->id,'phone'=>'nullable|string','job_title'=>'nullable|string','experience_mode'=>'nullable|in:simple,professional','theme'=>'nullable|in:light,dark,system']);$p=$u->preferences??[];$p['experience_mode']=$d['experience_mode']??($p['experience_mode']??'professional');$p['theme']=$d['theme']??($p['theme']??'system');unset($d['experience_mode'],$d['theme']);$u->update($d+['preferences'=>$p]);return back()->with('success','Profile updated.');}public function password(Request$r){$d=$r->validate(['current_password'=>'required','password'=>'required|min:10|confirmed']);if(!Hash::check($d['current_password'],$r->user()->password))return back()->withErrors(['current_password'=>'Incorrect password.']);$r->user()->update(['password'=>$d['password']]);return back()->with('success','Password changed.');}}
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\{DB, Hash};
+use Illuminate\Support\Str;
+use Inertia\Inertia;
+
+class ProfileController extends Controller
+{
+    public function edit(Request $request)
+    {
+        return Inertia::render('Profile/Edit', ['sessions' => DB::table('sessions')->where('user_id', $request->user()->id)
+            ->orderByDesc('last_activity')->get(['ip_address', 'user_agent', 'last_activity'])]);
+    }
+
+    public function update(Request $request)
+    {
+        $user = $request->user();
+        $data = $request->validate([
+            'name' => 'required|string|max:255', 'display_name' => 'nullable|string|max:255',
+            'username' => 'required|alpha_dash|max:255|unique:users,username,'.$user->id,
+            'email' => 'required|email|max:255|unique:users,email,'.$user->id,
+            'phone' => 'nullable|string|max:50', 'job_title' => 'nullable|string|max:255',
+            'experience_mode' => 'nullable|in:simple,professional', 'theme' => 'nullable|in:light,dark,system',
+        ]);
+        $preferences = $user->preferences ?? [];
+        $preferences['experience_mode'] = $data['experience_mode'] ?? ($preferences['experience_mode'] ?? 'professional');
+        $preferences['theme'] = $data['theme'] ?? ($preferences['theme'] ?? 'system');
+        unset($data['experience_mode'], $data['theme']);
+        if ($data['email'] !== $user->email) {
+            $user->email_verified_at = null;
+        }
+        $user->update($data + ['preferences' => $preferences]);
+        return back()->with('success', 'Profile updated.');
+    }
+
+    public function password(Request $request)
+    {
+        $data = $request->validate(['current_password' => 'required|string|max:255', 'password' => 'required|string|min:10|max:255|confirmed']);
+        if (!Hash::check($data['current_password'], $request->user()->password)) {
+            return back()->withErrors(['current_password' => 'Incorrect password.']);
+        }
+        DB::transaction(function () use ($request, $data) {
+            $request->user()->forceFill(['password' => $data['password'], 'remember_token' => Str::random(60)])->save();
+            DB::table('sessions')->where('user_id', $request->user()->id)->where('id', '!=', $request->session()->getId())->delete();
+        });
+        $request->session()->regenerate();
+        return back()->with('success', 'Password changed. Other device sessions were signed out.');
+    }
+}

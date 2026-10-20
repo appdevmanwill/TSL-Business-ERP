@@ -1,2 +1,42 @@
 <?php
-namespace App\Http\Controllers;use App\Models\AIActivity;use App\Services\{AIEngineClient,CompanyContext,SettingService};use Illuminate\Http\Request;use Inertia\Inertia;class AIController extends Controller{public function index(Request$r,CompanyContext$ctx,SettingService$s){$c=$ctx->current($r);return Inertia::render('AI/Index',['mode'=>$s->get($c->id,'ai_mode','off'),'activity'=>AIActivity::where('company_id',$c->id)->latest()->limit(30)->get()]);}public function ask(Request$r,CompanyContext$ctx,SettingService$s,AIEngineClient$ai){$c=$ctx->current($r);$d=$r->validate(['message'=>'required|string|max:10000']);$mode=$s->get($c->id,'ai_mode','off');$x=$ai->ask($c->id,$r->user()->id,$mode,'accounting_chat',['message'=>$d['message'],'company'=>['id'=>$c->id,'currency'=>$c->base_currency]]);return back()->with('ai_response',$x);}}
+
+namespace App\Http\Controllers;
+
+use App\Models\AIActivity;
+use App\Services\{AIEngineClient, CompanyContext, SettingService};
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use RuntimeException;
+
+class AIController extends Controller
+{
+    public function index(Request $request, CompanyContext $context, SettingService $settings, AIEngineClient $ai)
+    {
+        $company = $context->current($request);
+        $enabled = (bool) $settings->get($company->id, 'ai_chat_enabled', true);
+        return Inertia::render('AI/Index', [
+            'mode' => $enabled ? $ai->effectiveMode($settings->get($company->id, 'ai_mode', 'off')) : 'off',
+            'activity' => AIActivity::where('company_id', $company->id)->latest()->limit(30)
+                ->get(['id', 'mode', 'task_type', 'model', 'provider', 'paid', 'status', 'created_at']),
+        ]);
+    }
+
+    public function ask(Request $request, CompanyContext $context, SettingService $settings, AIEngineClient $ai)
+    {
+        $company = $context->current($request);
+        $data = $request->validate(['message' => 'required|string|max:10000']);
+        $mode = (bool) $settings->get($company->id, 'ai_chat_enabled', true)
+            ? $ai->effectiveMode($settings->get($company->id, 'ai_mode', 'off')) : 'off';
+        if ($mode === 'off') {
+            return back()->withErrors(['message' => 'AI is disabled. Manual accounting remains available.']);
+        }
+        try {
+            $result = $ai->ask($company->id, $request->user()->id, $mode, 'accounting_chat', [
+                'message' => $data['message'], 'company' => ['currency' => $company->base_currency],
+            ]);
+            return back()->with('ai_response', $result);
+        } catch (RuntimeException) {
+            return back()->withErrors(['message' => 'The optional AI service is unavailable. Manual accounting remains available.']);
+        }
+    }
+}

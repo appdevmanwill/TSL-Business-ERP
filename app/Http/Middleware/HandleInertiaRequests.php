@@ -1,2 +1,41 @@
 <?php
-namespace App\Http\Middleware; use App\Services\{CompanyContext,SettingService}; use Illuminate\Http\Request; use Inertia\Middleware; class HandleInertiaRequests extends Middleware{protected $rootView='app';public function share(Request$r):array{$u=$r->user();$c=null;$roles=[];$perms=[];$menu=[];if($u){try{$c=app(CompanyContext::class)->current($r);$roles=$u->roles()->wherePivot('company_id',$c->id)->pluck('slug')->values();$perms=$u->roles()->wherePivot('company_id',$c->id)->with('permissions')->get()->flatMap->permissions->pluck('slug')->unique()->values();$menu=app(SettingService::class)->get($c->id,'menu_configuration',[]);}catch(\Throwable){}}return parent::share($r)+['auth'=>['user'=>$u?->only(['id','name','display_name','username','email','phone','job_title','avatar_path','status','preferences']),'roles'=>$roles,'permissions'=>$perms],'company'=>$c?->only(['id','name','slug','base_currency','country_code','timezone','logo_path']),'companies'=>$u?->companies()->get(['companies.id','companies.name','companies.slug'])??[],'menuConfig'=>$menu,'flash'=>['success'=>fn()=>$r->session()->get('success'),'error'=>fn()=>$r->session()->get('error'),'ai_response'=>fn()=>$r->session()->get('ai_response')]];}}
+
+namespace App\Http\Middleware;
+
+use App\Services\{CompanyContext, SettingService};
+use Illuminate\Http\Request;
+use Inertia\Middleware;
+
+class HandleInertiaRequests extends Middleware
+{
+    protected $rootView = 'app';
+
+    public function share(Request $request): array
+    {
+        $user = $request->user();
+        $company = null;
+        $roles = [];
+        $permissions = [];
+        $menu = [];
+        if ($user && $user->status === 'active') {
+            $companyId = (int) $request->session()->get('company_id');
+            if (!$companyId || $user->isCompanyMember($companyId)) {
+                try {
+                    $company = app(CompanyContext::class)->current($request);
+                    $roles = $user->roles()->wherePivot('company_id', $company->id)->pluck('slug')->values();
+                    $permissions = $user->roles()->wherePivot('company_id', $company->id)->with('permissions')->get()->flatMap->permissions->pluck('slug')->unique()->values();
+                    $menu = app(SettingService::class)->get($company->id, 'menu_configuration', []);
+                } catch (\RuntimeException) {
+                    // An account without active memberships may still log out or recover access.
+                }
+            }
+        }
+        return parent::share($request) + [
+            'auth' => ['user' => $user?->only(['id', 'name', 'display_name', 'username', 'email', 'phone', 'job_title', 'avatar_path', 'status', 'preferences']), 'roles' => $roles, 'permissions' => $permissions],
+            'company' => $company?->only(['id', 'name', 'slug', 'base_currency', 'country_code', 'timezone', 'logo_path']),
+            'companies' => $user && $user->status === 'active' ? $user->companies()->wherePivot('status', 'active')->where('companies.active', true)->get(['companies.id', 'companies.name', 'companies.slug']) : [],
+            'menuConfig' => $menu,
+            'flash' => ['success' => fn () => $request->session()->get('success'), 'error' => fn () => $request->session()->get('error'), 'ai_response' => fn () => $request->session()->get('ai_response')],
+        ];
+    }
+}

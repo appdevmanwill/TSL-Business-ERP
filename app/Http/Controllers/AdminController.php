@@ -1,3 +1,146 @@
 <?php
-namespace App\Http\Controllers;use App\Models\{Permission,Role,Setting,User};use App\Services\{CompanyContext,SettingService};use Illuminate\Http\Request;use Illuminate\Support\Str;use Inertia\Inertia;class AdminController extends Controller{public function users(Request$r,CompanyContext$ctx){$c=$ctx->current($r);return Inertia::render('Admin/Users',['users'=>$c->users()->with(['roles'=>fn($q)=>$q->where('role_user.company_id',$c->id)])->paginate(50),'roles'=>Role::where('company_id',$c->id)->orWhereNull('company_id')->with('permissions')->get(),'permissions'=>Permission::orderBy('module')->get()]);}public function user(Request$r,CompanyContext$ctx){$c=$ctx->current($r);$d=$r->validate(['name'=>'required|string','username'=>'required|alpha_dash|unique:users,username','email'=>'required|email|unique:users,email','password'=>'required|min:10','role_id'=>'nullable|integer']);$role=null;if(!empty($d['role_id']))$role=Role::whereKey($d['role_id'])->where(function($q)use($c){$q->where('company_id',$c->id)->orWhereNull('company_id');})->firstOrFail();
-$u=User::create($d+['status'=>'active']);$c->users()->attach($u->id);if($role)$u->roles()->attach($role->id,['company_id'=>$c->id]);return back()->with('success','User created.');}public function status(Request$r,CompanyContext$ctx,User$u){$c=$ctx->current($r);abort_unless($u->isCompanyMember($c->id),404);$u->update($r->validate(['status'=>'required|in:active,suspended,banned,inactive']));return back();}public function settings(Request$r,CompanyContext$ctx){$c=$ctx->current($r);return Inertia::render('Admin/Settings',['settings'=>Setting::where('company_id',$c->id)->pluck('value','key'),'global'=>Setting::whereNull('company_id')->pluck('value','key'),'companyRecord'=>$c]);}public function save(Request$r,CompanyContext$ctx,SettingService$s){$c=$ctx->current($r);$d=$r->validate(['group'=>'required|string','settings'=>'required|array']);foreach($d['settings']as$k=>$v)$s->set($c->id,$d['group'],$k,$v,in_array($k,['smtp_password','api_secret']));return back()->with('success','Settings saved.');}public function ai(Request$r,CompanyContext$ctx,SettingService$s){$c=$ctx->current($r);$d=$r->validate(['ai_mode'=>'required|in:off,chat,assist,agent','ai_chat_enabled'=>'boolean','agent_require_confirmation'=>'boolean','agent_amount_threshold'=>'nullable|numeric']);foreach($d as$k=>$v)$s->set($c->id,'ai',$k,$v);return back()->with('success','AI policy saved.');}public function registration(Request$r,SettingService$s){$d=$r->validate(['registration_enabled'=>'boolean']);$s->set(null,'auth','registration_enabled',(bool)$d['registration_enabled']);return back();}}
+
+namespace App\Http\Controllers;
+
+use App\Models\{Permission, Role, User};
+use App\Services\{AIEngineClient, CompanyContext, SettingService};
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use Inertia\Inertia;
+
+class AdminController extends Controller
+{
+    private const SETTING_KEYS = ['default_theme', 'pwa_name', 'menu_configuration', 'locale', 'timezone', 'smtp_host', 'smtp_port', 'smtp_username', 'smtp_password', 'from_email', 'from_name'];
+
+    public function users(Request $request, CompanyContext $context)
+    {
+        $company = $context->current($request);
+        $users = $company->users()->withPivot('status')->with(['roles' => fn ($query) => $query->where('role_user.company_id', $company->id)])->paginate(50);
+        $users->through(function (User $user) {
+            $user->setAttribute('account_status', $user->status);
+            $user->setAttribute('status', $user->pivot->status);
+            return $user;
+        });
+        return Inertia::render('Admin/Users', [
+            'users' => $users,
+            'roles' => Role::where('company_id', $company->id)->where('slug', '!=', 'super_admin')->with('permissions')->get(),
+            'permissions' => Permission::orderBy('module')->get(),
+        ]);
+    }
+
+    public function user(Request $request, CompanyContext $context)
+    {
+        $company = $context->current($request);
+        $data = $request->validate([
+            'name' => 'required|string|max:255', 'username' => 'required|alpha_dash|max:255|unique:users,username',
+            'email' => 'required|email|max:255|unique:users,email', 'password' => 'required|string|min:10|max:255',
+            'role_id' => 'required|integer',
+        ]);
+        $role = Role::where('company_id', $company->id)->where('slug', '!=', 'super_admin')->with('permissions')->findOrFail($data['role_id']);
+        // Delegated user administrators cannot grant privileges they do not possess.
+        foreach ($role->permissions as $permission) {
+            abort_unless($request->user()->hasPermission($company->id, $permission->slug), 403);
+        }
+        DB::transaction(function () use ($company, $data, $role) {
+            unset($data['role_id']);
+            $user = User::create($data + ['status' => 'active']);
+            $company->users()->attach($user->id, ['status' => 'active']);
+            $user->roles()->attach($role->id, ['company_id' => $company->id]);
+        });
+        return back()->with('success', 'User created.');
+    }
+
+    public function status(Request $request, CompanyContext $context, User $u)
+    {
+        $company = $context->current($request);
+        $data = $request->validate(['status' => 'required|in:active,suspended,banned,inactive']);
+        abort_if($u->id === $request->user()->id, 422, 'You cannot change your own membership status.');
+        DB::transaction(function () use ($company, $u, $data) {
+            // Serialize membership changes to preserve at least one active company owner.
+            DB::table('companies')->where('id', $company->id)->lockForUpdate()->first();
+            $membership = DB::table('company_user')->where('company_id', $company->id)->where('user_id', $u->id)->first();
+            abort_unless($membership, 404);
+            $isOwner = $u->roles()->wherePivot('company_id', $company->id)->where('slug', 'owner')->exists();
+            if ($isOwner && $data['status'] !== 'active') {
+                $otherOwnerExists = $company->users()->where('users.status', 'active')->wherePivot('status', 'active')
+                    ->where('users.id', '!=', $u->id)->whereHas('roles', fn ($query) => $query->where('role_user.company_id', $company->id)->where('slug', 'owner'))->exists();
+                abort_unless($otherOwnerExists, 422, 'The last active owner cannot be suspended.');
+            }
+            $company->users()->updateExistingPivot($u->id, ['status' => $data['status']]);
+        });
+        return back()->with('success', 'Company membership updated.');
+    }
+
+    public function settings(Request $request, CompanyContext $context, SettingService $settings)
+    {
+        $company = $context->current($request);
+        $values = [];
+        foreach (self::SETTING_KEYS as $key) {
+            if ($key === 'smtp_password') {
+                $values['smtp_password_configured'] = $settings->get($company->id, $key, '') !== '';
+            } else {
+                $values[$key] = $settings->get($company->id, $key);
+            }
+        }
+        $values['ai_mode'] = app(AIEngineClient::class)->effectiveMode($settings->get($company->id, 'ai_mode', 'off'));
+        $values['ai_chat_enabled'] = (bool) $settings->get($company->id, 'ai_chat_enabled', true);
+        return Inertia::render('Admin/Settings', [
+            'settings' => $values,
+            'global' => $request->user()->isPlatformAdministrator()
+                ? ['registration_enabled' => (bool) $settings->get(null, 'registration_enabled', config('tsl.registration_enabled'))] : [],
+            'companyRecord' => $company,
+            'canManagePlatformRegistration' => $request->user()->isPlatformAdministrator(),
+            'aiAvailableModes' => ['off', 'chat', 'assist'],
+        ]);
+    }
+
+    public function save(Request $request, CompanyContext $context, SettingService $settings)
+    {
+        $company = $context->current($request);
+        $data = $request->validate([
+            'group' => 'required|in:general,mail,localization,pwa',
+            'settings' => 'required|array:'.implode(',', self::SETTING_KEYS),
+            'settings.default_theme' => 'sometimes|in:light,dark,system',
+            'settings.pwa_name' => 'sometimes|required|string|max:100',
+            'settings.menu_configuration' => 'sometimes|array|max:50',
+            'settings.menu_configuration.*' => 'array:href,label,visible,order',
+            'settings.menu_configuration.*.href' => 'required|string|starts_with:/|max:150',
+            'settings.menu_configuration.*.label' => 'required|string|max:60',
+            'settings.menu_configuration.*.visible' => 'sometimes|boolean',
+            'settings.menu_configuration.*.order' => 'sometimes|integer|min:0|max:100',
+            'settings.locale' => 'sometimes|string|max:20', 'settings.timezone' => 'sometimes|timezone',
+            'settings.smtp_host' => 'sometimes|nullable|string|max:255', 'settings.smtp_port' => 'sometimes|integer|min:1|max:65535',
+            'settings.smtp_username' => 'sometimes|nullable|string|max:255', 'settings.smtp_password' => 'sometimes|nullable|string|max:1000',
+            'settings.from_email' => 'sometimes|email|max:255', 'settings.from_name' => 'sometimes|string|max:100',
+        ]);
+        foreach ($data['settings'] as $key => $value) {
+            if ($key === 'smtp_password' && ($value === null || $value === '')) {
+                continue; // Blank secret fields preserve an existing privately stored credential.
+            }
+            $settings->set($company->id, $data['group'], $key, $value, $key === 'smtp_password');
+        }
+        return back()->with('success', 'Settings saved.');
+    }
+
+    public function ai(Request $request, CompanyContext $context, SettingService $settings)
+    {
+        $company = $context->current($request);
+        $data = $request->validate(['ai_mode' => 'required|in:off,chat,assist', 'ai_chat_enabled' => 'sometimes|boolean']);
+        if (app(AIEngineClient::class)->effectiveMode($data['ai_mode']) !== $data['ai_mode']) {
+            throw ValidationException::withMessages(['ai_mode' => 'This mode is disabled by the server AI policy.']);
+        }
+        foreach ($data as $key => $value) {
+            $settings->set($company->id, 'ai', $key, $value);
+        }
+        return back()->with('success', 'AI policy saved.');
+    }
+
+    public function registration(Request $request, SettingService $settings)
+    {
+        abort_unless($request->user()->isPlatformAdministrator(), 403);
+        $data = $request->validate(['registration_enabled' => 'required|boolean']);
+        $settings->set(null, 'auth', 'registration_enabled', (bool) $data['registration_enabled']);
+        return back()->with('success', 'Platform registration policy saved.');
+    }
+}
