@@ -1,0 +1,13 @@
+TSL BUSINESS REPAIRED SOURCE — VERIFICATION / LIMITATIONS
+Date: 2026-10-20
+Original ZIP SHA256: 6c1bd90839a96a2807b6d70bf0eb23ff4c0f4a6aa37883c5a676d6acde5979ca
+PHP source/test files checked: 113 via PHP -l, 0 syntax errors
+React/TS/TSX syntax parse: 28 files, 0 parse errors (TypeScript transpileModule global v5.8.3; NOT tsc full typecheck)
+Vendor-free accounting ledger invariants: PASS (balanced, unbalanced, malformed lines)
+Vendor / Composer: BLOCKED (composer unavailable, vendor absent)
+Laravel MySQL/SQLite migrations and PHPUnit suite: NOT RUN (vendor and PDO drivers unavailable)
+NPM dependency lock / full TypeScript typecheck / Vite build: BLOCKED (npm registry EAI_AGAIN; node_modules absent)
+Original FY2023 management fixture: MISSING from supplied ZIP; required migration numerical acceptance BLOCKED
+Real Hostinger staging / browser / PWA / SMTP / AI external API: NOT RUN
+Intended status: SOURCE REPAIR CANDIDATE. NO PRODUCTION APPROVAL.
+See START_HERE_2026-10-20.md and docs/RELEASE_GATES_2026-10-20.md.

@@ -1,0 +1,2 @@
+<?php
+return ['default_currency'=>'NGN','registration_enabled'=>env('TSL_REGISTRATION_ENABLED',true),'ai_modes'=>['off','chat','assist','agent'],'roles'=>['super_admin','administrator','owner','finance_manager','accountant','bookkeeper','auditor','sales_officer','purchasing_officer','cashier','project_manager','branch_manager','standard_user','read_only']];

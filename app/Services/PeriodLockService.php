@@ -1,0 +1,2 @@
+<?php
+namespace App\Services; use App\Models\AccountingPeriod; use DomainException; class PeriodLockService{public function assertOpen(int $companyId,string $date):void{$p=AccountingPeriod::where('company_id',$companyId)->whereDate('starts_on','<=',$date)->whereDate('ends_on','>=',$date)->lockForUpdate()->first();if($p&&in_array($p->status,['locked','closed'],true))throw new DomainException("Accounting period {$p->name} is {$p->status}.");}}

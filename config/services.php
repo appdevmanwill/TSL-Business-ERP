@@ -1,0 +1,2 @@
+<?php
+return ['ntk_ai'=>['url'=>env('NTK_AI_ENGINE_URL'),'token'=>env('NTK_AI_ENGINE_TOKEN'),'timeout'=>(int)env('NTK_AI_ENGINE_TIMEOUT',30),'free_first'=>(bool)env('NTK_AI_FREE_FIRST',true),'allow_paid_fallback'=>(bool)env('NTK_AI_ALLOW_PAID_FALLBACK',true)]];

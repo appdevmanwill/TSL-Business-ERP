@@ -1,0 +1,3 @@
+# TSL Business — completed-agent handoffs
+
+Every agent completing a batch must create: `STATUS.md` (pass/fail/blocked verdict), `CHANGES.md` (files/commits touched), `TEST_RESULTS.md` (exact commands, output, environment and failures), `BLOCKERS.md`, `SOURCE_HASHES.sha256`, frontend browser screenshots plus test recordings when applicable, and a verified ZIP + `.sha256` when producing a release. The folder is for **outputs**, never for input instructions. All reports should be concise, traceable and dated. Never include secrets, real financial spreadsheets or private attachments unless explicitly approved.

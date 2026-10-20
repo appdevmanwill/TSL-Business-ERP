@@ -1,0 +1,2 @@
+<?php
+namespace App\Services; use App\Models\TaxRegime; class TaxService{public function regime(string $country,string $date):?TaxRegime{return TaxRegime::where('country_code',$country)->where('active',true)->whereDate('effective_from','<=',$date)->where(fn($q)=>$q->whereNull('effective_to')->orWhereDate('effective_to','>=',$date))->latest('effective_from')->first();}public function vat(int $output,int $input):array{return ['output_vat_minor'=>$output,'input_vat_minor'=>$input,'net_payable_minor'=>max(0,$output-$input),'credit_minor'=>max(0,$input-$output)];}}

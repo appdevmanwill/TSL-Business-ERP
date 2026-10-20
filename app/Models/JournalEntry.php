@@ -1,0 +1,2 @@
+<?php
+namespace App\Models; use Illuminate\Database\Eloquent\Model; class JournalEntry extends Model{protected $fillable=['company_id','entry_no','entry_date','description','status','source_type','source_id','reverses_entry_id','created_by','posted_by','posted_at','metadata'];protected function casts():array{return ['entry_date'=>'date','posted_at'=>'datetime','metadata'=>'array'];}public function lines(){return $this->hasMany(JournalLine::class);}public function reversal(){return $this->hasOne(self::class,'reverses_entry_id');}}

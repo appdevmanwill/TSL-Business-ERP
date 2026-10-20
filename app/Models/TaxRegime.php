@@ -1,0 +1,2 @@
+<?php
+namespace App\Models; use Illuminate\Database\Eloquent\Model; class TaxRegime extends Model{protected $fillable=['country_code','name','effective_from','effective_to','rules','active'];protected function casts():array{return ['effective_from'=>'date','effective_to'=>'date','rules'=>'array','active'=>'boolean'];}}

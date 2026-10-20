@@ -1,0 +1,2 @@
+<?php
+namespace App\Http\Middleware; use App\Services\CompanyContext; use Closure; use Illuminate\Http\Request; class EnsurePermission{public function handle(Request$r,Closure$next,string$p){$u=$r->user();if(!$u)abort(401);$c=app(CompanyContext::class)->current($r);if(!$u->hasPermission($c->id,$p)&&!$r->user()->roles()->wherePivot('company_id',$c->id)->where('slug','super_admin')->exists())abort(403);return$next($r);}}

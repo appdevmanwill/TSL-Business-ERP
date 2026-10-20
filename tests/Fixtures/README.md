@@ -1,0 +1,3 @@
+# Financial migration acceptance evidence
+
+The original uploaded ZIP **does not contain** `MANAGEMENT ACCT 2023.xlsx`, although its prior README claims it does. The earlier report of 48 worksheets, 2 broken references and 8 FY2023 figures is **unreproduced for this copy**. Place the authentic workbook here only from an authorized source, record its SHA256 and expected values in the acceptance report, then run end-to-end Laravel migration analysis and approval tests. Do not invent a fixture or post inferred transactions to make a test pass. Never commit actual customer financial files to a public repository.

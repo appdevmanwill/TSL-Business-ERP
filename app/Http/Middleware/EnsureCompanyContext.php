@@ -1,0 +1,2 @@
+<?php
+namespace App\Http\Middleware; use App\Services\CompanyContext; use Closure; use Illuminate\Http\Request; class EnsureCompanyContext{public function handle(Request$r,Closure$next){app(CompanyContext::class)->current($r);return$next($r);}}
