@@ -5,7 +5,8 @@ namespace App\Services;
 use App\Models\Company;
 use Barryvdh\DomPDF\Facade\Pdf;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
-use PhpOffice\PhpSpreadsheet\{Spreadsheet, Writer\Xlsx};
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class ReportService
 {
@@ -29,7 +30,7 @@ class ReportService
     public function xlsx(Company $company, string $from, string $to, string $path): string
     {
         $data = $this->data($company, $from, $to);
-        $book = new Spreadsheet();
+        $book = new Spreadsheet;
         try {
             $summary = $book->getActiveSheet();
             $summary->setTitle('Executive Summary');
@@ -56,6 +57,7 @@ class ReportService
         } finally {
             $book->disconnectWorksheets();
         }
+
         return $path;
     }
 
@@ -74,6 +76,7 @@ class ReportService
         } finally {
             fclose($handle);
         }
+
         return $path;
     }
 

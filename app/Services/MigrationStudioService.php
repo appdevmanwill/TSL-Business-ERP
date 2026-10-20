@@ -1,8 +1,284 @@
 <?php
-namespace App\Services; use App\Models\{Account,MigrationItem,MigrationJob}; use DomainException; use Illuminate\Http\UploadedFile; use Illuminate\Support\Str; use Illuminate\Support\Facades\DB; use PhpOffice\PhpSpreadsheet\IOFactory;
-class MigrationStudioService{public function analyse(int $companyId,UploadedFile $f,?int $u=null):MigrationJob{$ext=strtolower($f->getClientOriginalExtension());$path=$f->store("companies/{$companyId}/migration",'local');$j=MigrationJob::create(['uuid'=>(string)Str::uuid(),'company_id'=>$companyId,'name'=>$f->getClientOriginalName(),'status'=>'analysing','source_type'=>$ext,'source_filename'=>$f->getClientOriginalName(),'source_path'=>$path,'source_sha256'=>hash_file('sha256',$f->getRealPath()),'created_by'=>$u]);try{$s=match($ext){'xlsx','xls','ods'=>$this->sheet($j,$f->getRealPath()),'csv','tsv'=>['sheet_count'=>1,'years'=>[],'message'=>'Delimited file staged for mapping.','requires_review'=>true],'docx'=>$this->docx($f->getRealPath()),'pdf'=>$this->pdf($f->getRealPath()),default=>['sheet_count'=>1,'years'=>[],'message'=>'Original stored as evidence; image/OCR analysis may use configured parser or optional AI.','requires_review'=>true]};$j->update(['status'=>'review','summary'=>$s,'detected_periods'=>$s['years']??[]]);return $j->fresh('items.mappedAccount');}catch(\Throwable $e){$j->update(['status'=>'failed','summary'=>['error'=>$e->getMessage()]]);throw$e;}}private function classify(string $t):string{$t=strtolower($t);return match(true){str_contains($t,'trial')=>'trial_balance',str_contains($t,'income')||preg_match('/\bsci\b/',$t)=>'income_statement',str_contains($t,'financial position')||preg_match('/\bsfp\b/',$t)=>'balance_sheet',str_contains($t,'cash flow')=>'cash_flow',str_contains($t,'equity')=>'changes_in_equity',str_contains($t,'tax')=>'tax',str_contains($t,'ppe')||str_contains($t,'fixed asset')=>'fixed_assets',default=>'supporting_schedule'};}private function sheet(MigrationJob $j,string $path):array{$book=IOFactory::load($path);$years=[];$broken=[];$sheets=[];$items=0;foreach($book->getWorksheetIterator() as $s){$title=$s->getTitle();$kind=$this->classify($title);$sheets[]=['title'=>$title,'kind'=>$kind,'rows'=>$s->getHighestDataRow(),'columns'=>$s->getHighestDataColumn()];foreach($s->getCellCollection()->getCoordinates() as $coord){$v=$s->getCell($coord)->getValue();if(is_string($v)){preg_match_all('/\b(?:19|20)\d{2}\b/',$v,$m);foreach($m[0]??[]as$y)$years[]=(int)$y;if(str_contains($v,'#REF!'))$broken[]="{$title}!{$coord}";}}if($kind==='trial_balance')$items+=$this->extractTb($j,$s);}sort($years);$years=array_values(array_unique($years));return['sheet_count'=>count($sheets),'sheets'=>$sheets,'years'=>$years,'broken_references'=>$broken,'broken_reference_count'=>count($broken),'trial_balance_items'=>$items,'requires_review'=>true];}private function extractTb(MigrationJob $j,$s):int{$max=\PhpOffice\PhpSpreadsheet\Cell\Coordinate::columnIndexFromString($s->getHighestDataColumn());$row=null;$dr=[];$cr=[];for($r=1;$r<=min(25,$s->getHighestDataRow());$r++){for($c=1;$c<=$max;$c++){$v=strtoupper(trim((string)$s->getCell([$c,$r])->getValue()));if($v==='DR')$dr[]=$c;if($v==='CR')$cr[]=$c;}if($dr&&$cr){$row=$r;break;}}if(!$row)return 0;$dc=end($dr);$cc=end($cr);$n=0;for($r=$row+1;$r<=$s->getHighestDataRow();$r++){$label=trim((string)$s->getCell([1,$r])->getValue());if(!$label)continue;$dv=$this->num($s,$dc,$r);$cv=$this->num($s,$cc,$r);if(!$dv&&!$cv)continue;$map=$this->suggest($j->company_id,$label);MigrationItem::create(['migration_job_id'=>$j->id,'source_section'=>$s->getTitle(),'source_location'=>'row '.$r,'source_label'=>$label,'detected_type'=>$dv?'debit':'credit','debit_minor'=>Money::fromDecimal((string)abs($dv)),'credit_minor'=>Money::fromDecimal((string)abs($cv)),'mapped_account_id'=>$map['id'],'confidence'=>$map['confidence'],'validation_status'=>$map['id']?'mapped':'pending','provenance'=>['sheet'=>$s->getTitle(),'row'=>$r]]);$n++;}return$n;}private function num($s,$c,$r):float{try{$v=$s->getCell([$c,$r])->getCalculatedValue();return is_numeric($v)?(float)$v:0;}catch(\Throwable){return 0;}}private function suggest(int$c,string$l):array{$map=['revenue'=>'4000','sales'=>'4000','direct cost'=>'5000','cost of sales'=>'5000','cash'=>'1000','bank'=>'1000','receivable'=>'1100','payable'=>'2000','share capital'=>'3000','retained'=>'3100','inventory'=>'1200','depreciation'=>'6100','expense'=>'6000'];$l=strtolower($l);foreach($map as$n=>$code)if(str_contains($l,$n)){if($a=Account::where('company_id',$c)->where('code',$code)->first())return['id'=>$a->id,'confidence'=>.85];}return['id'=>null,'confidence'=>.25];}private function docx($p):array{$z=new\ZipArchive();$z->open($p);$xml=$z->getFromName('word/document.xml');$z->close();$t=strip_tags(str_replace('</w:p>',"\n",(string)$xml));preg_match_all('/\b(?:19|20)\d{2}\b/',$t,$m);return['sheet_count'=>1,'years'=>array_values(array_unique(array_map('intval',$m[0]??[]))),'text_preview'=>mb_substr($t,0,5000),'requires_review'=>true];}private function pdf($p):array{$pdf=(new\Smalot\PdfParser\Parser())->parseFile($p);$text=trim($pdf->getText());preg_match_all('/\b(?:19|20)\d{2}\b/',$text,$m);return['sheet_count'=>count($pdf->getPages()),'years'=>array_values(array_unique(array_map('intval',$m[0]??[]))),'text_preview'=>mb_substr($text,0,8000),'scanned_or_low_text'=>mb_strlen($text)<100,'requires_review'=>true];}public function validation(MigrationJob$j):array{$i=$j->items;$d=$i->sum('debit_minor');$c=$i->sum('credit_minor');$u=$i->whereNull('mapped_account_id')->count();return['debit_minor'=>$d,'credit_minor'=>$c,'difference_minor'=>$d-$c,'unmapped'=>$u,'balanced'=>$d===$c&&$u===0];}public function import(MigrationJob$j,string$date,int$user,JournalService$ledger):void{DB::transaction(function()use($j,$date,$user,$ledger){
-$j=MigrationJob::where('company_id',$j->company_id)->lockForUpdate()->findOrFail($j->id);
-if($j->status!=='review')throw new DomainException('Only reviewed, not previously imported migrations may be posted.');
-$j->load('items');
-if($j->items->isEmpty())throw new DomainException('No staged trial-balance items to import.');
-$v=$this->validation($j);if(!$v['balanced'])throw new DomainException('Map every item and balance debit/credit before import.');$lines=$j->items->map(fn($i)=>['account_id'=>$i->mapped_account_id,'debit_minor'=>$i->debit_minor,'credit_minor'=>$i->credit_minor,'memo'=>'Historical: '.$i->source_label])->all();$ledger->post($j->company_id,$date,'Historical migration '.$j->name,$lines,'migration_job',$j->id,$user,['source_sha256'=>$j->source_sha256]);$j->update(['status'=>'imported','approved_at'=>now(),'approved_by'=>$user]);});}}
+
+namespace App\Services;
+
+use App\Domain\Accounting\LedgerInvariant;
+use App\Models\Account;
+use App\Models\Company;
+use App\Models\MigrationItem;
+use App\Models\MigrationJob;
+use DomainException;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Reader\Csv;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use Smalot\PdfParser\Parser;
+
+class MigrationStudioService
+{
+    public function analyse(int $companyId, UploadedFile $file, ?int $userId = null): MigrationJob
+    {
+        $extension = strtolower($file->getClientOriginalExtension());
+        if (! in_array($extension, ['xlsx', 'xls', 'ods', 'csv', 'tsv', 'docx', 'pdf'], true) || $file->getSize() > 50 * 1024 * 1024) {
+            throw new DomainException('Use a supported workbook, CSV/TSV, PDF or DOCX up to 50 MB.');
+        }
+        if (in_array($extension, ['xlsx', 'ods', 'docx'], true)) {
+            $this->inspectArchive($file->getRealPath());
+        }
+        $hash = hash_file('sha256', $file->getRealPath());
+        $path = $file->store("companies/{$companyId}/migration", 'local');
+        if (! $path) {
+            throw new DomainException('Unable to retain the migration source.');
+        }
+        $job = MigrationJob::create(['uuid' => (string) Str::uuid(), 'company_id' => $companyId, 'name' => basename($file->getClientOriginalName()), 'status' => 'analysing', 'source_type' => $extension, 'source_filename' => basename($file->getClientOriginalName()), 'source_path' => $path, 'source_sha256' => $hash, 'created_by' => $userId]);
+        try {
+            $summary = match ($extension) {
+                'xlsx', 'xls', 'ods', 'csv', 'tsv' => $this->sheet($job, $file->getRealPath()),
+                'docx' => $this->docx($file->getRealPath()),
+                'pdf' => $this->pdf($file->getRealPath()),
+            };
+            $job->update(['status' => 'review', 'summary' => $summary, 'detected_periods' => $summary['years'] ?? []]);
+
+            return $job->fresh('items.mappedAccount');
+        } catch (\Throwable $exception) {
+            $job->update(['status' => 'failed', 'summary' => ['error' => 'Source analysis failed. Check format, supported decimal values and workbook size.']]);
+            throw new DomainException('Migration source could not be analysed safely. Review the source format and numeric cells.', previous: $exception);
+        }
+    }
+
+    private function inspectArchive(string $path): void
+    {
+        $zip = new \ZipArchive;
+        if ($zip->open($path) !== true) {
+            throw new DomainException('Invalid document archive.');
+        }
+        try {
+            $expanded = 0;
+            if ($zip->numFiles > 2000) {
+                throw new DomainException('Document archive contains too many entries.');
+            }
+            for ($index = 0; $index < $zip->numFiles; $index++) {
+                $expanded += $zip->statIndex($index)['size'];
+                if ($expanded > 100 * 1024 * 1024) {
+                    throw new DomainException('Expanded document is too large.');
+                }
+            }
+        } finally {
+            $zip->close();
+        }
+    }
+
+    private function classify(string $title): string
+    {
+        $title = strtolower($title);
+
+        return match (true) {
+            str_contains($title, 'trial') => 'trial_balance',
+            str_contains($title, 'income'), (bool) preg_match('/\bsci\b/', $title) => 'income_statement',
+            str_contains($title, 'financial position'), (bool) preg_match('/\bsfp\b/', $title) => 'balance_sheet',
+            str_contains($title, 'cash flow') => 'cash_flow',
+            str_contains($title, 'equity') => 'changes_in_equity',
+            str_contains($title, 'tax') => 'tax',
+            str_contains($title, 'ppe'), str_contains($title, 'fixed asset') => 'fixed_assets',
+            default => 'supporting_schedule',
+        };
+    }
+
+    private function sheet(MigrationJob $job, string $path): array
+    {
+        $reader = in_array($job->source_type, ['csv', 'tsv'], true) ? new Csv : IOFactory::createReaderForFile($path);
+        if ($reader instanceof Csv) {
+            $reader->setDelimiter($job->source_type === 'tsv' ? "\t" : ',');
+        }
+        // Inspect dimensions before materializing cells; reject oversized sources.
+        $cells = 0;
+        foreach ($reader->listWorksheetInfo($path) as $info) {
+            $cells += $info['totalRows'] * $info['totalColumns'];
+            if ($cells > 100000) {
+                throw new DomainException('Workbook exceeds 100,000 cells. Split it before analysis.');
+            }
+        }
+        $book = $reader->load($path);
+        $years = $broken = $sheets = $warnings = [];
+        $items = 0;
+        $trialSheets = 0;
+        try {
+            foreach ($book->getWorksheetIterator() as $sheet) {
+                $kind = in_array($job->source_type, ['csv', 'tsv'], true) ? 'trial_balance' : $this->classify($sheet->getTitle());
+                $sheets[] = ['title' => $sheet->getTitle(), 'kind' => $kind, 'rows' => $sheet->getHighestDataRow(), 'columns' => $sheet->getHighestDataColumn()];
+                foreach ($sheet->getCellCollection()->getCoordinates() as $coordinate) {
+                    $value = $sheet->getCell($coordinate)->getValue();
+                    if (is_string($value)) {
+                        preg_match_all('/\b(?:19|20)\d{2}\b/', $value, $matches);
+                        $years = array_merge($years, array_map('intval', $matches[0]));
+                        if (str_contains($value, '#REF!')) {
+                            $broken[] = $sheet->getTitle().'!'.$coordinate;
+                        }
+                    }
+                }
+                if ($kind === 'trial_balance') {
+                    $trialSheets++;
+                    $items += $this->extractTrialBalance($job, $sheet, $warnings);
+                }
+            }
+        } finally {
+            $book->disconnectWorksheets();
+        }
+        if ($trialSheets > 1) {
+            $warnings[] = 'Multiple trial-balance worksheets require an explicit single-period source before import.';
+        }
+        sort($years);
+
+        return ['sheet_count' => count($sheets), 'sheets' => $sheets, 'years' => array_values(array_unique($years)), 'broken_references' => $broken, 'broken_reference_count' => count($broken), 'trial_balance_items' => $items, 'warnings' => $warnings, 'requires_review' => true];
+    }
+
+    private function extractTrialBalance(MigrationJob $job, Worksheet $sheet, array &$warnings): int
+    {
+        $columns = Coordinate::columnIndexFromString($sheet->getHighestDataColumn());
+        $header = null;
+        for ($row = 1; $row <= min(25, $sheet->getHighestDataRow()); $row++) {
+            $debits = $credits = [];
+            for ($column = 1; $column <= $columns; $column++) {
+                $value = strtoupper(trim((string) $sheet->getCell([$column, $row])->getValue()));
+                if (in_array($value, ['DR', 'DEBIT'], true)) {
+                    $debits[] = $column;
+                }
+                if (in_array($value, ['CR', 'CREDIT'], true)) {
+                    $credits[] = $column;
+                }
+            }
+            if ($debits && $credits) {
+                if (count($debits) !== 1 || count($credits) !== 1) {
+                    $warnings[] = $sheet->getTitle().': multiple debit/credit periods require a single-period source before import.';
+
+                    return 0;
+                }
+                $header = [$row, $debits[0], $credits[0]];
+                break;
+            }
+        }
+        if (! $header) {
+            return 0;
+        }
+        [$headerRow, $debitColumn, $creditColumn] = $header;
+        $count = 0;
+        for ($row = $headerRow + 1; $row <= $sheet->getHighestDataRow(); $row++) {
+            $label = trim((string) $sheet->getCell([1, $row])->getValue());
+            if (preg_match('/^totals?\b/i', $label)) {
+                continue;
+            }
+            $debit = $this->cellMinor($sheet, $debitColumn, $row);
+            $credit = $this->cellMinor($sheet, $creditColumn, $row);
+            if ($debit === 0 && $credit === 0) {
+                continue;
+            }
+            if ($label === '') {
+                throw new DomainException('Nonzero trial balance rows require source labels.');
+            }
+            if ($debit < 0 || $credit < 0 || ($debit > 0 && $credit > 0)) {
+                throw new DomainException('Trial balance rows must be positive and single sided.');
+            }
+            $suggested = $this->suggest($job->company_id, $label);
+            MigrationItem::create(['migration_job_id' => $job->id, 'source_section' => $sheet->getTitle(), 'source_location' => 'row '.$row, 'source_label' => $label, 'detected_type' => $debit ? 'debit' : 'credit', 'debit_minor' => $debit, 'credit_minor' => $credit, 'mapped_account_id' => $suggested, 'confidence' => $suggested ? '.85' : '.25', 'validation_status' => 'pending', 'provenance' => ['sheet' => $sheet->getTitle(), 'row' => $row, 'debit_cell' => [$debitColumn, $row], 'credit_cell' => [$creditColumn, $row]]]);
+            $count++;
+        }
+
+        return $count;
+    }
+
+    private function cellMinor(Worksheet $sheet, int $column, int $row): int
+    {
+        $cell = $sheet->getCell([$column, $row]);
+        // Formula errors are review blockers, never silently converted into zero.
+        $value = $cell->getCalculatedValue();
+        if ($value === null || $value === '') {
+            return 0;
+        }
+
+        return Money::fromDecimal(is_float($value) ? number_format($value, 8, '.', '') : (string) $value);
+    }
+
+    private function suggest(int $companyId, string $label): ?int
+    {
+        $map = ['accumulated depreciation' => '1510', 'cost of sales' => '5000', 'direct cost' => '5000', 'revenue' => '4000', 'sales' => '4000', 'cash' => '1000', 'bank' => '1000', 'receivable' => '1100', 'payable' => '2000', 'share capital' => '3000', 'retained' => '3100', 'inventory' => '1200', 'depreciation' => '6100', 'expense' => '6000'];
+        foreach ($map as $needle => $code) {
+            if (str_contains(strtolower($label), $needle)) {
+                return Account::where('company_id', $companyId)->where('active', true)->where('code', $code)->value('id');
+            }
+        }
+
+        return null;
+    }
+
+    private function docx(string $path): array
+    {
+        $zip = new \ZipArchive;
+        if ($zip->open($path) !== true) {
+            throw new DomainException('Invalid DOCX archive.');
+        }
+        $xml = $zip->getFromName('word/document.xml');
+        $zip->close();
+        if ($xml === false) {
+            throw new DomainException('DOCX document content missing.');
+        }
+        $text = strip_tags(str_replace('</w:p>', "\n", $xml));
+        preg_match_all('/\b(?:19|20)\d{2}\b/', $text, $matches);
+
+        return ['sheet_count' => 1, 'years' => array_values(array_unique(array_map('intval', $matches[0]))), 'text_preview' => mb_substr($text, 0, 5000), 'requires_review' => true, 'message' => 'Evidence retained. Supply a reviewed single-period trial balance for posting.'];
+    }
+
+    private function pdf(string $path): array
+    {
+        $pdf = (new Parser)->parseFile($path);
+        $text = trim($pdf->getText());
+        preg_match_all('/\b(?:19|20)\d{2}\b/', $text, $matches);
+
+        return ['sheet_count' => count($pdf->getPages()), 'years' => array_values(array_unique(array_map('intval', $matches[0]))), 'text_preview' => mb_substr($text, 0, 8000), 'scanned_or_low_text' => mb_strlen($text) < 100, 'requires_review' => true, 'message' => 'Evidence retained; no authoritative financial values inferred from narrative.'];
+    }
+
+    public function validation(MigrationJob $job): array
+    {
+        $items = $job->items;
+        $debit = (int) $items->sum('debit_minor');
+        $credit = (int) $items->sum('credit_minor');
+        $unmapped = $items->filter(fn ($item) => ! $item->mapped_account_id || $item->validation_status !== 'mapped')->count();
+
+        return ['debit_minor' => $debit, 'credit_minor' => $credit, 'difference_minor' => $debit - $credit, 'unmapped' => $unmapped, 'balanced' => $items->isNotEmpty() && $debit === $credit && $unmapped === 0 && empty($job->summary['warnings']) && empty($job->summary['broken_references'])];
+    }
+
+    public function import(MigrationJob $job, string $date, int $userId, JournalService $ledger): void
+    {
+        DB::transaction(function () use ($job, $date, $userId, $ledger) {
+            Company::lockForUpdate()->findOrFail($job->company_id);
+            $job = MigrationJob::where('company_id', $job->company_id)->lockForUpdate()->findOrFail($job->id);
+            if ($job->status !== 'review') {
+                throw new DomainException('Only reviewed, not previously imported migrations may be posted.');
+            }
+            $path = $job->source_path;
+            if (! $path || ! str_starts_with($path, "companies/{$job->company_id}/migration/") || ! Storage::disk('local')->exists($path) || ! hash_equals((string) $job->source_sha256, hash_file('sha256', Storage::disk('local')->path($path)))) {
+                throw new DomainException('Original source checksum cannot be verified.');
+            }
+            if (DB::table('migration_imports')->where('company_id', $job->company_id)->where('source_sha256', $job->source_sha256)->exists() || MigrationJob::where('company_id', $job->company_id)->where('source_sha256', $job->source_sha256)->where('status', 'imported')->exists()) {
+                throw new DomainException('This source checksum was already imported into this company.');
+            }
+            $job->load('items');
+            if (! $this->validation($job)['balanced']) {
+                throw new DomainException('Review every mapping, resolve source warnings and balance debits/credits before import.');
+            }
+            foreach ($job->items as $item) {
+                if (! Account::where('company_id', $job->company_id)->where('active', true)->whereKey($item->mapped_account_id)->exists()) {
+                    throw new DomainException('A mapped account is unavailable in this company.');
+                }
+            }
+            $lines = $job->items->map(fn ($item) => ['account_id' => $item->mapped_account_id, 'debit_minor' => (int) $item->debit_minor, 'credit_minor' => (int) $item->credit_minor, 'memo' => 'Historical: '.$item->source_label])->all();
+            LedgerInvariant::assertBalanced($lines);
+            DB::table('migration_imports')->insert(['company_id' => $job->company_id, 'source_sha256' => $job->source_sha256, 'migration_job_id' => $job->id, 'created_at' => now()]);
+            $ledger->post($job->company_id, $date, 'Historical migration '.$job->name, $lines, 'migration_job', $job->id, $userId, ['source_sha256' => $job->source_sha256]);
+            $job->update(['status' => 'imported', 'approved_at' => now(), 'approved_by' => $userId]);
+        });
+    }
+}

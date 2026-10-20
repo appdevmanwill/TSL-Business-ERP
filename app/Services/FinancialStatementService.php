@@ -2,7 +2,8 @@
 
 namespace App\Services;
 
-use App\Models\{FiscalYear, JournalLine};
+use App\Models\FiscalYear;
+use App\Models\JournalLine;
 use Illuminate\Support\Facades\DB;
 
 class FinancialStatementService
@@ -48,6 +49,7 @@ class FinancialStatementService
         foreach (['asset', 'liability', 'equity'] as $type) {
             $result[$type] = array_values(array_map(function ($row) use ($type) {
                 $row['balance_minor'] = $type === 'asset' ? $row['debit_minor'] - $row['credit_minor'] : $row['credit_minor'] - $row['debit_minor'];
+
                 return $row;
             }, array_filter($trialBalance, fn ($row) => $row['type'] === $type)));
         }

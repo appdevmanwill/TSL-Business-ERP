@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\{DB, Hash};
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 
@@ -33,13 +34,14 @@ class ProfileController extends Controller
             $user->email_verified_at = null;
         }
         $user->update($data + ['preferences' => $preferences]);
+
         return back()->with('success', 'Profile updated.');
     }
 
     public function password(Request $request)
     {
         $data = $request->validate(['current_password' => 'required|string|max:255', 'password' => 'required|string|min:10|max:255|confirmed']);
-        if (!Hash::check($data['current_password'], $request->user()->password)) {
+        if (! Hash::check($data['current_password'], $request->user()->password)) {
             return back()->withErrors(['current_password' => 'Incorrect password.']);
         }
         DB::transaction(function () use ($request, $data) {
@@ -47,6 +49,7 @@ class ProfileController extends Controller
             DB::table('sessions')->where('user_id', $request->user()->id)->where('id', '!=', $request->session()->getId())->delete();
         });
         $request->session()->regenerate();
+
         return back()->with('success', 'Password changed. Other device sessions were signed out.');
     }
 }

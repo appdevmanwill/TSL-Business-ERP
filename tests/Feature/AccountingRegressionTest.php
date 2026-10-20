@@ -2,8 +2,24 @@
 
 namespace Tests\Feature;
 
-use App\Models\{Account, AccountingPeriod, BusinessDocument, Company, FiscalYear, JournalEntry, Payment, TaxCode, User};
-use App\Services\{CloseService, CompanyBootstrapService, DocumentService, FinancialStatementService, JournalService, Money, PaymentService, PeriodLockService, QuickTransactionService};
+use App\Models\Account;
+use App\Models\AccountingPeriod;
+use App\Models\BusinessDocument;
+use App\Models\Company;
+use App\Models\FiscalYear;
+use App\Models\JournalEntry;
+use App\Models\Payment;
+use App\Models\TaxCode;
+use App\Models\User;
+use App\Services\CloseService;
+use App\Services\CompanyBootstrapService;
+use App\Services\DocumentService;
+use App\Services\FinancialStatementService;
+use App\Services\JournalService;
+use App\Services\Money;
+use App\Services\PaymentService;
+use App\Services\PeriodLockService;
+use App\Services\QuickTransactionService;
 use DomainException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -32,6 +48,7 @@ final class AccountingRegressionTest extends TestCase
     private function invoice(Company $company, int $amount = 10000, string $currency = 'NGN', string $rate = '1'): BusinessDocument
     {
         $service = app(DocumentService::class);
+
         return $service->post($service->create($company->id, [
             'type' => 'invoice', 'issue_date' => '2026-10-20', 'currency' => $currency, 'exchange_rate' => $rate,
             'lines' => [['description' => 'Synthetic service', 'quantity' => 1, 'unit_price_minor' => $amount]],

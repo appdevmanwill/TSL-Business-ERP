@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\AIActivity;
-use App\Services\{AIEngineClient, CompanyContext, SettingService};
+use App\Services\AIEngineClient;
+use App\Services\CompanyContext;
+use App\Services\SettingService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use RuntimeException;
@@ -14,6 +16,7 @@ class AIController extends Controller
     {
         $company = $context->current($request);
         $enabled = (bool) $settings->get($company->id, 'ai_chat_enabled', true);
+
         return Inertia::render('AI/Index', [
             'mode' => $enabled ? $ai->effectiveMode($settings->get($company->id, 'ai_mode', 'off')) : 'off',
             'activity' => AIActivity::where('company_id', $company->id)->latest()->limit(30)
@@ -34,6 +37,7 @@ class AIController extends Controller
             $result = $ai->ask($company->id, $request->user()->id, $mode, 'accounting_chat', [
                 'message' => $data['message'], 'company' => ['currency' => $company->base_currency],
             ]);
+
             return back()->with('ai_response', $result);
         } catch (RuntimeException) {
             return back()->withErrors(['message' => 'The optional AI service is unavailable. Manual accounting remains available.']);

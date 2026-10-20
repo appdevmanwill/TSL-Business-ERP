@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Attachment, BusinessDocument, QuickTransaction};
-use App\Services\{AttachmentService, CompanyContext};
+use App\Models\Attachment;
+use App\Models\BusinessDocument;
+use App\Models\QuickTransaction;
+use App\Services\AttachmentService;
+use App\Services\CompanyContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -30,6 +33,7 @@ class AttachmentController extends Controller
                 'download_url' => '/attachments/'.$attachment->id.'/download',
             ]], 201);
         }
+
         return back()->with('success', 'Evidence attachment stored privately.');
     }
 
@@ -43,8 +47,9 @@ class AttachmentController extends Controller
         abort_unless($parent[0]::where('company_id', $company->id)->whereKey($attachment->attachable_id)->exists(), 404);
         abort_unless($attachment->disk === 'local'
             && str_starts_with($attachment->path, "companies/{$company->id}/attachments/")
-            && !str_contains($attachment->path, '..')
+            && ! str_contains($attachment->path, '..')
             && Storage::disk('local')->exists($attachment->path), 404);
+
         return Storage::disk('local')->download($attachment->path, $attachment->original_name, [
             'Content-Type' => 'application/octet-stream', 'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'private, no-store', 'Content-Security-Policy' => "default-src 'none'; sandbox",

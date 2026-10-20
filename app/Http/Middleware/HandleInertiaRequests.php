@@ -2,7 +2,8 @@
 
 namespace App\Http\Middleware;
 
-use App\Services\{CompanyContext, SettingService};
+use App\Services\CompanyContext;
+use App\Services\SettingService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -19,7 +20,7 @@ class HandleInertiaRequests extends Middleware
         $menu = [];
         if ($user && $user->status === 'active') {
             $companyId = (int) $request->session()->get('company_id');
-            if (!$companyId || $user->isCompanyMember($companyId)) {
+            if (! $companyId || $user->isCompanyMember($companyId)) {
                 try {
                     $company = app(CompanyContext::class)->current($request);
                     $roles = $user->roles()->wherePivot('company_id', $company->id)->pluck('slug')->values();
@@ -30,6 +31,7 @@ class HandleInertiaRequests extends Middleware
                 }
             }
         }
+
         return parent::share($request) + [
             'auth' => ['user' => $user?->only(['id', 'name', 'display_name', 'username', 'email', 'phone', 'job_title', 'avatar_path', 'status', 'preferences']), 'roles' => $roles, 'permissions' => $permissions],
             'company' => $company?->only(['id', 'name', 'slug', 'base_currency', 'country_code', 'timezone', 'logo_path']),

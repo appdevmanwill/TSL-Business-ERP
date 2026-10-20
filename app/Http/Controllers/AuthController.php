@@ -2,10 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Company, User};
-use App\Services\{CompanyBootstrapService, SettingService};
+use App\Models\Company;
+use App\Models\User;
+use App\Services\CompanyBootstrapService;
+use App\Services\SettingService;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\{Auth, DB, Hash, Password, RateLimiter};
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 
@@ -30,8 +37,9 @@ class AuthController extends Controller
         }
         $field = filter_var($data['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
         $user = User::where($field, $data['login'])->first();
-        if (!$user || $user->status !== 'active' || !Hash::check($data['password'], $user->password)) {
+        if (! $user || $user->status !== 'active' || ! Hash::check($data['password'], $user->password)) {
             RateLimiter::hit($key, 60);
+
             return back()->withErrors(['login' => 'Invalid credentials or unavailable account.']);
         }
         RateLimiter::clear($key);
@@ -39,12 +47,14 @@ class AuthController extends Controller
         $request->session()->regenerate();
         $request->session()->forget('company_id');
         $user->update(['last_login_at' => now()]);
+
         return redirect()->intended('/dashboard');
     }
 
     public function registerForm()
     {
         abort_unless($this->registrationEnabled(), 404);
+
         return Inertia::render('Auth/Register');
     }
 
@@ -62,11 +72,13 @@ class AuthController extends Controller
                 'slug' => Str::slug($data['company_name']).'-'.Str::lower(Str::random(12)), 'email' => $data['email'],
                 'country_code' => 'NG', 'base_currency' => 'NGN', 'timezone' => 'Africa/Lagos', 'financial_year_start' => now()->startOfYear()]);
             app(CompanyBootstrapService::class)->bootstrap($company, $user);
+
             return [$user, $company];
         });
         Auth::login($user);
         $request->session()->regenerate();
         $request->session()->put('company_id', $company->id);
+
         return redirect('/dashboard');
     }
 
@@ -79,6 +91,7 @@ class AuthController extends Controller
     {
         $request->validate(['email' => 'required|email|max:255']);
         Password::sendResetLink($request->only('email'));
+
         return back()->with('success', 'If the address exists, a reset link has been sent.');
     }
 
@@ -95,8 +108,9 @@ class AuthController extends Controller
                 $user->forceFill(['password' => $password, 'remember_token' => Str::random(60)])->save();
                 DB::table('sessions')->where('user_id', $user->id)->delete();
             });
-            event(new \Illuminate\Auth\Events\PasswordReset($user));
+            event(new PasswordReset($user));
         });
+
         return $status === Password::PASSWORD_RESET
             ? redirect('/login')->with('success', 'Password reset. Sign in again on your devices.')
             : back()->withErrors(['email' => 'Reset failed or the link has expired.']);
@@ -107,6 +121,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect('/login');
     }
 }

@@ -27,6 +27,7 @@ class EnsureCompanyContext
         }
         $company = app(CompanyContext::class)->current($request);
         abort_unless($company->active, 403, 'This company is unavailable.');
+
         return $next($request);
     }
 }

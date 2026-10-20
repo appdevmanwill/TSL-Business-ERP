@@ -2,7 +2,8 @@
 
 namespace App\Services;
 
-use App\Models\{AccountingPeriod, FiscalYear};
+use App\Models\AccountingPeriod;
+use App\Models\FiscalYear;
 use DomainException;
 
 class PeriodLockService
@@ -10,7 +11,7 @@ class PeriodLockService
     public function assertOpen(int $companyId, string $date): void
     {
         $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);
-        if (!$parsed || $parsed->format('Y-m-d') !== $date) {
+        if (! $parsed || $parsed->format('Y-m-d') !== $date) {
             throw new DomainException('Posting date must be a valid calendar date.');
         }
         $years = FiscalYear::where('company_id', $companyId)->whereDate('starts_on', '<=', $date)

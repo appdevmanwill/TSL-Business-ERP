@@ -2,7 +2,12 @@
 
 namespace App\Services;
 
-use App\Models\{Account, Company, Contact, Project, QuickTransaction, TaxCode};
+use App\Models\Account;
+use App\Models\Company;
+use App\Models\Contact;
+use App\Models\Project;
+use App\Models\QuickTransaction;
+use App\Models\TaxCode;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 
@@ -15,27 +20,27 @@ class QuickTransactionService
         return DB::transaction(function () use ($companyId, $data, $userId) {
             $company = Company::findOrFail($companyId);
             Money::assertCurrencyRate($company->base_currency, $data['currency'], $data['exchange_rate'] ?? '1');
-            if (!in_array($data['type'] ?? '', ['income', 'expense'], true) || !is_int($data['subtotal_minor'] ?? null) || $data['subtotal_minor'] <= 0 || $data['subtotal_minor'] > Money::MAX_MINOR) {
+            if (! in_array($data['type'] ?? '', ['income', 'expense'], true) || ! is_int($data['subtotal_minor'] ?? null) || $data['subtotal_minor'] <= 0 || $data['subtotal_minor'] > Money::MAX_MINOR) {
                 throw new DomainException('A quick transaction requires a positive amount and an income or expense type.');
             }
-            if (!empty($data['contact_id'])) {
+            if (! empty($data['contact_id'])) {
                 Contact::where('company_id', $companyId)->findOrFail($data['contact_id']);
             }
-            if (!empty($data['project_id'])) {
+            if (! empty($data['project_id'])) {
                 Project::where('company_id', $companyId)->findOrFail($data['project_id']);
             }
             $cash = Account::where('company_id', $companyId)->where('active', true)->findOrFail($data['cash_account_id']);
             $category = Account::where('company_id', $companyId)->where('active', true)->findOrFail($data['category_account_id']);
-            if ($cash->type !== 'asset' || !in_array($cash->subtype, ['cash', 'bank'], true)) {
+            if ($cash->type !== 'asset' || ! in_array($cash->subtype, ['cash', 'bank'], true)) {
                 throw new DomainException('An active cash or bank asset account is required.');
             }
             $categoryTypes = $data['type'] === 'income' ? ['income', 'other_income'] : ['expense', 'cost_of_sales'];
-            if (!in_array($category->type, $categoryTypes, true)) {
+            if (! in_array($category->type, $categoryTypes, true)) {
                 throw new DomainException('The category account does not match the transaction type.');
             }
             $tax = 0;
             $taxCode = null;
-            if (!empty($data['tax_code_id'])) {
+            if (! empty($data['tax_code_id'])) {
                 $taxCode = TaxCode::where('company_id', $companyId)->where('active', true)->findOrFail($data['tax_code_id']);
                 if (Money::fromDecimal($taxCode->rate, 6) < 0 || Money::fromDecimal($taxCode->rate, 6) > 1000000) {
                     throw new DomainException('Tax rate must be between zero and one.');

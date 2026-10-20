@@ -1,0 +1,15 @@
+const {createRequire}=await import('node:module');
+const {readFile,writeFile,mkdir}=await import('node:fs/promises');
+const require=createRequire(import.meta.url);
+const {chromium}=require('C:/Users/NTK/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const folder=new URL('../hands-off to ChatGPT/evidence/browser/',import.meta.url);await mkdir(folder,{recursive:true});
+const fixture=JSON.parse(await readFile(new URL('../storage/framework/testing/browser-fixture.json',import.meta.url),'utf8'));
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const context=await browser.newContext({viewport:{width:1440,height:1000}});
+const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:8017/login');
+await page.screenshot({path:new URL('login-desktop.png',folder).pathname.replace(/^\/(\w:)/,'$1'),fullPage:true});
+const inputs=await page.locator('input').evaluateAll(nodes=>nodes.map(n=>({name:n.name,type:n.type,placeholder:n.placeholder})));
+await writeFile(new URL('initial-browser.json',folder),JSON.stringify({status:await page.title(),inputs,errors},null,2));
+console.log(JSON.stringify({title:await page.title(),inputs,errors}));
+await browser.close();

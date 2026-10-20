@@ -18,13 +18,13 @@ class AttachmentService
         }
         validator(['file' => $file], ['file' => 'required|file|max:10240|mimes:pdf,jpg,jpeg,png,webp,txt,csv,xlsx,docx'])->validate();
         $mime = $file->getMimeType();
-        if (!in_array($mime, ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'text/plain', 'text/csv',
+        if (! in_array($mime, ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'text/plain', 'text/csv',
             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/zip'], true)) {
             throw ValidationException::withMessages(['file' => 'This attachment format is not supported.']);
         }
         $path = $file->store("companies/{$company}/attachments", 'local');
-        if (!$path) {
+        if (! $path) {
             throw new \RuntimeException('The attachment could not be stored.');
         }
         $originalName = basename(str_replace('\\', '/', $file->getClientOriginalName()));

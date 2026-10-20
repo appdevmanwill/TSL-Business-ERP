@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
-use App\Models\{AccountingPeriod, CloseChecklistItem, FiscalYear};
+use App\Models\AccountingPeriod;
+use App\Models\CloseChecklistItem;
+use App\Models\FiscalYear;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 
@@ -33,7 +35,7 @@ class CloseService
     {
         DB::transaction(function () use ($period, $key, $completed, $userId, $evidence) {
             $period = AccountingPeriod::lockForUpdate()->findOrFail($period->id);
-            if ($period->status !== 'open' || !array_key_exists($key, self::ITEMS)) {
+            if ($period->status !== 'open' || ! array_key_exists($key, self::ITEMS)) {
                 throw new DomainException('Only an open period and a recognized checklist item can be updated.');
             }
             if ($completed && trim($evidence ?? '') === '') {

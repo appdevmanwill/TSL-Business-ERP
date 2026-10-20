@@ -2,12 +2,23 @@
 
 namespace Tests\Feature;
 
-use App\Models\{Account, Attachment, BusinessDocument, Company, Role, User};
-use App\Services\{AIEngineClient, CompanyBootstrapService, FinancialHealthService, FinancialStatementService, JournalService, ReportService, SettingService};
+use App\Models\Account;
+use App\Models\Attachment;
+use App\Models\BusinessDocument;
+use App\Models\Company;
+use App\Models\Role;
+use App\Models\User;
+use App\Services\AIEngineClient;
+use App\Services\CompanyBootstrapService;
+use App\Services\JournalService;
+use App\Services\ReportService;
+use App\Services\SettingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\{DB, Http, Storage};
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -23,6 +34,7 @@ final class SecurityControlsTest extends TestCase
             'email' => Str::random(12).'@test.local', 'password' => 'Synthetic!Password123', 'status' => 'active']);
         $company = Company::create(['name' => 'Synthetic Company', 'slug' => Str::lower(Str::random(12)), 'base_currency' => 'NGN']);
         app(CompanyBootstrapService::class)->bootstrap($company, $user);
+
         return [$user, $company];
     }
 

@@ -15,6 +15,7 @@ final class Money
             throw new DomainException('Unsupported monetary precision.');
         }
         [$negative, $digits, $places] = self::decimal($value);
+
         return self::bounded(self::rescale($digits, $places, $scale), $negative);
     }
 
@@ -24,12 +25,14 @@ final class Money
             throw new DomainException('Unsupported monetary value.');
         }
         $digits = str_pad((string) abs($minor), $scale + 1, '0', STR_PAD_LEFT);
+
         return ($minor < 0 ? '-' : '').($scale === 0 ? $digits : substr($digits, 0, -$scale).'.'.substr($digits, -$scale));
     }
 
     public static function baseAmount(int $minor, string|float $rate): int
     {
         self::assertPositiveRate($rate);
+
         return self::multiply($minor, $rate);
     }
 
@@ -40,6 +43,7 @@ final class Money
         }
         [$negative, $digits, $places] = self::decimal($factor);
         $product = self::product((string) abs($minor), $digits);
+
         return self::bounded(self::rescale($product, $places, 0), ($minor < 0) !== $negative);
     }
 
@@ -58,13 +62,14 @@ final class Money
             $remainder %= $denominator;
         }
         $result = self::bounded(ltrim($quotient, '0') ?: '0', false);
+
         return $result + ($remainder >= intdiv($denominator, 2) + ($denominator % 2) ? 1 : 0);
     }
 
     public static function assertCurrencyRate(string $base, string $currency, string|float|int $rate): void
     {
-        if (!preg_match('/^[A-Z]{3}$/D', $currency)) {
-            throw new DomainException('Use an uppercase three-letter currency code.');
+        if (! in_array($currency, ['NGN', 'USD', 'GBP', 'EUR', 'CAD', 'AUD', 'GHS', 'ZAR', 'KES', 'EGP', 'CHF'], true)) {
+            throw new DomainException('Choose a supported two-decimal currency: NGN, USD, GBP, EUR, CAD, AUD, GHS, ZAR, KES, EGP or CHF.');
         }
         self::assertPositiveRate($rate);
         if ($currency === $base && self::fromDecimal($rate, 8) !== 100000000) {
@@ -84,7 +89,7 @@ final class Money
     private static function decimal(string|int|float $value): array
     {
         $text = trim((string) $value);
-        if (!preg_match('/^([+-]?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?$/D', $text, $match)) {
+        if (! preg_match('/^([+-]?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?$/D', $text, $match)) {
             throw new DomainException('Enter a valid decimal amount without scientific notation.');
         }
         $fraction = $match[3] ?? '';
@@ -92,6 +97,7 @@ final class Money
             throw new DomainException('Decimal value exceeds supported precision.');
         }
         $digits = ltrim(str_replace(',', '', $match[2]).$fraction, '0') ?: '0';
+
         return [$match[1] === '-', $digits, strlen($fraction)];
     }
 
@@ -115,6 +121,7 @@ final class Money
                 $kept = '1'.$kept;
             }
         }
+
         return $kept;
     }
 
@@ -129,6 +136,7 @@ final class Money
                 $result[$slot - 1] += intdiv($sum, 10);
             }
         }
+
         return ltrim(implode('', $result), '0') ?: '0';
     }
 
@@ -139,6 +147,7 @@ final class Money
         if (strlen($digits) > strlen($maximum) || (strlen($digits) === strlen($maximum) && strcmp($digits, $maximum) > 0)) {
             throw new DomainException('Monetary value exceeds the supported range.');
         }
+
         return ($negative ? -1 : 1) * (int) $digits;
     }
 }

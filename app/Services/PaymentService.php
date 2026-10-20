@@ -2,7 +2,11 @@
 
 namespace App\Services;
 
-use App\Models\{Account, BusinessDocument, Company, Contact, Payment};
+use App\Models\Account;
+use App\Models\BusinessDocument;
+use App\Models\Company;
+use App\Models\Contact;
+use App\Models\Payment;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 
@@ -16,24 +20,24 @@ class PaymentService
             $company = Company::findOrFail($companyId);
             Money::assertCurrencyRate($company->base_currency, $data['currency'], $data['exchange_rate'] ?? '1');
             $this->positiveMinor($data['amount_minor'] ?? null);
-            if (!in_array($data['direction'] ?? '', ['receipt', 'payment'], true)) {
+            if (! in_array($data['direction'] ?? '', ['receipt', 'payment'], true)) {
                 throw new DomainException('Choose receipt or payment.');
             }
-            if (!empty($data['contact_id'])) {
+            if (! empty($data['contact_id'])) {
                 Contact::where('company_id', $companyId)->findOrFail($data['contact_id']);
             }
             $cash = Account::where('company_id', $companyId)->where('active', true)->findOrFail($data['cash_account_id']);
-            if ($cash->type !== 'asset' || !in_array($cash->subtype, ['cash', 'bank'], true)) {
+            if ($cash->type !== 'asset' || ! in_array($cash->subtype, ['cash', 'bank'], true)) {
                 throw new DomainException('Payment requires an active cash or bank asset account.');
             }
             $allocations = $data['allocations'] ?? [];
-            if (!is_array($allocations)) {
+            if (! is_array($allocations)) {
                 throw new DomainException('Allocations must be a list.');
             }
             $seen = [];
             $allocatedMinor = 0;
             foreach ($allocations as $allocation) {
-                if (!is_array($allocation) || !isset($allocation['document_id']) || isset($seen[$allocation['document_id']])) {
+                if (! is_array($allocation) || ! isset($allocation['document_id']) || isset($seen[$allocation['document_id']])) {
                     throw new DomainException('Allocate to each document at most once per payment.');
                 }
                 $seen[$allocation['document_id']] = true;
@@ -132,7 +136,7 @@ class PaymentService
                 $lines[] = ['account_id' => $account($receipt ? '2200' : '1250')->id, 'debit_minor' => $receipt ? 0 : $unallocatedBase, 'credit_minor' => $receipt ? $unallocatedBase : 0, 'memo' => $receipt ? 'Customer deposit' : 'Supplier advance'];
             }
             if ($fx !== 0) {
-                $debitFx = ($receipt && $fx < 0) || (!$receipt && $fx > 0);
+                $debitFx = ($receipt && $fx < 0) || (! $receipt && $fx > 0);
                 $lines[] = ['account_id' => $account('6900')->id, 'debit_minor' => $debitFx ? abs($fx) : 0, 'credit_minor' => $debitFx ? 0 : abs($fx), 'memo' => $debitFx ? 'Realized FX loss' : 'Realized FX gain'];
             }
             $this->journals->post($companyId, $payment->payment_date->toDateString(), 'Payment '.$payment->payment_no, $lines, 'payment', $payment->id, $userId, ['currency' => $payment->currency, 'exchange_rate' => (string) $payment->exchange_rate]);
@@ -144,7 +148,7 @@ class PaymentService
 
     private function positiveMinor(mixed $value): void
     {
-        if (!is_int($value) || $value <= 0 || $value > Money::MAX_MINOR) {
+        if (! is_int($value) || $value <= 0 || $value > Money::MAX_MINOR) {
             throw new DomainException('Payment and allocation amounts must be positive integer minor units.');
         }
     }

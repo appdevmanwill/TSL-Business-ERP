@@ -2,8 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Account, AccountingPeriod, JournalEntry};
-use App\Services\{CloseService, CompanyContext, FinancialStatementService, JournalService, Money};
+use App\Models\Account;
+use App\Models\AccountingPeriod;
+use App\Models\JournalEntry;
+use App\Services\CloseService;
+use App\Services\CompanyContext;
+use App\Services\FinancialStatementService;
+use App\Services\JournalService;
+use App\Services\Money;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;

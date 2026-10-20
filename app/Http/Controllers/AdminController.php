@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Permission, Role, User};
-use App\Services\{AIEngineClient, CompanyContext, SettingService};
+use App\Models\Permission;
+use App\Models\Role;
+use App\Models\User;
+use App\Services\AIEngineClient;
+use App\Services\CompanyContext;
+use App\Services\SettingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -20,8 +24,10 @@ class AdminController extends Controller
         $users->through(function (User $user) {
             $user->setAttribute('account_status', $user->status);
             $user->setAttribute('status', $user->pivot->status);
+
             return $user;
         });
+
         return Inertia::render('Admin/Users', [
             'users' => $users,
             'roles' => Role::where('company_id', $company->id)->where('slug', '!=', 'super_admin')->with('permissions')->get(),
@@ -48,6 +54,7 @@ class AdminController extends Controller
             $company->users()->attach($user->id, ['status' => 'active']);
             $user->roles()->attach($role->id, ['company_id' => $company->id]);
         });
+
         return back()->with('success', 'User created.');
     }
 
@@ -69,6 +76,7 @@ class AdminController extends Controller
             }
             $company->users()->updateExistingPivot($u->id, ['status' => $data['status']]);
         });
+
         return back()->with('success', 'Company membership updated.');
     }
 
@@ -85,6 +93,7 @@ class AdminController extends Controller
         }
         $values['ai_mode'] = app(AIEngineClient::class)->effectiveMode($settings->get($company->id, 'ai_mode', 'off'));
         $values['ai_chat_enabled'] = (bool) $settings->get($company->id, 'ai_chat_enabled', true);
+
         return Inertia::render('Admin/Settings', [
             'settings' => $values,
             'global' => $request->user()->isPlatformAdministrator()
@@ -120,6 +129,7 @@ class AdminController extends Controller
             }
             $settings->set($company->id, $data['group'], $key, $value, $key === 'smtp_password');
         }
+
         return back()->with('success', 'Settings saved.');
     }
 
@@ -133,6 +143,7 @@ class AdminController extends Controller
         foreach ($data as $key => $value) {
             $settings->set($company->id, 'ai', $key, $value);
         }
+
         return back()->with('success', 'AI policy saved.');
     }
 
@@ -141,6 +152,7 @@ class AdminController extends Controller
         abort_unless($request->user()->isPlatformAdministrator(), 403);
         $data = $request->validate(['registration_enabled' => 'required|boolean']);
         $settings->set(null, 'auth', 'registration_enabled', (bool) $data['registration_enabled']);
+
         return back()->with('success', 'Platform registration policy saved.');
     }
 }

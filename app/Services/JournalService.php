@@ -3,7 +3,8 @@
 namespace App\Services;
 
 use App\Domain\Accounting\LedgerInvariant;
-use App\Models\{Account, JournalEntry};
+use App\Models\Account;
+use App\Models\JournalEntry;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 
@@ -21,18 +22,18 @@ class JournalService
             }
             $clean = [];
             foreach ($lines as $line) {
-                if (!is_array($line) || !isset($line['account_id']) || !filter_var($line['account_id'], FILTER_VALIDATE_INT) || (int) $line['account_id'] <= 0) {
+                if (! is_array($line) || ! isset($line['account_id']) || ! filter_var($line['account_id'], FILTER_VALIDATE_INT) || (int) $line['account_id'] <= 0) {
                     throw new DomainException('Each journal line requires a valid account.');
                 }
                 foreach (['debit_minor', 'credit_minor'] as $key) {
                     $value = $line[$key] ?? 0;
-                    if ((!is_int($value) && !(is_string($value) && preg_match('/^\d+$/D', $value))) || strlen((string) $value) > 16 || (int) $value < 0 || (int) $value > Money::MAX_MINOR) {
+                    if ((! is_int($value) && ! (is_string($value) && preg_match('/^\d+$/D', $value))) || strlen((string) $value) > 16 || (int) $value < 0 || (int) $value > Money::MAX_MINOR) {
                         throw new DomainException('Journal amounts must be nonnegative integer minor units.');
                     }
                     $line[$key] = (int) $value;
                 }
                 $account = Account::where('company_id', $companyId)->findOrFail($line['account_id']);
-                if (!$account->active) {
+                if (! $account->active) {
                     throw new DomainException('Inactive account: '.$account->code);
                 }
                 // Dimensions are not accepted until their tenant-scoped contract is implemented.
@@ -76,7 +77,7 @@ class JournalService
             if ($entry->status !== 'posted' || $entry->reversal()->exists()) {
                 throw new DomainException('Journal cannot be reversed.');
             }
-            if (!in_array($entry->source_type, [null, 'manual_journal'], true)) {
+            if (! in_array($entry->source_type, [null, 'manual_journal'], true)) {
                 throw new DomainException('Use the originating workflow to correct source transactions; direct reversal would break its balances.');
             }
             if (mb_strlen(trim($reason)) < 8 || mb_strlen($reason) > 500) {
