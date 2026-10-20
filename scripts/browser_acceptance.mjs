@@ -105,6 +105,33 @@ try {
         const result = await server(path + '/import', { date: fixture.today, confirmation: 'IMPORT HISTORICAL BALANCES' }); assert.equal(result.status(), 422);
         assert.match((await result.json()).message, /already.*import|same.*source|duplicate/i); return { status: result.status(), scope: 'real HTTP request from authenticated clean Chrome context' };
     });
+    await step('Stored synthetic source tampering is rejected before import and original bytes restored', async () => {
+        const path = new URL(page.url()).pathname, uuid = path.split('/').at(-1);
+        const tampered = JSON.parse(execFileSync('php', ['scripts/prepare_browser_acceptance.php', '--tamper-migration', uuid], {cwd:root,encoding:'utf8'}));
+        assert.notEqual(tampered.source_sha256,tampered.stored_sha256);
+        try {
+            const result=await server(path+'/import',{date:fixture.today,confirmation:'IMPORT HISTORICAL BALANCES'});
+            assert.equal(result.status(),422);assert.match((await result.json()).message,/Original source checksum cannot be verified/i);
+            return {status:result.status(),original_sha256:tampered.source_sha256,tampered_sha256:tampered.stored_sha256};
+        } finally {
+            const restored=JSON.parse(execFileSync('php',['scripts/prepare_browser_acceptance.php','--restore-migration',uuid],{cwd:root,encoding:'utf8'}));
+            assert.equal(restored.source_sha256,restored.stored_sha256);
+        }
+    });
+    await step('Private evidence uploads use CSRF, reload attachment list and permit a second upload', async () => {
+        const docs=await props('/documents/invoice');const doc=docs.documents.data.find(d=>d.status==='posted')||docs.documents.data[0];assert(doc);
+        await go('/documents/view/'+doc.id);
+        for(let i=0;i<2;i++) {
+            const input=page.getByLabel('Upload evidence attachment',{exact:true});
+            const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/attachments/documents/'+doc.id&&r.request().method()==='POST');
+            await input.setInputFiles({name:'synthetic-upload-'+Date.now()+'-'+i+'.txt',mimeType:'text/plain',buffer:Buffer.from('Synthetic browser attachment evidence '+i)});
+            assert.equal((await response).status(),201);await page.waitForLoadState('networkidle');await page.getByLabel('Upload evidence attachment',{exact:true}).waitFor({state:'attached'});
+            assert.equal(await page.getByLabel('Upload evidence attachment',{exact:true}).isEnabled(),true);
+        }
+        const after=await props('/documents/view/'+doc.id);assert(after.document.attachments.length>=2);
+        const attachment=after.document.attachments.at(-1);const download=await page.request.get(base+attachment.download_url);assert.equal(download.status(),200);assert.match(download.headers()['cache-control'],/no-store/);assert.match(download.headers()['content-type'],/octet-stream/);
+        await shot('private-attachments');return {uploads:2,downloadCacheControl:download.headers()['cache-control']};
+    });
     await step('Reports use applied filters; explanations and PDF/XLSX/CSV contain server ledger data', async () => {
         await go('/reports'); const originalHref = await page.getByRole('link', { name: 'Download PDF' }).getAttribute('href');
         await page.getByLabel('Report from date').fill('2026-01-02'); assert.equal(await page.getByRole('link', { name: 'Download PDF' }).getAttribute('href'), originalHref);

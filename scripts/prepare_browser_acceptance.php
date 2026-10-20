@@ -30,6 +30,31 @@ $path = storage_path('framework/testing/browser-fixture.json');
 $fixture = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
 $owner = User::where('username', $fixture['username'])->firstOrFail();
 $company = Company::findOrFail($fixture['company_id']);
+if (in_array('--tamper-migration', $argv, true) || in_array('--restore-migration', $argv, true)) {
+    $uuid = $argv[2] ?? '';
+    $job = \App\Models\MigrationJob::where('company_id', $company->id)->where('uuid', $uuid)->firstOrFail();
+    if ($job->source_filename !== 'synthetic-trial-balance.csv' || $job->status !== 'review') {
+        throw new RuntimeException('Tamper probe is restricted to an unimported synthetic browser fixture.');
+    }
+    $disk = \Illuminate\Support\Facades\Storage::disk('local');
+    $recovery = storage_path('framework/testing/synthetic-tamper-'.$job->uuid.'.csv');
+    if (in_array('--tamper-migration', $argv, true)) {
+        if (file_exists($recovery) || ! hash_equals($job->source_sha256, hash('sha256', $disk->get($job->source_path)))) {
+            throw new RuntimeException('Source or recovery state is not pristine.');
+        }
+        file_put_contents($recovery, $disk->get($job->source_path));
+        $disk->put($job->source_path, file_get_contents($recovery)."\nSYNTHETIC TAMPER PROBE\n");
+    } else {
+        $original = file_get_contents($recovery);
+        if (! hash_equals($job->source_sha256, hash('sha256', $original))) {
+            throw new RuntimeException('Recovery source hash failed.');
+        }
+        $disk->put($job->source_path, $original);
+        unlink($recovery);
+    }
+    echo json_encode(['source_sha256' => $job->source_sha256, 'stored_sha256' => hash('sha256', $disk->get($job->source_path))], JSON_THROW_ON_ERROR).PHP_EOL;
+    exit;
+}
 if (in_array('--snapshot', $argv, true)) {
     $entries = DB::table('journal_entries')->where('company_id', $company->id)->pluck('id');
     $totals = DB::table('journal_lines')->whereIn('journal_entry_id', $entries)->selectRaw('SUM(debit_minor) debit, SUM(credit_minor) credit')->first();
