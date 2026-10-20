@@ -25,8 +25,39 @@ class DocumentController extends Controller
     public function create(Request $r, CompanyContext $ctx, string $type)
     {
         $c = $ctx->current($r);
+        $accounts = Account::where('company_id', $c->id)->where('active', true)->orderBy('code')->get();
+        $sources = collect();
+        if (in_array($type, ['sales_credit', 'purchase_credit'], true)) {
+            abort_unless($r->user()->hasPermission($c->id, 'documents.view'), 403);
+            $sources = BusinessDocument::with(['contact', 'lines.taxCode'])->where('company_id', $c->id)
+                ->where('type', $type === 'sales_credit' ? 'invoice' : 'bill')->where('status', 'posted')->where('balance_minor', '>', 0)->get();
+            $credits = BusinessDocument::where('company_id', $c->id)->where('type', $type)->where('status', 'posted')
+                ->whereIn('source_document_id', $sources->modelKeys())->get()->groupBy('source_document_id');
+            $defaultAccount = $accounts->firstWhere('code', $type === 'sales_credit' ? '4000' : '6000');
+            $sources = $sources->map(function ($source) use ($credits, $accounts, $defaultAccount) {
+                $prior = $credits->get($source->id, collect());
+                $sourceBuckets = $source->metadata['detail_subtotals'] ?? [];
+                $remaining = [];
+                foreach ($sourceBuckets as $accountId => $minor) {
+                    $used = (int) $prior->sum(fn ($credit) => (int) ($credit->metadata['detail_subtotals'][$accountId] ?? 0));
+                    $account = $accounts->firstWhere('id', (int) $accountId);
+                    $remaining[] = ['account_id' => (int) $accountId, 'account_name' => $account?->name ?? 'Unavailable account',
+                        'active' => (bool) $account, 'remaining_subtotal_minor' => max(0, (int) $minor - $used)];
+                }
+                $source->setAttribute('credit_context', ['provenance_available' => is_array($source->metadata['base_details'] ?? null) && $remaining !== [],
+                    'remaining_accounts' => $remaining, 'remaining_tax_minor' => max(0, (int) $source->tax_minor - (int) $prior->sum('tax_minor'))]);
+                $source->setRelation('lines', $source->lines->map(function ($line) use ($defaultAccount) {
+                    $line->setAttribute('resolved_account_id', $line->account_id ?? $defaultAccount?->id);
 
-        return Inertia::render('Documents/Form', ['type' => $type, 'contacts' => Contact::where('company_id', $c->id)->whereIn('type', in_array($type, ['bill', 'purchase_credit']) ? ['supplier', 'both'] : ['customer', 'both'])->orderBy('name')->get(), 'projects' => Project::where('company_id', $c->id)->get(), 'accounts' => Account::where('company_id', $c->id)->where('active', true)->orderBy('code')->get(), 'taxCodes' => TaxCode::where('company_id', $c->id)->where('active', true)->get(), 'sourceDocuments' => in_array($type, ['sales_credit', 'purchase_credit']) ? BusinessDocument::with('contact')->where('company_id', $c->id)->where('type', $type === 'sales_credit' ? 'invoice' : 'bill')->whereIn('status', ['posted', 'paid'])->get() : [], 'preselectedSourceId' => $r->integer('source_document_id') ?: null]);
+                    return $line;
+                }));
+
+                // Publish explicit credit context rather than making internal accounting metadata a client contract.
+                return $source->makeHidden(['metadata']);
+            });
+        }
+
+        return Inertia::render('Documents/Form', ['type' => $type, 'contacts' => Contact::where('company_id', $c->id)->whereIn('type', in_array($type, ['bill', 'purchase_credit']) ? ['supplier', 'both'] : ['customer', 'both'])->orderBy('name')->get(), 'projects' => Project::where('company_id', $c->id)->get(), 'accounts' => $accounts, 'taxCodes' => TaxCode::where('company_id', $c->id)->where('active', true)->get(), 'sourceDocuments' => $sources, 'preselectedSourceId' => $r->integer('source_document_id') ?: null]);
     }
 
     public function store(Request $r, CompanyContext $ctx, DocumentService $svc, string $type)
@@ -55,8 +86,8 @@ class DocumentController extends Controller
     {
         $c = $ctx->current($r);
         abort_unless($document->company_id === $c->id, 404);
-        $svc->post($document,$r->user()->id);
+        $svc->post($document, $r->user()->id);
 
-        return back()->with('success','Document posted.');
+        return back()->with('success', 'Document posted.');
     }
 }
