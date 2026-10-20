@@ -154,12 +154,16 @@ final class SecurityControlsTest extends TestCase
         config(['services.ntk_ai.mode' => 'chat', 'services.ntk_ai.url' => 'https://synthetic.test',
             'services.ntk_ai.token' => 'synthetic-server-only-token', 'services.ntk_ai.allow_paid_fallback' => false]);
         app(SettingService::class)->set($company->id, 'ai', 'ai_mode', 'chat');
-        Http::fake(fn () => throw new ConnectionException('synthetic-upstream-secret'));
+        $providerAttempts = 0;
+        Http::fake(function () use (&$providerAttempts) {
+            $providerAttempts++;
+            throw new ConnectionException('synthetic-upstream-secret');
+        });
         $this->actingAs($owner)->withSession(['company_id' => $company->id])->post('/ai', ['message' => 'Explain synthetic results'])
             ->assertSessionHasErrors('message');
         self::assertSame(0, DB::table('journal_entries')->count());
         self::assertStringNotContainsString('synthetic-upstream-secret', (string) DB::table('ai_activity')->value('response_meta'));
-        Http::assertSentCount(1);
+        self::assertSame(1, $providerAttempts);
     }
 
     public function test_ai_response_discards_tool_calls_and_private_upstream_metadata(): void
