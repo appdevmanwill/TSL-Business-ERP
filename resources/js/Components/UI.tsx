@@ -255,8 +255,7 @@ export const Pagination: React.FC<{
             <span
               key={idx}
               className="text-muted"
-              dangerouslySetInnerHTML={{ __html: cleanLabel }}
-            />
+            >{cleanLabel}</span>
           );
         }
 
@@ -265,8 +264,8 @@ export const Pagination: React.FC<{
             key={idx}
             href={link.url}
             className={link.active ? 'active' : ''}
-            dangerouslySetInnerHTML={{ __html: cleanLabel }}
-          />
+            aria-current={link.active ? 'page' : undefined}
+          >{cleanLabel}</Link>
         );
       })}
     </nav>

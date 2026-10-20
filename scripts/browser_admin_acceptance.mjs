@@ -47,7 +47,7 @@ if($args['mode']==='prepare') {
   return JSON.parse(output.trim());
 }
 
-async function shot(page,name) { await page.screenshot({path:fileURLToPath(new URL(name,folder)),fullPage:true}); }
+async function shot(page,name) { await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:fileURLToPath(new URL(name,folder)),fullPage:true}); }
 async function go(page,path) { const response=await page.goto(base+path);assert.equal(response.status(),200);await page.locator('main').waitFor(); }
 async function login(page,username,password) {
   await page.goto(base+'/login'); await page.getByLabel('Email or Username',{exact:true}).fill(username);
