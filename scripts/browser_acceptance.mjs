@@ -66,7 +66,7 @@ try {
         await dialog.locator('#period_end').fill(fixture.today); await dialog.locator('#statement_balance').fill(decimal(balance));
         await dialog.getByRole('button', { name: 'Confirm Reconciliation', exact: true }).click(); await dialog.waitFor({ state: 'hidden' });
         const after = await props('/banking?bank_account=' + fixture.bank_id + '&period_end=' + fixture.today);
-        assert.equal(Number(after.selectedReconciliation.difference_minor), 0); assert.equal(after.selectedReconciliation.status, 'reconciled');
+        assert.equal(Number(after.selectedReconciliation.difference_minor), 0); assert.equal(after.selectedReconciliation.status, 'completed');
         await shot('bank-reconciled'); return { importedRows: 1, duplicateRows: 1, difference_minor: 0 };
     });
     await step('Historical reconciliation loads authoritative selected-date balance before submit', async () => {
