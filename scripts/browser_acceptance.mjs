@@ -1,15 +1,25 @@
 const {createRequire}=await import('node:module');
 const {readFile,writeFile,mkdir}=await import('node:fs/promises');
+const {fileURLToPath}=await import('node:url');
 const require=createRequire(import.meta.url);
-const {chromium}=require('C:/Users/NTK/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+let playwright;try{playwright=require('playwright')}catch{playwright=require('C:/Users/NTK/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')}
 const folder=new URL('../hands-off to ChatGPT/evidence/browser/',import.meta.url);await mkdir(folder,{recursive:true});
 const fixture=JSON.parse(await readFile(new URL('../storage/framework/testing/browser-fixture.json',import.meta.url),'utf8'));
-const browser=await chromium.launch({channel:'chrome',headless:true});
-const context=await browser.newContext({viewport:{width:1440,height:1000}});
-const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
-await page.goto('http://127.0.0.1:8017/login');
-await page.screenshot({path:new URL('login-desktop.png',folder).pathname.replace(/^\/(\w:)/,'$1'),fullPage:true});
-const inputs=await page.locator('input').evaluateAll(nodes=>nodes.map(n=>({name:n.name,type:n.type,placeholder:n.placeholder})));
-await writeFile(new URL('initial-browser.json',folder),JSON.stringify({status:await page.title(),inputs,errors},null,2));
-console.log(JSON.stringify({title:await page.title(),inputs,errors}));
-await browser.close();
+const browser=await playwright.chromium.launch({channel:'chrome',headless:true});
+const context=await browser.newContext({viewport:{width:1440,height:1000}});const page=await context.newPage();
+const errors=[],consoleErrors=[],httpFailures=[],checks=[];
+page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text())});page.on('response',r=>{if(r.status()>=400)httpFailures.push({url:new URL(r.url()).pathname,status:r.status()})});
+async function shot(name){await page.screenshot({path:fileURLToPath(new URL(name,folder)),fullPage:true})}
+try {
+await page.goto('http://127.0.0.1:8017/login');await shot('login-desktop.png');
+await page.getByLabel('Email or Username').fill(fixture.username);await page.locator('input[type=password]').fill(fixture.password);await page.getByRole('button',{name:'Sign In',exact:true}).click();await page.waitForURL('**/dashboard');checks.push({flow:'real login',status:'PASS'});await shot('dashboard-desktop.png');
+await page.goto('http://127.0.0.1:8017/transactions');
+await page.getByLabel(new RegExp('^Type')).selectOption('income');await page.getByLabel('Amount',{exact:true}).fill('100.00');await page.getByLabel(new RegExp('^Cash/Bank')).selectOption(String(fixture.cash_account_id));await page.getByLabel(new RegExp('^Category')).selectOption(String(fixture.income_account_id));await page.getByLabel(new RegExp('^Tax')).selectOption(String(fixture.tax_code_id));const ref='SYN-UI-'+Date.now();await page.getByLabel('Description',{exact:true}).fill(ref);await page.getByRole('button',{name:'Record & Post',exact:true}).click();await page.getByText('Transaction recorded and posted.',{exact:true}).waitFor();await page.getByText(ref,{exact:true}).waitFor();checks.push({flow:'income with VAT through real form',status:'PASS'});await shot('income-vat-desktop.png');
+await page.goto('http://127.0.0.1:8017/documents/invoice/create');await page.getByLabel(new RegExp('^Contact')).selectOption(String(fixture.contact_id));await page.locator('tbody input').nth(0).fill('Synthetic browser invoice');await page.locator('tbody input').nth(2).fill('250.00');await page.locator('tbody select').nth(0).selectOption(String(fixture.income_account_id));await page.locator('tbody select').nth(1).selectOption(String(fixture.tax_code_id));await page.getByRole('button',{name:'Save Draft',exact:true}).click();await page.waitForURL('**/documents/view/*');await page.getByRole('button',{name:'Post to Ledger',exact:true}).click();await page.getByText('Document posted.',{exact:true}).waitFor();checks.push({flow:'invoice + VAT draft and post through real form',status:'PASS'});await shot('posted-invoice-desktop.png');
+for(const path of ['/payments','/banking','/accounting','/accounting/close','/reports','/migration','/projects','/assets','/contacts','/tax','/ai','/profile','/admin/users','/admin/settings']){const response=await page.goto('http://127.0.0.1:8017'+path);await page.locator('main').waitFor();checks.push({flow:'page '+path,status:response.status()===200?'PASS':'FAIL',http:response.status()});if(['/reports','/accounting/close','/ai'].includes(path))await shot(path.slice(1).replaceAll('/','-')+'-desktop.png')}
+const invoiceId=Number(new URL(page.url()).pathname.split('/').at(-1));
+const downloadFolder=new URL('../hands-off to ChatGPT/evidence/reports/',import.meta.url);await mkdir(downloadFolder,{recursive:true});
+for(const ext of ['pdf','xlsx','csv']){const response=await page.request.get('http://127.0.0.1:8017/reports/management.'+ext);if(response.status()!==200)throw new Error('Report export failed: '+ext+' '+response.status());await writeFile(new URL('synthetic-management.'+ext,downloadFolder),await response.body());checks.push({flow:'real authenticated '+ext+' report download',status:'PASS'});}
+for(const width of [768,390]){await page.setViewportSize({width,height:1000});await page.goto('http://127.0.0.1:8017/dashboard');await page.locator('main').waitFor();await shot('dashboard-'+width+'.png');checks.push({flow:'responsive dashboard '+width,status:(await page.evaluate(()=>document.documentElement.scrollWidth))<=width?'PASS':'DEFECT FOUND',documentWidth:await page.evaluate(()=>document.documentElement.scrollWidth),viewport:width});}
+} catch(e){await shot('failure-state.png');checks.push({flow:'browser execution',status:'FAIL',error:e.message});throw e}
+finally {await writeFile(new URL('browser-results.json',folder),JSON.stringify({environment:'isolated clean Chrome on real local Laravel/MySQL',checks,pageErrors:errors,consoleErrors,httpFailures,uiBatch:'pre-Antigravity baseline; screenshots do not certify full UI acceptance'},null,2));await browser.close();console.log(JSON.stringify({checks,pageErrorCount:errors.length,consoleErrorCount:consoleErrors.length,httpFailures}));}

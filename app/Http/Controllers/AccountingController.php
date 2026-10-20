@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Account;
 use App\Models\AccountingPeriod;
+use App\Models\FiscalYear;
 use App\Models\JournalEntry;
 use App\Services\CloseService;
 use App\Services\CompanyContext;
@@ -28,6 +29,7 @@ class AccountingController extends Controller
             'trialBalance' => $statements->trialBalance($company->id, $to),
             'periods' => AccountingPeriod::where('company_id', $company->id)->get(),
             'to' => $to,
+            'fiscalYears' => FiscalYear::where('company_id', $company->id)->orderBy('starts_on')->get(),
         ]);
     }
 
@@ -86,7 +88,7 @@ class AccountingController extends Controller
             $service->initialise($period);
         }
 
-        return Inertia::render('Accounting/Close', ['periods' => AccountingPeriod::where('company_id', $company->id)->with('checklist')->get()]);
+        return Inertia::render('Accounting/Close', ['periods' => AccountingPeriod::where('company_id', $company->id)->with('checklist')->get(), 'fiscalYears' => FiscalYear::where('company_id', $company->id)->orderBy('starts_on')->get()]);
     }
 
     public function checklist(Request $request, CompanyContext $context, CloseService $service, AccountingPeriod $period)

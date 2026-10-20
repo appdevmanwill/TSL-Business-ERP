@@ -14,11 +14,15 @@ use Illuminate\Support\Str;
 require __DIR__.'/../vendor/autoload.php';
 $app = require __DIR__.'/../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
+set_exception_handler(static function (Throwable $failure): void {
+    fwrite(STDERR, get_class($failure).': '.$failure->getMessage().PHP_EOL);
+    exit(1);
+});
 if (! app()->environment('local') || (int) config('database.connections.mysql.port') !== 33316 || config('database.connections.mysql.database') !== 'tsl_business_candidate') {
     throw new RuntimeException('Only the isolated candidate database is allowed.');
 }
 $secretFile = storage_path('framework/testing/browser-fixture.json');
-if (file_exists($secretFile)) {
+if (file_exists($secretFile) && User::where('username', json_decode(file_get_contents($secretFile), true)['username'])->exists()) {
     echo "Existing synthetic browser fixture retained.\n";
     exit;
 }

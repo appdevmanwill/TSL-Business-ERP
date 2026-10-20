@@ -6,6 +6,7 @@ use App\Models\Company;
 use Barryvdh\DomPDF\Facade\Pdf;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class ReportService
@@ -51,8 +52,38 @@ class ReportService
                     // User-controlled labels are strings even when they start with '='.
                     $trial->setCellValueExplicit($column.$row, $item[$key], DataType::TYPE_STRING);
                 }
-                $trial->fromArray([[Money::toDecimal($item['debit_minor']), Money::toDecimal($item['credit_minor']), Money::toDecimal($item['balance_minor'])]], null, 'D'.$row++);
+                foreach (['D' => 'debit_minor', 'E' => 'credit_minor', 'F' => 'balance_minor'] as $column => $key) {
+                    $trial->setCellValueExplicit($column.$row, Money::toDecimal($item[$key]), DataType::TYPE_STRING);
+                }
+                $row++;
             }
+            $incomeRows = [];
+            foreach ($data['income']['rev'] as $item) {
+                $incomeRows[] = [$item['name'], $item['credit_minor'] - $item['debit_minor']];
+            }
+            $incomeRows[] = ['Total revenue', $data['income']['revenue']];
+            foreach ($data['income']['exp'] as $item) {
+                $incomeRows[] = [$item['name'], $item['debit_minor'] - $item['credit_minor']];
+            }
+            $incomeRows[] = ['Total expenses', $data['income']['expenses']];
+            $incomeRows[] = ['Net profit', $data['income']['profit_minor']];
+            $this->statementSheet($book, 'Income Statement', $incomeRows);
+            $balanceRows = [];
+            foreach (['asset', 'liability', 'equity'] as $type) {
+                foreach ($data['balance'][$type] as $item) {
+                    $balanceRows[] = [ucfirst($type).': '.$item['name'], $item['balance_minor']];
+                }
+            }
+            foreach (['assets_minor' => 'Total assets', 'liabilities_minor' => 'Total liabilities', 'current_earnings_minor' => 'Current earnings', 'prior_earnings_minor' => 'Prior unclosed earnings', 'equity_minor' => 'Total equity including unclosed earnings'] as $key => $label) {
+                $balanceRows[] = [$label, $data['balance'][$key]];
+            }
+            $this->statementSheet($book, 'Balance Sheet', $balanceRows);
+            $cashRows = [];
+            foreach (['opening_cash_minor' => 'Opening cash', 'operating' => 'Operating cash flow', 'investing' => 'Investing cash flow', 'financing' => 'Financing cash flow', 'unclassified' => 'Unclassified cash flow - review required', 'net_change_minor' => 'Net cash movement', 'closing_cash_minor' => 'Closing cash'] as $key => $label) {
+                $cashRows[] = [$label, $data['cashflow'][$key]];
+            }
+            $cashSheet = $this->statementSheet($book, 'Cash Flow', $cashRows);
+            $cashSheet->setCellValueExplicit('A11', $data['cashflow']['classification_complete'] ? 'Classification complete for these ledger accounts.' : 'Unclassified or mixed entries require review; do not treat these categories as finalized.', DataType::TYPE_STRING);
             (new Xlsx($book))->save($path);
         } finally {
             $book->disconnectWorksheets();
@@ -83,5 +114,21 @@ class ReportService
     private function csvLabel(string $value): string
     {
         return preg_match('/^[\\x00-\\x20]*[=+@\\-]/u', $value) ? "'".$value : $value;
+    }
+
+    private function statementSheet(Spreadsheet $book, string $title, array $rows): Worksheet
+    {
+        $sheet = $book->createSheet();
+        $sheet->setTitle($title);
+        $sheet->fromArray([['Ledger-derived '.$title, 'Amount']]);
+        foreach ($rows as $index => [$label, $minor]) {
+            $sheet->setCellValueExplicit('A'.($index + 2), $label, DataType::TYPE_STRING);
+            // Decimal strings preserve exact minor-unit amounts, including values above Excel's numeric precision.
+            $sheet->setCellValueExplicit('B'.($index + 2), Money::toDecimal($minor), DataType::TYPE_STRING);
+        }
+        $sheet->getColumnDimension('A')->setWidth(62);
+        $sheet->getColumnDimension('B')->setWidth(24);
+
+        return $sheet;
     }
 }

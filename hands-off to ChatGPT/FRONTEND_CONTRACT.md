@@ -347,3 +347,8 @@ For a supplier bill use the invoice payload shape with supplier contact, expense
 ## Integration acceptance handback
 
 Antigravity returns one isolated frontend branch, actual commit IDs, feature-parity map, build/typecheck outputs, desktop/tablet/mobile screenshots, keyboard/errors/offline checks and named browser workflow results under `hands-off to ChatGPT/`. Missing contracts become one consolidated dependency list; no invented endpoints/backend financial edits. Codex reviews/integrates, runs final cross-stack/accounting/security tests and records the verdict. A complete UI batch is not verified by this document. The integrator has passed a current build separately; use its actual evidence log for commands/results, and do not infer final test counts or future browser passes.
+
+
+### Final integration additions
+
+`Accounting/Index` and `Accounting/Close` now include tenant-scoped `fiscalYears: FiscalYear[]` with id, name, starts_on, ends_on and status for the fiscal-year close selector. Zero-functional-value source credits finish through an audited no-op when no journal amount remains; their metadata records `ledger_effect=zero_functional_value`. All financial periods are still enforced. PDF and XLSX now include income statement, balance sheet, cash flow and trial balance; XLSX monetary cells are exact decimal strings. CSV is a trial-balance export. No full Antigravity UI batch has been verified.

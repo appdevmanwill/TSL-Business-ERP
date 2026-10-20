@@ -40,14 +40,14 @@ Route::middleware(['auth', 'auth.session', 'company'])->group(function () {
     Route::put('/profile', [ProfileController::class, 'update']);
     Route::put('/profile/password', [ProfileController::class, 'password']);
     Route::get('/transactions', [TransactionController::class, 'index'])->middleware('permission:transactions.view');
-    Route::post('/transactions', [TransactionController::class, 'store'])->middleware('permission:transactions.post');
+    Route::post('/transactions', [TransactionController::class, 'store'])->middleware(['permission:transactions.post', 'posting.idempotent']);
     Route::get('/documents/{type}', [DocumentController::class, 'index'])->whereIn('type', ['invoice', 'bill', 'quote', 'proforma', 'sales_credit', 'purchase_credit'])->middleware('permission:documents.view');
     Route::get('/documents/{type}/create', [DocumentController::class, 'create'])->whereIn('type', ['invoice', 'bill', 'quote', 'proforma', 'sales_credit', 'purchase_credit'])->middleware('permission:documents.create');
-    Route::post('/documents/{type}', [DocumentController::class, 'store'])->middleware('permission:documents.create');
+    Route::post('/documents/{type}', [DocumentController::class, 'store'])->middleware(['permission:documents.create', 'posting.idempotent']);
     Route::get('/documents/view/{document}', [DocumentController::class, 'show'])->middleware('permission:documents.view');
     Route::post('/documents/view/{document}/post', [DocumentController::class, 'post'])->middleware('permission:documents.post');
     Route::get('/payments', [PaymentController::class, 'index'])->middleware('permission:payments.view');
-    Route::post('/payments', [PaymentController::class, 'store'])->middleware('permission:payments.post');
+    Route::post('/payments', [PaymentController::class, 'store'])->middleware(['permission:payments.post', 'posting.idempotent']);
     Route::get('/contacts', [ContactController::class, 'index'])->middleware('permission:contacts.view');
     Route::post('/contacts', [ContactController::class, 'store'])->middleware('permission:contacts.manage');
     Route::get('/banking', [BankingController::class, 'index'])->middleware('permission:banking.view');
@@ -56,8 +56,8 @@ Route::middleware(['auth', 'auth.session', 'company'])->group(function () {
     Route::post('/banking/{bank}/reconcile', [BankingController::class, 'reconcile'])->middleware('permission:banking.reconcile');
     Route::get('/accounting', [AccountingController::class, 'index'])->middleware('permission:accounting.view');
     Route::post('/accounting/accounts', [AccountingController::class, 'account'])->middleware('permission:accounting.manage');
-    Route::post('/accounting/journals', [AccountingController::class, 'journal'])->middleware('permission:journals.post');
-    Route::post('/accounting/journals/{journal}/reverse', [AccountingController::class, 'reverse'])->middleware('permission:journals.post');
+    Route::post('/accounting/journals', [AccountingController::class, 'journal'])->middleware(['permission:journals.post', 'posting.idempotent']);
+    Route::post('/accounting/journals/{journal}/reverse', [AccountingController::class, 'reverse'])->middleware(['permission:journals.post', 'posting.idempotent']);
     Route::get('/accounting/close', [AccountingController::class, 'close'])->middleware('permission:periods.manage');
     Route::post('/accounting/close/{period}/lock', [AccountingController::class, 'lock'])->middleware('permission:periods.lock');
     Route::post('/accounting/close/{period}/reopen', [AccountingController::class, 'reopen'])->middleware('permission:periods.lock');
@@ -87,8 +87,8 @@ Route::middleware(['auth', 'auth.session', 'company'])->group(function () {
     Route::put('/admin/settings/registration', [AdminController::class, 'registration'])->middleware('permission:auth.manage');
 });
 Route::middleware(['auth', 'auth.session', 'company'])->group(function () {
-    Route::post('/accounting/fiscal-years/{year}/close', [\App\Http\Controllers\FiscalYearController::class, 'close'])->middleware('permission:periods.lock');
-    Route::get('/accounting/fiscal-years/{year}/close-report', [\App\Http\Controllers\FiscalYearController::class, 'report'])->middleware('permission:periods.manage');
+    Route::post('/accounting/fiscal-years/{year}/close', [FiscalYearController::class, 'close'])->middleware('permission:periods.lock');
+    Route::get('/accounting/fiscal-years/{year}/close-report', [FiscalYearController::class, 'report'])->middleware('permission:periods.manage');
     Route::get('/reports/explain', LedgerEvidenceController::class)->middleware('permission:reports.view');
     Route::post('/accounting/fiscal-years', [FiscalYearController::class, 'store'])->middleware('permission:periods.manage');
     Route::put('/accounting/close/{period}/checklist', [AccountingController::class, 'checklist'])->middleware('permission:periods.manage');

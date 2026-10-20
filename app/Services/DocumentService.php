@@ -30,7 +30,9 @@ class DocumentService
             if (! empty($data['project_id'])) {
                 Project::where('company_id', $companyId)->findOrFail($data['project_id']);
             }
-            if (!in_array($type, ['sales_credit', 'purchase_credit'], true) && !empty($data['source_document_id'])) throw new DomainException('Only source credits may reference an originating document.');
+            if (! in_array($type, ['sales_credit', 'purchase_credit'], true) && ! empty($data['source_document_id'])) {
+                throw new DomainException('Only source credits may reference an originating document.');
+            }
             if (in_array($type, ['sales_credit', 'purchase_credit'], true)) {
                 $source = BusinessDocument::where('company_id', $companyId)->findOrFail($data['source_document_id'] ?? 0);
                 $expected = $type === 'sales_credit' ? 'invoice' : 'bill';
@@ -113,6 +115,7 @@ class DocumentService
 
                 return $document;
             }
+            app(PeriodLockService::class)->assertOpen($document->company_id, $document->issue_date->toDateString());
             $sales = in_array($document->type, ['invoice', 'sales_credit'], true);
             $credit = in_array($document->type, ['sales_credit', 'purchase_credit'], true);
             if (! in_array($document->type, ['invoice', 'bill', 'sales_credit', 'purchase_credit'], true)) {
@@ -133,7 +136,7 @@ class DocumentService
                 $carrying = (int) ($metadata['base_balance_minor'] ?? ($metadata['base_total_minor'] ?? Money::baseAmount($origin->total_minor, $origin->exchange_rate)) - (int) $origin->allocations()->sum('base_allocated_minor'));
                 $baseTotal = Money::proportion($carrying, (int) $document->total_minor, (int) $origin->balance_minor);
             }
-            if ($baseTotal <= 0 && !$credit) {
+            if ($baseTotal <= 0 && ! $credit) {
                 throw new DomainException('Document rounds to zero in functional currency.');
             }
             $baseTax = Money::baseAmount($document->tax_minor, $document->exchange_rate);
@@ -200,8 +203,10 @@ class DocumentService
             if ($baseTax > 0) {
                 $lines[] = ['account_id' => $account($sales ? '2100' : '1150')->id, 'debit_minor' => $controlDebit ? 0 : $baseTax, 'credit_minor' => $controlDebit ? $baseTax : 0, 'memo' => $sales ? 'Output VAT' : 'Input VAT'];
             }
-            if ($lines) $this->journals->post($document->company_id, $document->issue_date->toDateString(), 'Post '.$document->type.' '.$document->number, $lines, 'business_document', $document->id, $userId, ['currency' => $document->currency, 'exchange_rate' => (string) $document->exchange_rate]);
-            $document->update(['status' => 'posted', 'posted_by' => $userId, 'posted_at' => now(), 'balance_minor' => $credit ? 0 : $document->total_minor, 'metadata' => array_merge($document->metadata ?? [], ['base_total_minor' => $baseTotal, 'base_tax_minor' => $baseTax, 'base_details' => $baseDetails, 'detail_subtotals' => $detailSubtotals, 'base_balance_minor' => $credit ? 0 : $baseTotal])]);
+            if ($lines) {
+                $this->journals->post($document->company_id, $document->issue_date->toDateString(), 'Post '.$document->type.' '.$document->number, $lines, 'business_document', $document->id, $userId, ['currency' => $document->currency, 'exchange_rate' => (string) $document->exchange_rate]);
+            }
+            $document->update(['status' => 'posted', 'posted_by' => $userId, 'posted_at' => now(), 'balance_minor' => $credit ? 0 : $document->total_minor, 'metadata' => array_merge($document->metadata ?? [], ['ledger_effect' => $lines ? 'posted_journal' : 'zero_functional_value', 'base_total_minor' => $baseTotal, 'base_tax_minor' => $baseTax, 'base_details' => $baseDetails, 'detail_subtotals' => $detailSubtotals, 'base_balance_minor' => $credit ? 0 : $baseTotal])]);
             if ($origin) {
                 $remaining = $origin->balance_minor - $document->total_minor;
                 $origin->update(['balance_minor' => $remaining, 'status' => $remaining === 0 ? 'paid' : 'posted', 'metadata' => array_merge($origin->metadata ?? [], ['base_balance_minor' => $carrying - $baseTotal])]);

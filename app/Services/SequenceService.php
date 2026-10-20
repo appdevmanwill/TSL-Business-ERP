@@ -10,8 +10,8 @@ class SequenceService
     public function next(int $companyId, string $key, string $prefix): string
     {
         return DB::transaction(function () use ($companyId, $key, $prefix) {
-            // A unique key and insert-ignore handle first-use races before locking the row.
-            DB::table('number_sequences')->insertOrIgnore(['company_id' => $companyId, 'key' => $key, 'prefix' => $prefix, 'next_number' => 1, 'padding' => 6, 'created_at' => now(), 'updated_at' => now()]);
+            // Atomic upsert obtains an exclusive duplicate-key lock before reading the sequence.
+            DB::table('number_sequences')->upsert([['company_id' => $companyId, 'key' => $key, 'prefix' => $prefix, 'next_number' => 1, 'padding' => 6, 'created_at' => now(), 'updated_at' => now()]], ['company_id', 'key'], ['key']);
             $sequence = NumberSequence::where('company_id', $companyId)->where('key', $key)->lockForUpdate()->firstOrFail();
             $number = $sequence->next_number;
             $sequence->increment('next_number');

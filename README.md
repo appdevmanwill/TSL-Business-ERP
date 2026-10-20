@@ -44,7 +44,7 @@ TSL Business is a **complete rule-based accounting system first**. AI is optiona
 - Audit/governance data model, approvals and notifications schema
 - API keys/webhooks data model
 - Attachment/signatory schema
-- Company backup/export service with checksums and attachments
+- Local disposable MySQL backup/restore verification with private-file checksums; hosted/company backup administration remains unfinished
 - Optional inventory/payroll data-model scaffolding
 - Responsive PWA-oriented visual shell
 
@@ -78,3 +78,8 @@ npm run build
 ```
 
 See `BUILD_STATUS.md` and `HANDOFF_TO_ANTIGRAVITY_CODEX.md` before continuing.
+
+
+## Current verified handoff
+
+See `hands-off to ChatGPT/STATUS.md` and `TEST_RESULTS.md` for current backend evidence. Antigravity UI integration and authentic FY2023/hosted acceptance remain outstanding; earlier build notes are historical. No production deployment is authorized by this repository.

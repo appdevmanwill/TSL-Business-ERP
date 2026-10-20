@@ -6,6 +6,10 @@ use Symfony\Component\Process\Process;
 require __DIR__.'/../vendor/autoload.php';
 $app = require __DIR__.'/../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
+set_exception_handler(static function (Throwable $failure): void {
+    fwrite(STDERR, get_class($failure).': '.$failure->getMessage().PHP_EOL);
+    exit(1);
+});
 if ((int) config('database.connections.mysql.port') !== 33316 || config('database.connections.mysql.database') !== 'tsl_business_candidate') {
     throw new RuntimeException('Only the isolated candidate configuration may select the disposable MySQL test schema.');
 }
