@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\{Account, BusinessDocument, Company, User};
+use App\Models\BusinessDocument;
+use App\Models\Company;
+use App\Models\User;
 use App\Services\CompanyBootstrapService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\{Auth, Password};
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Inertia\SessionKey;
 use Tests\TestCase;
@@ -26,6 +29,7 @@ final class HistoryPrivacyTest extends TestCase
             'email' => Str::random(12).'@example.test', 'password' => 'Synthetic!Password123', 'status' => 'active']);
         $company = Company::create(['name' => 'Synthetic Private Company', 'slug' => Str::lower(Str::random(12)), 'base_currency' => 'NGN']);
         app(CompanyBootstrapService::class)->bootstrap($company, $user);
+
         return [$user, $company];
     }
 

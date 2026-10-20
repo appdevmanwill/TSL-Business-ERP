@@ -2,9 +2,9 @@
 
 // Disposable local acceptance fixtures; this script refuses all other databases.
 use App\Models\Account;
-use App\Models\Attachment;
 use App\Models\BusinessDocument;
 use App\Models\Company;
+use App\Models\MigrationJob;
 use App\Models\User;
 use App\Services\AttachmentService;
 use App\Services\CompanyBootstrapService;
@@ -12,6 +12,7 @@ use App\Services\DocumentService;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 require __DIR__.'/../vendor/autoload.php';
@@ -32,11 +33,11 @@ $owner = User::where('username', $fixture['username'])->firstOrFail();
 $company = Company::findOrFail($fixture['company_id']);
 if (in_array('--tamper-migration', $argv, true) || in_array('--restore-migration', $argv, true)) {
     $uuid = $argv[2] ?? '';
-    $job = \App\Models\MigrationJob::where('company_id', $company->id)->where('uuid', $uuid)->firstOrFail();
+    $job = MigrationJob::where('company_id', $company->id)->where('uuid', $uuid)->firstOrFail();
     if ($job->source_filename !== 'synthetic-trial-balance.csv' || $job->status !== 'review') {
         throw new RuntimeException('Tamper probe is restricted to an unimported synthetic browser fixture.');
     }
-    $disk = \Illuminate\Support\Facades\Storage::disk('local');
+    $disk = Storage::disk('local');
     $recovery = storage_path('framework/testing/synthetic-tamper-'.$job->uuid.'.csv');
     if (in_array('--tamper-migration', $argv, true)) {
         if (file_exists($recovery) || ! hash_equals($job->source_sha256, hash('sha256', $disk->get($job->source_path)))) {

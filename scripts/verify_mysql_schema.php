@@ -1,6 +1,7 @@
 <?php
 
 // Destructive schema verification is restricted to the named disposable TEST schema.
+use App\Support\PermissionCatalog;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -25,7 +26,7 @@ if (DB::connection('mysql')->getDatabaseName() !== 'tsl_business_tests') {
 echo "Guard verified: 127.0.0.1:33316 / tsl_business_tests (disposable).\n";
 $result = Artisan::call('migrate:fresh', ['--database' => 'mysql', '--seed' => true, '--force' => true]);
 echo Artisan::output();
-if ($result !== 0 || DB::table('permissions')->count() !== count(\App\Support\PermissionCatalog::SLUGS) || DB::table('users')->count() !== 0) {
+if ($result !== 0 || DB::table('permissions')->count() !== count(PermissionCatalog::SLUGS) || DB::table('users')->count() !== 0) {
     throw new RuntimeException('Fresh test migrations/seeding did not satisfy the empty-user permission catalogue contract.');
 }
 echo 'PASS: fresh MySQL migrations and permission-only seed; no demo credentials or users.'.PHP_EOL;
