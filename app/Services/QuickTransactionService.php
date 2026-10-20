@@ -1,4 +1,91 @@
 <?php
-namespace App\Services; use App\Models\{Account,Contact,Project,QuickTransaction,TaxCode}; use DomainException; use Illuminate\Support\Facades\DB; class QuickTransactionService{public function __construct(private SequenceService $seq,private JournalService $journals){}public function post(int $companyId,array $d,?int $userId=null):QuickTransaction{return DB::transaction(function()use($companyId,$d,$userId){if(!empty($d['contact_id'])&&!Contact::where('company_id',$companyId)->whereKey($d['contact_id'])->exists())throw new DomainException('Contact belongs to another company.');
-if(!empty($d['project_id'])&&!Project::where('company_id',$companyId)->whereKey($d['project_id'])->exists())throw new DomainException('Project belongs to another company.');
-$cash=Account::where('company_id',$companyId)->findOrFail($d['cash_account_id']);$cat=Account::where('company_id',$companyId)->findOrFail($d['category_account_id']);if(!in_array($cash->subtype,['cash','bank'],true))throw new DomainException('Cash/bank account required.');if($d['type']==='income'&&!in_array($cat->type,['income','other_income']))throw new DomainException('Income account required.');if($d['type']==='expense'&&!in_array($cat->type,['expense','cost_of_sales']))throw new DomainException('Expense account required.');$tax=0;if(!empty($d['tax_code_id'])){$tc=TaxCode::where('company_id',$companyId)->findOrFail($d['tax_code_id']);$tax=(int)round($d['subtotal_minor']*(float)$tc->rate);}$total=$d['subtotal_minor']+$tax;$t=QuickTransaction::create(['company_id'=>$companyId,'contact_id'=>$d['contact_id']??null,'project_id'=>$d['project_id']??null,'cash_account_id'=>$cash->id,'category_account_id'=>$cat->id,'tax_code_id'=>$d['tax_code_id']??null,'transaction_no'=>$this->seq->next($companyId,'transaction','TXN-'),'type'=>$d['type'],'transaction_date'=>$d['transaction_date'],'currency'=>$d['currency'],'exchange_rate'=>$d['exchange_rate']??1,'subtotal_minor'=>$d['subtotal_minor'],'tax_minor'=>$tax,'total_minor'=>$total,'description'=>$d['description'],'reference'=>$d['reference']??null,'status'=>'posted','created_by'=>$userId,'posted_at'=>now()]);$sub=Money::baseAmount($t->subtotal_minor,$t->exchange_rate);$bt=Money::baseAmount($t->tax_minor,$t->exchange_rate);$tot=Money::baseAmount($t->total_minor,$t->exchange_rate);$a=fn($code)=>Account::where('company_id',$companyId)->where('code',$code)->firstOrFail();$lines=$t->type==='income'?[['account_id'=>$cash->id,'debit_minor'=>$tot,'credit_minor'=>0],['account_id'=>$cat->id,'debit_minor'=>0,'credit_minor'=>$sub]]:[['account_id'=>$cat->id,'debit_minor'=>$sub,'credit_minor'=>0],['account_id'=>$cash->id,'debit_minor'=>0,'credit_minor'=>$tot]];if($bt){if($t->type==='income')$lines[]=['account_id'=>$a('2100')->id,'debit_minor'=>0,'credit_minor'=>$bt];else{$lines[1]=['account_id'=>$a('1150')->id,'debit_minor'=>$bt,'credit_minor'=>0];$lines[]=['account_id'=>$cash->id,'debit_minor'=>0,'credit_minor'=>$tot];}}$this->journals->post($companyId,$t->transaction_date->toDateString(),'Quick '.$t->type.' '.$t->transaction_no,$lines,'quick_transaction',$t->id,$userId);return $t;});}}
+
+namespace App\Services;
+
+use App\Models\{Account, Company, Contact, Project, QuickTransaction, TaxCode};
+use DomainException;
+use Illuminate\Support\Facades\DB;
+
+class QuickTransactionService
+{
+    public function __construct(private SequenceService $seq, private JournalService $journals) {}
+
+    public function post(int $companyId, array $data, ?int $userId = null): QuickTransaction
+    {
+        return DB::transaction(function () use ($companyId, $data, $userId) {
+            $company = Company::findOrFail($companyId);
+            Money::assertCurrencyRate($company->base_currency, $data['currency'], $data['exchange_rate'] ?? '1');
+            if (!in_array($data['type'] ?? '', ['income', 'expense'], true) || !is_int($data['subtotal_minor'] ?? null) || $data['subtotal_minor'] <= 0 || $data['subtotal_minor'] > Money::MAX_MINOR) {
+                throw new DomainException('A quick transaction requires a positive amount and an income or expense type.');
+            }
+            if (!empty($data['contact_id'])) {
+                Contact::where('company_id', $companyId)->findOrFail($data['contact_id']);
+            }
+            if (!empty($data['project_id'])) {
+                Project::where('company_id', $companyId)->findOrFail($data['project_id']);
+            }
+            $cash = Account::where('company_id', $companyId)->where('active', true)->findOrFail($data['cash_account_id']);
+            $category = Account::where('company_id', $companyId)->where('active', true)->findOrFail($data['category_account_id']);
+            if ($cash->type !== 'asset' || !in_array($cash->subtype, ['cash', 'bank'], true)) {
+                throw new DomainException('An active cash or bank asset account is required.');
+            }
+            $categoryTypes = $data['type'] === 'income' ? ['income', 'other_income'] : ['expense', 'cost_of_sales'];
+            if (!in_array($category->type, $categoryTypes, true)) {
+                throw new DomainException('The category account does not match the transaction type.');
+            }
+            $tax = 0;
+            $taxCode = null;
+            if (!empty($data['tax_code_id'])) {
+                $taxCode = TaxCode::where('company_id', $companyId)->where('active', true)->findOrFail($data['tax_code_id']);
+                if (Money::fromDecimal($taxCode->rate, 6) < 0 || Money::fromDecimal($taxCode->rate, 6) > 1000000) {
+                    throw new DomainException('Tax rate must be between zero and one.');
+                }
+                $tax = Money::multiply($data['subtotal_minor'], (string) $taxCode->rate);
+            }
+            $total = $data['subtotal_minor'] + $tax;
+            if ($total > Money::MAX_MINOR) {
+                throw new DomainException('Transaction total exceeds the supported monetary range.');
+            }
+            $transaction = QuickTransaction::create([
+                'company_id' => $companyId,
+                'contact_id' => $data['contact_id'] ?? null,
+                'project_id' => $data['project_id'] ?? null,
+                'cash_account_id' => $cash->id,
+                'category_account_id' => $category->id,
+                'tax_code_id' => $taxCode?->id,
+                'transaction_no' => $this->seq->next($companyId, 'transaction', 'TXN-'),
+                'type' => $data['type'],
+                'transaction_date' => $data['transaction_date'],
+                'currency' => $data['currency'],
+                'exchange_rate' => $data['exchange_rate'] ?? '1',
+                'subtotal_minor' => $data['subtotal_minor'],
+                'tax_minor' => $tax,
+                'total_minor' => $total,
+                'description' => $data['description'],
+                'reference' => $data['reference'] ?? null,
+                'status' => 'posted',
+                'created_by' => $userId,
+                'posted_at' => now(),
+            ]);
+            $baseTotal = Money::baseAmount($total, $transaction->exchange_rate);
+            $baseTax = Money::baseAmount($tax, $transaction->exchange_rate);
+            $baseSubtotal = $baseTotal - $baseTax;
+            $income = $transaction->type === 'income';
+            $lines = [];
+            if ($baseTotal > 0) {
+                $lines[] = ['account_id' => $cash->id, 'debit_minor' => $income ? $baseTotal : 0, 'credit_minor' => $income ? 0 : $baseTotal];
+            }
+            if ($baseSubtotal > 0) {
+                $lines[] = ['account_id' => $category->id, 'debit_minor' => $income ? 0 : $baseSubtotal, 'credit_minor' => $income ? $baseSubtotal : 0];
+            }
+            if ($baseTax > 0) {
+                $taxAccountId = $income ? $taxCode->output_account_id : $taxCode->input_account_id;
+                $taxAccount = Account::where('company_id', $companyId)->where('active', true)->findOrFail($taxAccountId);
+                $lines[] = ['account_id' => $taxAccount->id, 'debit_minor' => $income ? 0 : $baseTax, 'credit_minor' => $income ? $baseTax : 0];
+            }
+            $this->journals->post($companyId, $transaction->transaction_date->toDateString(), 'Quick '.$transaction->type.' '.$transaction->transaction_no, $lines, 'quick_transaction', $transaction->id, $userId);
+
+            return $transaction;
+        });
+    }
+}

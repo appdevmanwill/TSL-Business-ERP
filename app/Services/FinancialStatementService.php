@@ -1,2 +1,127 @@
 <?php
-namespace App\Services; use App\Models\{Account,FiscalYear,JournalLine}; use Illuminate\Support\Facades\DB; class FinancialStatementService{public function trialBalance(int $companyId,string $to,?string $from=null):array{$q=JournalLine::join('journal_entries','journal_entries.id','=','journal_lines.journal_entry_id')->join('accounts','accounts.id','=','journal_lines.account_id')->where('journal_entries.company_id',$companyId)->where('journal_entries.status','posted')->whereDate('journal_entries.entry_date','<=',$to);if($from)$q->whereDate('journal_entries.entry_date','>=',$from);return $q->groupBy('accounts.id','accounts.code','accounts.name','accounts.type','accounts.normal_balance')->orderBy('accounts.code')->get(['accounts.id','accounts.code','accounts.name','accounts.type','accounts.normal_balance',DB::raw('SUM(journal_lines.debit_minor) debit_minor'),DB::raw('SUM(journal_lines.credit_minor) credit_minor')])->map(fn($r)=>['account_id'=>$r->id,'code'=>$r->code,'name'=>$r->name,'type'=>$r->type,'debit_minor'=>(int)$r->debit_minor,'credit_minor'=>(int)$r->credit_minor,'balance_minor'=>$r->normal_balance==='debit'?(int)$r->debit_minor-(int)$r->credit_minor:(int)$r->credit_minor-(int)$r->debit_minor])->all();}public function incomeStatement(int $companyId,string $from,string $to):array{$tb=$this->trialBalance($companyId,$to,$from);$rev=array_values(array_filter($tb,fn($x)=>in_array($x['type'],['income','other_income'])));$exp=array_values(array_filter($tb,fn($x)=>in_array($x['type'],['expense','cost_of_sales'])));$revenue=array_sum(array_column($rev,'balance_minor'));$expenses=array_sum(array_column($exp,'balance_minor'));return compact('rev','exp','revenue','expenses')+['profit_minor'=>$revenue-$expenses];}public function balanceSheet(int $companyId,string $asOf):array{$tb=$this->trialBalance($companyId,$asOf);$g=[];foreach(['asset','liability','equity'] as $t)$g[$t]=array_values(array_filter($tb,fn($x)=>$x['type']===$t));$fy=FiscalYear::where('company_id',$companyId)->whereDate('starts_on','<=',$asOf)->whereDate('ends_on','>=',$asOf)->first();$inc=$this->incomeStatement($companyId,$fy?->starts_on?->toDateString()??'1900-01-01',$asOf);$g['current_earnings_minor']=$inc['profit_minor'];$g['assets_minor']=array_sum(array_column($g['asset'],'balance_minor'));$g['liabilities_minor']=array_sum(array_column($g['liability'],'balance_minor'));$g['equity_minor']=array_sum(array_column($g['equity'],'balance_minor'))+$inc['profit_minor'];$g['balanced']=$g['assets_minor']===($g['liabilities_minor']+$g['equity_minor']);return $g;}public function cashFlow(int $companyId,string $from,string $to):array{$lines=JournalLine::join('journal_entries','journal_entries.id','=','journal_lines.journal_entry_id')->join('accounts','accounts.id','=','journal_lines.account_id')->where('journal_entries.company_id',$companyId)->where('journal_entries.status','posted')->whereBetween('journal_entries.entry_date',[$from,$to])->whereIn('accounts.subtype',['cash','bank'])->get(['journal_entries.source_type','journal_entries.description','journal_lines.debit_minor','journal_lines.credit_minor']);$r=['operating'=>0,'investing'=>0,'financing'=>0];foreach($lines as $l){$n=(int)$l->debit_minor-(int)$l->credit_minor;$txt=strtolower($l->description.' '.$l->source_type);$b=str_contains($txt,'asset')?'investing':(str_contains($txt,'capital')||str_contains($txt,'loan')?'financing':'operating');$r[$b]+=$n;}return $r+['net_change_minor'=>array_sum($r)];}}
+
+namespace App\Services;
+
+use App\Models\{FiscalYear, JournalLine};
+use Illuminate\Support\Facades\DB;
+
+class FinancialStatementService
+{
+    public function trialBalance(int $companyId, string $to, ?string $from = null): array
+    {
+        $query = JournalLine::join('journal_entries', 'journal_entries.id', '=', 'journal_lines.journal_entry_id')
+            ->join('accounts', 'accounts.id', '=', 'journal_lines.account_id')
+            ->where('journal_entries.company_id', $companyId)->where('accounts.company_id', $companyId)
+            ->where('journal_entries.status', 'posted')->whereDate('journal_entries.entry_date', '<=', $to);
+        if ($from) {
+            $query->whereDate('journal_entries.entry_date', '>=', $from);
+        }
+
+        return $query->groupBy('accounts.id', 'accounts.code', 'accounts.name', 'accounts.type', 'accounts.normal_balance')
+            ->orderBy('accounts.code')->get([
+                'accounts.id', 'accounts.code', 'accounts.name', 'accounts.type', 'accounts.normal_balance',
+                DB::raw('SUM(journal_lines.debit_minor) debit_minor'), DB::raw('SUM(journal_lines.credit_minor) credit_minor'),
+            ])->map(fn ($row) => [
+                'account_id' => $row->id, 'code' => $row->code, 'name' => $row->name, 'type' => $row->type,
+                'normal_balance' => $row->normal_balance,
+                'debit_minor' => (int) $row->debit_minor, 'credit_minor' => (int) $row->credit_minor,
+                'balance_minor' => $row->normal_balance === 'debit' ? (int) $row->debit_minor - (int) $row->credit_minor : (int) $row->credit_minor - (int) $row->debit_minor,
+            ])->all();
+    }
+
+    public function incomeStatement(int $companyId, string $from, string $to): array
+    {
+        $trialBalance = $this->trialBalance($companyId, $to, $from);
+        $revenueRows = array_values(array_filter($trialBalance, fn ($row) => in_array($row['type'], ['income', 'other_income'], true)));
+        $expenseRows = array_values(array_filter($trialBalance, fn ($row) => in_array($row['type'], ['expense', 'cost_of_sales'], true)));
+        // Report signs follow the statement category, including contra accounts.
+        $revenue = array_sum(array_map(fn ($row) => $row['credit_minor'] - $row['debit_minor'], $revenueRows));
+        $expenses = array_sum(array_map(fn ($row) => $row['debit_minor'] - $row['credit_minor'], $expenseRows));
+
+        return ['rev' => $revenueRows, 'exp' => $expenseRows, 'revenue' => $revenue, 'expenses' => $expenses, 'profit_minor' => $revenue - $expenses];
+    }
+
+    public function balanceSheet(int $companyId, string $asOf): array
+    {
+        $trialBalance = $this->trialBalance($companyId, $asOf);
+        $result = [];
+        foreach (['asset', 'liability', 'equity'] as $type) {
+            $result[$type] = array_values(array_map(function ($row) use ($type) {
+                $row['balance_minor'] = $type === 'asset' ? $row['debit_minor'] - $row['credit_minor'] : $row['credit_minor'] - $row['debit_minor'];
+                return $row;
+            }, array_filter($trialBalance, fn ($row) => $row['type'] === $type)));
+        }
+        $fiscalYear = FiscalYear::where('company_id', $companyId)->whereDate('starts_on', '<=', $asOf)->whereDate('ends_on', '>=', $asOf)->first();
+        $currentProfit = $this->incomeStatement($companyId, $fiscalYear?->starts_on?->toDateString() ?? '0001-01-01', $asOf)['profit_minor'];
+        $totalUnclosedProfit = $this->incomeStatement($companyId, '0001-01-01', $asOf)['profit_minor'];
+        $result['current_earnings_minor'] = $currentProfit;
+        $result['prior_earnings_minor'] = $totalUnclosedProfit - $currentProfit;
+        $result['unclosed_earnings_minor'] = $totalUnclosedProfit;
+        $result['assets_minor'] = array_sum(array_column($result['asset'], 'balance_minor'));
+        $result['liabilities_minor'] = array_sum(array_column($result['liability'], 'balance_minor'));
+        $result['equity_minor'] = array_sum(array_column($result['equity'], 'balance_minor')) + $totalUnclosedProfit;
+        $result['balanced'] = $result['assets_minor'] === $result['liabilities_minor'] + $result['equity_minor'];
+
+        return $result;
+    }
+
+    public function cashFlow(int $companyId, string $from, string $to): array
+    {
+        $lines = JournalLine::join('journal_entries', 'journal_entries.id', '=', 'journal_lines.journal_entry_id')
+            ->join('accounts', 'accounts.id', '=', 'journal_lines.account_id')
+            ->where('journal_entries.company_id', $companyId)->where('accounts.company_id', $companyId)
+            ->where('journal_entries.status', 'posted')->whereBetween('journal_entries.entry_date', [$from, $to])
+            ->get(['journal_entries.id as entry_id', 'accounts.type', 'accounts.subtype', 'journal_lines.debit_minor', 'journal_lines.credit_minor']);
+        $totals = ['operating' => 0, 'investing' => 0, 'financing' => 0, 'unclassified' => 0];
+        $unclassifiedEntries = 0;
+        foreach ($lines->groupBy('entry_id') as $entryLines) {
+            $cashLines = $entryLines->filter(fn ($line) => $line->type === 'asset' && in_array($line->subtype, ['cash', 'bank'], true));
+            if ($cashLines->isEmpty()) {
+                continue;
+            }
+            $movement = (int) $cashLines->sum(fn ($line) => (int) $line->debit_minor - (int) $line->credit_minor);
+            if ($movement === 0) {
+                continue; // Internal transfers do not create cash flow.
+            }
+            $categories = [];
+            foreach ($entryLines as $line) {
+                if ($line->type === 'asset' && in_array($line->subtype, ['cash', 'bank'], true)) {
+                    continue;
+                }
+                $category = match (true) {
+                    $line->type === 'equity', in_array($line->subtype, ['loan', 'borrowing', 'debt'], true) => 'financing',
+                    in_array($line->subtype, ['fixed_asset', 'investment'], true) => 'investing',
+                    in_array($line->type, ['income', 'other_income', 'expense', 'cost_of_sales'], true),
+                    in_array($line->subtype, ['receivable', 'payable', 'tax', 'deposit', 'prepayment', 'inventory'], true) => 'operating',
+                    default => 'unclassified',
+                };
+                $categories[$category] = true;
+            }
+            $category = count($categories) === 1 ? array_key_first($categories) : 'unclassified';
+            if ($category === 'unclassified') {
+                $unclassifiedEntries++;
+            }
+            $totals[$category] += $movement;
+        }
+        $opening = $this->cashBalance($companyId, $from, true);
+        $closing = $this->cashBalance($companyId, $to);
+        $net = array_sum($totals);
+
+        return $totals + [
+            'net_change_minor' => $net, 'opening_cash_minor' => $opening, 'closing_cash_minor' => $closing,
+            'reconciled' => $closing - $opening === $net,
+            'classification_complete' => $unclassifiedEntries === 0,
+            'unclassified_entries' => $unclassifiedEntries,
+        ];
+    }
+
+    private function cashBalance(int $companyId, string $date, bool $before = false): int
+    {
+        return (int) JournalLine::join('journal_entries', 'journal_entries.id', '=', 'journal_lines.journal_entry_id')
+            ->join('accounts', 'accounts.id', '=', 'journal_lines.account_id')
+            ->where('journal_entries.company_id', $companyId)->where('accounts.company_id', $companyId)
+            ->where('journal_entries.status', 'posted')->where('accounts.type', 'asset')->whereIn('accounts.subtype', ['cash', 'bank'])
+            ->whereDate('journal_entries.entry_date', $before ? '<' : '<=', $date)
+            ->selectRaw('COALESCE(SUM(journal_lines.debit_minor-journal_lines.credit_minor),0) balance')->value('balance');
+    }
+}

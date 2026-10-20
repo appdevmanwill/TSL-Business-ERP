@@ -1,6 +1,151 @@
 <?php
-namespace App\Services; use App\Models\{Account,BusinessDocument,Contact,Payment}; use DomainException; use Illuminate\Support\Facades\DB;
-class PaymentService{public function __construct(private SequenceService $seq,private JournalService $journals){}public function post(int $companyId,array $d,?int $userId=null):Payment{return DB::transaction(function()use($companyId,$d,$userId){if(!empty($d['contact_id'])&&!Contact::where('company_id',$companyId)->whereKey($d['contact_id'])->exists())throw new DomainException('Payment contact belongs to another company.');
-$p=Payment::create(['company_id'=>$companyId,'contact_id'=>$d['contact_id']??null,'payment_no'=>$this->seq->next($companyId,'payment:'.$d['direction'],$d['direction']==='receipt'?'RCT-':'PAY-'),'direction'=>$d['direction'],'payment_date'=>$d['payment_date'],'currency'=>$d['currency'],'exchange_rate'=>$d['exchange_rate']??1,'amount_minor'=>$d['amount_minor'],'unallocated_minor'=>$d['amount_minor'],'cash_account_id'=>$d['cash_account_id'],'reference'=>$d['reference']??null,'status'=>'draft','created_by'=>$userId]);$basePayment=Money::baseAmount($p->amount_minor,$p->exchange_rate);$allocPay=$baseARAP=$fx=0;foreach($d['allocations']??[] as $a){$doc=BusinessDocument::where('company_id',$companyId)->lockForUpdate()->findOrFail($a['document_id']);
-if(!in_array($doc->status,['posted','paid'],true))throw new DomainException('Cannot allocate to an unposted document.');
-if($p->contact_id!==null&&$doc->contact_id!==$p->contact_id)throw new DomainException('Payment contact does not match document contact.');if($p->direction==='receipt'&&$doc->type!=='invoice')throw new DomainException('Receipt allocation requires an invoice.');if($p->direction==='payment'&&$doc->type!=='bill')throw new DomainException('Supplier payment allocation requires a bill.');$docAmt=(int)$a['document_amount_minor'];$payAmt=(int)$a['payment_amount_minor'];if($payAmt<=0||$docAmt<=0||$docAmt>$doc->balance_minor)throw new DomainException('Invalid allocation.');$docBase=Money::baseAmount($docAmt,$doc->exchange_rate);$settle=Money::baseAmount($payAmt,$p->exchange_rate);$lineFx=$settle-$docBase;$p->allocations()->create(['business_document_id'=>$doc->id,'document_amount_minor'=>$docAmt,'payment_amount_minor'=>$payAmt,'base_allocated_minor'=>$docBase,'fx_gain_loss_minor'=>$lineFx]);$doc->decrement('balance_minor',$docAmt);if($doc->fresh()->balance_minor===0)$doc->update(['status'=>'paid']);$allocPay+=$payAmt;$baseARAP+=$docBase;$fx+=$lineFx;}if($allocPay>$p->amount_minor)throw new DomainException('Allocations exceed payment.');$p->update(['unallocated_minor'=>$p->amount_minor-$allocPay]);$a=fn($code)=>Account::where('company_id',$companyId)->where('code',$code)->firstOrFail();$cash=Account::where('company_id',$companyId)->findOrFail($p->cash_account_id);$lines=[];if($p->direction==='receipt'){$lines[]=['account_id'=>$cash->id,'debit_minor'=>$basePayment,'credit_minor'=>0,'memo'=>$p->payment_no];if($baseARAP)$lines[]=['account_id'=>$a('1100')->id,'debit_minor'=>0,'credit_minor'=>$baseARAP,'memo'=>'AR settlement'];$un=$basePayment-($baseARAP+$fx);if($un>0)$lines[]=['account_id'=>$a('2200')->id,'debit_minor'=>0,'credit_minor'=>$un,'memo'=>'Customer deposit'];if($fx>0)$lines[]=['account_id'=>$a('6900')->id,'debit_minor'=>0,'credit_minor'=>$fx,'memo'=>'FX gain'];elseif($fx<0)$lines[]=['account_id'=>$a('6900')->id,'debit_minor'=>abs($fx),'credit_minor'=>0,'memo'=>'FX loss'];}else{$lines[]=['account_id'=>$cash->id,'debit_minor'=>0,'credit_minor'=>$basePayment,'memo'=>$p->payment_no];if($baseARAP)$lines[]=['account_id'=>$a('2000')->id,'debit_minor'=>$baseARAP,'credit_minor'=>0,'memo'=>'AP settlement'];$un=$basePayment-($baseARAP+$fx);if($un>0)$lines[]=['account_id'=>$a('1250')->id,'debit_minor'=>$un,'credit_minor'=>0,'memo'=>'Supplier advance'];if($fx>0)$lines[]=['account_id'=>$a('6900')->id,'debit_minor'=>$fx,'credit_minor'=>0,'memo'=>'FX loss'];elseif($fx<0)$lines[]=['account_id'=>$a('6900')->id,'debit_minor'=>0,'credit_minor'=>abs($fx),'memo'=>'FX gain'];}$this->journals->post($companyId,$p->payment_date->toDateString(),'Payment '.$p->payment_no,$lines,'payment',$p->id,$userId,['currency'=>$p->currency,'exchange_rate'=>(string)$p->exchange_rate]);$p->update(['status'=>'posted','posted_by'=>$userId,'posted_at'=>now()]);return $p->load('allocations.document');});}}
+
+namespace App\Services;
+
+use App\Models\{Account, BusinessDocument, Company, Contact, Payment};
+use DomainException;
+use Illuminate\Support\Facades\DB;
+
+class PaymentService
+{
+    public function __construct(private SequenceService $seq, private JournalService $journals) {}
+
+    public function post(int $companyId, array $data, ?int $userId = null): Payment
+    {
+        return DB::transaction(function () use ($companyId, $data, $userId) {
+            $company = Company::findOrFail($companyId);
+            Money::assertCurrencyRate($company->base_currency, $data['currency'], $data['exchange_rate'] ?? '1');
+            $this->positiveMinor($data['amount_minor'] ?? null);
+            if (!in_array($data['direction'] ?? '', ['receipt', 'payment'], true)) {
+                throw new DomainException('Choose receipt or payment.');
+            }
+            if (!empty($data['contact_id'])) {
+                Contact::where('company_id', $companyId)->findOrFail($data['contact_id']);
+            }
+            $cash = Account::where('company_id', $companyId)->where('active', true)->findOrFail($data['cash_account_id']);
+            if ($cash->type !== 'asset' || !in_array($cash->subtype, ['cash', 'bank'], true)) {
+                throw new DomainException('Payment requires an active cash or bank asset account.');
+            }
+            $allocations = $data['allocations'] ?? [];
+            if (!is_array($allocations)) {
+                throw new DomainException('Allocations must be a list.');
+            }
+            $seen = [];
+            $allocatedMinor = 0;
+            foreach ($allocations as $allocation) {
+                if (!is_array($allocation) || !isset($allocation['document_id']) || isset($seen[$allocation['document_id']])) {
+                    throw new DomainException('Allocate to each document at most once per payment.');
+                }
+                $seen[$allocation['document_id']] = true;
+                $this->positiveMinor($allocation['document_amount_minor'] ?? null);
+                $this->positiveMinor($allocation['payment_amount_minor'] ?? null);
+                $allocatedMinor += $allocation['payment_amount_minor'];
+                if ($allocatedMinor > $data['amount_minor']) {
+                    throw new DomainException('Allocations exceed payment.');
+                }
+            }
+            // Lock documents in stable order before changing any balances.
+            $documents = BusinessDocument::where('company_id', $companyId)->whereIn('id', array_keys($seen))->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+            if ($documents->count() !== count($seen)) {
+                throw new DomainException('A selected document is unavailable in this company.');
+            }
+            $payment = Payment::create([
+                'company_id' => $companyId,
+                'contact_id' => $data['contact_id'] ?? null,
+                'payment_no' => $this->seq->next($companyId, 'payment:'.$data['direction'], $data['direction'] === 'receipt' ? 'RCT-' : 'PAY-'),
+                'direction' => $data['direction'],
+                'payment_date' => $data['payment_date'],
+                'currency' => $data['currency'],
+                'exchange_rate' => $data['exchange_rate'] ?? '1',
+                'amount_minor' => $data['amount_minor'],
+                'unallocated_minor' => $data['amount_minor'] - $allocatedMinor,
+                'cash_account_id' => $cash->id,
+                'reference' => $data['reference'] ?? null,
+                'status' => 'draft',
+                'created_by' => $userId,
+            ]);
+            $basePayment = Money::baseAmount($payment->amount_minor, $payment->exchange_rate);
+            if ($basePayment <= 0) {
+                throw new DomainException('Payment rounds to zero in the functional currency.');
+            }
+            $baseControl = $fx = $cumulativePaymentMinor = $baseSettled = 0;
+            foreach ($allocations as $allocation) {
+                $document = $documents->get($allocation['document_id']);
+                if ($document->status !== 'posted' || $document->balance_minor <= 0) {
+                    throw new DomainException('Allocate only to posted documents with an outstanding balance.');
+                }
+                if ($payment->contact_id !== null && $document->contact_id !== $payment->contact_id) {
+                    throw new DomainException('Payment contact does not match document contact.');
+                }
+                $requiredType = $payment->direction === 'receipt' ? 'invoice' : 'bill';
+                if ($document->type !== $requiredType) {
+                    throw new DomainException('Payment direction does not match the document type.');
+                }
+                if ($payment->payment_date->lt($document->issue_date)) {
+                    throw new DomainException('Payment cannot precede its allocated document.');
+                }
+                $documentMinor = $allocation['document_amount_minor'];
+                $paymentMinor = $allocation['payment_amount_minor'];
+                if ($documentMinor > $document->balance_minor) {
+                    throw new DomainException('Allocation exceeds the outstanding document balance.');
+                }
+                if ($document->currency === $payment->currency && $documentMinor !== $paymentMinor) {
+                    throw new DomainException('Amounts in the same currency must match; discounts and writeoffs need an explicit correction.');
+                }
+                $metadata = $document->metadata ?? [];
+                $baseOutstanding = (int) ($metadata['base_balance_minor'] ??
+                    ((int) ($metadata['base_total_minor'] ?? Money::baseAmount($document->total_minor, $document->exchange_rate))
+                        - (int) $document->allocations()->sum('base_allocated_minor')));
+                if ($baseOutstanding < 0) {
+                    throw new DomainException('Document carrying value is inconsistent; review previous settlements.');
+                }
+                $documentBase = Money::proportion($baseOutstanding, $documentMinor, (int) $document->balance_minor);
+                $cumulativePaymentMinor += $paymentMinor;
+                $cumulativeBase = Money::proportion($basePayment, $cumulativePaymentMinor, (int) $payment->amount_minor);
+                $settlementBase = $cumulativeBase - $baseSettled;
+                $baseSettled = $cumulativeBase;
+                $lineFx = $settlementBase - $documentBase;
+                $payment->allocations()->create([
+                    'business_document_id' => $document->id,
+                    'document_amount_minor' => $documentMinor,
+                    'payment_amount_minor' => $paymentMinor,
+                    'base_allocated_minor' => $documentBase,
+                    'fx_gain_loss_minor' => $lineFx,
+                ]);
+                $remaining = (int) $document->balance_minor - $documentMinor;
+                $document->update([
+                    'balance_minor' => $remaining,
+                    'status' => $remaining === 0 ? 'paid' : 'posted',
+                    'metadata' => array_merge($metadata, ['base_balance_minor' => $baseOutstanding - $documentBase]),
+                ]);
+                $baseControl += $documentBase;
+                $fx += $lineFx;
+            }
+            $account = fn (string $code) => Account::where('company_id', $companyId)->where('active', true)->where('code', $code)->firstOrFail();
+            $receipt = $payment->direction === 'receipt';
+            $lines = [['account_id' => $cash->id, 'debit_minor' => $receipt ? $basePayment : 0, 'credit_minor' => $receipt ? 0 : $basePayment, 'memo' => $payment->payment_no]];
+            if ($baseControl > 0) {
+                $lines[] = ['account_id' => $account($receipt ? '1100' : '2000')->id, 'debit_minor' => $receipt ? 0 : $baseControl, 'credit_minor' => $receipt ? $baseControl : 0, 'memo' => $receipt ? 'AR settlement' : 'AP settlement'];
+            }
+            $unallocatedBase = $basePayment - $baseSettled;
+            if ($unallocatedBase > 0) {
+                $lines[] = ['account_id' => $account($receipt ? '2200' : '1250')->id, 'debit_minor' => $receipt ? 0 : $unallocatedBase, 'credit_minor' => $receipt ? $unallocatedBase : 0, 'memo' => $receipt ? 'Customer deposit' : 'Supplier advance'];
+            }
+            if ($fx !== 0) {
+                $debitFx = ($receipt && $fx < 0) || (!$receipt && $fx > 0);
+                $lines[] = ['account_id' => $account('6900')->id, 'debit_minor' => $debitFx ? abs($fx) : 0, 'credit_minor' => $debitFx ? 0 : abs($fx), 'memo' => $debitFx ? 'Realized FX loss' : 'Realized FX gain'];
+            }
+            $this->journals->post($companyId, $payment->payment_date->toDateString(), 'Payment '.$payment->payment_no, $lines, 'payment', $payment->id, $userId, ['currency' => $payment->currency, 'exchange_rate' => (string) $payment->exchange_rate]);
+            $payment->update(['status' => 'posted', 'posted_by' => $userId, 'posted_at' => now()]);
+
+            return $payment->load('allocations.document');
+        });
+    }
+
+    private function positiveMinor(mixed $value): void
+    {
+        if (!is_int($value) || $value <= 0 || $value > Money::MAX_MINOR) {
+            throw new DomainException('Payment and allocation amounts must be positive integer minor units.');
+        }
+    }
+}
