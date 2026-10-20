@@ -1263,3 +1263,5 @@ tfoot td {
 .form label { display: flex; flex-direction: column; gap: .35rem; }
 .btn.primary { background: var(--tsl-blue); color: white; }
 @media (max-width: 640px) { .g2 { grid-template-columns: minmax(0, 1fr); } }
+
+label:focus-within:has(input[type="file"].sr-only) { outline: 3px solid var(--tsl-blue); outline-offset: 3px; }
