@@ -115,6 +115,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     );
   };
 
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light';
+    setTheme(next);
+    router.put('/profile', {
+      name:auth.user?.name, username:auth.user?.username, email:auth.user?.email, theme:next,
+    }, {preserveScroll:true});
+  };
+
   const handleCompanySwitch = (companyId: string) => {
     if (!companyId) return;
     router.post(`/companies/${companyId}/switch`);
@@ -256,7 +264,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               className="tsl-btn-icon"
-              onClick={() => setTheme(theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light')}
+              onClick={toggleTheme}
               title={`Theme: ${theme}. Choose ${theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light'}`}
               aria-label="Toggle theme"
             >
