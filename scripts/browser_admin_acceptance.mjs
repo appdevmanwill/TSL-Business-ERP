@@ -129,6 +129,7 @@ try {
   const secondYear=setup.years[1];const closeSetup=assistance('prepare_close',{year:secondYear,name:`SYNTHETIC FY CLOSE ${stamp}`});check('server-assisted FY-close prerequisites',{periods:closeSetup.periods,scope:'second synthetic historical year; nine evidence reviews per period plus locks'});
   await go(page,'/accounting/close');await page.getByRole('button').filter({hasText:new RegExp(`Jan ${secondYear}`)}).first().click();await page.getByRole('button',{name:`Close Fiscal Year #${closeSetup.id}`,exact:true}).click();
   const closeDialog=page.getByRole('dialog');await closeDialog.locator('#fy_confirm').fill('CLOSE FISCAL YEAR');await closeDialog.locator('button[type=submit]').click();await success(page,'Fiscal year closed. The close report is available for review.');
+  assert.equal(await page.getByRole('button',{name:'Reopen Period',exact:true}).isDisabled(),true);await page.getByRole('link',{name:'Download JSON Close Report',exact:true}).waitFor();check('closed fiscal-year controls and report availability use server status');
   const reportResponse=await page.request.get(base+`/accounting/fiscal-years/${closeSetup.id}/close-report`);assert.equal(reportResponse.status(),200);const report=await reportResponse.json();assert.equal(report.period_count,12);assert.match(report.trial_balance_sha256,/^[a-f0-9]{64}$/);check('UI fiscal-year close and reproducible JSON snapshot download');await writeFile(new URL('synthetic-fiscal-close.json',folder),JSON.stringify(report,null,2));
   await shot(page,'fiscal-year-close.png');
 } catch(error) {
