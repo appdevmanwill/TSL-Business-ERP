@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/react';
+import { startPrivacyBoundaryProtection } from './privacy';
 import '../css/app.css';
 
 const pages = import.meta.glob('./Pages/**/*.tsx');
@@ -12,6 +13,7 @@ createInertiaApp({
         return page;
     },
     setup({ el, App, props }) {
+        startPrivacyBoundaryProtection(props.initialPage);
         createRoot(el).render(<App {...props} />);
     },
     progress: {

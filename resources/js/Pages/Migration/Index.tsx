@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
 import {
   Title,
@@ -9,7 +9,7 @@ import {
   ErrorSummary,
   FieldError,
 } from '@/Components/UI';
-import { MigrationJob } from '@/types';
+import { MigrationJob, SharedProps } from '@/types';
 import {
   Upload,
   FileSpreadsheet,
@@ -25,6 +25,7 @@ interface MigrationIndexProps {
 }
 
 export default function MigrationIndex({ jobs = [] }: MigrationIndexProps) {
+  const canCreate = usePage<SharedProps>().props.auth.permissions.includes('migration.create');
   const [dragOver, setDragOver] = useState(false);
 
   const form = useForm<{ file: File | null }>({
@@ -34,14 +35,14 @@ export default function MigrationIndex({ jobs = [] }: MigrationIndexProps) {
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setDragOver(false);
-    if (e.dataTransfer.files?.[0]) {
+    if (canCreate && e.dataTransfer.files?.[0]) {
       form.setData('file', e.dataTransfer.files[0]);
     }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.data.file) return;
+    if (!canCreate || !form.data.file) return;
     form.post('/migration', {
       forceFormData: true,
     });
@@ -185,7 +186,7 @@ export default function MigrationIndex({ jobs = [] }: MigrationIndexProps) {
               }}
               onDragLeave={() => setDragOver(false)}
               onDrop={handleDrop}
-              onClick={() => document.getElementById('migration_file')?.click()}
+              onClick={() => canCreate && document.getElementById('migration_file')?.click()}
             >
               <FileSpreadsheet size={40} className="text-primary" />
               <div>
@@ -200,6 +201,8 @@ export default function MigrationIndex({ jobs = [] }: MigrationIndexProps) {
               <input
                 id="migration_file"
                 type="file"
+                disabled={!canCreate}
+                aria-label="Historical accounting source file"
                 accept=".xlsx,.xls,.ods,.csv,.tsv,.pdf,.docx"
                 style={{ display: 'none' }}
                 onChange={e => form.setData('file', e.target.files?.[0] || null)}
@@ -208,6 +211,7 @@ export default function MigrationIndex({ jobs = [] }: MigrationIndexProps) {
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
+                disabled={!canCreate}
                 onClick={e => {
                   e.stopPropagation();
                   document.getElementById('migration_file')?.click();
@@ -222,7 +226,7 @@ export default function MigrationIndex({ jobs = [] }: MigrationIndexProps) {
               <button
                 type="submit"
                 className="btn btn-primary btn-lg"
-                disabled={form.processing || !form.data.file}
+                disabled={!canCreate || form.processing || !form.data.file}
                 style={{ width: '100%' }}
               >
                 {form.processing ? 'Analyzing Structure & Extracting Rows...' : 'Analyse & Process Source'}

@@ -37,7 +37,7 @@ if (in_array('--snapshot', $argv, true)) {
         'credit_minor' => (int) $totals->credit, 'balanced' => (int) $totals->debit === (int) $totals->credit,
         'documents' => BusinessDocument::where('company_id', $company->id)->get(['id', 'type', 'number', 'status', 'balance_minor', 'total_minor']),
         'transactions' => DB::table('quick_transactions')->where('company_id', $company->id)->get(['id', 'type', 'description', 'subtotal_minor', 'tax_minor', 'total_minor']),
-        'reconciliations' => DB::table('bank_reconciliations')->where('company_id', $company->id)->get(),
+        'reconciliations' => DB::table('bank_reconciliations')->whereIn('bank_account_id', DB::table('bank_accounts')->where('company_id', $company->id)->select('id'))->get(),
     ], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR).PHP_EOL;
     exit;
 }
