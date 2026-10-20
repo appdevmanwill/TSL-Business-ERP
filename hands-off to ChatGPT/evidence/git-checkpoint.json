@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-20",
+  "canonical": {
+    "root": "C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel",
+    "branch": "codex/master-integration",
+    "source_commit": "01bf9456a9da2fa52449610ac8bc94c20fd2fa83",
+    "tracked_diff_clean": true
+  },
+  "frontend": {
+    "root": "C:/Users/NTK/Projects/TSL-Nsikan/TSL_antigravity_ui",
+    "branch": "antigravity/ui",
+    "head": "4bb5bf89cbbe59730e79067a901f399975a90257",
+    "uncommitted_paths": [
+      "M resources/css/app.css",
+      " M resources/js/Components/UI.tsx",
+      " M resources/js/Layouts/AppLayout.tsx",
+      " M resources/js/Layouts/AuthLayout.tsx",
+      " M resources/js/Pages/Accounting/Close.tsx",
+      " M resources/js/Pages/Accounting/Index.tsx",
+      " M resources/js/Pages/Auth/ForgotPassword.tsx",
+      " M resources/js/Pages/Auth/Login.tsx",
+      " M resources/js/Pages/Auth/Register.tsx",
+      " M resources/js/Pages/Auth/ResetPassword.tsx",
+      " M resources/js/Pages/Banking/Index.tsx",
+      " M resources/js/Pages/Contacts/Index.tsx",
+      " M resources/js/Pages/Dashboard.tsx",
+      " M resources/js/Pages/Documents/Form.tsx",
+      " M resources/js/Pages/Documents/Index.tsx",
+      " M resources/js/Pages/Documents/Show.tsx",
+      " M resources/js/Pages/Migration/Index.tsx",
+      " M resources/js/Pages/Migration/Show.tsx",
+      " M resources/js/Pages/Payments/Index.tsx",
+      " M resources/js/Pages/Reports/Index.tsx",
+      " M resources/js/Pages/Transactions/Index.tsx",
+      "?? resources/js/types/"
+    ],
+    "delivery_status": "NOT DELIVERED - do not integrate uncommitted work"
+  }
+}
