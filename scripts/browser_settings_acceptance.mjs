@@ -29,7 +29,7 @@ const context = await browser.newContext({viewport:{width:1440,height:1000},serv
 const page = await context.newPage();
 page.setDefaultTimeout(30000); page.setDefaultNavigationTimeout(60000);
 const checks = [], screenshots = [], pageErrors = [], consoleErrors = [], unexpectedNetwork = [];
-let secondary, baseline, profileBaseline, restoredFixture = false, restoreError = null, currentFlow = 'startup', status = 'PASS', failure = null;
+let secondary, limitedContext, baseline, profileBaseline, restoredFixture = false, restoreError = null, currentFlow = 'startup', status = 'PASS', failure = null;
 context.on('request', request => { if (new URL(request.url()).origin !== origin) unexpectedNetwork.push(new URL(request.url()).origin); });
 page.on('pageerror', error => pageErrors.push({flow:currentFlow,message:sanitize(error.message)}));
 page.on('console', message => { if (message.type() === 'error') consoleErrors.push({flow:currentFlow,message:sanitize(message.text())}); });
@@ -71,7 +71,7 @@ async function tab(name) { await page.getByRole('button',{name,exact:true}).clic
 async function settingsTab(name) { await go('/admin/settings'); await tab(name); }
 async function shot(name) {
   const path = fileURLToPath(new URL(name + '.png', output));
-  await page.screenshot({path,fullPage:true,mask:[page.locator('input[type="password"]')]});
+  await page.screenshot({path,fullPage:true,mask:[page.locator('input[type="password"]')],maskColor:'#cbd5e1'});
   screenshots.push({path:name + '.png',sha256:hash(await readFile(path))});
 }
 async function flow(name, work) {
@@ -301,6 +301,11 @@ try {
     assert.equal(retained.local,'retained'); assert.equal(retained.session,'retained');
     await page.getByRole('button',{name:'Check for Updates',exact:true}).click();
     await page.getByText(/Update check completed|A new build is ready/).waitFor();
+    const protocol = await context.newCDPSession(page);
+    await protocol.send('Page.enable');
+    const installability = await protocol.send('Page.getInstallabilityErrors');
+    await protocol.detach();
+    assert.deepEqual(installability.installabilityErrors,[], 'Chromium manifest/worker installability');
     await shot('pwa-real-diagnostics');
     return {worker_cache:current,manifest_fetched:true,update_check_executed:true,unrelated_storage_retained:true,
       native_installation:'Browser eligibility observed; installation and physical-device acceptance not forced or claimed.'};
@@ -313,6 +318,7 @@ try {
       for (const [index,name] of ['Company Profile & Branding','Appearance & Accessibility','Region & Localization','Installable App / PWA',
         'Email Delivery (SMTP)','AI & Data Governance','Team & User Roles','Account & Security','Integrations & Data Safety'].entries()) {
         await tab(name); await expectNoPageOverflow();
+        if (name === 'Installable App / PWA') await page.getByText(/Available: TSL Synthetic Settings Review/).waitFor();
         await shot(`settings-${index + 1}-${width}`);
         if (name === 'Team & User Roles') assert.equal(await page.getByRole('link',{name:'Open User Management',exact:true}).getAttribute('href'),'/admin/users');
       }
@@ -371,9 +377,11 @@ try {
     await action(() => page.getByRole('button',{name:'Sign Out',exact:true}).click()); await page.waitForURL('**/login');
     const manifest = await (await page.request.get(origin + '/pwa/manifest.json')).json(); assert.equal(manifest.name,'TSL Business');
     const protectedPage = await page.request.get(origin + '/admin/settings',{maxRedirects:0}); assert.equal(protectedPage.status(),302);
-    await login(limited.limited_username,limited.limited_password); await go('/dashboard');
-    assert.equal(await page.locator('.tsl-nav-link[href="/admin/settings"]').count(),0);
-    const denied = await page.request.get(origin + '/admin/settings'); assert.equal(denied.status(),403);
+    limitedContext = await browser.newContext({viewport:{width:390,height:1000}});
+    const limitedPage = await limitedContext.newPage();
+    await login(limited.limited_username,limited.limited_password,limitedPage); await go('/dashboard',limitedPage);
+    assert.equal(await limitedPage.locator('.tsl-nav-link[href="/admin/settings"]').count(),0);
+    const denied = await limitedPage.request.get(origin + '/admin/settings'); assert.equal(denied.status(),403);
     return {logout_public_manifest:true,logged_out_settings_status:302,limited_role_status:403};
   });
   assert.equal(pageErrors.length,0,'Browser runtime errors'); assert.equal(unexpectedNetwork.length,0,'External network request');
@@ -388,7 +396,7 @@ finally {
   await writeFile(new URL('results.json',output),JSON.stringify({status,failure,...start,end_identity:end,browser:await browser.version(),checks,screenshots,pageErrors,consoleErrors,
     unexpectedNetwork,scope:'Actual canonical local Laravel/MySQL; syntheticQA Settings only; no owner financial writes, real SMTP, paid AI or deployment.',
     restore_status:restoredFixture ? 'PASS' : 'NOT RUN',restore_error:restoreError},null,2));
-  if (secondary) await secondary.close(); await browser.close();
+  if (secondary) await secondary.close(); if (limitedContext) await limitedContext.close(); await browser.close();
   console.log('EVIDENCE ' + fileURLToPath(output));
 }
 if (status !== 'PASS') throw new Error(failure || 'Settings acceptance failed');

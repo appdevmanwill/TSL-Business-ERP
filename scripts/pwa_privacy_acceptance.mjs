@@ -124,6 +124,7 @@ async function inspectCaches(label) {
         const type = response?.headers.get('Content-Type') || '';
         const text = await response.clone().text();
         const pathAllowed = url.pathname === '/offline.html' || url.pathname === '/favicon.svg'
+          || /^\/icon-(?:192|512)(?:-maskable)?\.png$/.test(url.pathname)
           || /^\/build\/assets\/[^/]+-[a-zA-Z0-9_-]+\.(?:js|css)$/.test(url.pathname);
         const permitted = request.method === 'GET' && url.origin === expectedOrigin && !url.search
           && pathAllowed && !type.toLowerCase().includes('json') && !response.redirected;

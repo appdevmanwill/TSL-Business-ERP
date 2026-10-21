@@ -111,15 +111,32 @@ export default function Settings({
             setIsStandalone(standaloneMatch);
             setIsSecure(window.isSecureContext);
 
+            let disposed = false;
+            let registration: ServiceWorkerRegistration | undefined;
+            let installing: ServiceWorker | null = null;
+            const refreshWorker = async () => {
+                const reg = await navigator.serviceWorker.getRegistration();
+                const name = await workerCacheName(reg);
+                if (!disposed) {
+                    setSwActive(Boolean(reg?.active)); setSwVersion(name); setWaitingUpdate(Boolean(reg?.waiting));
+                }
+            };
+            const onWorkerState = () => { void refreshWorker().catch(() => {}); };
+            const onUpdateFound = () => {
+                installing?.removeEventListener('statechange', onWorkerState);
+                installing = registration?.installing || null;
+                installing?.addEventListener('statechange', onWorkerState);
+                onWorkerState();
+            };
             if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.getRegistration().then(async (reg) => {
-                    setSwActive(Boolean(reg && reg.active));
-                    setSwVersion(await workerCacheName(reg));
-                    setWaitingUpdate(Boolean(reg?.waiting));
+                navigator.serviceWorker.getRegistration().then(reg => {
+                    if (disposed) return;
+                    registration = reg;
+                    reg?.addEventListener('updatefound', onUpdateFound);
+                    onUpdateFound();
                 }).catch(() => setSwActive(false));
-            } else {
-                setSwActive(false);
-            }
+                navigator.serviceWorker.addEventListener('controllerchange', onWorkerState);
+            } else setSwActive(false);
 
             const handlePrompt = () => {
                 setInstallPromptEvent(getInstallPrompt());
@@ -137,7 +154,13 @@ export default function Settings({
                     setManifestStatus(valid && manifest.name ? `Available: ${manifest.name} · 192/512 PNG and maskable icons` : 'Manifest needs review');
                 }).catch(() => setManifestStatus('Manifest unavailable; reconnect and reload'));
             window.addEventListener('tsl:install-readiness', handlePrompt);
-            return () => window.removeEventListener('tsl:install-readiness', handlePrompt);
+            return () => {
+                disposed = true;
+                window.removeEventListener('tsl:install-readiness', handlePrompt);
+                registration?.removeEventListener('updatefound', onUpdateFound);
+                installing?.removeEventListener('statechange', onWorkerState);
+                navigator.serviceWorker?.removeEventListener('controllerchange', onWorkerState);
+            };
         }
     }, [settings.pwa_name]);
 
@@ -672,7 +695,7 @@ export default function Settings({
                             <div style={{ padding: 14, background: 'var(--tsl-surface-soft)', borderRadius: 'var(--tsl-radius-card)' }}>
                                 <div style={{ fontSize: 12, color: 'var(--tsl-text-muted)', marginBottom: 4 }}>Application Manifest</div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
-                                    <CheckCircle2 size={16} style={{ color: 'var(--tsl-success)' }} />
+                                    {manifestStatus.startsWith('Available:') ? <CheckCircle2 size={16} style={{ color: 'var(--tsl-success)' }} /> : <Info size={16} />}
                                     <span>{manifestStatus}</span>
                                 </div>
                             </div>
@@ -1150,35 +1173,11 @@ export default function Settings({
                             Server permissions control each action. Role definitions and the permissions shown in User Management are authoritative.
                         </p>
 
-                        <div className="grid grid-cols-2" style={{ gap: 16 }}>
-                            <div style={{ padding: 14, background: 'var(--tsl-surface-soft)', borderRadius: 'var(--tsl-radius-card)' }}>
-                                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>Owner</div>
-                                <div style={{ fontSize: 13, color: 'var(--tsl-text-muted)' }}>
-                                    Manages company settings and the actions granted to the owner role. Company deletion and subscriptions are unavailable.
-                                </div>
-                            </div>
-
-                            <div style={{ padding: 14, background: 'var(--tsl-surface-soft)', borderRadius: 'var(--tsl-radius-card)' }}>
-                                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>Company Administrator</div>
-                                <div style={{ fontSize: 13, color: 'var(--tsl-text-muted)' }}>
-                                    Manages team accounts, company defaults, contacts, and day-to-day operations.
-                                </div>
-                            </div>
-
-                            <div style={{ padding: 14, background: 'var(--tsl-surface-soft)', borderRadius: 'var(--tsl-radius-card)' }}>
-                                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>Accountant</div>
-                                <div style={{ fontSize: 13, color: 'var(--tsl-text-muted)' }}>
-                                    Posts manual journals, executes bank reconciliation, and manages fiscal period closes.
-                                </div>
-                            </div>
-
-                            <div style={{ padding: 14, background: 'var(--tsl-surface-soft)', borderRadius: 'var(--tsl-radius-card)' }}>
-                                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>Viewer</div>
-                                <div style={{ fontSize: 13, color: 'var(--tsl-text-muted)' }}>
-                                    Read-only access to invoices, bills, and financial statements without edit permissions.
-                                </div>
-                            </div>
-                        </div>
+                        <p style={{ fontSize: 13, color: 'var(--tsl-text-muted)', margin: 0 }}>
+                            Open User Management → Roles &amp; Permissions to inspect the roles configured for this company.
+                            Administrators can assign only existing roles within their own permissions. Role editing,
+                            company deletion and subscription management are unavailable here.
+                        </p>
                     </Card>
                 </div>
             )}

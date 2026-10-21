@@ -8,6 +8,7 @@ const source = readFileSync(new URL('../resources/js/pwa.ts', import.meta.url), 
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
 const listeners = new Map();
 globalThis.window = {
+    setTimeout, clearTimeout,
     addEventListener(name, handler) { listeners.set(name, handler); },
     dispatchEvent(event) { listeners.get(event.type)?.(event); },
 };
@@ -26,4 +27,10 @@ listeners.get('appinstalled')(); assert.equal(exports.getInstallPrompt(), null);
 assert.equal(await exports.cleanSupersededPublicCaches('tsl-business-public-v4'), 2);
 assert(names.has('tsl-business-public-v4')); assert(names.has('other-app-cache')); assert(names.has('tsl-business-private-sentinel'));
 assert.equal(await exports.cleanSupersededPublicCaches('tsl-business-public-v4'), 0);
+const version = await exports.workerCacheName({active:{postMessage(data, ports) {
+    assert.equal(data.type, 'PUBLIC_CACHE_STATUS');
+    ports[0].postMessage({cache_name:'tsl-business-public-v4'}); ports[0].close();
+}}});
+assert.equal(version, 'tsl-business-public-v4');
+assert.equal(await exports.workerCacheName(), null);
 console.log('PASS: native install event retention, installation reset, scoped public-cache cleanup, current/private/unrelated cache preservation, and idempotent cleanup.');

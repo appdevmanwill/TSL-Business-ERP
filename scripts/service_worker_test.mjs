@@ -7,6 +7,7 @@ const source = await readFile(new URL('../public/sw.js', import.meta.url), 'utf8
 const origin = 'https://synthetic.example.test';
 const handlers = {}, stores = new Map(), requests = [], checks = [];
 let offline = false, cacheControl = '', mimeOverride = '', redirected = false;
+let skipWaitingCalls = 0;
 const fake = (url, body = 'PUBLIC', mime = 'text/javascript') => ({ status: 200, type: 'basic', url, redirected,
     headers: new Headers({ 'Content-Type': mimeOverride || mime, 'Cache-Control': cacheControl }),
     clone() { return this; }, async text() { return body; } });
@@ -22,7 +23,7 @@ const caches = {
 };
 vm.runInNewContext(source, { URL, Request, Response, Headers, caches, self: {
     location: { origin }, addEventListener(name, handler) { handlers[name] = handler; },
-    async skipWaiting() {}, clients: { async claim() {} },
+    async skipWaiting() { skipWaitingCalls++; }, clients: { async claim() {} },
 }, fetch: async request => {
     requests.push(request);
     if (offline) throw new TypeError('Synthetic offline');
@@ -41,6 +42,17 @@ async function test(name, fn) { await fn(); checks.push({ flow: name, status: 'P
 await test('Install fetches only explicit public assets with credentials omitted', async () => {
     await event('install'); assert.deepEqual(requests.map(r => new URL(r.url).pathname), ['/offline.html', '/favicon.svg', '/icon-192.png', '/icon-512.png', '/icon-192-maskable.png', '/icon-512-maskable.png']);
     assert(requests.every(r => r.credentials === 'omit')); assert(!requests.some(r => new URL(r.url).pathname === '/'));
+    assert.equal(skipWaitingCalls, 0, 'Installing an update must not interrupt an open entry.');
+});
+await test('Worker diagnostics return the real public cache version without financial data', async () => {
+    let reply;
+    handlers.message({data:{type:'PUBLIC_CACHE_STATUS'}, ports:[{postMessage(value) {reply = value;}}]});
+    assert.equal(reply.cache_name, 'tsl-business-public-v4');
+    assert.deepEqual(Object.keys(reply).sort(), ['cache_name','version']);
+});
+await test('Waiting worker activation requires the explicit update message', async () => {
+    handlers.message({data:{type:'UNKNOWN'}}); assert.equal(skipWaitingCalls, 0);
+    handlers.message({data:{type:'SKIP_WAITING'}}); assert.equal(skipWaitingCalls, 1);
 });
 await test('Activation purges unsafe legacy TSL cache and preserves unrelated caches', async () => {
     await (await caches.open('tsl-business-static-v1')).put(origin + '/', fake(origin + '/', 'PRIVATE_ACCOUNT_A', 'text/html'));
