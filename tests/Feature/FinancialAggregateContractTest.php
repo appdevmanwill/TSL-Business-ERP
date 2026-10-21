@@ -104,8 +104,10 @@ final class FinancialAggregateContractTest extends TestCase
             self::assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
             self::assertDoesNotMatchRegularExpression('/900719925474099[23]|SQLSTATE|select .* from|Synthetic aggregate boundary/i', $response->getContent());
         }
+        // Reuse the actual page version, including when the production build is present.
+        $version = $response->inertiaPage()['version'] ?? '';
         $this->getJson('/reports')->assertStatus(422)->assertExactJson(['message' => FinancialRangeException::MESSAGE]);
-        $this->get('/reports', ['X-Inertia' => 'true', 'Accept' => 'text/html'])->assertStatus(422)
+        $this->get('/reports', ['X-Inertia' => 'true', 'X-Inertia-Version' => $version, 'Accept' => 'text/html'])->assertStatus(422)
             ->assertHeader('X-Inertia', 'true')->assertJsonPath('component', 'Errors/FinancialRange')
             ->assertJsonMissingPath('props.balance')->assertJsonPath('props.message', FinancialRangeException::MESSAGE);
         // Even a safe net cannot conceal unsupported gross evidence totals.
