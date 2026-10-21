@@ -79,7 +79,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   };
   const closeDrawer = () => {
     setDrawerOpen(false);
-    navigationButtonRef.current?.focus();
+    requestAnimationFrame(() => navigationButtonRef.current?.focus());
   };
 
   useEffect(() => router.on('navigate', () => {
@@ -124,7 +124,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       if (event.key === 'Escape') {
         event.preventDefault();
         setDrawerOpen(false);
-        navigationButtonRef.current?.focus();
+        requestAnimationFrame(() => navigationButtonRef.current?.focus());
       }
       if (event.key === 'Tab') {
         const items = Array.from(navigationRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') || []);
