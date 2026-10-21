@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "tested_application_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+  "build_manifest_sha256": "65608bb060a2b2292013417834652ed02ccefdab749d69dde6f086a588024eb0",
+  "sqlite": {
+    "tests": 106,
+    "assertions": 1083
+  },
+  "mysql": {
+    "tests": 106,
+    "assertions": 1083
+  },
+  "browser_checks": {
+    "preview": 13,
+    "financial": 16,
+    "privacy": 7
+  },
+  "screenshots": 29,
+  "owner_visual_review": "GO",
+  "production": "NO-GO / NOT AUTHORIZED"
+}

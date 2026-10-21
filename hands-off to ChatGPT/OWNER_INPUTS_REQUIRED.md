@@ -1,6 +1,6 @@
 # Consolidated remaining owner inputs — 21 October 2026
 
-The Tax-page wording defect is **resolved and verified** in `3799fc4847a26f4173c98856434c6a4a13dab151`. It is no longer an owner-input blocker. No further instruction extraction or general UI implementation is required.
+The Tax wording, branding/navigation and secure local preview are verified. No further instruction extraction or general UI implementation is required. The four input groups below are the remaining external acceptance gates; none blocks local synthetic owner inspection. The dated tax matrix preserves earlier review provenance; its former presentation finding is superseded by the verified Tax correction. An actual company logo is an optional owner preference, not an external blocker.
 
 | Input group | Supply/approve once | Acceptance enabled |
 |---|---|---|

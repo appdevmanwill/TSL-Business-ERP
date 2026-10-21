@@ -1,0 +1,1 @@
+All 14 commands passed on a031b18 (106/1083 each database, 13 shell checks, 16 financial and 7 privacy flows). Subsequent human visual inspection found the fixed mobile footer obscuring the drawer edge. Source now hides it while the drawer is open and the final acceptance is rerun on the corrected revision. Previous executable PASS does not override this visual finding.

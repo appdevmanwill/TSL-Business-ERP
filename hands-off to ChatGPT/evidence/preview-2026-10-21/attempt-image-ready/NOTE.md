@@ -1,0 +1,1 @@
+The initial final-build browser run asserted image.complete immediately after visible img insertion; HTTP/page/console errors were absent. The harness now waits for the actual image decode dimensions. Full 106/1083 framework passes are preserved; no product logic was changed to address this timing issue.

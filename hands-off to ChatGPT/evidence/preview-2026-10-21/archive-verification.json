@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "tested_application_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+  "build_manifest_sha256": "65608bb060a2b2292013417834652ed02ccefdab749d69dde6f086a588024eb0",
+  "sqlite": {
+    "tests": 106,
+    "assertions": 1083
+  },
+  "mysql": {
+    "tests": 106,
+    "assertions": 1083
+  },
+  "browser_checks": {
+    "preview": 13,
+    "financial": 16,
+    "privacy": 7
+  },
+  "screenshots": 29,
+  "owner_visual_review": "GO",
+  "production": "NO-GO / NOT AUTHORIZED",
+  "archive": "TSL_Business_PREVIEW_REVIEW_2026-10-21.zip",
+  "sha256": "0e9ea5c39f583f1fe23906c6834a39e2a31f5ce152272dc0b372ac23b7be3112",
+  "bytes": 13528776,
+  "packaging_head": "33e6d467c67281a35cfcdc3c616375691a733417",
+  "created_utc": "2026-10-21T10:23:18.029102+00:00",
+  "zip_entries": 424,
+  "source_build_entries": 282,
+  "evidence_entries": 140,
+  "crc_and_byte_hashes": "PASS",
+  "known_secret_scan": {
+    "status": "PASS",
+    "files_checked": 423,
+    "known_values_compared": 8,
+    "matching_files": [],
+    "scope": "Actual generated local credential bytes; not comprehensive secret/penetration certification"
+  },
+  "cleanup": "PASS",
+  "rollback_candidates": {
+    "hands-off to ChatGPT/history/pre-preview-20261021/TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip": "811a5f5a80e7f336865b23083b5319ecc729343e9bf5166e0204999d103d3b96",
+    "hands-off to ChatGPT/history/pre-preview-20261021/TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip": "f6b1e5f2232711b9bc12a0ab95f17ea88a707766a72c512d3b2ab18a1770ba82"
+  },
+  "excluded": [
+    "runtime secrets/DB/private files",
+    "dependency trees",
+    "Git/other worktrees",
+    "old ZIPs",
+    "approved design reference ZIP (preserved locally)",
+    "past massive evidence duplicates",
+    "personal browser data",
+    "self-referential archive report"
+  ]
+}

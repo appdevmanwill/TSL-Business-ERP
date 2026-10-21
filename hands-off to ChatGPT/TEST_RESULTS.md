@@ -1,61 +1,25 @@
-# Final framework and browser verification
+# Final owner-preview acceptance — 21 October 2026
 
-Tested application/source: `a542a233d5186ffa507724044686e674cb559045`, frozen build after fresh lockfile installation. Environment: Windows, PHP 8.4.24, Laravel 13.38.0, MySQL 8.4.9, Node 26.7.0, TypeScript 5.9.3, Vite 7.3.7. `environment.json` records the non-secret runtime. No production data/services were used.
+Tested source `33e6d467c67281a35cfcdc3c616375691a733417`; build manifest SHA-256 `65608bb060a2b2292013417834652ed02ccefdab749d69dde6f086a588024eb0`. PHP 8.4.24 (64-bit), isolated MySQL 8.4 at 127.0.0.1:33316, Laravel 13, Chrome 155.0.8059.80, AI_MODE off. Exact commands, timestamps, exits and log hashes are `evidence/preview-2026-10-21/checks.json`.
 
-## Final automated checks
+| Executed check | Final result |
+|---|---|
+| Composer strict validate / locked production platform / audit | PASS, exit 0; development Composer age warning retained; no dependency update |
+| npm typecheck / production build | PASS, exit 0; unchanged genuine lockfiles |
+| Full Laravel SQLite `:memory:` | **106 tests / 1083 assertions PASS** |
+| Full guarded MySQL `tsl_business_tests` | **106 tests / 1083 assertions PASS** |
+| Pure ledger invariants / SW policy / privacy-boundary / UI contracts | PASS; 6 worker checks, 7 boundary tests, 20 money/status/plain-text assertions |
+| Real preview Chrome | **13 checks PASS**; actual login/company, brand navigation/fresh dashboard, profile/settings, logo upload/replacement, mode/theme, focus/Escape/outside, 1440/768/390 drawer/overflow, limited permissions and logout |
+| Real financial Chrome | **16 flows PASS**, real synthetic Laravel/MySQL writes with AI off; VAT income/expense, actual validation/no write, documents/credits/partial/full/FX allocations, exact retries and reversal |
+| Real privacy Chrome | **7 flows PASS**; public-only cache, private no-store, encrypted history, same-/cross-tab logout/offline/account/company isolation and no offline financial POST queue/replay |
+| Secure preview access regression | **15 checks PASS**; owner/SYSTEM-only ACL, idempotency, invalid input/configuration/unknown process refusal; no credential export |
 
-| Command / check | Result | Post-integration evidence |
-|---|---|---|
-| `composer install --no-interaction --prefer-dist` | PASS, genuine lock; no updates needed | composer-install-release.log |
-| `composer validate --strict` / `composer check-platform-reqs` | PASS; development Composer age warning retained | composer-validate-release.log / platform-release.log |
-| `composer audit --format=json` / `npm audit --json` | PASS; no reported advisories/vulnerabilities at execution time | composer-audit-release.json / npm-audit-release.json |
-| `npm ci` | PASS, 113 installed packages, zero reported vulnerabilities; esbuild optional install-script warning retained | npm-ci-release.log |
-| `npm run typecheck` / `npm run build` | PASS after fresh installation | typecheck-release.log / build-release.log |
-| `php scripts/verify_mysql_schema.php` | PASS, fresh guarded test schema, permission-only seed and zero seeded users | mysql-migrate-seed-release.log |
-| `php artisan test --compact` | **99 tests / 947 assertions PASS**, SQLite in memory | tests-release-sqlite.log |
-| `php scripts/test_mysql.php` | **99 tests / 947 assertions PASS**, explicit separate MySQL test schema | tests-release-mysql.log |
-| `php scripts/pure_accounting_self_test.php` | PASS | pure-accounting-release.log |
-| Worker executable policy | 6 checks PASS | service-worker-policy.json / service-worker-release.log |
-| Cross-tab identity/history and offline recovery unit tests | 7 tests PASS | privacy-boundary-release.log |
-| Exact formatting/status/plain-text pagination | 20 assertions PASS | ui-contracts-release.log |
-| Company-calendar defaults / year rollover | PASS, seven client boundary/fallback cases, six callers and 87 focused server assertions | calendar-defaults-release.log / company-calendar-regression.log |
-| Asset aggregate precision/cancellation | PASS, BigInt/string totals and unsafe JSON refusal | aggregate-ui-release.log |
-| Separate-process MySQL concurrency | PASS; one same-key post/two replays, one document post, one duplicate-source import; unique distinct sequences | concurrency-probe-release.json / .log |
-| DB/private-file restore drill | PASS, 59 tables, matching ledger totals, 138 private files | restore-drill-release.json / .log |
-| PHP syntax | 143 files PASS | php-lint-release.json |
-| Pint reviewed integration files/helpers | PASS | pint-release.log / pint-summary-release.log |
+Build finished before final database/browser execution. Every final command is tied to the same source revision. All three browser suites use clean isolated Chrome, real local server and disposable synthetic records, not HTTP-200-only acceptance or mocked props. Final screenshot count: **29**. Suite JSONs retain beginning/end source/build identities, named outcomes and page/console/network findings. Visual inspection scope is recorded separately. No personal profile was used.
 
-Framework coverage includes tenant/permission boundaries; contact-ID normalization on actual HTTP payment requests; partial/full multi-document and FX allocations; request UUID correction/retry/replay; immutable posted state; source-credit account/VAT provenance and carrying-value rounding; reversal and close controls; import duplicate/tamper rules; exact calendar-date serialization in three timezones; AI off/unavailable fakes; private files/export formulas; contra P&L signs and supported aggregate range refusal on HTML/JSON/Inertia/export routes.
+The preliminary pre-freeze batch was superseded after independent review identified stale logo replacement, same-file input reset and a default-driver fixture guard. Its completed logs are retained under `attempt-before-final-freeze/`. A cancellation helper initially looped on an empty child list; only that owned helper and the preliminary runner/children were stopped by verified process identity. Web/MySQL servers and their data were retained. The complete final batch above supersedes preliminary counts. The first delegated branding test's session-fixture failures are retained in backend-review; the final full suites include the corrected tests. No failure is hidden behind smoke-test counts.
 
-The checked amount range is ±9007199254740991 minor units. Oversized gross/intermediate scopes intentionally refuse the financial view with private HTTP 422. BigInt register display does not enlarge the server posting limit. See docs/FINANCIAL_RANGE_POLICY.md and the independent financial review evidence.
+Further superseded evidence is retained: `attempt-image-ready/` records a harness image-readiness failure corrected by waiting for actual image decoding. `attempt-drawer-overlay/` passed its automated checks, but visual inspection found the phone bottom bar overlapping the drawer. The final source hides that bar while the drawer is open, explicitly tests its hidden state, and has fresh final desktop/tablet/phone visual evidence in `visual-review.json`. Earlier passing counts do not override that visual finding.
 
-## Real browser acceptance
+Prior broad integration and Tax-copy evidence retains its original revisions in archived candidates and `evidence/post-integration/` / `evidence/tax-copy-2026-10-21/`; it is not relabelled as new execution. Separate-process concurrency and DB/private-file restore were not repeated: no posting, allocation, lock, import or storage-backup logic changed. New branding storage and tenant boundaries have fresh framework/browser coverage. Non-disruptive runtime Status/Start and final health are recorded in runtime-verification.json. Stop/cold restart and actual interactive password replacement were not executed while the owner preview remained available; refusal branches/ACL/idempotency were tested and operational code reviewed. No customer books, authentic FY2023 workbook, legal signoff, live AI, hosted SMTP/queue/cron/MariaDB/restore or production acceptance is claimed.
 
-All four suites passed on `a542a233d5186ffa507724044686e674cb559045` and the same frozen build. Each used clean isolated Chrome and real local Laravel/MySQL; no personal profile was used.
-
-| Suite | Final result | Named scope and evidence |
-|---|---|---|
-| Financial | 16 / 16 PASS, zero page/console/HTTP failures; source hashes unchanged | VAT income/expense, real server error/no ledger change, invoice/bill draft/post, source credit, partial/full multi-document and FX allocation, exact UUID replay, original-preserving reversal, and company-date midnight boundary. `financial-browser/results.json` / PNGs. |
-| General/responsive | 16 / 16 PASS, zero page/console errors | Registration/bootstrap, company access, bank import/reimport/date reconciliation, synthetic mapping/import/duplicate/tamper refusal, two CSRF uploads/private download, report filters/provenance/downloads, projects/assets, AI off, measured contrast and 1440/768/390 navigation/table containment. `browser/browser-results.json` / PNGs. |
-| Admin/close | 24 / 24 PASS, zero runtime/network failures | Profile/theme restoration, modal keyboard/focus, limited role create/suspend/reactivate, hidden writes plus server-denied actions, settings restoration, nine keyboard evidence reviews, lock/reopen invalidation and UI FY close/JSON. `admin-browser/results.json` / PNGs. Second-year prerequisite setup is explicitly server-assisted; no genuine FY2023 acceptance. |
-| PWA/privacy | 7 / 7 PASS, zero JavaScript exceptions; start/end identities unchanged | Legacy-cache deletion/public-only inventory, no-store private page/JSON/exports/attachment, encrypted history, same-/cross-tab logout offline history, company/account switching and attachment denial, offline POST not queued/replayed. `privacy/privacy-results.json` / cache inventory / PNGs. |
-
-Independent parsers checked the actual browser downloads: four PDF statement pages, five XLSX sheets, zero formulas, exact text monetary cells including the executive summary, 11 identical CSV/XLSX trial rows, and reconciled P&L/balance/cash arithmetic. All four rendered PDF pages were visually inspected. `reports/report-checks.json`, `visual-review.json` and `page-*.png` record the proof. These exports were captured during the report flow; subsequent synthetic asset operations add ledger events, so the later final restore snapshot has a different event set.
-
-The final machine-readable release index records exact commands, log hashes, exit codes, environment and final screenshot hashes. Direct authenticated HTTP/ledger assertions and server-assisted prerequisites are disclosed in the suite JSON rather than described as UI-only actions.
-
-## Preserved failures and scope
-
-- The initial full aggregate test omitted Inertia's actual compiled asset version and correctly got 409. The test now reuses the rendered version; production version handling was not weakened. The failed logs remain under `tests-release-*-version-attempt.log`.
-- I initially overlapped a SQLite run with Vite's replacement of build output, briefly removing its manifest. The build-overlap failure is retained; final SQLite ran after build completion. This was verification sequencing, not an accounting failure.
-- A broad Pint scope included the unchanged historical pure invariant script's compact formatting. Its failure remains in `pint-legacy-script-scope.log`; reviewed integration files/helpers pass. The pure script's syntax and behavior pass.
-- Privacy attempt 3 assumed a dashboard login destination even when Laravel correctly restored an intended protected route; completed Inertia actions and intended-route handling were added. Attempt 4 passed every privacy isolation flow but found uncaught offline history reload network errors. A narrow offline-only Inertia exception handler now clears history and opens the public offline page; online/programming/response errors are not suppressed and seven VM tests cover the boundary.
-- Financial browser attempt e5e0523 assumed 1901 had no open period, but prior admin acceptance had legitimately created/reopened that year. The server correctly posted a balanced synthetic transaction. The rerun inspects the actual period catalogue and selects an uncovered date; no posted history was deleted or overwritten.
-- The XLSX executive summary used the generic binder, which converted decimal strings to numeric cells. An isolated actual round-trip test failed on that cell type; explicit text cells now preserve the maximum supported amount across all five sheets. The expanded aggregate suite passed 10 tests / 210 assertions before canonical full-suite verification. Both before/after logs are retained under reports/summary-regression/.
-- Earlier browser harness failures are preserved in named attempt directories. Actual defects found in those runs (contact type mismatch and overlapping mobile header) were repaired and retested. Wrapped-label/status selectors, version reads, network-idle waits and a public-library selector mistaken for private page data were harness defects.
-- Provider timeout/envelope tests use fake transport. Live provider, authentic FY2023 workbook, tax signoff, SMTP, hosted queue/cron/MariaDB/restore, physical devices and production are not certified by local results. See BLOCKERS.md.
-
-Exact reproduction commands are in `evidence/post-integration/COMMANDS.md`. The final machine-readable index records log hashes and exit codes. Original failed evidence remains diagnostic history, not final PASS evidence.
-
-
-Final evidence verification PASS: `release-evidence-verification.json` checks all accepted source/build bytes, both complete framework logs, the four suite identities/outcomes, concurrency, restore, report parsers and external workbook gate. `release-checks.json` records 28 commands and hashes all 56 final screenshots. Package CRC/manifest/private-path/known-secret checks are recorded by the archive verifiers; SHA-256 is supplied beside the canonical ZIP.
+Package verification checks every source/build/evidence byte, CRC, unsafe/private paths, known generated secrets and preserved rollback ZIP hashes. This is bounded artifact/security evidence, not penetration/legal/production certification.

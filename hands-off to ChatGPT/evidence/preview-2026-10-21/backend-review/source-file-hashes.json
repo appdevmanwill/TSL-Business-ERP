@@ -1,0 +1,26 @@
+[
+  {
+    "Path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\app\\Http\\Controllers\\CompanyLogoController.php",
+    "Hash": "54B6EE1AE77CF5BE6FBB8F79FB0FED11A11739A86C706DACCD6F1B34AAA1AEF2"
+  },
+  {
+    "Path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\app\\Models\\Company.php",
+    "Hash": "D5892DEFEC13D67E344E8307A996A56B9E8B85BF3F1D4C426D0AA707131C6178"
+  },
+  {
+    "Path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\app\\Http\\Middleware\\HandleInertiaRequests.php",
+    "Hash": "98ECB60206F975D803CCB6D44619BF291DABECC98A5E63B13C3A0C8BA9AB355E"
+  },
+  {
+    "Path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\app\\Http\\Controllers\\AdminController.php",
+    "Hash": "9EA890717132A3A69B4FE222450286BC68E58FEBA0C52BCAFFB224A04EDFB7CA"
+  },
+  {
+    "Path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\routes\\web.php",
+    "Hash": "5B7A94CD00E53F1DF140B7D82A4E2626D6EC8B2A993F80A653EC3CA58FA98FC1"
+  },
+  {
+    "Path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\tests\\Feature\\CompanyLogoTest.php",
+    "Hash": "F058366AD6AFE79A0067EC063E3D5130331C714C111EE2567B863BBD8606F36A"
+  }
+]

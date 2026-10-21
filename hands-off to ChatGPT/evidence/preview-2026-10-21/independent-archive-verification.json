@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "archive": "TSL_Business_PREVIEW_REVIEW_2026-10-21.zip",
+  "sha256": "0e9ea5c39f583f1fe23906c6834a39e2a31f5ce152272dc0b372ac23b7be3112",
+  "bytes": 13528776,
+  "zip_entries": 424,
+  "manifest_entries": {
+    "SOURCE_HASHES.sha256": 282,
+    "PREVIEW_EVIDENCE_HASHES.sha256": 140
+  },
+  "commands_verified": 14,
+  "tested_application_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+  "all_crc_and_byte_hashes": "PASS",
+  "input_moves": 6,
+  "output_moves": 15,
+  "rollback_crc_hashes": "PASS",
+  "known_secret_scan": "PASS",
+  "owner_visual_review": "GO",
+  "production": "NO-GO / NOT AUTHORIZED",
+  "scope": "Independent read-only package/evidence verification; no hosted or legal certification"
+}

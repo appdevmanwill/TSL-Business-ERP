@@ -1,0 +1,11 @@
+a019a9444fc01ee497249fa67f6191df3205294a refs/heads/antigravity/ui
+9a866bfe68765ac07c2202e784d871e2fdfb9f88 refs/heads/codex/accounting
+4a41cd41249100bcad5b8ebd322d968e35f81567 refs/heads/codex/calendar-date-contract
+cb753e8fce94f10fda7748e7badb8febccb9540b refs/heads/codex/contracts
+31e680c5a1c8b999d62d307b0d9fc6c577f9faaa refs/heads/codex/integration-financial
+dd6b0f84d9e1e89ecea06f415c4f3b5b097509e4 refs/heads/codex/integration-privacy
+fb51c517f004fc8fc940a1b986aac152f518454d refs/heads/codex/integration-ui
+2cddd436514f6cd1864f62444a4df8a9a4055744 refs/heads/codex/master-integration
+582419f17277ed47d4bada34d42ac6f8de2715a9 refs/heads/codex/pre-tax-copy-20261021
+b3382dc1725db2f2f410cc24f262e797a0990dd2 refs/heads/codex/premerge-backend-20261020
+8306f61329fad6bea2b41b1aaa4a1bba42be94c5 refs/heads/codex/security

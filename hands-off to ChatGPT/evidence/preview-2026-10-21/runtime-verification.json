@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-10-21T09:59:56.272104+00:00",
+  "url": "http://127.0.0.1:8017/login",
+  "currently_serving": true,
+  "commands": [
+    {
+      "command": ".\\scripts\\preview.ps1 -Action Status",
+      "exit_code": 0,
+      "log": "runtime-status.log",
+      "sha256": "47954f26c95d97c95689349d22f3988adb2404b9d39498b69bc3fe109b675092"
+    },
+    {
+      "command": ".\\scripts\\preview.ps1 -Action Start",
+      "exit_code": 0,
+      "log": "runtime-start.log",
+      "sha256": "47954f26c95d97c95689349d22f3988adb2404b9d39498b69bc3fe109b675092"
+    }
+  ],
+  "http": [
+    {
+      "path": "/up",
+      "status": 200,
+      "bytes": 1834
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "bytes": 1628
+    }
+  ],
+  "stop_or_cold_restart_performed": false,
+  "reason": "Existing healthy owner preview kept available; status/start reuse reviewed processes/data without reset",
+  "ai_mode": "off",
+  "new_private_credentials_exported": false,
+  "personal_profile_used": false,
+  "direct_chrome_launch": "Automatic approval review rejected; supported browser connector opened real login page; owner opens local URL manually",
+  "commands_checked_utc": "2026-10-21T09:59:56.272104+00:00",
+  "final_health_checked_utc": "2026-10-21T10:21:12.316113+00:00",
+  "final_health_source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+  "final_health_build_manifest_sha256": "65608bb060a2b2292013417834652ed02ccefdab749d69dde6f086a588024eb0"
+}

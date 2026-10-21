@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+  "preserved_existing_refs": {
+    "refs/heads/antigravity/ui": "a019a9444fc01ee497249fa67f6191df3205294a",
+    "refs/heads/codex/accounting": "9a866bfe68765ac07c2202e784d871e2fdfb9f88",
+    "refs/heads/codex/calendar-date-contract": "4a41cd41249100bcad5b8ebd322d968e35f81567",
+    "refs/heads/codex/contracts": "cb753e8fce94f10fda7748e7badb8febccb9540b",
+    "refs/heads/codex/integration-financial": "31e680c5a1c8b999d62d307b0d9fc6c577f9faaa",
+    "refs/heads/codex/integration-privacy": "dd6b0f84d9e1e89ecea06f415c4f3b5b097509e4",
+    "refs/heads/codex/integration-ui": "fb51c517f004fc8fc940a1b986aac152f518454d",
+    "refs/heads/codex/pre-tax-copy-20261021": "582419f17277ed47d4bada34d42ac6f8de2715a9",
+    "refs/heads/codex/premerge-backend-20261020": "b3382dc1725db2f2f410cc24f262e797a0990dd2",
+    "refs/heads/codex/security": "8306f61329fad6bea2b41b1aaa4a1bba42be94c5"
+  },
+  "recovery_ref": {
+    "refs/heads/codex/pre-preview-20261021": "2cddd436514f6cd1864f62444a4df8a9a4055744"
+  },
+  "worktrees": "worktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel\nHEAD 33e6d467c67281a35cfcdc3c616375691a733417\nbranch refs/heads/codex/master-integration\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_antigravity_ui\nHEAD a019a9444fc01ee497249fa67f6191df3205294a\nbranch refs/heads/antigravity/ui\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_calendar_contract\nHEAD 4a41cd41249100bcad5b8ebd322d968e35f81567\nbranch refs/heads/codex/calendar-date-contract\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_codex_accounting\nHEAD 9a866bfe68765ac07c2202e784d871e2fdfb9f88\nbranch refs/heads/codex/accounting\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_codex_contracts\nHEAD cb753e8fce94f10fda7748e7badb8febccb9540b\nbranch refs/heads/codex/contracts\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_codex_security\nHEAD 8306f61329fad6bea2b41b1aaa4a1bba42be94c5\nbranch refs/heads/codex/security\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_integration_financial\nHEAD 31e680c5a1c8b999d62d307b0d9fc6c577f9faaa\nbranch refs/heads/codex/integration-financial\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_integration_privacy\nHEAD dd6b0f84d9e1e89ecea06f415c4f3b5b097509e4\nbranch refs/heads/codex/integration-privacy\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_integration_ui\nHEAD fb51c517f004fc8fc940a1b986aac152f518454d\nbranch refs/heads/codex/integration-ui",
+  "other_worktrees_unchanged": true,
+  "no_source_diff_from_tested_revision": true
+}

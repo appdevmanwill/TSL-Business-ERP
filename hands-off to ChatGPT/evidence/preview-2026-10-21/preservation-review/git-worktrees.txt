@@ -1,0 +1,36 @@
+worktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel
+HEAD 2cddd436514f6cd1864f62444a4df8a9a4055744
+branch refs/heads/codex/master-integration
+
+worktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_antigravity_ui
+HEAD a019a9444fc01ee497249fa67f6191df3205294a
+branch refs/heads/antigravity/ui
+
+worktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_calendar_contract
+HEAD 4a41cd41249100bcad5b8ebd322d968e35f81567
+branch refs/heads/codex/calendar-date-contract
+
+worktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_codex_accounting
+HEAD 9a866bfe68765ac07c2202e784d871e2fdfb9f88
+branch refs/heads/codex/accounting
+
+worktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_codex_contracts
+HEAD cb753e8fce94f10fda7748e7badb8febccb9540b
+branch refs/heads/codex/contracts
+
+worktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_codex_security
+HEAD 8306f61329fad6bea2b41b1aaa4a1bba42be94c5
+branch refs/heads/codex/security
+
+worktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_integration_financial
+HEAD 31e680c5a1c8b999d62d307b0d9fc6c577f9faaa
+branch refs/heads/codex/integration-financial
+
+worktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_integration_privacy
+HEAD dd6b0f84d9e1e89ecea06f415c4f3b5b097509e4
+branch refs/heads/codex/integration-privacy
+
+worktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_integration_ui
+HEAD fb51c517f004fc8fc940a1b986aac152f518454d
+branch refs/heads/codex/integration-ui
+

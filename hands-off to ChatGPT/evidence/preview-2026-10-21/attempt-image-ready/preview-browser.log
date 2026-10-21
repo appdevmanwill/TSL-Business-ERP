@@ -1,0 +1,15 @@
+PASS synthetic owner login with AI off
+PASS desktop readable navigation and brand fresh dashboard response
+PASS one account dropdown keyboard escape outside click and focus
+PASS real profile and settings dropdown links
+file:///C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel/scripts/browser_preview_acceptance.mjs:139
+if (status !== 'PASS') throw new Error(failure || 'Preview browser acceptance failed');
+                             ^
+
+Error: The expression evaluated to a falsy value:
+
+  assert(await image.evaluate(el => el.complete && el.naturalWidth === 96))
+
+    at file:///C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel/scripts/browser_preview_acceptance.mjs:139:30
+
+Node.js v26.7.0

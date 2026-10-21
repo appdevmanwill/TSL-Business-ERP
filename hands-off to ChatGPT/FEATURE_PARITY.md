@@ -1,3 +1,11 @@
+# Current preview additions — 21 October 2026
+
+VERIFIED: selected-company private raster branding/upload/removal, dashboard home refresh, full desktop navigation, readable tablet/mobile drawer, one accessible account disclosure with real profile/settings/logout and retained mode/theme/company controls. Secure synthetic preview helper and private password setup/retrieval are available locally. See current STATUS/TEST_RESULTS; production remains NO-GO.
+
+The supported financial scope and explicit deferrals below remain unchanged. Earlier execution references retain their original source identity; current preview/financial/privacy checks and complete framework reruns are separately indexed.
+
+---
+
 # Supported workflow and design parity
 
 This is a capability map for the integrated candidate, not certification of every prototype screen. Named executed checks and their exact revisions are in TEST_RESULTS.md and `evidence/post-integration/`. All financial acceptance uses synthetic data and real local Laravel/MySQL.

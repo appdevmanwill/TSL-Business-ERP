@@ -1,0 +1,69 @@
+{
+  "timestamp_utc": "2026-10-21T09:34:08.2227699Z",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Ensure returns only synthetic owner metadata",
+      "pass": true
+    },
+    {
+      "name": "Repeated ensure preserves fixture identity and private credential bytes",
+      "pass": true
+    },
+    {
+      "name": "Extra command arguments are rejected without reflecting their value",
+      "pass": true
+    },
+    {
+      "name": "Short stdin password is rejected and existing credential bytes remain intact",
+      "pass": true
+    },
+    {
+      "name": "Production environment refuses provisioning before database access",
+      "pass": true
+    },
+    {
+      "name": "AI-enabled environment refuses preview provisioning",
+      "pass": true
+    },
+    {
+      "name": "Credential ACL is protected and grants only current owner and SYSTEM",
+      "pass": true
+    },
+    {
+      "name": "Credential file is ignored by Git",
+      "pass": true
+    },
+    {
+      "name": "PowerShell helper parses cleanly",
+      "pass": true
+    },
+    {
+      "name": "Missing listener returns no process",
+      "pass": true
+    },
+    {
+      "name": "Correct localhost process and quoted workspace path are recognized",
+      "pass": true
+    },
+    {
+      "name": "Process identity guard rejects wildcard binding",
+      "pass": true
+    },
+    {
+      "name": "Process identity guard rejects foreign executable",
+      "pass": true
+    },
+    {
+      "name": "Process identity guard rejects foreign workspace",
+      "pass": true
+    },
+    {
+      "name": "Process identity guard rejects multiple process owners",
+      "pass": true
+    }
+  ],
+  "secret_values_recorded": false,
+  "real_runtime_stopped": false,
+  "password_changed": false
+}

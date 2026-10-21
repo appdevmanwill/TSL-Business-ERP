@@ -1,0 +1,173 @@
+{
+  "status": "PROPOSAL ONLY; no file moved by reviewer",
+  "moves": [
+    {
+      "source": "files/TSL_Business_CODEX_External_Gates_One_Pass_2026-10-21.txt",
+      "proposed_destination": "files/archive/2026-10-21-preview-inputs/TSL_Business_CODEX_External_Gates_One_Pass_2026-10-21.txt",
+      "sha256_before": "408f6ba85a825bf09b4f229f816dc2547fbd3c923dd8fdb96342554c44b10b61",
+      "bytes": 4188,
+      "tracked_before": false,
+      "condition": "Owner input superseded by current preview assignment; preserve original bytes."
+    },
+    {
+      "source": "files/TSL_Business_CODEX_INSTRUCTIONS_Place_in_Project_Root_2026-10-20.zip",
+      "proposed_destination": "files/archive/2026-10-21-preview-inputs/TSL_Business_CODEX_INSTRUCTIONS_Place_in_Project_Root_2026-10-20.zip",
+      "sha256_before": "f867589726d2df60df2890820df2aba18d51c6ff486e4ba0ac30530a68281a94",
+      "bytes": 6933,
+      "tracked_before": false,
+      "condition": "Owner input superseded by current preview assignment; preserve original bytes."
+    },
+    {
+      "source": "files/TSL_Business_CODEX_INTEGRATE_VERIFY_2026-10-20.txt",
+      "proposed_destination": "files/archive/2026-10-21-preview-inputs/TSL_Business_CODEX_INTEGRATE_VERIFY_2026-10-20.txt",
+      "sha256_before": "f348b001cd66177be221ba042e7a60c046050dcf1dc4131e305ce30a2b17b7c4",
+      "bytes": 9096,
+      "tracked_before": true,
+      "condition": "Owner input superseded by current preview assignment; preserve original bytes."
+    },
+    {
+      "source": "files/TSL_Business_INDEPENDENT_HANDOFF_REVIEW_2026-10-20.md",
+      "proposed_destination": "files/archive/2026-10-21-preview-inputs/TSL_Business_INDEPENDENT_HANDOFF_REVIEW_2026-10-20.md",
+      "sha256_before": "ebab16f72c076b856d32a7ac3b7c5406dbb4d8e0e0358fd88d0590591ecee98e",
+      "bytes": 3782,
+      "tracked_before": true,
+      "condition": "Owner input superseded by current preview assignment; preserve original bytes."
+    },
+    {
+      "source": "files/TSL_Business_Independent_Release_Review_2026-10-21.md",
+      "proposed_destination": "files/archive/2026-10-21-preview-inputs/TSL_Business_Independent_Release_Review_2026-10-21.md",
+      "sha256_before": "09295bf50897f6c78db6db7d42cf70aea0b4038156604a178c2443b1b48df6f6",
+      "bytes": 5423,
+      "tracked_before": false,
+      "condition": "Owner input superseded by current preview assignment; preserve original bytes."
+    },
+    {
+      "source": "files/TSL_Business_NEXT_GATE_INSTRUCTIONS_2026-10-21.zip",
+      "proposed_destination": "files/archive/2026-10-21-preview-inputs/TSL_Business_NEXT_GATE_INSTRUCTIONS_2026-10-21.zip",
+      "sha256_before": "e33a112625e56e03ef132d8789a9d321efe1d8005a88b5d2d75b88dbc6caa23c",
+      "bytes": 5428,
+      "tracked_before": false,
+      "condition": "Owner input superseded by current preview assignment; preserve original bytes."
+    },
+    {
+      "source": "hands-off to ChatGPT/BLOCKERS_EXTERNAL.md",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/BLOCKERS_EXTERNAL.md",
+      "sha256_before": "a960656b4d7e5c570daadeaaaed2619c46a7398c5895df196242a96cd2f5529c",
+      "bytes": 4289,
+      "tracked_before": true,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/CHANGES_EXTERNAL.md",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/CHANGES_EXTERNAL.md",
+      "sha256_before": "81ba2fdb352ff7666b068b78bf29dfb0061495f34d91b665bd4f900b78647fd4",
+      "bytes": 3180,
+      "tracked_before": true,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/CHANGES_TAX_COPY.md",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/CHANGES_TAX_COPY.md",
+      "sha256_before": "542ae9f35bc99d5dcb8c26f1a0ff82051e4b07e6ef4a3b7120e5765452df7c5b",
+      "bytes": 2572,
+      "tracked_before": true,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/EXTERNAL_GATE_HASHES.sha256",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/EXTERNAL_GATE_HASHES.sha256",
+      "sha256_before": "79ca945c21d387031db6da8c7a1a15ab70fc5f999c588b5306623f823a154de9",
+      "bytes": 4788,
+      "tracked_before": true,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/EXTERNAL_GATES.md",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/EXTERNAL_GATES.md",
+      "sha256_before": "2543856728a10cc282eceb699df021056a28a53c38da51c73c20eb193a14b0aa",
+      "bytes": 9831,
+      "tracked_before": true,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/SOURCE_REVISION_EXTERNAL.txt",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/SOURCE_REVISION_EXTERNAL.txt",
+      "sha256_before": "d447972f88911a2fcaf2bb7747e5671c010ba8d75140a2a1a385d8efec2fd490",
+      "bytes": 1163,
+      "tracked_before": true,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/STAGING_READINESS_STATUS.md",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/STAGING_READINESS_STATUS.md",
+      "sha256_before": "aa3af64cbead7e5c447850619e8458878c004a897e6499ace6cf3a0d7e93418d",
+      "bytes": 4293,
+      "tracked_before": true,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/TAX_COPY_EVIDENCE_HASHES.sha256",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/TAX_COPY_EVIDENCE_HASHES.sha256",
+      "sha256_before": "57a599e0ade4b59ad0932742edf1087db5ed0e136aa26e8f80d0a53591adc0e1",
+      "bytes": 79985,
+      "tracked_before": true,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/TAX_COPY_HANDOFF.md",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/TAX_COPY_HANDOFF.md",
+      "sha256_before": "3150b2a271e2ab8acb9e8e28fda5d9229d3ba0f142f067695c1c51fd57256662",
+      "bytes": 4093,
+      "tracked_before": true,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/TAX_COPY_TEST_RESULTS.md",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/TAX_COPY_TEST_RESULTS.md",
+      "sha256_before": "322d192951ce06d4eb1cc3d4c0b382100bca06825e659f2f419fe227270e07d5",
+      "bytes": 4883,
+      "tracked_before": true,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/TEST_RESULTS_EXTERNAL.md",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/TEST_RESULTS_EXTERNAL.md",
+      "sha256_before": "233795a80d6780afb5620e0d507d2e3d1305cc7f1df8ede70003233a99a41b00",
+      "bytes": 5047,
+      "tracked_before": true,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip",
+      "sha256_before": "811a5f5a80e7f336865b23083b5319ecc729343e9bf5166e0204999d103d3b96",
+      "bytes": 87869831,
+      "tracked_before": false,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip.sha256",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip.sha256",
+      "sha256_before": "4727f16aaf15264e78c1bb7b3143c637df16736f16c476f0ecc438bf13e39fa5",
+      "bytes": 113,
+      "tracked_before": false,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip",
+      "sha256_before": "f6b1e5f2232711b9bc12a0ab95f17ea88a707766a72c512d3b2ab18a1770ba82",
+      "bytes": 89136951,
+      "tracked_before": false,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    },
+    {
+      "source": "hands-off to ChatGPT/TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip.sha256",
+      "proposed_destination": "hands-off to ChatGPT/history/pre-preview-20261021/TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip.sha256",
+      "sha256_before": "0f886e66d65f8ac8c4758cea0e597adb71991bd4cf6febb03772095ba6dae660",
+      "bytes": 121,
+      "tracked_before": false,
+      "condition": "Only after the new preview handoff and replacement package pass required acceptance; archive never delete."
+    }
+  ]
+}

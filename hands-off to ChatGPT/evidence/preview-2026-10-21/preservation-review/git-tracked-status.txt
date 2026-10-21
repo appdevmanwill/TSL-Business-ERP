@@ -1,0 +1,4 @@
+ M app/Http/Controllers/AdminController.php
+ M app/Http/Middleware/HandleInertiaRequests.php
+ M app/Models/Company.php
+ M routes/web.php

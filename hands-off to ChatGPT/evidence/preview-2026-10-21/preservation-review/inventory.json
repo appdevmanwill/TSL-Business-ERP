@@ -1,0 +1,315 @@
+{
+  "head": "2cddd436514f6cd1864f62444a4df8a9a4055744",
+  "branch": "codex/master-integration",
+  "files": [
+    {
+      "path": "files/README.md",
+      "bytes": 409,
+      "sha256": "bfad57718485f7220b7c46d4a9ec6a76b94349624df74ef253221f4a59a79215",
+      "tracked": true
+    },
+    {
+      "path": "files/TSL_Business_CODEX_External_Gates_One_Pass_2026-10-21.txt",
+      "bytes": 4188,
+      "sha256": "408f6ba85a825bf09b4f229f816dc2547fbd3c923dd8fdb96342554c44b10b61",
+      "tracked": false
+    },
+    {
+      "path": "files/TSL_Business_CODEX_INSTRUCTIONS_Place_in_Project_Root_2026-10-20.zip",
+      "bytes": 6933,
+      "sha256": "f867589726d2df60df2890820df2aba18d51c6ff486e4ba0ac30530a68281a94",
+      "tracked": false
+    },
+    {
+      "path": "files/TSL_Business_CODEX_INTEGRATE_VERIFY_2026-10-20.txt",
+      "bytes": 9096,
+      "sha256": "f348b001cd66177be221ba042e7a60c046050dcf1dc4131e305ce30a2b17b7c4",
+      "tracked": true
+    },
+    {
+      "path": "files/TSL_Business_CODEX_PREVIEW_ONE_PASS_2026-10-21.txt",
+      "bytes": 11271,
+      "sha256": "29a1949c3458e8b6df485254d9edf92c2c93c933f6354617b5bae1d910bfa974",
+      "tracked": false
+    },
+    {
+      "path": "files/TSL_Business_INDEPENDENT_HANDOFF_REVIEW_2026-10-20.md",
+      "bytes": 3782,
+      "sha256": "ebab16f72c076b856d32a7ac3b7c5406dbb4d8e0e0358fd88d0590591ecee98e",
+      "tracked": true
+    },
+    {
+      "path": "files/TSL_Business_Independent_Release_Review_2026-10-21.md",
+      "bytes": 5423,
+      "sha256": "09295bf50897f6c78db6db7d42cf70aea0b4038156604a178c2443b1b48df6f6",
+      "tracked": false
+    },
+    {
+      "path": "files/TSL_Business_INDEPENDENT_TAX_COPY_AND_UI_REVIEW_2026-10-21.md",
+      "bytes": 3184,
+      "sha256": "869896cb6feddedb854cf46b0f355e310603917348e5a76b52d83c1f16baeb43",
+      "tracked": false
+    },
+    {
+      "path": "files/TSL_Business_NEXT_GATE_INSTRUCTIONS_2026-10-21.zip",
+      "bytes": 5428,
+      "sha256": "e33a112625e56e03ef132d8789a9d321efe1d8005a88b5d2d75b88dbc6caa23c",
+      "tracked": false
+    },
+    {
+      "path": "files/TSL_Business_PREVIEW_ONE_PASS_INSTRUCTIONS_2026-10-21.zip",
+      "bytes": 7558,
+      "sha256": "9ed13e213408f79cd66dddd468cf146346293445fd0beb9418bc7afb464c39b4",
+      "tracked": false
+    },
+    {
+      "path": "hands-off to ChatGPT/ANTIGRAVITY_HANDOFF.md",
+      "bytes": 8776,
+      "sha256": "f3881096e21d6bc17534e0cfb9ef71b4af1a0657c1ff3b84f9df1cf591f0c443",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/antigravity_ui.bundle",
+      "bytes": 94153,
+      "sha256": "c5c6edd35ee65fbd00d267661d1a610c4744e44ee1056e7d2898a6b812f30f30",
+      "tracked": false
+    },
+    {
+      "path": "hands-off to ChatGPT/antigravity_ui.patch",
+      "bytes": 1010090,
+      "sha256": "e4a486ff67cc9f059dfdf73a4772400131f2028b318bebcb1e4c864f0c4a3662",
+      "tracked": false
+    },
+    {
+      "path": "hands-off to ChatGPT/ANTIGRAVITY_UI_HANDOFF.md",
+      "bytes": 12415,
+      "sha256": "f3931ca06d980cf69477db5529c446dd45a18285b572a5e06cd7382eeaea345c",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/BLOCKERS.md",
+      "bytes": 3350,
+      "sha256": "5a7a2d1bd19e0f144a3134ae6ea8d7e1e866dca1fc06c4caecd41bfd2904296a",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/BLOCKERS_EXTERNAL.md",
+      "bytes": 4289,
+      "sha256": "a960656b4d7e5c570daadeaaaed2619c46a7398c5895df196242a96cd2f5529c",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/CHANGES.md",
+      "bytes": 8281,
+      "sha256": "b47dc90d7217e1396eb5fffe66dfa0e77c0227316f3a7511144525aaeec8e2c0",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/CHANGES_EXTERNAL.md",
+      "bytes": 3180,
+      "sha256": "81ba2fdb352ff7666b068b78bf29dfb0061495f34d91b665bd4f900b78647fd4",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/CHANGES_TAX_COPY.md",
+      "bytes": 2572,
+      "sha256": "542ae9f35bc99d5dcb8c26f1a0ff82051e4b07e6ef4a3b7120e5765452df7c5b",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/evidence",
+      "directory": true,
+      "reparse_point": false
+    },
+    {
+      "path": "hands-off to ChatGPT/EXTERNAL_GATE_HASHES.sha256",
+      "bytes": 4788,
+      "sha256": "79ca945c21d387031db6da8c7a1a15ab70fc5f999c588b5306623f823a154de9",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/EXTERNAL_GATES.md",
+      "bytes": 9831,
+      "sha256": "2543856728a10cc282eceb699df021056a28a53c38da51c73c20eb193a14b0aa",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/FEATURE_PARITY.md",
+      "bytes": 5176,
+      "sha256": "b7c4ac6e775e1cb71c11aa63456bed4392704130fe0e5aa799def673e7d02299",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/FRONTEND_CONTRACT.md",
+      "bytes": 45752,
+      "sha256": "111cf436693f12812ccd079bf511c05aa0588d3e1655f05d85dbbd46476734e6",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/history",
+      "directory": true,
+      "reparse_point": false
+    },
+    {
+      "path": "hands-off to ChatGPT/npm-install.log",
+      "bytes": 332,
+      "sha256": "654f7e27f2cba8a350658b241f7bc0d89eef61cc11795750f976413274086a62",
+      "tracked": false
+    },
+    {
+      "path": "hands-off to ChatGPT/OWNER_INPUTS_REQUIRED.md",
+      "bytes": 3386,
+      "sha256": "303bfa50bc8c420df4d1cc846d400f3b65042243d9befdaea7da01a22a406f74",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/README.md",
+      "bytes": 2357,
+      "sha256": "dc4b426e54c4b03f0c8e3d220ab5f368024d1167c525d1a44444382fa0cc2e13",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/ROLLBACK_AND_RUNTIME.md",
+      "bytes": 2978,
+      "sha256": "e77171ce03610dad7362fc7563082054e75b0eba3b3441201d52df73a5889c90",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/SECURITY_REVIEW.md",
+      "bytes": 10318,
+      "sha256": "ffbc1da5fc25cef7be462bdd593bd8756de9809ec47d97112bb5f70aec96bbb5",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/SOURCE_HASHES.sha256",
+      "bytes": 27654,
+      "sha256": "ce667091cb740d0ed60dde096e9a238541fa970e7c070957743995bd425a1173",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/SOURCE_REVISION.txt",
+      "bytes": 1547,
+      "sha256": "8615f29bd64af09a43c278b3605a9e834f36b178a23e43e170701e5ea3b47bdd",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/SOURCE_REVISION_EXTERNAL.txt",
+      "bytes": 1163,
+      "sha256": "d447972f88911a2fcaf2bb7747e5671c010ba8d75140a2a1a385d8efec2fd490",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/STAGING_READINESS_STATUS.md",
+      "bytes": 4293,
+      "sha256": "aa3af64cbead7e5c447850619e8458878c004a897e6499ace6cf3a0d7e93418d",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/STATUS.md",
+      "bytes": 3187,
+      "sha256": "5de69779078a3bc1b938bd0c2e7b944e89e663a168ec445a77c2bec348c8157d",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/TAX_COPY_EVIDENCE_HASHES.sha256",
+      "bytes": 79985,
+      "sha256": "57a599e0ade4b59ad0932742edf1087db5ed0e136aa26e8f80d0a53591adc0e1",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/TAX_COPY_HANDOFF.md",
+      "bytes": 4093,
+      "sha256": "3150b2a271e2ab8acb9e8e28fda5d9229d3ba0f142f067695c1c51fd57256662",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/TAX_COPY_TEST_RESULTS.md",
+      "bytes": 4883,
+      "sha256": "322d192951ce06d4eb1cc3d4c0b382100bca06825e659f2f419fe227270e07d5",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/TEST_RESULTS.md",
+      "bytes": 9708,
+      "sha256": "47aa2d4cb67e1ad9b6afaccda8f36e4901872596097bed57db991f06856e8f34",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/TEST_RESULTS_EXTERNAL.md",
+      "bytes": 5047,
+      "sha256": "233795a80d6780afb5620e0d507d2e3d1305cc7f1df8ede70003233a99a41b00",
+      "tracked": true
+    },
+    {
+      "path": "hands-off to ChatGPT/TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip",
+      "bytes": 87869831,
+      "sha256": "811a5f5a80e7f336865b23083b5319ecc729343e9bf5166e0204999d103d3b96",
+      "tracked": false
+    },
+    {
+      "path": "hands-off to ChatGPT/TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip.sha256",
+      "bytes": 113,
+      "sha256": "4727f16aaf15264e78c1bb7b3143c637df16736f16c476f0ecc438bf13e39fa5",
+      "tracked": false
+    },
+    {
+      "path": "hands-off to ChatGPT/TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip",
+      "bytes": 89136951,
+      "sha256": "f6b1e5f2232711b9bc12a0ab95f17ea88a707766a72c512d3b2ab18a1770ba82",
+      "tracked": false
+    },
+    {
+      "path": "hands-off to ChatGPT/TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip.sha256",
+      "bytes": 121,
+      "sha256": "0f886e66d65f8ac8c4758cea0e597adb71991bd4cf6febb03772095ba6dae660",
+      "tracked": false
+    }
+  ],
+  "zip_integrity": [
+    {
+      "path": "files/TSL_Business_CODEX_INSTRUCTIONS_Place_in_Project_Root_2026-10-20.zip",
+      "entries": 2,
+      "crc": "PASS",
+      "duplicate_names": 0,
+      "unsafe_entry_paths": [],
+      "sha256": "f867589726d2df60df2890820df2aba18d51c6ff486e4ba0ac30530a68281a94",
+      "bytes": 6933
+    },
+    {
+      "path": "files/TSL_Business_NEXT_GATE_INSTRUCTIONS_2026-10-21.zip",
+      "entries": 2,
+      "crc": "PASS",
+      "duplicate_names": 0,
+      "unsafe_entry_paths": [],
+      "sha256": "e33a112625e56e03ef132d8789a9d321efe1d8005a88b5d2d75b88dbc6caa23c",
+      "bytes": 5428
+    },
+    {
+      "path": "files/TSL_Business_PREVIEW_ONE_PASS_INSTRUCTIONS_2026-10-21.zip",
+      "entries": 2,
+      "crc": "PASS",
+      "duplicate_names": 0,
+      "unsafe_entry_paths": [],
+      "sha256": "9ed13e213408f79cd66dddd468cf146346293445fd0beb9418bc7afb464c39b4",
+      "bytes": 7558
+    },
+    {
+      "path": "hands-off to ChatGPT/TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip",
+      "entries": 721,
+      "crc": "PASS",
+      "duplicate_names": 0,
+      "unsafe_entry_paths": [],
+      "sha256": "811a5f5a80e7f336865b23083b5319ecc729343e9bf5166e0204999d103d3b96",
+      "bytes": 87869831
+    },
+    {
+      "path": "hands-off to ChatGPT/TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip",
+      "entries": 803,
+      "crc": "PASS",
+      "duplicate_names": 0,
+      "unsafe_entry_paths": [],
+      "sha256": "f6b1e5f2232711b9bc12a0ab95f17ea88a707766a72c512d3b2ab18a1770ba82",
+      "bytes": 89136951
+    }
+  ]
+}

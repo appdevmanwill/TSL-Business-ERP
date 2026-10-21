@@ -1,0 +1,198 @@
+[
+  {
+    "name": "composer-validate",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat validate --strict",
+    "started_utc": "2026-10-21T10:07:17.372545+00:00",
+    "finished_utc": "2026-10-21T10:07:21.931935+00:00",
+    "exit_code": 0,
+    "log": "composer-validate.log",
+    "log_sha256": "1363a48c93d001fce4a173f2c9b8c2be7662b3964a3fec40811360c81d69c80d",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "composer-platform",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat check-platform-reqs --lock --no-dev",
+    "started_utc": "2026-10-21T10:07:22.119258+00:00",
+    "finished_utc": "2026-10-21T10:07:24.620487+00:00",
+    "exit_code": 0,
+    "log": "composer-platform.log",
+    "log_sha256": "83b3bc8d97052707a17e29f2c8e20a3e1bd6b6d4fc7c40f302f6ff0746e4b1ae",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "composer-audit",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat audit --format=json",
+    "started_utc": "2026-10-21T10:07:24.785489+00:00",
+    "finished_utc": "2026-10-21T10:07:29.986014+00:00",
+    "exit_code": 0,
+    "log": "composer-audit.log",
+    "log_sha256": "ab0f24f5bede8ba94fb14a98ae78040765153b4c704cc6ebc0612c8020ffa8e6",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "typecheck",
+    "command": "\"C:\\Program Files\\nodejs\\npm.cmd\" run typecheck",
+    "started_utc": "2026-10-21T10:07:30.160613+00:00",
+    "finished_utc": "2026-10-21T10:07:47.231937+00:00",
+    "exit_code": 0,
+    "log": "typecheck.log",
+    "log_sha256": "8fa1cf5506304e8abac55868e7f1a136c9b1dde57a3981a382da4c21ea129a6f",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "build",
+    "command": "\"C:\\Program Files\\nodejs\\npm.cmd\" run build",
+    "started_utc": "2026-10-21T10:07:47.396832+00:00",
+    "finished_utc": "2026-10-21T10:08:19.528679+00:00",
+    "exit_code": 0,
+    "log": "build.log",
+    "log_sha256": "2a412dea2e644314792bf79d0b1d0d8294fac3a0e8e8687590ee08d0c5eea513",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "sqlite",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE artisan test --compact",
+    "started_utc": "2026-10-21T10:08:19.725745+00:00",
+    "finished_utc": "2026-10-21T10:09:06.720853+00:00",
+    "exit_code": 0,
+    "log": "sqlite.log",
+    "log_sha256": "7fd654a1c62e0e2b750a4274858c89f01062aa5ea3e910226d855110ee6583b2",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "mysql",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE scripts/test_mysql.php",
+    "started_utc": "2026-10-21T10:09:06.931033+00:00",
+    "finished_utc": "2026-10-21T10:10:58.597433+00:00",
+    "exit_code": 0,
+    "log": "mysql.log",
+    "log_sha256": "2f8ce4c36f6bd7aae8ad1352ce26e2d20aad363c44d4ae8c8ab3e877b2dce82d",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "pure-ledger",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE scripts/pure_accounting_self_test.php",
+    "started_utc": "2026-10-21T10:10:58.828308+00:00",
+    "finished_utc": "2026-10-21T10:10:59.259519+00:00",
+    "exit_code": 0,
+    "log": "pure-ledger.log",
+    "log_sha256": "7fe2e6d354c03cab06da45d85fa3b6dfbcfe4765470aada6b4f364be851867a8",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "worker-policy",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/service_worker_test.mjs",
+    "started_utc": "2026-10-21T10:10:59.499553+00:00",
+    "finished_utc": "2026-10-21T10:10:59.867578+00:00",
+    "exit_code": 0,
+    "log": "worker-policy.log",
+    "log_sha256": "383a65f634850de94ae23bef535e78423b9c88d3ec092e1fe8ad52a15e2a15b3",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "privacy-boundary",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/privacy_boundary_test.mjs",
+    "started_utc": "2026-10-21T10:11:00.048250+00:00",
+    "finished_utc": "2026-10-21T10:11:01.348607+00:00",
+    "exit_code": 0,
+    "log": "privacy-boundary.log",
+    "log_sha256": "557de321cd22cd4ece70df2dbad998fc8470ead50f471474fda2d1d21064b9e8",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "ui-contracts",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/verify_ui_contracts.mjs",
+    "started_utc": "2026-10-21T10:11:01.626312+00:00",
+    "finished_utc": "2026-10-21T10:11:02.834704+00:00",
+    "exit_code": 0,
+    "log": "ui-contracts.log",
+    "log_sha256": "7416586419d472ce0bb9b099660a3f4adfaba22d475ae7338a75d72098a7eb0e",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "preview-browser",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/browser_preview_acceptance.mjs",
+    "started_utc": "2026-10-21T10:11:03.038253+00:00",
+    "finished_utc": "2026-10-21T10:12:43.353160+00:00",
+    "exit_code": 0,
+    "log": "preview-browser.log",
+    "log_sha256": "994d259578b14d9071b5cf71e729aeeb3512ffda9d262ec8181a6c7d9151bc88",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "financial-browser",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/browser_financial_acceptance.mjs",
+    "started_utc": "2026-10-21T10:12:43.533626+00:00",
+    "finished_utc": "2026-10-21T10:19:08.239227+00:00",
+    "exit_code": 0,
+    "log": "financial-browser.log",
+    "log_sha256": "8121ae7b155a3556dba9eaf13435399b509904a56ca3b17c2db670b9bcb9aeaf",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "privacy-browser",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/pwa_privacy_acceptance.mjs",
+    "started_utc": "2026-10-21T10:19:08.420485+00:00",
+    "finished_utc": "2026-10-21T10:22:36.287167+00:00",
+    "exit_code": 0,
+    "log": "privacy-browser.log",
+    "log_sha256": "61778de71697ab9368b422670698645b1e61732f0cec7bc5b0fd8c07a6b3718e",
+    "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  }
+]

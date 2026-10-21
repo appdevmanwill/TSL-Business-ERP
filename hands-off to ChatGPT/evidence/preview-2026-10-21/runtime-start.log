@@ -1,0 +1,22 @@
+{
+    "ready": true,
+    "url": "http:\/\/127.0.0.1:8017\/login",
+    "username": "synthetic-preview-owner",
+    "user_id": 67,
+    "company_id": 66,
+    "company_name": "Synthetic Owner Preview Business",
+    "private_access_file": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\storage\\framework\/testing\/preview-demo-access.json",
+    "ai_mode": "off",
+    "paid_fallback": false,
+    "synthetic_only": true,
+    "password_disclosed": false
+}
+{
+  "Url": "http://127.0.0.1:8017/login",
+  "WebListening": true,
+  "WebProcessId": 11728,
+  "IsolatedMySQLListening": true,
+  "MySQLProcessId": 19876,
+  "AI": "off",
+  "Production": "Not modified"
+}

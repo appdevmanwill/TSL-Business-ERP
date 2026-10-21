@@ -1,0 +1,28 @@
+{
+  "zip": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\files\\TSL_Business_PREVIEW_ONE_PASS_INSTRUCTIONS_2026-10-21.zip",
+  "sha256": "9ed13e213408f79cd66dddd468cf146346293445fd0beb9418bc7afb464c39b4",
+  "bytes": 7558,
+  "entries": [
+    {
+      "name": "files/TSL_Business_CODEX_PREVIEW_ONE_PASS_2026-10-21.txt",
+      "bytes": 11271
+    },
+    {
+      "name": "files/TSL_Business_INDEPENDENT_TAX_COPY_AND_UI_REVIEW_2026-10-21.md",
+      "bytes": 3184
+    }
+  ],
+  "documents": [
+    {
+      "path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\files\\TSL_Business_CODEX_PREVIEW_ONE_PASS_2026-10-21.txt",
+      "sha256": "29a1949c3458e8b6df485254d9edf92c2c93c933f6354617b5bae1d910bfa974",
+      "action": "extracted"
+    },
+    {
+      "path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\files\\TSL_Business_INDEPENDENT_TAX_COPY_AND_UI_REVIEW_2026-10-21.md",
+      "sha256": "869896cb6feddedb854cf46b0f355e310603917348e5a76b52d83c1f16baeb43",
+      "action": "extracted"
+    }
+  ],
+  "status": "PASS"
+}

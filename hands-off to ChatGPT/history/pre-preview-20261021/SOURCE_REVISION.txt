@@ -1,0 +1,21 @@
+TSL Business corrected local release candidate — 2026-10-21
+Tested application revision: 3799fc4847a26f4173c98856434c6a4a13dab151
+Branch: codex/master-integration
+Canonical checkout: C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel
+Changed application paths: resources/js/Pages/Tax/Index.tsx; resources/js/Layouts/AppLayout.tsx
+Change scope: Tax capability wording/icon and navigation label only
+Financial calculations/backend/routes/configuration/locks: unchanged
+Build manifest SHA256: bccc0a01f0acd8f510466ad4c54f5c268d5c55f145ed1841ecc2613283505b89
+New execution evidence: evidence/tax-copy-2026-10-21/
+Previous verified application: a542a233d5186ffa507724044686e674cb559045
+Pre-correction HEAD/recovery: 582419f17277ed47d4bada34d42ac6f8de2715a9 / codex/pre-tax-copy-20261021
+Original UI head: a019a9444fc01ee497249fa67f6191df3205294a
+Original reviewed UI merge: 3bff9381c60a6bea7eb5c1be721e7986e11156c6
+Canonical replacement: TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip
+Package HEAD/checksum/counts: evidence/tax-copy-2026-10-21/archive-verification.json
+Source/build byte hashes: SOURCE_HASHES.sha256
+Original ZIP preserved: TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip
+Original ZIP SHA256: 811a5f5a80e7f336865b23083b5319ecc729343e9bf5166e0204999d103d3b96
+Original status/source/hash snapshots: history/pre-tax-copy-20261021/
+Documentation-only commits may follow tested source; packaging must verify application source equivalence.
+No remote push, tag, deployment, paid provider request or production mutation performed.

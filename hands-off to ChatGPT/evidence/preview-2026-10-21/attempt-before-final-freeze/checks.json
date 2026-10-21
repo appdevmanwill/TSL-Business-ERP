@@ -1,0 +1,86 @@
+[
+  {
+    "name": "composer-validate",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat validate --strict",
+    "started_utc": "2026-10-21T09:36:14.598433+00:00",
+    "finished_utc": "2026-10-21T09:36:17.874016+00:00",
+    "exit_code": 0,
+    "log": "composer-validate.log",
+    "log_sha256": "1363a48c93d001fce4a173f2c9b8c2be7662b3964a3fec40811360c81d69c80d",
+    "source_revision": "4e3e07f55e68ad89346e7e947acd5d93fdc4b460",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "composer-platform",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat check-platform-reqs --lock --no-dev",
+    "started_utc": "2026-10-21T09:36:17.883819+00:00",
+    "finished_utc": "2026-10-21T09:36:20.777524+00:00",
+    "exit_code": 0,
+    "log": "composer-platform.log",
+    "log_sha256": "83b3bc8d97052707a17e29f2c8e20a3e1bd6b6d4fc7c40f302f6ff0746e4b1ae",
+    "source_revision": "4e3e07f55e68ad89346e7e947acd5d93fdc4b460",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "composer-audit",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat audit --format=json",
+    "started_utc": "2026-10-21T09:36:20.789337+00:00",
+    "finished_utc": "2026-10-21T09:36:26.557003+00:00",
+    "exit_code": 0,
+    "log": "composer-audit.log",
+    "log_sha256": "ab0f24f5bede8ba94fb14a98ae78040765153b4c704cc6ebc0612c8020ffa8e6",
+    "source_revision": "4e3e07f55e68ad89346e7e947acd5d93fdc4b460",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "typecheck",
+    "command": "\"C:\\Program Files\\nodejs\\npm.cmd\" run typecheck",
+    "started_utc": "2026-10-21T09:36:26.564806+00:00",
+    "finished_utc": "2026-10-21T09:36:53.609980+00:00",
+    "exit_code": 0,
+    "log": "typecheck.log",
+    "log_sha256": "8fa1cf5506304e8abac55868e7f1a136c9b1dde57a3981a382da4c21ea129a6f",
+    "source_revision": "4e3e07f55e68ad89346e7e947acd5d93fdc4b460",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "build",
+    "command": "\"C:\\Program Files\\nodejs\\npm.cmd\" run build",
+    "started_utc": "2026-10-21T09:36:53.613994+00:00",
+    "finished_utc": "2026-10-21T09:40:04.930642+00:00",
+    "exit_code": 0,
+    "log": "build.log",
+    "log_sha256": "ab2766f6d14551d9c16b92b5160d1b21b3d2175587fdba7607e76d7d70b12d0d",
+    "source_revision": "4e3e07f55e68ad89346e7e947acd5d93fdc4b460",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  },
+  {
+    "name": "sqlite",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE artisan test --compact",
+    "started_utc": "2026-10-21T09:40:05.064668+00:00",
+    "finished_utc": "2026-10-21T09:41:48.916934+00:00",
+    "exit_code": 0,
+    "log": "sqlite.log",
+    "log_sha256": "89429ae6b8226573097bcc2458dda905666ce1d43ffac53115335c696f2c1a85",
+    "source_revision": "4e3e07f55e68ad89346e7e947acd5d93fdc4b460",
+    "environment": {
+      "TSL_PREVIEW_ACCEPTANCE": "1",
+      "TSL_PRIVACY_ACCEPTANCE_READY": "1"
+    }
+  }
+]

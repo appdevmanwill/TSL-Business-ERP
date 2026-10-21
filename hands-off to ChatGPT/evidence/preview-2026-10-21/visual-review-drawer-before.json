@@ -1,0 +1,20 @@
+{
+  "status": "DEFECT FOUND",
+  "checked_utc": "2026-10-21T10:00:48.663498+00:00",
+  "screenshots": [
+    {
+      "path": "browser/desktop-account-dropdown.png",
+      "sha256": "366d98874a66acd564671233305ddc13dd7c952b66f0a08274c39aa688bb3aec"
+    },
+    {
+      "path": "browser/drawer-768.png",
+      "sha256": "87269f171057fe9926d7a8564e41e36077b2bbbfd338e82f46f0129fdd09870d"
+    },
+    {
+      "path": "browser/drawer-390.png",
+      "sha256": "50feb4b90a5d0e9dbcb02bbc9ff3ffbff54c694f20dac2dafe59db95e8822bbf"
+    }
+  ],
+  "scope": "Visual inspection of full readable desktop sidebar, one expanded account disclosure, selected synthetic branding and readable tablet/phone drawer. Existing automated checks separately cover page overflow and controls. No physical-device or comprehensive accessibility certification.",
+  "finding": "Mobile bottom navigation overlays the drawer at its lower edge; hide it while drawer is open, then rerun final capture."
+}

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "Independent read-only preview packaging/access/external-input review; no runtime or production certification",
+  "findings": [
+    {
+      "issue": "Tracked historical design ZIP would conflict with nested-archive rejection and inflate compact upload",
+      "resolution": "Exact preserved design archive excluded from source capsule; all nested ZIP/bundle entries rejected in preflight before any rollback moves",
+      "source_preserved": true
+    },
+    {
+      "issue": "Access evidence path described as adjacent",
+      "resolution": "PREVIEW_ACCESS now gives evidence/preview-2026-10-21/access-review/"
+    }
+  ],
+  "remaining_material_findings": [],
+  "application_source_edited": false,
+  "reviewed_files": [
+    "write_handoff.py",
+    "package_preview.py",
+    "verify_preview.py",
+    "../../PREVIEW_ACCESS.md",
+    "../../OWNER_INPUTS_REQUIRED.md"
+  ]
+}

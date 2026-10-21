@@ -1,0 +1,12 @@
+{
+  "approved_scopes": [
+    "files/",
+    "tests/Fixtures/"
+  ],
+  "authentic_workbook_filename_matches": [],
+  "authentic_acceptance": "BLOCKED OWNER INPUT",
+  "live_AI": "off / endpoint absent at recorded runtime probe; no live tests authorized",
+  "tax_signoff": "No qualified approval supplied in reviewed owner inputs",
+  "staging": "No named authorized hosting target/access supplied in reviewed inputs",
+  "production": "NOT AUTHORIZED"
+}

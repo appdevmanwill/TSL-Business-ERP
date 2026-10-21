@@ -1,0 +1,68 @@
+{
+  "status": "FAIL",
+  "failure": "The expression evaluated to a falsy value:\n\n  assert(await image.evaluate(el => el.complete && el.naturalWidth === 96))\n",
+  "commit": "9389e45180bdc82c8d3b8838fdee16112e243dfb",
+  "build_manifest_sha256": "2ab114101138737892d303e5c7d5433fb6c7fdc11e3aa76201ca53d87c6b5fd3",
+  "end_identity": {
+    "commit": "9389e45180bdc82c8d3b8838fdee16112e243dfb",
+    "build_manifest_sha256": "2ab114101138737892d303e5c7d5433fb6c7fdc11e3aa76201ca53d87c6b5fd3"
+  },
+  "browser": "155.0.8059.80",
+  "script_sha256": "a24f16353502b5b805fe387d499ecc9505893c9881729708da00fa50607f2677",
+  "checks": [
+    {
+      "name": "synthetic owner login with AI off",
+      "status": "PASS",
+      "detail": {
+        "company": "Synthetic Owner Preview Business",
+        "avatar_controls": 1
+      }
+    },
+    {
+      "name": "desktop readable navigation and brand fresh dashboard response",
+      "status": "PASS",
+      "detail": {
+        "actual_home_navigation": true,
+        "dashboard_same_page_network_refresh": true
+      }
+    },
+    {
+      "name": "one account dropdown keyboard escape outside click and focus",
+      "status": "PASS",
+      "detail": {
+        "escape_focus_restored": true,
+        "outside_click_closes": true
+      }
+    },
+    {
+      "name": "real profile and settings dropdown links",
+      "status": "PASS",
+      "detail": {
+        "profile_edit_form": true,
+        "real_settings": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "desktop-dashboard.png",
+      "sha256": "abcfec60a9c84baaa6b0d3213ae868cc675c18badfb4f97fa2e90475b081221e"
+    },
+    {
+      "path": "desktop-account-dropdown.png",
+      "sha256": "9af9927b442b39e9f346ee51162a3799743d97e42cd98cf7812845229743b70f"
+    },
+    {
+      "path": "profile.png",
+      "sha256": "66f61869b18428f09ade0d5d7727d49f73704d5516302eae33b8c24fb3c3bdb3"
+    },
+    {
+      "path": "failure.png",
+      "sha256": "9f04bbc99fc5dfc849cd70a9fa5d12453ad916341a893b99590d5cd58ebd7947"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "scope": "Real isolated Chrome and synthetic localhost; no live services or AI provider",
+  "demo_retained_for_owner": true
+}

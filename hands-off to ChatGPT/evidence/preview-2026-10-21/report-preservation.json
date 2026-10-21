@@ -1,0 +1,62 @@
+[
+  {
+    "source": "hands-off to ChatGPT\\STATUS.md",
+    "preserved_copy": "hands-off to ChatGPT\\history\\pre-preview-20261021\\STATUS.md",
+    "sha256": "5de69779078a3bc1b938bd0c2e7b944e89e663a168ec445a77c2bec348c8157d"
+  },
+  {
+    "source": "hands-off to ChatGPT\\README.md",
+    "preserved_copy": "hands-off to ChatGPT\\history\\pre-preview-20261021\\README.md",
+    "sha256": "dc4b426e54c4b03f0c8e3d220ab5f368024d1167c525d1a44444382fa0cc2e13"
+  },
+  {
+    "source": "hands-off to ChatGPT\\CHANGES.md",
+    "preserved_copy": "hands-off to ChatGPT\\history\\pre-preview-20261021\\CHANGES.md",
+    "sha256": "b47dc90d7217e1396eb5fffe66dfa0e77c0227316f3a7511144525aaeec8e2c0"
+  },
+  {
+    "source": "hands-off to ChatGPT\\TEST_RESULTS.md",
+    "preserved_copy": "hands-off to ChatGPT\\history\\pre-preview-20261021\\TEST_RESULTS.md",
+    "sha256": "47aa2d4cb67e1ad9b6afaccda8f36e4901872596097bed57db991f06856e8f34"
+  },
+  {
+    "source": "hands-off to ChatGPT\\BLOCKERS.md",
+    "preserved_copy": "hands-off to ChatGPT\\history\\pre-preview-20261021\\BLOCKERS.md",
+    "sha256": "5a7a2d1bd19e0f144a3134ae6ea8d7e1e866dca1fc06c4caecd41bfd2904296a"
+  },
+  {
+    "source": "hands-off to ChatGPT\\SOURCE_REVISION.txt",
+    "preserved_copy": "hands-off to ChatGPT\\history\\pre-preview-20261021\\SOURCE_REVISION.txt",
+    "sha256": "8615f29bd64af09a43c278b3605a9e834f36b178a23e43e170701e5ea3b47bdd"
+  },
+  {
+    "source": "hands-off to ChatGPT\\SOURCE_HASHES.sha256",
+    "preserved_copy": "hands-off to ChatGPT\\history\\pre-preview-20261021\\SOURCE_HASHES.sha256",
+    "sha256": "ce667091cb740d0ed60dde096e9a238541fa970e7c070957743995bd425a1173"
+  },
+  {
+    "source": "hands-off to ChatGPT\\ROLLBACK_AND_RUNTIME.md",
+    "preserved_copy": "hands-off to ChatGPT\\history\\pre-preview-20261021\\ROLLBACK_AND_RUNTIME.md",
+    "sha256": "e77171ce03610dad7362fc7563082054e75b0eba3b3441201d52df73a5889c90"
+  },
+  {
+    "source": "hands-off to ChatGPT\\SECURITY_REVIEW.md",
+    "preserved_copy": "hands-off to ChatGPT\\history\\pre-preview-20261021\\SECURITY_REVIEW.md",
+    "sha256": "ffbc1da5fc25cef7be462bdd593bd8756de9809ec47d97112bb5f70aec96bbb5"
+  },
+  {
+    "source": "hands-off to ChatGPT\\FEATURE_PARITY.md",
+    "preserved_copy": "hands-off to ChatGPT\\history\\pre-preview-20261021\\FEATURE_PARITY.md",
+    "sha256": "b7c4ac6e775e1cb71c11aa63456bed4392704130fe0e5aa799def673e7d02299"
+  },
+  {
+    "source": "hands-off to ChatGPT\\FRONTEND_CONTRACT.md",
+    "preserved_copy": "hands-off to ChatGPT\\history\\pre-preview-20261021\\FRONTEND_CONTRACT.md",
+    "sha256": "111cf436693f12812ccd079bf511c05aa0588d3e1655f05d85dbbd46476734e6"
+  },
+  {
+    "source": "hands-off to ChatGPT/OWNER_INPUTS_REQUIRED.md",
+    "preserved_copy": "hands-off to ChatGPT/history/pre-preview-20261021/OWNER_INPUTS_REQUIRED.md",
+    "sha256": "303bfa50bc8c420df4d1cc846d400f3b65042243d9befdaea7da01a22a406f74"
+  }
+]

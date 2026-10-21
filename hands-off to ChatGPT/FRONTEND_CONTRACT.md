@@ -1,3 +1,11 @@
+# Current preview branding/navigation addition — 21 October 2026
+
+The earlier financial contract below remains authoritative. New branding contract: company.logo_url and Settings companyRecord.logo_url are a nullable controlled same-origin /companies/{id}/logo?v=<opaque revision>; raw logo_path is not exposed. GET requires authentication and current company; POST multipart logo /admin/settings/company-logo and DELETE same path require settings.manage. Accept PNG/JPEG/WebP <=2 MiB and <=2048px, private storage and no-store. The Settings page offers the real upload/remove form; shell falls back to company name for missing/failed images.
+
+Brand/home performs a real Inertia dashboard request even on the dashboard, preserves company context and closes the drawer. One header account disclosure has Profile, applicable Settings, mode switch and Sign Out; no duplicate avatar/mode button. Full desktop nav; readable <=1024px drawer with trap/inert/Escape/close-focus. Existing server permissions and Simple/Professional filtering remain intact. Current acceptance identities are in SOURCE_REVISION.txt; previous run identities below are historical, not new execution.
+
+---
+
 # TSL Business frontend contract — 21 October 2026
 
 ## Evidence and scope
@@ -326,7 +334,7 @@ For a supplier bill use the invoice payload shape with supplier contact, expense
 
 ## UI gaps versus supplied source
 
-**PARTIAL:** existing React pages render basic lists/forms. They do not implement the complete approved UI batch. The ZIP describes 185 interfaces/states; release gates explicitly defer full parity and several backend foundations. Record one parity map with `VERIFIED`, `PARTIAL`, `MISSING`, `BLOCKED` or `DEFERRED` per workflow. Never equate a schema table, route or screenshot with end-to-end completion.
+**PARTIAL against the full prototype inventory:** Antigravity's committed UI batch is integrated, and supported workflows are mapped below and in `FEATURE_PARITY.md`. The design reference describes 185 interfaces/states; several advanced workflows remain explicitly deferred. Named execution evidence determines acceptance. A schema table, route or screenshot alone does not establish end-to-end completion.
 
 | Area | Implemented contract and explicit limits |
 |---|---|

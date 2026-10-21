@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-10-21T10:13:12.853372+00:00",
+  "source_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+  "screenshots": [
+    {
+      "path": "browser/desktop-account-dropdown.png",
+      "sha256": "7954944c00fedbd0351efcd37b793fdbefb74ff49a937312064dec2514039c18"
+    },
+    {
+      "path": "browser/drawer-768.png",
+      "sha256": "c5ef28f895e8880ecb5d7d9bf436f06f64dfc5330256f96d6f90b64f3cccc6de"
+    },
+    {
+      "path": "browser/drawer-390.png",
+      "sha256": "6444637c00b79d97cabae2ecf1cdc47a22d4ed92ec2696847c9b81f147211ed2"
+    }
+  ],
+  "scope": "Final desktop disclosure/sidebar and tablet/phone drawer visually inspected. Bottom navigation is hidden while drawer open; selected logo is loaded, labels and final Settings item readable. Automated checks additionally prove focus, closure and no page overflow. No physical-device or comprehensive accessibility certification."
+}
