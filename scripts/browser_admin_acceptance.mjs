@@ -116,9 +116,10 @@ try {
   await shot(limitedPage,'limited-mobile.png');await limited.close();limited=null;activePage=page;
 
   phase='general settings';await go(page,'/admin/settings');const settingProps=await currentProps(page,'/admin/settings');
-  const savedDefault=settingProps.settings.default_theme || 'light';await page.getByLabel(/^Default Company Theme/).selectOption('system');
-  await mutation(page,()=>page.getByRole('button',{name:'Save General Settings',exact:true}).click());await success(page,'Settings saved.');
-  await page.getByLabel(/^Default Company Theme/).selectOption(savedDefault);await mutation(page,()=>page.getByRole('button',{name:'Save General Settings',exact:true}).click());await success(page,'Settings saved.');
+  await page.getByRole('button',{name:'Appearance & Accessibility',exact:true}).click();
+  const savedDefault=settingProps.settings.default_theme || 'system';await page.getByLabel('Default Theme',{exact:true}).selectOption('system');
+  await mutation(page,()=>page.getByRole('button',{name:'Save Appearance Settings',exact:true}).click());await success(page,'Settings saved.');
+  await page.getByLabel('Default Theme',{exact:true}).selectOption(savedDefault);await mutation(page,()=>page.getByRole('button',{name:'Save Appearance Settings',exact:true}).click());await success(page,'Settings saved.');
   check('general settings save and restoration',{smtp:'not modified'});
 
   // The first disposable historical year exercises all nine actual UI checklist reviews.

@@ -62,12 +62,10 @@ async function props(path, target = page) {
   return (await response.json()).props;
 }
 async function jsonPut(path, data) {
-  return page.evaluate(async ({path,data}) => {
-    const token = document.cookie.split('; ').find(v => v.startsWith('XSRF-TOKEN='))?.slice(11);
-    const response = await fetch(path,{method:'PUT',credentials:'same-origin',headers:{Accept:'application/json','Content-Type':'application/json',
-      ...(token ? {'X-XSRF-TOKEN':decodeURIComponent(token)} : {'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').content})},body:JSON.stringify(data)});
-    return {status:response.status,body:await response.json().catch(() => ({}))};
-  }, {path,data});
+  const token = await page.locator('meta[name="csrf-token"]').getAttribute('content');
+  const response = await page.request.put(origin + path, { data, maxRedirects: 0,
+    headers: { Accept: 'application/json', 'X-CSRF-TOKEN': token } });
+  return {status:response.status(),body:await response.json().catch(() => ({}))};
 }
 async function tab(name) { await page.getByRole('button',{name,exact:true}).click(); }
 async function settingsTab(name) { await go('/admin/settings'); await tab(name); }
@@ -115,10 +113,10 @@ async function restoreFixture() {
     ['mail',{smtp_host:baseline.settings.smtp_host || '',smtp_port:baseline.settings.smtp_port || 587,smtp_username:baseline.settings.smtp_username || '',smtp_password:'',
       from_email:baseline.settings.from_email || 'synthetic-settings@example.test',from_name:baseline.settings.from_name || baseline.company.name}],
   ];
-  for (const [group,settings] of restoreGroups) assert.equal((await jsonPut('/admin/settings',{group,settings})).status,200,'Restore ' + group);
+  for (const [group,settings] of restoreGroups) assert.equal((await jsonPut('/admin/settings',{group,settings})).status,302,'Restore ' + group);
   assert.equal((await jsonPut('/profile',{name:profileBaseline.name,username:profileBaseline.username,email:profileBaseline.email,
     display_name:profileBaseline.display_name,phone:profileBaseline.phone,job_title:profileBaseline.job_title,
-    theme:profileBaseline.preferences?.theme || 'system',experience_mode:profileBaseline.preferences?.experience_mode || 'professional'})).status,200);
+    theme:profileBaseline.preferences?.theme || 'system',experience_mode:profileBaseline.preferences?.experience_mode || 'professional'})).status,302);
   const restored = (await go('/admin/settings')).props;
   assert.equal(restored.company.timezone,baseline.company.timezone); assert.equal(restored.settings.smtp_password_configured,baseline.settings.smtp_password_configured);
   restoredFixture = true;
@@ -176,7 +174,8 @@ try {
     await page.locator('#pwa_name').fill(label); await action(() => page.getByRole('button',{name:'Save App Label',exact:true}).click());
     await go('/admin/settings');
     const manifestResponse = await page.request.get(origin + '/pwa/manifest.json'); assert.equal(manifestResponse.status(),200);
-    assert.match(manifestResponse.headers()['cache-control'],/private.*no-store/);
+    assert.match(manifestResponse.headers()['cache-control'],/private/);
+    assert.match(manifestResponse.headers()['cache-control'],/no-store/);
     const manifest = await manifestResponse.json(); assert.equal(manifest.name,label);
     assert.equal(manifest.start_url,'/dashboard'); assert.equal(manifest.id,'/');
     for (const size of [192,512]) for (const purpose of ['any','maskable']) {
