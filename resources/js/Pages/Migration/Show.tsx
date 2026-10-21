@@ -1,3 +1,4 @@
+import { companyToday } from '@/calendar';
 import React, { useState } from 'react';
 import { Head, router, useForm, Link, usePage } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
@@ -50,7 +51,7 @@ export default function MigrationShow({
   const isImported = job.status === 'imported';
 
   const importForm = useForm({
-    date: new Date().toISOString().slice(0, 10),
+    date: companyToday(company?.timezone),
     confirmation: '',
   });
 

@@ -1,3 +1,4 @@
+import { companyToday } from '@/calendar';
 import React, { useState } from 'react';
 import { Head, useForm, router, usePage } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
@@ -58,7 +59,7 @@ export default function AssetsIndex({
     asset_account_id: '',
     accum_depr_account_id: '',
     depr_expense_account_id: '',
-    acquired_on: new Date().toISOString().slice(0, 10),
+    acquired_on: companyToday(company?.timezone),
     cost: '',
     residual_value: '0.00',
     useful_life_months: '36',
@@ -77,7 +78,7 @@ export default function AssetsIndex({
 
   // Depreciate Form
   const deprForm = useForm({
-    date: new Date().toISOString().slice(0, 10),
+    date: companyToday(company?.timezone),
   });
 
   const handleDepreciate = (e: React.FormEvent) => {

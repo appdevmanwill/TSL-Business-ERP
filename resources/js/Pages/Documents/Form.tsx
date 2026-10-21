@@ -1,3 +1,4 @@
+import { companyToday } from '@/calendar';
 import React, { useState, useMemo } from 'react';
 import { Head, useForm, usePage, Link } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
@@ -65,7 +66,7 @@ export default function DocumentsForm({
     contact_id: initialSource?.contact_id ? String(initialSource.contact_id) : '',
     source_document_id: initialSource ? String(initialSource.id) : '',
     project_id: initialSource?.project_id ? String(initialSource.project_id) : '',
-    issue_date: new Date().toISOString().slice(0, 10),
+    issue_date: companyToday(company?.timezone),
     due_date: '',
     currency: initialSource?.currency || baseCurrency,
     exchange_rate: initialSource?.exchange_rate ? String(initialSource.exchange_rate) : '1.00000000',

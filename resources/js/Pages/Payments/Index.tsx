@@ -1,3 +1,4 @@
+import { companyToday } from '@/calendar';
 import React, { useState, useMemo } from 'react';
 import { Head, useForm, usePage, Link } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
@@ -61,7 +62,7 @@ export default function PaymentsIndex({
   const form = useForm({
     direction: (initialDocument?.type === 'bill' || initialQuery.get('direction') === 'payment' ? 'payment' : 'receipt') as 'receipt' | 'payment',
     contact_id: initialContact ? String(initialContact) : '',
-    payment_date: new Date().toISOString().slice(0, 10),
+    payment_date: companyToday(company?.timezone),
     currency: baseCurrency,
     exchange_rate: '1.00000000',
     amount: '0.00',

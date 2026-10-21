@@ -1,3 +1,4 @@
+import { companyToday } from '@/calendar';
 import React, { useState, useMemo } from 'react';
 import { Head, useForm, router, usePage, Link } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
@@ -93,7 +94,7 @@ export default function AccountingIndex({
 
   // 2. Create Manual Journal Form
   const journalForm = useForm({
-    date: new Date().toISOString().slice(0, 10),
+    date: companyToday(company?.timezone),
     description: '',
     idempotency_key: journalIdempotencyKey,
     lines: [
@@ -165,7 +166,7 @@ export default function AccountingIndex({
 
   // 3. Reversal Journal Form
   const reverseForm = useForm({
-    date: new Date().toISOString().slice(0, 10),
+    date: companyToday(company?.timezone),
     reason: '',
     idempotency_key: reversalIdempotencyKey,
   });

@@ -149,6 +149,17 @@ try {
   });
   if (!version) throw new Error('Login did not establish a verified application context.');
 
+  await flow('Financial form default uses company calendar at the UTC midnight boundary', async () => {
+    const actualNow = new Date();
+    await page.clock.setFixedTime(new Date('2026-10-20T23:30:00Z'));
+    try {
+      await page.goto(new URL('/transactions', origin).href);
+      assert.equal((await props('/transactions')).company.timezone, 'Africa/Lagos');
+      assert.equal(await page.locator('#transaction_date').inputValue(), '2026-10-21');
+    } finally { await page.clock.setFixedTime(actualNow); }
+    return { instant: '2026-10-20T23:30:00Z', company_timezone: 'Africa/Lagos', default_date: '2026-10-21', scope: 'real UI; no financial mutation during the clock probe' };
+  });
+
   await flow('Income VAT confirmation, exact same-UUID retry and no duplicate journal', async () => {
     const before = await journals();
     const captured = await quick('income', '100.00', run + '-income');
