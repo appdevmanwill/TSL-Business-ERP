@@ -1282,6 +1282,7 @@ label:focus-within:has(input[type="file"].sr-only) { outline: 3px solid var(--ts
 .tsl-brand-mark { display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; color: #123456; font-size: 22px; }
 .tsl-company-logo { object-fit: contain; background: #FFFFFF; }
 .tsl-navigation-toggle, .tsl-drawer-close { display: none; }
+.mobile-bottom-nav.navigation-hidden { display: none; }
 .tsl-drawer-backdrop { position: fixed; inset: 0; z-index: 35; background: rgba(0, 0, 0, .5); border: 0; }
 .tsl-sidebar .tsl-brand:focus-visible, .tsl-sidebar .tsl-nav-link:focus-visible { outline-color: #FFFFFF; outline-offset: -3px; }
 .tsl-user-dropdown { width: min(250px, calc(100vw - 24px)); }

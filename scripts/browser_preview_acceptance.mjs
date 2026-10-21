@@ -110,6 +110,8 @@ try {
       assert.equal(await page.locator('.tsl-sidebar').isVisible(), false);
       await page.getByRole('button', { name: 'Toggle navigation menu', exact: true }).click();
       await page.locator('.tsl-sidebar.drawer-open').waitFor(); assert(await page.locator('.tsl-nav-link[href="/reports"] span').isVisible());
+      if (width <= 640) assert.equal(await page.getByRole('navigation', { name: 'Mobile Navigation', exact: true }).isVisible(), false, 'Bottom navigation must not cover the open drawer');
+      await page.waitForFunction(() => { const image = document.querySelector('.tsl-company-logo'); return !image || (image.complete && image.naturalWidth > 0); });
       await shot('drawer-' + width); await page.keyboard.press('Escape');
       await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Toggle navigation menu');
       assert(await page.getByRole('button', { name: 'Toggle navigation menu', exact: true }).evaluate(el => el === document.activeElement));

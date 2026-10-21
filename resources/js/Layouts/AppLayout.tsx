@@ -420,7 +420,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Mobile Bottom Navigation (< 640px) */}
-      <nav className="mobile-bottom-nav" aria-label="Mobile Navigation" inert={drawerOpen ? true : undefined}>
+      <nav className={`mobile-bottom-nav${drawerOpen ? ' navigation-hidden' : ''}`} aria-label="Mobile Navigation" inert={drawerOpen ? true : undefined}>
         {visibleNavItems.filter(item => ['/dashboard','/transactions','/documents/invoice','/reports'].includes(item.href)).map(item => <Link key={item.href} href={item.href} className={`mobile-nav-item ${currentPath === item.href ? 'active' : ''}`}><item.icon size={18}/><span>{item.href === '/dashboard' ? 'Home' : item.href === '/transactions' ? 'Income' : item.href === '/documents/invoice' ? 'Sales' : 'Reports'}</span></Link>)}
         <button
           type="button"
