@@ -274,7 +274,9 @@ try {
     return {two_authenticated_contexts:true,correct_current_boolean:true,no_session_identifier_exposed:true};
   });
   await flow('PWA actual diagnostics update check and constrained cache cleanup', async () => {
-    await go('/dashboard'); await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    await go('/dashboard'); await page.evaluate(async () => {
+      await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject) => setTimeout(() => reject(new Error('Worker did not become ready')),20000))]);
+    });
     await page.reload(); await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     await settingsTab('Installable App / PWA');
     await page.getByText(/Available: TSL Synthetic Settings Review/).waitFor();
@@ -309,7 +311,7 @@ try {
         if (name === 'Team & User Roles') assert.equal(await page.getByRole('link',{name:'Open User Management',exact:true}).getAttribute('href'),'/admin/users');
       }
       await go('/profile'); await expectNoPageOverflow();
-      assert.equal(await page.getByText('Current Session',{exact:true}).filter({visible:true}).count(),1);
+      assert.equal(await page.getByText('Current Session',{exact:true}).evaluateAll(elements => elements.filter(el => el.getClientRects().length > 0).length),1);
       await shot('profile-' + width);
       await go('/dashboard'); await expectNoPageOverflow();
       const explain = await page.locator('.stat-card-explain-btn').evaluateAll(buttons => buttons.map(button => ({height:button.getBoundingClientRect().height,width:button.getBoundingClientRect().width,name:button.getAttribute('aria-label')})));
