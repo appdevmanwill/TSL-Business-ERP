@@ -214,6 +214,7 @@ try {
             await page.setViewportSize({width,height:1000});
             for(const path of ['/dashboard','/reports','/banking','/documents/invoice','/migration']) {
                 await go(path); const actual=await page.evaluate(()=>document.documentElement.scrollWidth); measured.push({width,path,documentWidth:actual}); assert(actual<=width,`${path} document width ${actual} > ${width}`);
+                if(width===390) { const small=await page.locator('input:not([type=checkbox]):not([type=radio]):not([type=file]),select,button.btn,button.tab-btn').evaluateAll(elements=>elements.filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).map(e=>({tag:e.tagName,id:e.id,height:e.getBoundingClientRect().height})).filter(e=>e.height<44)); assert.deepEqual(small,[],path+' mobile touch targets'); }
                 await shot(path.slice(1).replaceAll('/','-')+'-'+width);
             }
             if(width===390) { const menu=page.getByRole('button',{name:/Open.*(menu|navigation)|menu/i}).first(); if(await menu.count()) {await menu.click();await page.locator('.tsl-sidebar.drawer-open').waitFor();await page.locator('.tsl-sidebar').getByRole('link',{name:/Payments/}).click();await page.waitForURL('**/payments');} }

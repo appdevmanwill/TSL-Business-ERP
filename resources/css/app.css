@@ -1286,3 +1286,10 @@ label:focus-within:has(input[type="file"].sr-only) { outline: 3px solid var(--ts
   .tsl-sidebar:not(.drawer-open) { visibility: hidden; }
   .tsl-sidebar.drawer-open { visibility: visible; }
 }
+
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea,
+  .btn, .tab-btn, .tsl-nav-link, .tsl-exp-toggle,
+  .tsl-user-dropdown a, .tsl-user-dropdown button { min-height: 44px !important; }
+  .pagination a, .pagination span { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}
