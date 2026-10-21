@@ -44,7 +44,10 @@ page.on('response', response => {
   if (response.status() >= 400) httpFailures.push({ path: new URL(response.url()).pathname, status: response.status() });
 });
 let version = null;
-const screenshot = name => page.screenshot({ path: fileURLToPath(new URL(name + '.png', output)), fullPage: true });
+const screenshot = async name => {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  return page.screenshot({ path: fileURLToPath(new URL(name + '.png', output)), fullPage: true });
+};
 async function flow(name, work) {
   try { const detail = await work(); checks.push({ flow: name, status: 'PASS', detail }); console.log('PASS ' + name); return detail; }
   catch (error) { await screenshot('failure-' + checks.length).catch(() => {}); checks.push({ flow: name, status: 'FAIL', error: error.message }); console.log('FAIL ' + name + ': ' + error.message); return null; }
@@ -127,7 +130,15 @@ async function quick(type, amount, description, invalidDate = false) {
   await page.locator('#category_account_id').selectOption(String(type === 'income' ? fixture.income_account_id : fixture.expense_account_id));
   await page.locator('#tax_code_id').selectOption(String(fixture.tax_code_id));
   await page.locator('#description').fill(description);
-  if (invalidDate) await page.locator('#transaction_date').fill('1901-01-01');
+  if (invalidDate) {
+    // Admin acceptance intentionally creates historical years. Inspect the real
+    // period catalogue rather than assuming a particular old date is invalid.
+    const periods = (await props('/accounting')).periods;
+    const candidates = Array.from({ length: 101 }, (_, index) => `${1800 + index}-01-01`);
+    const missingPeriodDate = candidates.find(date => !periods.some(period => period.starts_on <= date && period.ends_on >= date));
+    assert(missingPeriodDate, 'No uncovered synthetic validation date is available.');
+    await page.locator('#transaction_date').fill(missingPeriodDate);
+  }
   await page.getByRole('button', { name: 'Record & Post', exact: true }).click();
   const capture = page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname === '/transactions');
   await page.getByRole('dialog').getByRole('button', { name: 'Confirm & Post Transaction', exact: true }).click();
