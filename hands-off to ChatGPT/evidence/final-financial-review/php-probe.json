@@ -1,0 +1,37 @@
+{
+    "probe": "pure PHP actual Money, LedgerInvariant and incomeStatement with fixture override; no Laravel bootstrap or database",
+    "individual_journals_within_max": true,
+    "exact_balance_payload": {
+        "assets_minor": 2,
+        "liabilities_minor": 9007199254740993,
+        "equity_minor": -9007199254740991,
+        "balanced": true
+    },
+    "exact_combined_minor": 2,
+    "export_range_refusal": "Unsupported monetary value.",
+    "contra_statement": {
+        "rev": [
+            {
+                "type": "income",
+                "normal_balance": "debit",
+                "debit_minor": 1000,
+                "credit_minor": 0,
+                "balance_minor": 1000,
+                "name": "Contra revenue"
+            }
+        ],
+        "exp": [
+            {
+                "type": "expense",
+                "normal_balance": "credit",
+                "debit_minor": 0,
+                "credit_minor": 500,
+                "balance_minor": 500,
+                "name": "Contra expense"
+            }
+        ],
+        "revenue": -1000,
+        "expenses": -500,
+        "profit_minor": -500
+    }
+}

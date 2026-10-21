@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Domain\Accounting\LedgerInvariant;
+use App\Domain\Accounting\SupportedMinor;
 use App\Models\Account;
 use App\Models\Company;
 use App\Models\MigrationItem;
@@ -243,11 +244,11 @@ class MigrationStudioService
     public function validation(MigrationJob $job): array
     {
         $items = $job->items;
-        $debit = (int) $items->sum('debit_minor');
-        $credit = (int) $items->sum('credit_minor');
+        $debit = SupportedMinor::sum($items->pluck('debit_minor'));
+        $credit = SupportedMinor::sum($items->pluck('credit_minor'));
         $unmapped = $items->filter(fn ($item) => ! $item->mapped_account_id || $item->validation_status !== 'mapped')->count();
 
-        return ['debit_minor' => $debit, 'credit_minor' => $credit, 'difference_minor' => $debit - $credit, 'unmapped' => $unmapped, 'balanced' => $items->isNotEmpty() && $debit === $credit && $unmapped === 0 && empty($job->summary['warnings']) && empty($job->summary['broken_references'])];
+        return ['debit_minor' => $debit, 'credit_minor' => $credit, 'difference_minor' => SupportedMinor::difference($debit, $credit), 'unmapped' => $unmapped, 'balanced' => $items->isNotEmpty() && $debit === $credit && $unmapped === 0 && empty($job->summary['warnings']) && empty($job->summary['broken_references'])];
     }
 
     public function import(MigrationJob $job, string $date, int $userId, JournalService $ledger): void

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Accounting\SupportedMinor;
 use App\Models\JournalLine;
 use App\Services\CompanyContext;
 use Illuminate\Http\Request;
@@ -29,14 +30,17 @@ class LedgerEvidenceController extends Controller
             });
         }
         $sign = in_array($metric, ['revenue', 'profit'], true) ? 'journal_lines.credit_minor-journal_lines.debit_minor' : 'journal_lines.debit_minor-journal_lines.credit_minor';
-        $total = (int) (clone $query)->selectRaw("COALESCE(SUM({$sign}),0) value")->value('value');
+        $aggregate = (clone $query)->selectRaw("COALESCE(SUM({$sign}),0) value, COALESCE(SUM(journal_lines.debit_minor),0) debit, COALESCE(SUM(journal_lines.credit_minor),0) credit")->first();
+        SupportedMinor::amount($aggregate->debit);
+        SupportedMinor::amount($aggregate->credit);
+        $total = SupportedMinor::amount($aggregate->value);
         $lines = $query->orderBy('journal_entries.entry_date')->orderBy('journal_lines.id')->paginate(50, [
             'journal_lines.id', 'journal_entries.id as journal_id', 'journal_entries.entry_no', 'journal_entries.entry_date', 'journal_entries.description', 'journal_entries.source_type', 'journal_entries.source_id',
             'accounts.id as account_id', 'accounts.code', 'accounts.name as account_name', 'journal_lines.debit_minor', 'journal_lines.credit_minor', 'journal_lines.memo',
         ])->withQueryString();
         $lines->through(function ($line) {
-            $line->debit_minor = (int) $line->debit_minor;
-            $line->credit_minor = (int) $line->credit_minor;
+            $line->debit_minor = SupportedMinor::amount($line->debit_minor);
+            $line->credit_minor = SupportedMinor::amount($line->credit_minor);
 
             return $line;
         });
