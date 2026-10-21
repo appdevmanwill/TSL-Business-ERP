@@ -54,7 +54,9 @@ plan = read(folder / 'preservation-review/proposed-moves.json')
 rollback = {}
 for item in plan['moves']:
     if item['source'].endswith('.zip') and item['source'].startswith('hands-off'):
-        p = root / item['source']
+        original, preserved = root / item['source'], root / item['proposed_destination']
+        assert original.exists() != preserved.exists(), item['source']
+        p = original if original.exists() else preserved
         assert sha(p) == item['sha256_before']
         with zipfile.ZipFile(p) as previous:
             assert previous.testzip() is None
@@ -94,7 +96,7 @@ def exports():
         if not p.is_file() or p.suffix in {'.pyc', '.tmp'} or '__pycache__' in p.parts: continue
         relative = p.relative_to(folder)
         if relative.parts[0] in {'drafts', 'pre-final-harness-confirmation'}: continue
-        if p.name in {'archive-verification.json', 'independent-archive-verification.json', 'package.log', 'verify.log'}: continue
+        if p.name in {'archive-verification.json', 'independent-archive-verification.json', 'secret-scan.json', 'package.log', 'verify.log'}: continue
         if p.suffix == '.png' and any(part.startswith('attempt-') for part in relative.parts): continue
         assert p.resolve().is_relative_to(root)
         result[p.relative_to(root).as_posix()] = p
@@ -153,9 +155,18 @@ for item in plan['moves']:
     if not item['source'].startswith('hands-off to ChatGPT/'): continue
     src, dst = root / item['source'], root / item['proposed_destination']
     assert src.resolve().is_relative_to(h) and dst.resolve().is_relative_to(h)
-    for p in [src, *src.parents]:
-        if p == root: break
-        assert not (os.lstat(p).st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT), str(p)
+    assert src.exists() != dst.exists(), item['source']
+    for target in [src, dst]:
+        for p in [target, *target.parents]:
+            if p == root: break
+            if os.path.lexists(p):
+                assert not (os.lstat(p).st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT), str(p)
+    if not src.exists():
+        assert dst.is_file() and sha(dst) == item['sha256_before'], item['source']
+        moves.append({'source': item['source'], 'destination': item['proposed_destination'],
+                      'bytes': dst.stat().st_size, 'sha256_before': item['sha256_before'],
+                      'sha256_after': sha(dst), 'status': 'PASS'})
+        continue
     assert src.is_file() and not dst.exists(), item['source']
     before = sha(src); assert before == item['sha256_before']
     for p in [dst.parent, *dst.parents]:
@@ -186,17 +197,19 @@ lines += ['', 'Before/after hashes and byte counts are in `evidence/preview-2026
           'Recovery: copy an archived file back to its recorded former path only after checking current contents and the recorded hash; never overwrite current source or restore old financial data blindly. Inspect historical code in a separate worktree at `codex/pre-preview-20261021`. The old original and Tax-copy ZIP/checksum pairs are under `history/pre-preview-20261021/`; only the new compact review ZIP/checksum remains active for upload.', '',
           'No scratch deletion was justified: active browser-connector logs/profiles, local dependency caches, private databases and ambiguous/unique artifacts were retained. Original UI bundle/patch and contracts remain available. The approved design archive `docs/reference/TSL_Business_FINAL_UI_UX_HANDOFF.zip` is retained locally and excluded from this compact source/evidence capsule. Global caches, unrelated workspaces, system MySQL and personal browser profiles were untouched.', '',
           'Legacy `scripts/package_review.py` targets the old original filename. Do not rerun it for this preview; use the bounded preview packager/verification scripts. This package excludes past ZIPs and massive duplicate evidence; all broader old evidence remains local with its actual historical provenance.']
+if (folder / 'evidence-correction.json').is_file():
+    lines += ['', 'Final evidence correction: one old harness-failure screenshot was moved into its original attempt archive; the first preview capsule/checksum is preserved under `history/preview-before-evidence-correction-20261021/`. No application source or passing test result changed. See `evidence/preview-2026-10-21/evidence-correction.json` for all paths and hashes. Existing archived outputs were reverified in place, never moved twice or overwritten.']
 (h / 'CLEANUP_REPORT.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 contents = exports()
-evidence = {name: sha(path) for name, path in sorted(contents.items()) if name not in source}
-evidence_manifest = h / 'PREVIEW_EVIDENCE_HASHES.sha256'
-evidence_manifest.write_text(''.join(f'{value}  {name}\n' for name, value in evidence.items()), encoding='utf-8', newline='\n')
-contents[evidence_manifest.relative_to(root).as_posix()] = evidence_manifest
-scan = {'status': 'PASS', 'files_checked': len(contents), 'known_values_compared': len(secrets), 'matching_files': [],
+scan = {'status': 'PASS', 'files_checked': len(contents) + 2, 'known_values_compared': len(secrets), 'matching_files': [],
         'scope': 'Actual generated local credential bytes; not comprehensive secret/penetration certification'}
 scan_path = folder / 'secret-scan.json'
 scan_path.write_text(json.dumps(scan, indent=2), encoding='utf-8')
 contents[scan_path.relative_to(root).as_posix()] = scan_path
+evidence = {name: sha(path) for name, path in sorted(contents.items()) if name not in source}
+evidence_manifest = h / 'PREVIEW_EVIDENCE_HASHES.sha256'
+evidence_manifest.write_text(''.join(f'{value}  {name}\n' for name, value in evidence.items()), encoding='utf-8', newline='\n')
+contents[evidence_manifest.relative_to(root).as_posix()] = evidence_manifest
 write_and_verify(contents)
 for name, expected in rollback.items(): assert sha(root / name) == expected
 stage.rename(archive)

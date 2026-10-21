@@ -11,8 +11,9 @@ h = root / 'hands-off to ChatGPT'
 read = lambda p: json.loads(p.read_text(encoding='utf-8-sig'))
 checks = read(folder / 'checks.json')
 assert len(checks) == 14 and all(row['exit_code'] == 0 for row in checks)
-revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+revision = checks[0]['source_revision']
 assert all(row['source_revision'] == revision for row in checks)
+assert not subprocess.check_output(['git', 'diff', revision, '--name-only', '--', '.', ':!hands-off to ChatGPT'], cwd=root).strip()
 browser = read(folder / 'browser/results.json')
 financial = read(folder / 'financial-browser/results.json')
 privacy = read(folder / 'privacy/privacy-results.json')
@@ -73,7 +74,7 @@ Build finished before final database/browser execution. Every final command is t
 
 The preliminary pre-freeze batch was superseded after independent review identified stale logo replacement, same-file input reset and a default-driver fixture guard. Its completed logs are retained under `attempt-before-final-freeze/`. A cancellation helper initially looped on an empty child list; only that owned helper and the preliminary runner/children were stopped by verified process identity. Web/MySQL servers and their data were retained. The complete final batch above supersedes preliminary counts. The first delegated branding test's session-fixture failures are retained in backend-review; the final full suites include the corrected tests. No failure is hidden behind smoke-test counts.
 
-Further superseded evidence is retained: `attempt-image-ready/` records a harness image-readiness failure corrected by waiting for actual image decoding. `attempt-drawer-overlay/` passed its automated checks, but visual inspection found the phone bottom bar overlapping the drawer. The final source hides that bar while the drawer is open, explicitly tests its hidden state, and has fresh final desktop/tablet/phone visual evidence in `visual-review.json`. Earlier passing counts do not override that visual finding.
+Further superseded evidence is retained: `attempt-image-ready/` records a harness image-readiness failure corrected by waiting for actual image decoding. Its leftover failure screenshot was archived there during final provenance review; it is excluded from the final screenshot count and compact ZIP. `evidence-correction.json` records the unchanged source/tests and preserved earlier capsule. `attempt-drawer-overlay/` passed its automated checks, but visual inspection found the phone bottom bar overlapping the drawer. The final source hides that bar while the drawer is open, explicitly tests its hidden state, and has fresh final desktop/tablet/phone visual evidence in `visual-review.json`. Earlier passing counts do not override that visual finding.
 
 Prior broad integration and Tax-copy evidence retains its original revisions in archived candidates and `evidence/post-integration/` / `evidence/tax-copy-2026-10-21/`; it is not relabelled as new execution. Separate-process concurrency and DB/private-file restore were not repeated: no posting, allocation, lock, import or storage-backup logic changed. New branding storage and tenant boundaries have fresh framework/browser coverage. Non-disruptive runtime Status/Start and final health are recorded in runtime-verification.json. Stop/cold restart and actual interactive password replacement were not executed while the owner preview remained available; refusal branches/ACL/idempotency were tested and operational code reviewed. No customer books, authentic FY2023 workbook, legal signoff, live AI, hosted SMTP/queue/cron/MariaDB/restore or production acceptance is claimed.
 

@@ -33,6 +33,15 @@ with zipfile.ZipFile(archive) as bundle:
         return json.loads(bundle.read('hands-off to ChatGPT/evidence/preview-2026-10-21/' + name))
     acceptance = read('release-acceptance.json')
     assert acceptance['status'] == 'PASS'
+    browser_prefix = 'hands-off to ChatGPT/evidence/preview-2026-10-21/browser/'
+    actual_preview_shots = {name.removeprefix(browser_prefix) for name in names
+                            if name.startswith(browser_prefix) and name.endswith('.png')}
+    browser_result = read('browser/results.json')
+    assert actual_preview_shots == {row['path'] for row in browser_result['screenshots']}
+    final_shots = [name for name in names if name.endswith('.png') and any(
+        name.startswith('hands-off to ChatGPT/evidence/preview-2026-10-21/' + part + '/')
+        for part in ['browser', 'financial-browser', 'privacy'])]
+    assert len(final_shots) == acceptance['screenshots'] == 28
     tested = acceptance['tested_application_revision']
     commands = read('checks.json')
     assert len(commands) == 14 and all(row['exit_code'] == 0 and row['source_revision'] == tested for row in commands)
@@ -48,6 +57,14 @@ with zipfile.ZipFile(archive) as bundle:
         with zipfile.ZipFile(root / name) as old:
             assert old.testzip() is None
     assert read('secret-scan.json')['status'] == 'PASS'
+    assert read('secret-scan.json')['files_checked'] == len(names)
+    correction = read('evidence-correction.json')
+    assert correction['status'] == 'PASS' and not correction['deleted']
+    for row in correction['moves']:
+        assert sha(root / row['destination']) == row['sha256_before'] == row['sha256_after']
+        if row['destination'].endswith('.zip'):
+            with zipfile.ZipFile(root / row['destination']) as old:
+                assert old.testzip() is None
     assert tested in bundle.read('hands-off to ChatGPT/SOURCE_REVISION.txt').decode('utf-8')
     assert acceptance['build_manifest_sha256'] == sha(root / 'public/build/manifest.json')
     assert read('runtime-verification.json')['status'] == 'PASS'

@@ -1,12 +1,12 @@
 {
   "status": "PASS",
   "archive": "TSL_Business_PREVIEW_REVIEW_2026-10-21.zip",
-  "sha256": "0e9ea5c39f583f1fe23906c6834a39e2a31f5ce152272dc0b372ac23b7be3112",
-  "bytes": 13528776,
+  "sha256": "71b39abb06f064e69dcfde8a311b365f9ad945a4c143b3ff631f158f754bbe86",
+  "bytes": 13420871,
   "zip_entries": 424,
   "manifest_entries": {
     "SOURCE_HASHES.sha256": 282,
-    "PREVIEW_EVIDENCE_HASHES.sha256": 140
+    "PREVIEW_EVIDENCE_HASHES.sha256": 141
   },
   "commands_verified": 14,
   "tested_application_revision": "33e6d467c67281a35cfcdc3c616375691a733417",

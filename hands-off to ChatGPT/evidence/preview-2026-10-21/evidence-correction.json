@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-10-21T10:28:09.700560+00:00",
+  "reason": "One stale first-harness failure screenshot remained in the current output folder but was absent from the final browser result screenshot manifest. Archived with original failed attempt; rebuild the compact capsule with exactly 28 final screenshots.",
+  "moves": [
+    {
+      "source": "hands-off to ChatGPT/evidence/preview-2026-10-21/browser/failure.png",
+      "destination": "hands-off to ChatGPT/evidence/preview-2026-10-21/attempt-image-ready/browser/failure-leftover.png",
+      "sha256_before": "9f04bbc99fc5dfc849cd70a9fa5d12453ad916341a893b99590d5cd58ebd7947",
+      "sha256_after": "9f04bbc99fc5dfc849cd70a9fa5d12453ad916341a893b99590d5cd58ebd7947",
+      "bytes": 113886
+    },
+    {
+      "source": "hands-off to ChatGPT/TSL_Business_PREVIEW_REVIEW_2026-10-21.zip",
+      "destination": "hands-off to ChatGPT/history/preview-before-evidence-correction-20261021/TSL_Business_PREVIEW_REVIEW_2026-10-21.zip",
+      "sha256_before": "0e9ea5c39f583f1fe23906c6834a39e2a31f5ce152272dc0b372ac23b7be3112",
+      "sha256_after": "0e9ea5c39f583f1fe23906c6834a39e2a31f5ce152272dc0b372ac23b7be3112",
+      "bytes": 13528776
+    },
+    {
+      "source": "hands-off to ChatGPT/TSL_Business_PREVIEW_REVIEW_2026-10-21.zip.sha256",
+      "destination": "hands-off to ChatGPT/history/preview-before-evidence-correction-20261021/TSL_Business_PREVIEW_REVIEW_2026-10-21.zip.sha256",
+      "sha256_before": "4a3584dc6036674ebd929a30fd9221d6d2ed63241373670d4735dd17cdcfce75",
+      "sha256_after": "4a3584dc6036674ebd929a30fd9221d6d2ed63241373670d4735dd17cdcfce75",
+      "bytes": 109
+    }
+  ],
+  "deleted": [],
+  "application_source_unchanged": true,
+  "final_tests_unchanged": true,
+  "tested_application_revision": "33e6d467c67281a35cfcdc3c616375691a733417",
+  "final_screenshots": 28,
+  "earlier_capsule_is_superseded": true,
+  "first_archive_move_attempt": "Refused existing destination before any mutation; retained that file and used a distinct leftover filename."
+}
