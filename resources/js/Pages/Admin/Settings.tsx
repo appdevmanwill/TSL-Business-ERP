@@ -281,7 +281,7 @@ export default function Settings({
             setUpdateStatus('Service workers are not supported in this browser.');
             return;
         }
-        setUpdateStatus('Checking server for new build assets...');
+        setUpdateStatus('Checking the service worker for updates...');
         try {
             const reg = await navigator.serviceWorker.getRegistration();
             if (reg) {
@@ -668,7 +668,7 @@ export default function Settings({
                     >
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13 }}>
                             <p style={{ margin: 0 }}>
-                                <strong>Base Currency:</strong> {companyRecord?.base_currency || 'NGN'}. All general ledger balances are calculated deterministically in two-decimal minor units (kobo). Multi-currency conversions are pegged at explicit transaction exchange rates without modifying historical balances.
+                                <strong>Base Currency:</strong> {companyRecord?.base_currency || 'NGN'}. Ledger balances use this base currency. Foreign transactions use their saved exchange rates; earlier postings remain unchanged.
                             </p>
                             <p style={{ margin: 0, color: 'var(--tsl-text-muted)' }}>
                                 Manage period checklists, locks and year close in the Financial Close workspace.

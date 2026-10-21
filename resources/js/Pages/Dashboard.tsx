@@ -480,7 +480,7 @@ export default function Dashboard({
         {/* Active Projects */}
         <Card
           title="Active Projects"
-          subtitle="Cost and revenue tracking"
+          subtitle="Project budgets and contract values"
           actions={can('projects.view') &&
             <Link href="/projects" className="btn btn-secondary btn-sm">
               Projects Center
@@ -490,7 +490,7 @@ export default function Dashboard({
           {projects.length === 0 ? (
             <EmptyState
               title="No Active Projects"
-              description="Track revenue and direct expenses against project contracts."
+              description="Register customer links, budgets and contract values. Project profitability reports are unavailable."
               action={can('projects.view') && can('projects.manage') &&
                 <Link href="/projects" className="btn btn-secondary btn-sm">
                   Create Project

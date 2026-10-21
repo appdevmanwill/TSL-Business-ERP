@@ -543,7 +543,7 @@ export default function DocumentsForm({
                 rows={3}
                 value={form.data.notes}
                 onChange={e => form.setData('notes', e.target.value)}
-                placeholder="Notes visible to the contact on printed documents..."
+                placeholder="Notes saved with this document."
               />
             </div>
             <div className="form-group">
