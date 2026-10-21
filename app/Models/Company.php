@@ -25,7 +25,8 @@ class Company extends Model
     {
         $path = $this->managedLogoPath();
 
-        return $path && Storage::disk('local')->exists($path) ? '/companies/'.$this->id.'/logo' : null;
+        return $path && Storage::disk('local')->exists($path)
+            ? '/companies/'.$this->id.'/logo?v='.substr(hash('sha256', $path), 0, 16) : null;
     }
 
     /** Calendar defaults follow the books' timezone, not the PHP host timezone. */

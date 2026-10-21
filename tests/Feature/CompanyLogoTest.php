@@ -50,9 +50,12 @@ final class CompanyLogoTest extends TestCase
     {
         [$owner, $company] = $this->fixture();
         $path = $this->upload($owner, $company);
+        $url = $company->fresh()->logoUrl();
+        self::assertSame('/companies/'.$company->id.'/logo?v='.substr(hash('sha256', $path), 0, 16), $url);
+        self::assertStringNotContainsString($path, $url);
         $this->get('/admin/settings')->assertOk()->assertInertia(fn ($page) => $page
-            ->where('company.logo_url', '/companies/'.$company->id.'/logo')->missing('company.logo_path')
-            ->where('companyRecord.logo_url', '/companies/'.$company->id.'/logo')->missing('companyRecord.logo_path'));
+            ->where('company.logo_url', $url)->missing('company.logo_path')
+            ->where('companyRecord.logo_url', $url)->missing('companyRecord.logo_path'));
         $response = $this->get('/companies/'.$company->id.'/logo')->assertOk()
             ->assertHeader('Content-Type', 'image/png')->assertHeader('X-Content-Type-Options', 'nosniff')
             ->assertHeader('Content-Security-Policy', "default-src 'none'; sandbox");
@@ -66,13 +69,18 @@ final class CompanyLogoTest extends TestCase
     {
         [$owner, $company] = $this->fixture();
         $previous = null;
+        $previousUrl = null;
         foreach (['png' => 'image/png', 'jpg' => 'image/jpeg', 'webp' => 'image/webp'] as $extension => $mime) {
             $current = $this->upload($owner, $company, $extension);
+            $url = $company->fresh()->logoUrl();
+            self::assertStringNotContainsString($current, $url);
             if ($previous) {
                 Storage::disk('local')->assertMissing($previous);
+                self::assertNotSame($previousUrl, $url, 'A replacement must refresh a rendered image without exposing its private path.');
             }
-            $this->get('/companies/'.$company->id.'/logo')->assertOk()->assertHeader('Content-Type', $mime);
+            $this->get($url)->assertOk()->assertHeader('Content-Type', $mime);
             $previous = $current;
+            $previousUrl = $url;
         }
         $this->delete('/admin/settings/company-logo')->assertRedirect()->assertSessionHasNoErrors();
         self::assertNull($company->fresh()->logo_path);

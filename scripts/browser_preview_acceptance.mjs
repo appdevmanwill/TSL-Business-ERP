@@ -72,6 +72,11 @@ try {
     const image = page.locator('.tsl-company-logo'); await image.waitFor(); assert(await image.evaluate(el => el.complete && el.naturalWidth === 96));
     const response = await page.request.get('http://127.0.0.1:8017/companies/' + owner.company_id + '/logo');
     assert.equal(response.status(), 200); assert.match(response.headers()['cache-control'], /private/); assert.match(response.headers()['cache-control'], /no-store/);
+    const firstUrl = await image.getAttribute('src');
+    await page.locator('#company-logo').setInputFiles(root + 'storage/framework/testing/preview-company-logo-replacement.png');
+    await action(() => page.getByRole('button', { name: 'Save company logo', exact: true }).click());
+    await page.waitForFunction(previous => document.querySelector('.tsl-company-logo')?.getAttribute('src') !== previous, firstUrl);
+    await page.waitForFunction(() => { const image = document.querySelector('.tsl-company-logo'); return image?.complete && image.naturalWidth === 64; });
     await shot('company-branding-settings'); return { real_upload: true, private_controlled_image: true, safe_fallback_before_upload: true };
   });
   await check('Simple and Professional mode consolidated account action', async () => {

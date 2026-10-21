@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Head, useForm, router, usePage } from '@inertiajs/react';
 import { SharedProps } from '@/types';
 import AppLayout from '@/Layouts/AppLayout';
@@ -48,6 +48,7 @@ export default function Settings({
     const canManageRegistration = canManagePlatformRegistration && auth.permissions.includes('auth.manage');
     const [activeTab, setActiveTab] = useState<'general' | 'localization' | 'mail' | 'pwa' | 'ai' | 'registration'>('general');
     const logoForm = useForm<{ logo: File | null }>({ logo: null });
+    const logoInput = useRef<HTMLInputElement>(null);
 
     // General Settings Form
     const generalForm = useForm({
@@ -195,11 +196,11 @@ export default function Settings({
                         <form className="form stack" onSubmit={event => {
                             event.preventDefault();
                             logoForm.post('/admin/settings/company-logo', { forceFormData: true, preserveScroll: true,
-                                onSuccess: () => { logoForm.reset(); } });
+                                onSuccess: () => { logoForm.reset(); if (logoInput.current) logoInput.current.value = ''; } });
                         }}>
                             <p className="text-muted">Choose a PNG, JPEG or WebP image up to 2 MiB and 2048 × 2048 pixels. Without a logo, navigation shows the company name.</p>
                             <label htmlFor="company-logo">Company logo image</label>
-                            <input id="company-logo" type="file" accept="image/png,image/jpeg,image/webp" onChange={event => logoForm.setData('logo', event.target.files?.[0] || null)} />
+                            <input ref={logoInput} id="company-logo" type="file" accept="image/png,image/jpeg,image/webp" onChange={event => logoForm.setData('logo', event.target.files?.[0] || null)} />
                             <FieldError message={logoForm.errors.logo} />
                             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                                 <button type="submit" className="btn primary" disabled={!logoForm.data.logo || logoForm.processing}>Save company logo</button>

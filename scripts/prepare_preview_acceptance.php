@@ -72,5 +72,9 @@ $image = imagecreatetruecolor(96, 96);
 imagefill($image, 0, 0, imagecolorallocate($image, 20, 70, 140));
 imagestring($image, 5, 20, 38, 'DEMO', imagecolorallocate($image, 255, 255, 255));
 imagepng($image, storage_path('framework/testing/preview-company-logo.png'));
+$replacement = imagecreatetruecolor(64, 64);
+imagefill($replacement, 0, 0, imagecolorallocate($replacement, 20, 100, 70));
+imagestring($replacement, 5, 12, 24, 'DEMO', imagecolorallocate($replacement, 255, 255, 255));
+imagepng($replacement, storage_path('framework/testing/preview-company-logo-replacement.png'));
 echo json_encode(['status' => 'PASS', 'company_id' => $company->id, 'second_company_id' => $fixture['second_company_id'],
     'ai_mode' => 'off', 'passwords_exported' => false, 'data_scope' => 'Dedicated synthetic preview only']).PHP_EOL;
