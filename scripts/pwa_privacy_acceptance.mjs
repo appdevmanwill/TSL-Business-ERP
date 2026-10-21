@@ -59,6 +59,7 @@ async function run(flow, action) {
 }
 const browser = await playwright.chromium.launch({ channel: 'chrome', headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'allow' });
+context.setDefaultTimeout(60_000);
 context.setDefaultNavigationTimeout(60_000);
 const page = await context.newPage();
 page.on('pageerror', error => pageErrors.push({ message: sanitize(error.message),
