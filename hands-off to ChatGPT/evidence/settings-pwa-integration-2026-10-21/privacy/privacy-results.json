@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31",
+  "script": "scripts/pwa_privacy_acceptance.mjs",
+  "script_sha256": "784edb3d5a275fc045a0dd8b69ddfd0e23131d0b143261e4f62379073ced70fc",
+  "worker_sha256": "61bbd3fbdef8146333add982e86608d67dde74a9e44dcc78df266033093570f2",
+  "build_manifest_sha256": "8357e5ccd81ef2d1dd9487ab525786a6fe4059ef1fac98125e59d36b1aa7d1cf",
+  "end_identity": {
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31",
+    "script": "scripts/pwa_privacy_acceptance.mjs",
+    "script_sha256": "784edb3d5a275fc045a0dd8b69ddfd0e23131d0b143261e4f62379073ced70fc",
+    "worker_sha256": "61bbd3fbdef8146333add982e86608d67dde74a9e44dcc78df266033093570f2",
+    "build_manifest_sha256": "8357e5ccd81ef2d1dd9487ab525786a6fe4059ef1fac98125e59d36b1aa7d1cf"
+  },
+  "environment": "isolated clean Chrome; real localhost Laravel at 127.0.0.1:8017; synthetic data only",
+  "checks": [
+    {
+      "flow": "legacy private cache removal, unrelated cache retention and activated controller",
+      "status": "PASS"
+    },
+    {
+      "flow": "private history encryption and no-store page/JSON/export/attachment policy",
+      "status": "PASS"
+    },
+    {
+      "flow": "logout invalidates private history before offline Back/Forward and reload",
+      "status": "PASS"
+    },
+    {
+      "flow": "logout invalidates another open tab and its offline history",
+      "status": "PASS"
+    },
+    {
+      "flow": "company switch invalidates previous company history and offline financial page",
+      "status": "PASS"
+    },
+    {
+      "flow": "different account cannot restore prior account or fetch its private attachment",
+      "status": "PASS"
+    },
+    {
+      "flow": "offline POST is not queued or replayed after reconnect",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "error": null,
+  "limitations": [
+    "Offline POST absence is verified in the displayed latest transaction page and worker sync tags; this script does not certify arbitrary offline ledger replay.",
+    "Already visible information cannot be remotely revoked while a device remains disconnected; boundary events protect cooperating open tabs and later navigation."
+  ]
+}

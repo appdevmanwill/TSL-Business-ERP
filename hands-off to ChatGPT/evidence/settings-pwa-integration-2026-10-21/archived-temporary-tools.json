@@ -1,0 +1,30 @@
+[
+  {
+    "Name": "start_ui_preview.ps1",
+    "Original": "scripts/start_ui_preview.ps1",
+    "Archived": "hands-off to ChatGPT/history/pre-settings-pwa-integration-20261021/tools/start_ui_preview.ps1",
+    "SHA256": "95AA7EF5CECF7CB8C2C36E8D33849EF21DFF4447C90AA2D7F693AD4559E0CF4E",
+    "Verified": true
+  },
+  {
+    "Name": "login_browseros_tab.mjs",
+    "Original": "scripts/login_browseros_tab.mjs",
+    "Archived": "hands-off to ChatGPT/history/pre-settings-pwa-integration-20261021/tools/login_browseros_tab.mjs",
+    "SHA256": "D197743EE7D7E3F6AB99CF7B72C1B31A397481E877EDF2CCC50C15B3F41AD073",
+    "Verified": true
+  },
+  {
+    "Name": "capture_before_visuals.mjs",
+    "Original": "scripts/capture_before_visuals.mjs",
+    "Archived": "hands-off to ChatGPT/history/pre-settings-pwa-integration-20261021/tools/capture_before_visuals.mjs",
+    "SHA256": "54CCAEE0F23ECC5FA483C36E87F241A4418B2EC4009E270BEA9B836BAA652A04",
+    "Verified": true
+  },
+  {
+    "Name": "capture_after_visuals.mjs",
+    "Original": "scripts/capture_after_visuals.mjs",
+    "Archived": "hands-off to ChatGPT/history/pre-settings-pwa-integration-20261021/tools/capture_after_visuals.mjs",
+    "SHA256": "F2437DE505570820F456BF0F7F1C503C9FA8A1D3537CA723EC90A65841B42FEC",
+    "Verified": true
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "CanonicalPid": 24480,
+  "CanonicalCommand": "\"C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe\" -S 127.0.0.1:8017 -t \"C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\public\" \"C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php\" ",
+  "MySqlPid": 12276,
+  "MySqlRetained": true,
+  "UpStatus": 200,
+  "LoginStatus": 200,
+  "HelperWindowsPowerShellHealthParserFailed": true
+}

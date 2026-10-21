@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31",
+  "build_manifest_sha256": "8357e5ccd81ef2d1dd9487ab525786a6fe4059ef1fac98125e59d36b1aa7d1cf",
+  "browser": "155.0.8059.80",
+  "manifest_errors": [],
+  "installability_errors": [],
+  "scope": "Fresh regular persistent test profile, public login only; no sign-in, native installation, personal profile or private books. Owner physical-device installation remains separate.",
+  "synthetic_public_profile_retained": "storage/framework/testing/public-installability-uKGSbf"
+}

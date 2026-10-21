@@ -1,0 +1,33 @@
+START synthetic fixture login and real server baseline
+PASS synthetic fixture login and real server baseline
+START Settings company appearance saved and reloaded
+PASS Settings company appearance saved and reloaded
+START regional preferences persist and affect money and activity display
+PASS regional preferences persist and affect money and activity display
+START personal light dark and system preferences persist
+PASS personal light dark and system preferences persist
+START private manifest label persists and switches with company context
+PASS private manifest label persists and switches with company context
+START blank SMTP password remains private and saved configuration sends no mail
+PASS blank SMTP password remains private and saved configuration sends no mail
+START AI Off ceiling rejects enabling modes without provider calls
+PASS AI Off ceiling rejects enabling modes without provider calls
+START V01 unapplied and rejected report filters retain accepted captions and provenance
+PASS V01 unapplied and rejected report filters retain accepted captions and provenance
+START V01 successful report period matches statements explanations and three exports
+PASS V01 successful report period matches statements explanations and three exports
+START V01 Dashboard edited filters cannot change explanation scope
+PASS V01 Dashboard edited filters cannot change explanation scope
+START V03 two real browser contexts identify only their actual current session
+PASS V03 two real browser contexts identify only their actual current session
+START PWA actual diagnostics update check and constrained cache cleanup
+PASS PWA actual diagnostics update check and constrained cache cleanup
+START final responsive screenshots and V02 V04 V05 V06 V07 V08 browser checks
+PASS final responsive screenshots and V02 V04 V05 V06 V07 V08 browser checks
+START PWA cache excludes private routes and offline financial writes are not queued
+PASS PWA cache excludes private routes and offline financial writes are not queued
+START restore effective synthetic fixture settings and personal preferences
+PASS restore effective synthetic fixture settings and personal preferences
+START logout manifest loses company identity and read-only user is denied Settings
+PASS logout manifest loses company identity and read-only user is denied Settings
+EVIDENCE C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\hands-off to ChatGPT\evidence\settings-pwa-integration-2026-10-21\settings-browser\2026-10-21T21-57-01-490Z\

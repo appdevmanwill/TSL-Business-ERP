@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "tested_application_revision": "5597e64a33f136b13559f713d43373428f1d5009",
+  "full_regression_revision": "7202096588b19a438ddc6368223c1bf21da3dc31",
+  "full_regression_build_sha256": "8357e5ccd81ef2d1dd9487ab525786a6fe4059ef1fac98125e59d36b1aa7d1cf",
+  "build_manifest_sha256": "7d9d8c3ae58ffba1418b13f6e06d94710d56f5d4fab3a552e055203be10d5708",
+  "browser_counts": {
+    "settings": 16,
+    "preview": 13,
+    "financial": 16,
+    "admin": 24,
+    "privacy": 7,
+    "extended": 16
+  },
+  "framework": {
+    "sqlite": [
+      127,
+      1409
+    ],
+    "mysql": [
+      127,
+      1409
+    ]
+  },
+  "production": "NO-GO / NOT AUTHORIZED",
+  "local_cleanup": "PARTIAL: automatic review rejected redundant UI .env deletion",
+  "created_utc": "2026-10-21T22:29:04.313693+00:00",
+  "archive": "TSL_Business_SETTINGS_PWA_RC_2026-10-21.zip",
+  "sha256": "3ba1c7b5d2a3d8a6c2e9bc28e05183fa1eddc45662af9f7559d61c9ae7512ea0",
+  "bytes": 28466373,
+  "zip_entries": 577,
+  "source_build_entries": 292,
+  "crc_and_byte_hashes": "PASS",
+  "known_secret_scan": "PASS",
+  "previous_candidate_sha256": "71b39abb06f064e69dcfde8a311b365f9ad945a4c143b3ff631f158f754bbe86",
+  "packaging_head": "5597e64a33f136b13559f713d43373428f1d5009"
+}

@@ -1,16 +1,50 @@
-# Owner visual review index — 21 October 2026
+# Final screenshots
 
-Open http://127.0.0.1:8017/login and use `PREVIEW_ACCESS.md`. The page is a real local application, not a screenshot prototype or remotely accessible deployment. All sample company/customer/supplier/ledger content is synthetic.
+Current release screenshots at1440/768/390px (mobile844px high); full regression screenshots retain their original source revision in the evidence folders. Password fields are masked. Appearance inspection and interaction assertions are separate evidence; no blanket accessibility or hosted/device certification is claimed.
 
-| Requested interaction | Implemented evidence |
-|---|---|
-| Selected-company logo/fallback and clickable home | browser/desktop-dashboard.png; browser/company-branding-settings.png; real dashboard refresh and versioned replacement checks |
-| Full desktop sidebar and one account control | browser/desktop-dashboard.png; browser/desktop-account-dropdown.png; browser/account-1440.png |
-| Profile/edit/settings, single mode switch and themes | browser/profile.png; real profile/theme/settings/mode actions in browser/results.json |
-| Readable tablet/phone drawer and focus behavior | browser/drawer-768.png; browser/drawer-390.png; browser/account-768.png; browser/account-390.png |
-| AI-off real financial operations | financial-browser/*.png and results.json; ledger assertions and actual posted documents/allocations |
-| Offline/logout/account/company privacy | privacy/*.png and privacy-results.json; cache-inventory.json |
-
-All paths are under `evidence/preview-2026-10-21/`. Screenshot byte hashes and named checks are in the respective JSONs. Screenshots are evidence of executed local states, not hosted certification. The live owner browser may have a different viewport/theme.
-
-One outstanding design-decision list: **none required to complete this bounded request.** The owner may choose their actual logo/branding after inspection. Deferred product features remain labelled; no general redesign, extra avatar or simulated financial action was added. Physical-device/Safari and comprehensive accessibility certification remain outside local Chrome scope. Optional later review: Antigravity IDE, Gemini 3.8 Flash with High thinking if available, one read-only complete UI walkthrough against this frozen candidate; return with named findings/screenshots. No reimplementation or autonomous source changes are requested.
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/dashboard-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-1-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-2-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-3-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-4-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-5-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-6-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-7-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-8-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-9-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/profile-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/reports-accepted-period-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/invoice-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/dashboard-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/drawer-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-1-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-2-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-3-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-4-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-5-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-6-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-7-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-8-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-9-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/profile-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/reports-accepted-period-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/invoice-768.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/dashboard-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/drawer-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-1-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-2-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-3-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-4-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-5-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-6-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-7-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-8-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-9-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/profile-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/reports-accepted-period-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/final-copy-browser/invoice-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/owner-preview/owner-dashboard-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/owner-preview/owner-reports-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/owner-preview/owner-branding-settings-1440.png`
+- `evidence/settings-pwa-integration-2026-10-21/owner-preview/owner-drawer-390.png`
+- `evidence/settings-pwa-integration-2026-10-21/pwa-update-waiting.png`

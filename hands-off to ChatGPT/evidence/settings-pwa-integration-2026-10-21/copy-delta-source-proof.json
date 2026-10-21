@@ -1,0 +1,32 @@
+{
+  "base_revision": "7202096588b19a438ddc6368223c1bf21da3dc31",
+  "scope": "Literal presentation text only; no calculation, permission, route, data or control-flow change",
+  "files": [
+    {
+      "path": "resources/js/Pages/Dashboard.tsx",
+      "before_text_sha256": "5fc6ae5c60aee909511f7bcfabcbfc0ba3d3678219269e74ee7c49001ef11299",
+      "after_text_sha256": "4363b4649b87605a571a3c8900da559eab1955049bc02f4810d155294d30216c",
+      "literal_replacements": {
+        "Cost and revenue tracking": "Project budgets and contract values",
+        "Track revenue and direct expenses against project contracts.": "Register customer links, budgets and contract values. Project profitability reports are unavailable."
+      }
+    },
+    {
+      "path": "resources/js/Pages/Documents/Form.tsx",
+      "before_text_sha256": "d0a686a8f3ef3aaabd81e5d3c81139e64b80447c5a6c8a13b67009a38e2987b7",
+      "after_text_sha256": "cf2bc85a8822c2e7eadf64126a698b2e78bb98c31881d4e6f86858704192d288",
+      "literal_replacements": {
+        "Notes visible to the contact on printed documents...": "Notes saved with this document."
+      }
+    },
+    {
+      "path": "resources/js/Pages/Admin/Settings.tsx",
+      "before_text_sha256": "259087b0628315069f03d21d0e2584919fdf9c80f4b9b538cb2d3ef56720ba7d",
+      "after_text_sha256": "89b7c9f14b810e16555d1f387a5b5bd24bc30a03d112bb1063bef62ba28af4eb",
+      "literal_replacements": {
+        "Checking server for new build assets...": "Checking the service worker for updates...",
+        "All general ledger balances are calculated deterministically in two-decimal minor units (kobo). Multi-currency conversions are pegged at explicit transaction exchange rates without modifying historical balances.": "Ledger balances use this base currency. Foreign transactions use their saved exchange rates; earlier postings remain unchanged."
+      }
+    }
+  ]
+}

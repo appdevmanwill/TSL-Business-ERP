@@ -1,16 +1,15 @@
-TSL Business owner preview — 2026-10-21
-Tested application revision: 33e6d467c67281a35cfcdc3c616375691a733417
-Branch: codex/master-integration
-Base: 2cddd436514f6cd1864f62444a4df8a9a4055744
-Recovery ref: codex/pre-preview-20261021
-Canonical checkout: C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel
-Build manifest SHA256: 65608bb060a2b2292013417834652ed02ccefdab749d69dde6f086a588024eb0
-New evidence: evidence/preview-2026-10-21/
-Source/build byte hashes: SOURCE_HASHES.sha256
-Final package: TSL_Business_PREVIEW_REVIEW_2026-10-21.zip
-Package HEAD/checksum: evidence/preview-2026-10-21/archive-verification.json
-Previous ZIPs/checksums: history/pre-preview-20261021/
-Original RC SHA256: 811a5f5a80e7f336865b23083b5319ecc729343e9bf5166e0204999d103d3b96
-Tax-copy RC SHA256: f6b1e5f2232711b9bc12a0ab95f17ea88a707766a72c512d3b2ab18a1770ba82
-No production deployment, paid AI request, remote push or tag.
-Documentation-only handoff commits may follow; application/build source equivalence must hold.
+TESTED_APPLICATION_REVISION=5597e64a33f136b13559f713d43373428f1d5009
+FULL_REGRESSION_REVISION=7202096588b19a438ddc6368223c1bf21da3dc31
+FINAL_DELTA=Five literal UI text replacements only; exact source proof and fresh build/browser/PWA evidence.
+BRANCH=codex/master-integration
+BASELINE=4fe8aab54f97bc3279ab2579a6ab18df3b1533c5
+ANTIGRAVITY_UI=49d931781c88974268a909e4a381ff255aa3db92
+REVIEWED_MERGE=c32960d42dfc4e8e8a939e7938e781f14ee15789
+RECOVERY_REF=codex/pre-settings-pwa-20261021
+BUILD_MANIFEST_SHA256=7d9d8c3ae58ffba1418b13f6e06d94710d56f5d4fab3a552e055203be10d5708
+LOCAL_PREVIEW=http://127.0.0.1:8017/login
+AI_MODE=off
+PAID_FALLBACK=false
+PRODUCTION=NOT_AUTHORIZED
+Previous preview ZIP SHA256=71b39abb06f064e69dcfde8a311b365f9ad945a4c143b3ff631f158f754bbe86
+The ZIP is a sanitized snapshot, not Git ancestry. Repository history/worktrees are preserved. Later handoff-only commits do not change the tested application.

@@ -1,0 +1,15 @@
+✔ auth/company boundary discards another tab history and reloads once (10.4189ms)
+✔ reload acknowledgement prevents cross-tab rebroadcast loops (6.699ms)
+✔ ordinary visits do not invalidate other tabs (8.2368ms)
+✔ a frozen page invalidates on pageshow after missing the boundary event (6.5645ms)
+✔ cleanup detaches storage and navigation listeners (3.705ms)
+✔ offline Inertia network rejection clears history and opens only the public offline page (4.8592ms)
+✔ online network and offline response or programming errors are not suppressed (2.3918ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.4036

@@ -1,0 +1,5 @@
+Command: npm.cmd ci --no-fund --ignore-scripts
+Result: exit 0
+added 113 packages, and audited 114 packages in 4m
+found 0 vulnerabilities
+Locked dependencies reinstalled; no package.json/package-lock.json changes. Executed during integration before final source freeze. Subsequent production build verifies executable dependencies.

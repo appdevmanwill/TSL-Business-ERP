@@ -1,0 +1,168 @@
+{
+  "status": "PASS",
+  "failure": null,
+  "commit": "7202096588b19a438ddc6368223c1bf21da3dc31",
+  "build_manifest_sha256": "8357e5ccd81ef2d1dd9487ab525786a6fe4059ef1fac98125e59d36b1aa7d1cf",
+  "end_identity": {
+    "commit": "7202096588b19a438ddc6368223c1bf21da3dc31",
+    "build_manifest_sha256": "8357e5ccd81ef2d1dd9487ab525786a6fe4059ef1fac98125e59d36b1aa7d1cf"
+  },
+  "browser": "155.0.8059.80",
+  "script_sha256": "81917b8660b4b145a51195962f31aae193c2538fe4abe8577e0f2a83176a77b8",
+  "checks": [
+    {
+      "name": "synthetic owner login with AI off",
+      "status": "PASS",
+      "detail": {
+        "company_id": 50,
+        "avatar_controls": 1
+      }
+    },
+    {
+      "name": "desktop readable navigation and brand fresh dashboard response",
+      "status": "PASS",
+      "detail": {
+        "actual_home_navigation": true,
+        "dashboard_same_page_network_refresh": true
+      }
+    },
+    {
+      "name": "one account dropdown keyboard escape outside click and focus",
+      "status": "PASS",
+      "detail": {
+        "escape_focus_restored": true,
+        "outside_click_closes": true
+      }
+    },
+    {
+      "name": "real profile and settings dropdown links",
+      "status": "PASS",
+      "detail": {
+        "profile_edit_form": true,
+        "real_settings": true
+      }
+    },
+    {
+      "name": "tenant-controlled real logo upload and brand rendering",
+      "status": "PASS",
+      "detail": {
+        "real_upload": true,
+        "private_controlled_image": true,
+        "safe_fallback_before_upload": true
+      }
+    },
+    {
+      "name": "Simple and Professional mode consolidated account action",
+      "status": "PASS",
+      "detail": {
+        "persisted_both_modes": true,
+        "no_duplicate_mode_buttons": true
+      }
+    },
+    {
+      "name": "light dark system profile choices",
+      "status": "PASS",
+      "detail": {
+        "saved_choices": [
+          "light",
+          "dark",
+          "system"
+        ],
+        "system_media_change": true
+      }
+    },
+    {
+      "name": "selected company switching replaces branding and rejects previous logo URL",
+      "status": "PASS",
+      "detail": {
+        "company_context_preserved": true,
+        "prior_company_image_status": 404
+      }
+    },
+    {
+      "name": "navigation and account controls at 1440",
+      "status": "PASS",
+      "detail": {
+        "width": 1440,
+        "page_overflow": false,
+        "readable_navigation": true
+      }
+    },
+    {
+      "name": "navigation and account controls at 768",
+      "status": "PASS",
+      "detail": {
+        "width": 768,
+        "page_overflow": false,
+        "readable_navigation": true
+      }
+    },
+    {
+      "name": "navigation and account controls at 390",
+      "status": "PASS",
+      "detail": {
+        "width": 390,
+        "page_overflow": false,
+        "readable_navigation": true
+      }
+    },
+    {
+      "name": "read-only role hides settings and server denies writes",
+      "status": "PASS",
+      "detail": {
+        "settings_hidden": true,
+        "server_status": 403
+      }
+    },
+    {
+      "name": "logout removes private company image and protected navigation",
+      "status": "PASS",
+      "detail": {
+        "image_requires_login": true,
+        "dashboard_requires_login": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "desktop-dashboard.png",
+      "sha256": "eab7c665745d4c27ecf6e337138a2fb054e38e890b6e18d35aabf54c1258878d"
+    },
+    {
+      "path": "desktop-account-dropdown.png",
+      "sha256": "0564a1e8a24eca9e03a0b4bdab71afbebf4fe469a6221a3c3eb2144027fc5c14"
+    },
+    {
+      "path": "profile.png",
+      "sha256": "c51e4aa6e651c4e2fd8e13bedc251db9ddb95af212e504b347b2d467db5566c6"
+    },
+    {
+      "path": "company-branding-settings.png",
+      "sha256": "eca7b7c32386f430b00973ae6115441a92c02414b49968d85f276e0946b6e846"
+    },
+    {
+      "path": "account-1440.png",
+      "sha256": "b0a0c8474df9df32c0caa00a0f9aa3c01923dfadf349adf6d25912b18c69aeb7"
+    },
+    {
+      "path": "drawer-768.png",
+      "sha256": "090f9ae826b58d7e49211f262ca348bda8443fc2b1c220f902e703e32828fb07"
+    },
+    {
+      "path": "account-768.png",
+      "sha256": "0990d9ffba41a512980e4e2833ae096d206eb5277f37215cc7a10e9e8ef26e47"
+    },
+    {
+      "path": "drawer-390.png",
+      "sha256": "85b92ddbd5308cf02e95412dfac9b0ab63e300ee2665296211d2d19efef0c91d"
+    },
+    {
+      "path": "account-390.png",
+      "sha256": "7ff573a84997f46cd9f80970ca1c7c120469e702b411b94dd79f9420bae36a91"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "scope": "Real isolated Chrome and synthetic localhost; no live services or AI provider",
+  "demo_retained_for_owner": true
+}

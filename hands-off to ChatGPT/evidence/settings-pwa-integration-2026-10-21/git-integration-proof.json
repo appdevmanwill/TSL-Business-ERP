@@ -1,0 +1,19 @@
+{
+  "canonical": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel",
+  "head": "08feae289af7e4982895391ba266ce1cc7d3bbf6",
+  "branch": "codex/master-integration",
+  "merge": "c32960d42dfc4e8e8a939e7938e781f14ee15789\n4fe8aab54f97bc3279ab2579a6ab18df3b1533c5 49d931781c88974268a909e4a381ff255aa3db92\nMerge branch 'antigravity/settings-pwa-owner-review' into codex/master-integration",
+  "ui_is_ancestor": true,
+  "history": [
+    "08feae289af7e4982895391ba266ce1cc7d3bbf6 3af7d705938f5740eb0ace7851ce15d443220616 Track actual worker updates and remove unsupported role examples",
+    "3af7d705938f5740eb0ace7851ce15d443220616 99c295d2adb8a773d6f03da6b419f374c6481955 Scope AI browser assertions and retain independent flow failures",
+    "99c295d2adb8a773d6f03da6b419f374c6481955 3588fbec2a0fed2d04aa738202d3ac24c5f712a6 Respect web mutation redirects in isolated acceptance fixtures",
+    "3588fbec2a0fed2d04aa738202d3ac24c5f712a6 79f671320acefd34855ff3aa6c642996e38b96f2 Send current asset version in Settings browser Inertia reads",
+    "79f671320acefd34855ff3aa6c642996e38b96f2 88a0212b46cad41edb0782e6b558a2230862a14f Bound browser worker readiness and visible session checks",
+    "88a0212b46cad41edb0782e6b558a2230862a14f c32960d42dfc4e8e8a939e7938e781f14ee15789 Complete reviewed settings contracts, private PWA management and visual corrections",
+    "c32960d42dfc4e8e8a939e7938e781f14ee15789 4fe8aab54f97bc3279ab2579a6ab18df3b1533c5 49d931781c88974268a909e4a381ff255aa3db92 Merge branch 'antigravity/settings-pwa-owner-review' into codex/master-integration",
+    "49d931781c88974268a909e4a381ff255aa3db92 4fe8aab54f97bc3279ab2579a6ab18df3b1533c5 feat(ui): consolidate settings IA, pwa diagnostics, visual fixes, and copy audit"
+  ],
+  "worktrees": "worktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel\nHEAD 08feae289af7e4982895391ba266ce1cc7d3bbf6\nbranch refs/heads/codex/master-integration\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_antigravity_ui\nHEAD 49d931781c88974268a909e4a381ff255aa3db92\nbranch refs/heads/antigravity/settings-pwa-owner-review\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_calendar_contract\nHEAD 4a41cd41249100bcad5b8ebd322d968e35f81567\nbranch refs/heads/codex/calendar-date-contract\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_codex_accounting\nHEAD 9a866bfe68765ac07c2202e784d871e2fdfb9f88\nbranch refs/heads/codex/accounting\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_codex_contracts\nHEAD cb753e8fce94f10fda7748e7badb8febccb9540b\nbranch refs/heads/codex/contracts\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_codex_security\nHEAD 8306f61329fad6bea2b41b1aaa4a1bba42be94c5\nbranch refs/heads/codex/security\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_integration_financial\nHEAD 31e680c5a1c8b999d62d307b0d9fc6c577f9faaa\nbranch refs/heads/codex/integration-financial\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_integration_privacy\nHEAD dd6b0f84d9e1e89ecea06f415c4f3b5b097509e4\nbranch refs/heads/codex/integration-privacy\n\nworktree C:/Users/NTK/Projects/TSL-Nsikan/TSL_integration_ui\nHEAD fb51c517f004fc8fc940a1b986aac152f518454d\nbranch refs/heads/codex/integration-ui",
+  "remotes": []
+}

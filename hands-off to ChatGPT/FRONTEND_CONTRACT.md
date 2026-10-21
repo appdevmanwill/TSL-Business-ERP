@@ -1,3 +1,11 @@
+# Current Settings/PWA contracts
+
+Source `5597e64a33f136b13559f713d43373428f1d5009`. This addition supersedes conflicting historical details below. Shared company includes safe logo_url, ISO today, timezone, supported money locale and default_theme. Session props add is_current:boolean and omit IDs/tokens. Settings aiAvailableModes follows the server ceiling (onlyoff here), with sanitized aiPolicy, mailStatus and served Vite-manifest fingerprint pwaBuild. Locale is en-NG/en-GB/en-US, display only. Timezone writes atomically update Company.timezone. General/localization/pwa/mail groups reject cross-group keys. Blank SMTP passwords preserve exact encrypted values and never flash.
+
+GET /pwa/manifest.json gives generic guest or selected-company authenticated metadata, private/no-store with Cookie variation. Stable platform identity/scope/icons remain; only the non-sensitive long name is configurable. Device installation metadata can retain names. Private books require a connection. SMTP save is not delivery and has no test-send endpoint. Report captions/explanations/downloads always use accepted from/to props; edited form inputs are draft filters.
+
+---
+
 # Current preview branding/navigation addition — 21 October 2026
 
 The earlier financial contract below remains authoritative. New branding contract: company.logo_url and Settings companyRecord.logo_url are a nullable controlled same-origin /companies/{id}/logo?v=<opaque revision>; raw logo_path is not exposed. GET requires authentication and current company; POST multipart logo /admin/settings/company-logo and DELETE same path require settings.manage. Accept PNG/JPEG/WebP <=2 MiB and <=2048px, private storage and no-store. The Settings page offers the real upload/remove form; shell falls back to company name for missing/failed images.
@@ -45,7 +53,7 @@ type SharedProps = {
     preferences:null|{experience_mode?:'simple'|'professional';theme?:'light'|'dark'|'system'}};
     roles:string[];permissions:Permission[]};
   company:null|{id:Id;name:string;slug:string;base_currency:string;country_code:string;
-    timezone:string;logo_path:string|null};
+    timezone:string;logo_url:string|null;today:string;locale:string;default_theme:string};
   companies:{id:Id;name:string;slug:string}[];
   menuConfig:{href:string;label?:string;visible?:boolean;order?:number}[];
   flash:{success:string|null;error:string|null;ai_response:unknown|null};

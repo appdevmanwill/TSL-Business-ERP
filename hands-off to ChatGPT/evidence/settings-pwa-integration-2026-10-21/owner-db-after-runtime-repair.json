@@ -1,0 +1,191 @@
+{
+    "status": "PASS",
+    "ai_mode": "off",
+    "paid_fallback": false,
+    "synthetic_company_ids": [
+        66,
+        67
+    ],
+    "tables": {
+        "accounting_periods": {
+            "rows": 24,
+            "sha256": "e8060ece241cf3817a28a34842f766b8aae44d1fa51167a5c39234268b85b25c"
+        },
+        "accounts": {
+            "rows": 36,
+            "sha256": "ac515af5bd2808f181fb1a48623bd4d80724d41eb0984b444b3e8707125e8912"
+        },
+        "ai_activity": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "api_keys": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "approvals": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "attachments": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "audit_events": {
+            "rows": 10,
+            "sha256": "c5077970ce632797d44b1cf8ae92628821933796bd75a467e2a5fd31df650d14"
+        },
+        "bank_accounts": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "branches": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "business_document_lines": {
+            "rows": 2,
+            "sha256": "b984d6ded74602cf1a936e5624037e5e14d642cd1d2a7d612ec1e85ca875c15c"
+        },
+        "business_documents": {
+            "rows": 2,
+            "sha256": "673fddcd5fd7022a5a657f720d44437bdd0b7560a1e14cebf0bdc8ac4cafe8e2"
+        },
+        "close_checklist_items": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "companies": {
+            "rows": 2,
+            "sha256": "8195cd673d8421d082480b321866ec8adfc8ff439a54593c4b364bc4644f1eb3"
+        },
+        "company_user": {
+            "rows": 3,
+            "sha256": "09f8ffd60c4349d6e027cb7418a047dda89021fca015426c3dca2ebdacca717a"
+        },
+        "contacts": {
+            "rows": 2,
+            "sha256": "abcf4e70bd3d481e6025d0973553aadd778157e62c4ea75de81dc7a2d3ad42f0"
+        },
+        "cost_centres": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "departments": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "employees": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "fiscal_years": {
+            "rows": 2,
+            "sha256": "8944cf0023b16d192a86b20f40efe3b5229667dd1253b886a705c652a5ed2ebb"
+        },
+        "fixed_assets": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "journal_entries": {
+            "rows": 3,
+            "sha256": "e697fa9cbdc6b8a09b9ee7d5ff05e50f6ae86a9ecc165d91745ed0123f3f9d5e"
+        },
+        "journal_lines": {
+            "rows": 8,
+            "sha256": "dbbcdea4a8b8d1d47daf0e66277ba4fd40afa632c39da25a3f560b0b6cdca961"
+        },
+        "migration_imports": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "migration_items": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "migration_jobs": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "number_sequences": {
+            "rows": 20,
+            "sha256": "065680be75b29775551761efb79785512bd43f92b139d387b999b57bd7166657"
+        },
+        "owner_identity_preferences": {
+            "rows": 1,
+            "sha256": "ea3c33a1eb07622d0da92557c8e906e2f5abcd8118501b991128de9f47e54958"
+        },
+        "payment_allocations": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "payments": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "payroll_runs": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "posting_request_receipts": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "products": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "projects": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "quick_transactions": {
+            "rows": 2,
+            "sha256": "6a37bc0d27894f446252df46d1895aeb39072a05cfee7d6b5cac6a4a5b28b1ea"
+        },
+        "report_templates": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "role_user": {
+            "rows": 3,
+            "sha256": "eacc6e8f34118855bdf1d7ea1d6b4a2a1529be608fa149a2a73e41c96702e45d"
+        },
+        "roles": {
+            "rows": 3,
+            "sha256": "5f2258b58147d19b17fd1d967a0294d108c0c94e87172c570ef77d8374135e67"
+        },
+        "settings": {
+            "rows": 1,
+            "sha256": "2c54ff4ad6c08e97680eb5c4dd302a330d67bcaf94e988d1240d940541e5f7ec"
+        },
+        "signatories": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "stock_movements": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tax_codes": {
+            "rows": 2,
+            "sha256": "a5c4464450883985555bc1c66438fa3ed3a3274a41b126d0abb857337e602889"
+        },
+        "tax_returns": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "warehouses": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "webhooks": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+    },
+    "owner_close_get_is_read_only": false,
+    "periods": 12,
+    "existing_checklist_rows": 0,
+    "scope": "Synthetic tenant rows and children only; authentication session\/last-login\/cache bookkeeping excluded"
+}

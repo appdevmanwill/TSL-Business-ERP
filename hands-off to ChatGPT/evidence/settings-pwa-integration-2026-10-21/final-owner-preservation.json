@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "compared_to": "owner-db-after-runtime-repair.json",
+  "owner_tables": 44,
+  "changed_tables": [],
+  "checked_utc": "2026-10-21T22:21:55.751752+00:00",
+  "scope": "Owner synthetic companies66/67, financial rows and children; no resetting to an older preference snapshot",
+  "private_file_bytes_unchanged": {
+    ".env": true,
+    "storage/framework/testing/preview-demo-access.json": true,
+    "storage/framework/testing/preview-acceptance.json": true
+  }
+}

@@ -1,0 +1,10 @@
+Command: php artisan test --compact --filter=PwaManifestTest
+Started UTC: 2026-10-21T20:57:14.1927373Z
+Finished UTC: 2026-10-21T20:57:22.5800994Z
+Exit code: 0
+
+  [90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m
+
+  [90mTests:[39m    [32;1m9 passed[39;22m[90m (115 assertions)[39m
+  [90mDuration:[39m [39m5.74s[39m
+

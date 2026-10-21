@@ -1,0 +1,1 @@
+PASS: native install event retention, installation reset, scoped public-cache cleanup, current/private/unrelated cache preservation, and idempotent cleanup.

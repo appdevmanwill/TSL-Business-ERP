@@ -1,0 +1,28 @@
+START synthetic fixture login and real server baseline
+PASS synthetic fixture login and real server baseline
+START Settings company appearance saved and reloaded
+PASS Settings company appearance saved and reloaded
+START regional preferences persist and affect money and activity display
+PASS regional preferences persist and affect money and activity display
+START personal light dark and system preferences persist
+PASS personal light dark and system preferences persist
+START private manifest label persists and switches with company context
+FAIL private manifest label persists and switches with company context: The input did not match the regular expression /private.*no-store/. Input:
+
+'max-age=0, must-revalidate, no-cache, no-store, private'
+
+EVIDENCE C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\hands-off to ChatGPT\evidence\settings-pwa-integration-2026-10-21\settings-browser\2026-10-21T21-22-38-404Z\
+file:///C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel/scripts/browser_settings_acceptance.mjs:389
+if (status !== 'PASS') throw new Error(failure || 'Settings acceptance failed');
+                             ^
+
+Error: The input did not match the regular expression /private.*no-store/. Input:
+
+'max-age=0, must-revalidate, no-cache, no-store, private'
+; fixture restore failed: page.evaluate: TypeError: Failed to fetch
+    at eval (eval at evaluate (:311:30), <anonymous>:3:28)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at file:///C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel/scripts/browser_settings_acceptance.mjs:389:30
+
+Node.js v26.7.0

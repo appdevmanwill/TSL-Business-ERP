@@ -1,0 +1,100 @@
+Command: php artisan test --compact --filter=PwaManifestTest
+Started UTC: 2026-10-21T20:55:24.2445607Z
+Finished UTC: 2026-10-21T20:55:38.7269982Z
+Exit code: 1
+
+  [31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[90;1m.[39;22m
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\PwaManifestTest[22m [90m>[39m guest manifest is generic even with a tenant query or stale company sessi…   
+[39;1m  Failed asserting that an array contains 'Cookie'.[39;22m
+
+  at [32mtests\Feature\PwaManifestTest.php[39m:[32m58[39m
+     54▕         $cacheControl = $response->headers->get('Cache-Control');
+     55▕         self::assertStringContainsString('private', $cacheControl);
+     56▕         self::assertStringContainsString('no-store', $cacheControl);
+     57▕         self::assertStringContainsString('max-age=0', $cacheControl);
+  ➜  58▕         self::assertContains('Cookie', array_map('trim', explode(',', $response->headers->get('Vary'))));
+     59▕     }
+     60▕ 
+     61▕     public function test_guest_manifest_is_generic_even_with_a_tenant_query_or_stale_company_session(): void
+     62▕     {
+
+  [33m1   [39m[39;1mtests\Feature\PwaManifestTest.php[39;22m:[39;1m58[39;22m
+  [33m2   [39m[39;1mtests\Feature\PwaManifestTest.php[39;22m:[39;1m69[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\PwaManifestTest[22m [90m>[39m authenticated manifest uses the current company persisted name and refres…   
+[39;1m  Failed asserting that an array contains 'Cookie'.[39;22m
+
+  at [32mtests\Feature\PwaManifestTest.php[39m:[32m58[39m
+     54▕         $cacheControl = $response->headers->get('Cache-Control');
+     55▕         self::assertStringContainsString('private', $cacheControl);
+     56▕         self::assertStringContainsString('no-store', $cacheControl);
+     57▕         self::assertStringContainsString('max-age=0', $cacheControl);
+  ➜  58▕         self::assertContains('Cookie', array_map('trim', explode(',', $response->headers->get('Vary'))));
+     59▕     }
+     60▕ 
+     61▕     public function test_guest_manifest_is_generic_even_with_a_tenant_query_or_stale_company_session(): void
+     62▕     {
+
+  [33m1   [39m[39;1mtests\Feature\PwaManifestTest.php[39;22m:[39;1m58[39;22m
+  [33m2   [39m[39;1mtests\Feature\PwaManifestTest.php[39;22m:[39;1m86[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\PwaManifestTest[22m [90m>[39m company switch changes manifest context without leaking another company n…   
+[39;1m  Failed asserting that an array contains 'Cookie'.[39;22m
+
+  at [32mtests\Feature\PwaManifestTest.php[39m:[32m58[39m
+     54▕         $cacheControl = $response->headers->get('Cache-Control');
+     55▕         self::assertStringContainsString('private', $cacheControl);
+     56▕         self::assertStringContainsString('no-store', $cacheControl);
+     57▕         self::assertStringContainsString('max-age=0', $cacheControl);
+  ➜  58▕         self::assertContains('Cookie', array_map('trim', explode(',', $response->headers->get('Vary'))));
+     59▕     }
+     60▕ 
+     61▕     public function test_guest_manifest_is_generic_even_with_a_tenant_query_or_stale_company_session(): void
+     62▕     {
+
+  [33m1   [39m[39;1mtests\Feature\PwaManifestTest.php[39;22m:[39;1m58[39;22m
+  [33m2   [39m[39;1mtests\Feature\PwaManifestTest.php[39;22m:[39;1m102[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\PwaManifestTest[22m [90m>[39m query parameters cannot impersonate another tenant or supply manifest val…   
+[39;1m  Failed asserting that an array contains 'Cookie'.[39;22m
+
+  at [32mtests\Feature\PwaManifestTest.php[39m:[32m58[39m
+     54▕         $cacheControl = $response->headers->get('Cache-Control');
+     55▕         self::assertStringContainsString('private', $cacheControl);
+     56▕         self::assertStringContainsString('no-store', $cacheControl);
+     57▕         self::assertStringContainsString('max-age=0', $cacheControl);
+  ➜  58▕         self::assertContains('Cookie', array_map('trim', explode(',', $response->headers->get('Vary'))));
+     59▕     }
+     60▕ 
+     61▕     public function test_guest_manifest_is_generic_even_with_a_tenant_query_or_stale_company_session(): void
+     62▕     {
+
+  [33m1   [39m[39;1mtests\Feature\PwaManifestTest.php[39;22m:[39;1m58[39;22m
+  [33m2   [39m[39;1mtests\Feature\PwaManifestTest.php[39;22m:[39;1m129[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\PwaManifestTest[22m [90m>[39m logout restores generic manifest instead of reusing private install metad…   
+[39;1m  Failed asserting that an array contains 'Cookie'.[39;22m
+
+  at [32mtests\Feature\PwaManifestTest.php[39m:[32m58[39m
+     54▕         $cacheControl = $response->headers->get('Cache-Control');
+     55▕         self::assertStringContainsString('private', $cacheControl);
+     56▕         self::assertStringContainsString('no-store', $cacheControl);
+     57▕         self::assertStringContainsString('max-age=0', $cacheControl);
+  ➜  58▕         self::assertContains('Cookie', array_map('trim', explode(',', $response->headers->get('Vary'))));
+     59▕     }
+     60▕ 
+     61▕     public function test_guest_manifest_is_generic_even_with_a_tenant_query_or_stale_company_session(): void
+     62▕     {
+
+  [33m1   [39m[39;1mtests\Feature\PwaManifestTest.php[39;22m:[39;1m58[39;22m
+  [33m2   [39m[39;1mtests\Feature\PwaManifestTest.php[39;22m:[39;1m170[39;22m
+
+
+  [90mTests:[39m    [31;1m5 failed[39;22m[90m,[39m[39m [39m[32;1m4 passed[39;22m[90m (97 assertions)[39m
+  [90mDuration:[39m [39m9.80s[39m
+

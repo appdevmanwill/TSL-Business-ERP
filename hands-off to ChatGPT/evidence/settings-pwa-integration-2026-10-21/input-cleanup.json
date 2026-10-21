@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "moves": [
+    {
+      "source": "files/TSL_Business_CODEX_Sol_Ultra_Settings_PWA_Integration_2026-10-21 (1).txt",
+      "destination": "files/history/pre-settings-pwa-20261021/TSL_Business_CODEX_Sol_Ultra_Settings_PWA_Integration_2026-10-21 (1).txt",
+      "sha256_before": "78ece1fb5c19fa5d874ee8576ab458f67bef04bdf4d68ef4e6b8680f3f233e23",
+      "sha256_after": "78ece1fb5c19fa5d874ee8576ab458f67bef04bdf4d68ef4e6b8680f3f233e23"
+    },
+    {
+      "source": "files/TSL_Business_CODEX_PREVIEW_ONE_PASS_2026-10-21.txt",
+      "destination": "files/history/pre-settings-pwa-20261021/TSL_Business_CODEX_PREVIEW_ONE_PASS_2026-10-21.txt",
+      "sha256_before": "29a1949c3458e8b6df485254d9edf92c2c93c933f6354617b5bae1d910bfa974",
+      "sha256_after": "29a1949c3458e8b6df485254d9edf92c2c93c933f6354617b5bae1d910bfa974"
+    },
+    {
+      "source": "files/TSL_Business_PREVIEW_ONE_PASS_INSTRUCTIONS_2026-10-21.zip",
+      "destination": "files/history/pre-settings-pwa-20261021/TSL_Business_PREVIEW_ONE_PASS_INSTRUCTIONS_2026-10-21.zip",
+      "sha256_before": "9ed13e213408f79cd66dddd468cf146346293445fd0beb9418bc7afb464c39b4",
+      "sha256_after": "9ed13e213408f79cd66dddd468cf146346293445fd0beb9418bc7afb464c39b4"
+    },
+    {
+      "source": "files/TSL_Business_INDEPENDENT_TAX_COPY_AND_UI_REVIEW_2026-10-21.md",
+      "destination": "files/history/pre-settings-pwa-20261021/TSL_Business_INDEPENDENT_TAX_COPY_AND_UI_REVIEW_2026-10-21.md",
+      "sha256_before": "869896cb6feddedb854cf46b0f355e310603917348e5a76b52d83c1f16baeb43",
+      "sha256_after": "869896cb6feddedb854cf46b0f355e310603917348e5a76b52d83c1f16baeb43"
+    }
+  ],
+  "deleted": [],
+  "current_instruction_retained": "files\\TSL_Business_CODEX_Sol_Ultra_Settings_PWA_Integration_2026-10-21.txt"
+}

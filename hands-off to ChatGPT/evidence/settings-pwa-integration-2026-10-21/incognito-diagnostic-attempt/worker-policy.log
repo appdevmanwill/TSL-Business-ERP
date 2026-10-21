@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "flow": "Install fetches only explicit public assets with credentials omitted",
+      "status": "PASS"
+    },
+    {
+      "flow": "Worker diagnostics return the real public cache version without financial data",
+      "status": "PASS"
+    },
+    {
+      "flow": "Waiting worker activation requires the explicit update message",
+      "status": "PASS"
+    },
+    {
+      "flow": "Activation purges unsafe legacy TSL cache and preserves unrelated caches",
+      "status": "PASS"
+    },
+    {
+      "flow": "Financial/auth/JSON/download and write requests never enter caching handler",
+      "status": "PASS"
+    },
+    {
+      "flow": "Only same-origin versioned JavaScript/CSS is cached",
+      "status": "PASS"
+    },
+    {
+      "flow": "Private/no-store/no-cache, HTML and redirected static responses are rejected",
+      "status": "PASS"
+    },
+    {
+      "flow": "Online navigation is network-only; offline navigation is generic503 with no private fallback",
+      "status": "PASS"
+    }
+  ],
+  "worker_sha256": "61bbd3fbdef8146333add982e86608d67dde74a9e44dcc78df266033093570f2",
+  "scope": "Executable worker policy tests; real browser/session acceptance recorded separately."
+}

@@ -1,0 +1,77 @@
+{
+  "status": "FAIL",
+  "failure": "The input did not match the regular expression /private.*no-store/. Input:\n\n'max-age=0, must-revalidate, no-cache, no-store, private'\n; fixture restore failed: page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:311:30), <anonymous>:3:28)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+  "commit": "3588fbec2a0fed2d04aa738202d3ac24c5f712a6",
+  "build_manifest_sha256": "54760edfccf51acc48320cf2269eaaca6f15f9aed0437797014a527fe0e1fc5b",
+  "script_sha256": "e4092e210ecda0dfd3d6ae15ccb4b781d2ca5795701678b58b6134fb2e60e7ac",
+  "end_identity": {
+    "commit": "3588fbec2a0fed2d04aa738202d3ac24c5f712a6",
+    "build_manifest_sha256": "54760edfccf51acc48320cf2269eaaca6f15f9aed0437797014a527fe0e1fc5b",
+    "script_sha256": "e4092e210ecda0dfd3d6ae15ccb4b781d2ca5795701678b58b6134fb2e60e7ac"
+  },
+  "browser": "155.0.8059.80",
+  "checks": [
+    {
+      "flow": "synthetic fixture login and real server baseline",
+      "status": "PASS",
+      "detail": {
+        "company_id": 50,
+        "ai_mode": "off",
+        "mail_transport": "log",
+        "secret_not_in_props": true
+      }
+    },
+    {
+      "flow": "Settings company appearance saved and reloaded",
+      "status": "PASS",
+      "detail": {
+        "saved_company_theme": "dark",
+        "server_reload": true
+      }
+    },
+    {
+      "flow": "regional preferences persist and affect money and activity display",
+      "status": "PASS",
+      "detail": {
+        "locale": "en-US",
+        "timezone": "UTC",
+        "money_currency_label_observed": true,
+        "activity_timestamp_matches_locale_timezone": true
+      }
+    },
+    {
+      "flow": "personal light dark and system preferences persist",
+      "status": "PASS",
+      "detail": {
+        "saved": [
+          "light",
+          "dark",
+          "system"
+        ],
+        "system_media_change": true
+      }
+    },
+    {
+      "flow": "private manifest label persists and switches with company context",
+      "status": "FAIL",
+      "error": "The input did not match the regular expression /private.*no-store/. Input:\n\n'max-age=0, must-revalidate, no-cache, no-store, private'\n"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "failure-4.png",
+      "sha256": "84fd6cb242989c52f2d451ad4fbf31505edd7205e67699a110e8a1289b9dd8e7"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "flow": "private manifest label persists and switches with company context",
+      "message": "Failed to load resource: net::ERR_TOO_MANY_REDIRECTS"
+    }
+  ],
+  "unexpectedNetwork": [],
+  "scope": "Actual canonical local Laravel/MySQL; syntheticQA Settings only; no owner financial writes, real SMTP, paid AI or deployment.",
+  "restore_status": "NOT RUN",
+  "restore_error": "page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:311:30), <anonymous>:3:28)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+}

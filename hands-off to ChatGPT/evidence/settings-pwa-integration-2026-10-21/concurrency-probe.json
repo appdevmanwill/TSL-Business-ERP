@@ -1,0 +1,86 @@
+{
+    "status": "PASS",
+    "scope": "Separate PHP processes and MySQL connections against real middleware and domain services; not an HTTP load test.",
+    "company_id": 69,
+    "results": {
+        "idempotency": [
+            {
+                "status": "accepted",
+                "replay": true,
+                "connection_id": 1824,
+                "started": 1792621200.654884,
+                "finished": 1792621201.107412
+            },
+            {
+                "status": "accepted",
+                "replay": true,
+                "connection_id": 1825,
+                "started": 1792621200.654952,
+                "finished": 1792621201.126008
+            },
+            {
+                "status": "accepted",
+                "replay": false,
+                "connection_id": 1826,
+                "started": 1792621200.654879,
+                "finished": 1792621201.088379
+            }
+        ],
+        "document": [
+            {
+                "status": "accepted",
+                "connection_id": 1827,
+                "started": 1792621202.687664,
+                "finished": 1792621202.796592
+            },
+            {
+                "status": "rejected",
+                "reason": "Only draft documents can be posted.",
+                "connection_id": 1828,
+                "started": 1792621202.687664,
+                "finished": 1792621202.799745
+            }
+        ],
+        "sequence": [
+            {
+                "status": "accepted",
+                "replay": false,
+                "connection_id": 1829,
+                "started": 1792621204.701147,
+                "finished": 1792621205.331244
+            },
+            {
+                "status": "accepted",
+                "replay": false,
+                "connection_id": 1830,
+                "started": 1792621204.700956,
+                "finished": 1792621205.228708
+            },
+            {
+                "status": "accepted",
+                "replay": false,
+                "connection_id": 1831,
+                "started": 1792621204.701051,
+                "finished": 1792621205.127488
+            }
+        ],
+        "migration": [
+            {
+                "status": "rejected",
+                "reason": "This source checksum was already imported into this company.",
+                "connection_id": 1832,
+                "started": 1792621207.276022,
+                "finished": 1792621207.45787
+            },
+            {
+                "status": "accepted",
+                "connection_id": 1833,
+                "started": 1792621207.276027,
+                "finished": 1792621207.416143
+            }
+        ]
+    },
+    "posted_journals": 6,
+    "quick_transactions": 4,
+    "distinct_migration_imports": 1
+}

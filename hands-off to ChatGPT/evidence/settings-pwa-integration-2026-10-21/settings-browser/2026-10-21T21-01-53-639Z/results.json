@@ -1,0 +1,32 @@
+{
+  "status": "FAIL",
+  "failure": "Inertia /profile\n\n409 !== 200\n",
+  "commit": "79f671320acefd34855ff3aa6c642996e38b96f2",
+  "build_manifest_sha256": "54760edfccf51acc48320cf2269eaaca6f15f9aed0437797014a527fe0e1fc5b",
+  "script_sha256": "9d9d6704d236d45c788c1df8c81303578f40a54d19ef4e7004478ed9c8eabfcb",
+  "end_identity": {
+    "commit": "79f671320acefd34855ff3aa6c642996e38b96f2",
+    "build_manifest_sha256": "54760edfccf51acc48320cf2269eaaca6f15f9aed0437797014a527fe0e1fc5b",
+    "script_sha256": "9d9d6704d236d45c788c1df8c81303578f40a54d19ef4e7004478ed9c8eabfcb"
+  },
+  "browser": "155.0.8059.80",
+  "checks": [
+    {
+      "flow": "synthetic fixture login and real server baseline",
+      "status": "FAIL",
+      "error": "Inertia /profile\n\n409 !== 200\n"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "failure-0.png",
+      "sha256": "d362d61b76a66a3d896f16372dc9afe76c6b4ffa30f3f0e937254170958e0608"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "unexpectedNetwork": [],
+  "scope": "Actual canonical local Laravel/MySQL; syntheticQA Settings only; no owner financial writes, real SMTP, paid AI or deployment.",
+  "restore_status": "NOT RUN",
+  "restore_error": null
+}

@@ -1,0 +1,252 @@
+{
+  "checks": [
+    {
+      "flow": "Registration creates a real owner and bootstrapped company through UI",
+      "accounts": 18,
+      "ownerPermission": true,
+      "status": "PASS"
+    },
+    {
+      "flow": "Real owner login and explicit membership-scoped company switch",
+      "status": "PASS"
+    },
+    {
+      "flow": "Bank CSV import, duplicate suppression and real saved reconciliation",
+      "importedRows": 1,
+      "duplicateRows": 1,
+      "difference_minor": 0,
+      "status": "PASS"
+    },
+    {
+      "flow": "Historical reconciliation loads authoritative selected-date balance before submit",
+      "balanceDate": "2026-01-01",
+      "status": "PASS"
+    },
+    {
+      "flow": "Synthetic historical migration upload, explicit mapping review and confirmed import",
+      "fixture": "synthetic only; not authentic FY2023",
+      "source_sha256": "fb8fa7920abc0442b9b1a4d2c4f9cc871c6cc2b5082a753b4278be6a43750b43",
+      "duplicateStatus": 422,
+      "status": "PASS"
+    },
+    {
+      "flow": "Second migration job with same SHA cannot double-import",
+      "httpStatus": 422,
+      "scope": "real HTTP request from authenticated clean Chrome context",
+      "status": "PASS"
+    },
+    {
+      "flow": "Stored synthetic source tampering is rejected before import and original bytes restored",
+      "httpStatus": 422,
+      "original_sha256": "fb8fa7920abc0442b9b1a4d2c4f9cc871c6cc2b5082a753b4278be6a43750b43",
+      "tampered_sha256": "84ae30241eea10e36739e6ea5f1b0be98e13f995d47947448211be143473dc7f",
+      "status": "PASS"
+    },
+    {
+      "flow": "Private evidence uploads use CSRF, reload attachment list and permit a second upload",
+      "uploads": 2,
+      "downloadCacheControl": "max-age=0, must-revalidate, no-cache, no-store, private",
+      "status": "PASS"
+    },
+    {
+      "flow": "Reports use applied filters; explanations and PDF/XLSX/CSV contain server ledger data",
+      "downloads": [
+        "pdf",
+        "xlsx",
+        "csv"
+      ],
+      "unsavedFilterDoesNotChangeExport": true,
+      "status": "PASS"
+    },
+    {
+      "flow": "Explain-number pagination traverses real ledger rows beyond first50",
+      "seeded": "only enough synthetic one-cent server postings for pagination; pagination itself exercised in UI",
+      "status": "PASS"
+    },
+    {
+      "flow": "AI off is explicit and manual report/accounting remains available",
+      "mode": "off",
+      "providerConnection": "not invoked or certified",
+      "status": "PASS"
+    },
+    {
+      "flow": "Contacts and project registration persist real company-scoped values",
+      "budget_minor": 500000,
+      "contract_value_minor": 750000,
+      "status": "PASS"
+    },
+    {
+      "flow": "Asset UI registration and confirmed depreciation use verified ledger accounts",
+      "depreciation_minor": 10000,
+      "acquisition": "disclosed server-assisted balanced journal; registration itself posts nothing",
+      "status": "PASS"
+    },
+    {
+      "flow": "Rendered text contrast meets4.5:1 in light and dark financial forms",
+      "measured": [
+        {
+          "theme": "light",
+          "values": [
+            {
+              "selector": ".tsl-page-title p",
+              "foreground": "rgb(91, 109, 133)",
+              "background": "rgb(238, 244, 251)",
+              "ratio": 4.777
+            },
+            {
+              "selector": "label",
+              "foreground": "rgb(91, 109, 133)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 5.288
+            },
+            {
+              "selector": ".text-muted",
+              "foreground": "rgb(91, 109, 133)",
+              "background": "rgb(247, 250, 254)",
+              "ratio": 5.052
+            },
+            {
+              "selector": ".btn-primary:not(:disabled)",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(23, 105, 255)",
+              "ratio": 4.666
+            },
+            {
+              "selector": ".tsl-nav-link.active",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(23, 105, 255)",
+              "ratio": 4.666
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "values": [
+            {
+              "selector": ".tsl-page-title p",
+              "foreground": "rgb(156, 176, 200)",
+              "background": "rgb(8, 21, 35)",
+              "ratio": 8.283
+            },
+            {
+              "selector": "label",
+              "foreground": "rgb(156, 176, 200)",
+              "background": "rgb(16, 34, 54)",
+              "ratio": 7.252
+            },
+            {
+              "selector": ".text-muted",
+              "foreground": "rgb(156, 176, 200)",
+              "background": "rgb(13, 29, 46)",
+              "ratio": 7.675
+            },
+            {
+              "selector": ".btn-primary:not(:disabled)",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(23, 105, 255)",
+              "ratio": 4.666
+            },
+            {
+              "selector": ".tsl-nav-link.active",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(23, 105, 255)",
+              "ratio": 4.666
+            }
+          ]
+        }
+      ],
+      "scope": "sampled rendered financial text and controls; full assistive-technology certification remains separate",
+      "status": "PASS"
+    },
+    {
+      "flow": "1440/768/390 navigation and financial tables stay contained",
+      "viewports": [
+        {
+          "width": 1440,
+          "path": "/dashboard",
+          "documentWidth": 1425
+        },
+        {
+          "width": 1440,
+          "path": "/reports",
+          "documentWidth": 1425
+        },
+        {
+          "width": 1440,
+          "path": "/banking",
+          "documentWidth": 1425
+        },
+        {
+          "width": 1440,
+          "path": "/documents/invoice",
+          "documentWidth": 1425
+        },
+        {
+          "width": 1440,
+          "path": "/migration",
+          "documentWidth": 1425
+        },
+        {
+          "width": 768,
+          "path": "/dashboard",
+          "documentWidth": 753
+        },
+        {
+          "width": 768,
+          "path": "/reports",
+          "documentWidth": 753
+        },
+        {
+          "width": 768,
+          "path": "/banking",
+          "documentWidth": 753
+        },
+        {
+          "width": 768,
+          "path": "/documents/invoice",
+          "documentWidth": 753
+        },
+        {
+          "width": 768,
+          "path": "/migration",
+          "documentWidth": 753
+        },
+        {
+          "width": 390,
+          "path": "/dashboard",
+          "documentWidth": 375
+        },
+        {
+          "width": 390,
+          "path": "/reports",
+          "documentWidth": 375
+        },
+        {
+          "width": 390,
+          "path": "/banking",
+          "documentWidth": 375
+        },
+        {
+          "width": 390,
+          "path": "/documents/invoice",
+          "documentWidth": 375
+        },
+        {
+          "width": 390,
+          "path": "/migration",
+          "documentWidth": 375
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "flow": "Final synthetic company ledger remains balanced after interactions",
+      "entries": 171,
+      "balanced": true,
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "mutations": 16
+}

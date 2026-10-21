@@ -1,0 +1,1 @@
+An intermediate build overlapped the dependency reinstall and resolved a global compiler while local bins were absent. It failed with TS5102/TS5090. No source workaround was made. npm ci completed successfully, restoring locked TypeScript 5.9.3; the subsequent local build passed (2453 modules, 21.94 seconds). Final frozen-source build is recorded separately.

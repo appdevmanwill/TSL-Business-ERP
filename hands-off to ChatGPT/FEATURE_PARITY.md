@@ -31,3 +31,8 @@ This is a capability map for the integrated candidate, not certification of ever
 | Advanced foundations | UI may expose clearly labelled empty/foundation states | Payroll, inventory, mature Report Studio/DOCX, scanned OCR, advanced approvals, external APIs/webhooks, portals and full prototype parity DEFERRED; not simulated as working integrations. |
 
 The original Antigravity design/handoff remains preserved. Backend contracts and authoritative financial/security rules take precedence wherever the prototype assumed an unsupported endpoint or workflow.
+
+
+## Final Settings/PWA and visual corrections
+
+Source `5597e64a33f136b13559f713d43373428f1d5009` provides real theme/locale/timezone/install-label effects, private manifest, safe version/update/cache controls, current sessions and truthful SMTP/AI status. V01–V08 have post-integration browser evidence. The185-design reference inventory is not185 implemented workflows. Role editing, MFA/passkeys, off-site backups, live feeds, email workflows and tax filing remain unavailable. SETTINGS_CAPABILITY_MATRIX.md defines actual scope; TEST_RESULTS.md records execution.

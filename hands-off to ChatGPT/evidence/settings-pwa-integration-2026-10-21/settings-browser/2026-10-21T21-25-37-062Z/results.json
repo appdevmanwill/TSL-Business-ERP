@@ -1,0 +1,92 @@
+{
+  "status": "FAIL",
+  "failure": "Expected values to be strictly equal:\n\n1 !== 0\n",
+  "commit": "99c295d2adb8a773d6f03da6b419f374c6481955",
+  "build_manifest_sha256": "54760edfccf51acc48320cf2269eaaca6f15f9aed0437797014a527fe0e1fc5b",
+  "script_sha256": "2010a45c6df4f233f97087d5d892605cca513550a54092380c8718f9dc1e47de",
+  "end_identity": {
+    "commit": "99c295d2adb8a773d6f03da6b419f374c6481955",
+    "build_manifest_sha256": "54760edfccf51acc48320cf2269eaaca6f15f9aed0437797014a527fe0e1fc5b",
+    "script_sha256": "2010a45c6df4f233f97087d5d892605cca513550a54092380c8718f9dc1e47de"
+  },
+  "browser": "155.0.8059.80",
+  "checks": [
+    {
+      "flow": "synthetic fixture login and real server baseline",
+      "status": "PASS",
+      "detail": {
+        "company_id": 50,
+        "ai_mode": "off",
+        "mail_transport": "log",
+        "secret_not_in_props": true
+      }
+    },
+    {
+      "flow": "Settings company appearance saved and reloaded",
+      "status": "PASS",
+      "detail": {
+        "saved_company_theme": "dark",
+        "server_reload": true
+      }
+    },
+    {
+      "flow": "regional preferences persist and affect money and activity display",
+      "status": "PASS",
+      "detail": {
+        "locale": "en-US",
+        "timezone": "UTC",
+        "money_currency_label_observed": true,
+        "activity_timestamp_matches_locale_timezone": true
+      }
+    },
+    {
+      "flow": "personal light dark and system preferences persist",
+      "status": "PASS",
+      "detail": {
+        "saved": [
+          "light",
+          "dark",
+          "system"
+        ],
+        "system_media_change": true
+      }
+    },
+    {
+      "flow": "private manifest label persists and switches with company context",
+      "status": "PASS",
+      "detail": {
+        "manifest_label_applied": true,
+        "private_no_store": true,
+        "all_four_png_dimensions": true,
+        "tenant_switch_separated": true
+      }
+    },
+    {
+      "flow": "blank SMTP password remains private and saved configuration sends no mail",
+      "status": "PASS",
+      "detail": {
+        "blank_secret_preserved": true,
+        "password_not_returned": true,
+        "transport": "log",
+        "no_send_action": true
+      }
+    },
+    {
+      "flow": "AI Off ceiling rejects enabling modes without provider calls",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n\n1 !== 0\n"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "failure-6.png",
+      "sha256": "8c6366d3d26ee44cf4f8d292419e071fb4669806f56c4854e88d1d04f5970063"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "unexpectedNetwork": [],
+  "scope": "Actual canonical local Laravel/MySQL; syntheticQA Settings only; no owner financial writes, real SMTP, paid AI or deployment.",
+  "restore_status": "PASS",
+  "restore_error": null
+}

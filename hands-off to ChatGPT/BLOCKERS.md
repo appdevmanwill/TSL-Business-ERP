@@ -1,9 +1,12 @@
-# Remaining acceptance gates — 21 October 2026
+# Remaining gates
 
-**Local owner visual review: GO. Production: NO-GO / not authorized.** No software blocker remains for the bounded preview/navigation request. Tax wording defect is resolved; logo/dropdown/drawer/access corrections have final local evidence.
+No unresolved reproduced accounting, Settings or PWA defect blocks the verified local synthetic preview. Production remains NO-GO.
 
-`OWNER_INPUTS_REQUIRED.md` is the single consolidated owner-input list: authentic FY2023 workbook/provenance/approved values, qualified Nigerian tax scope/signoff, named authorized Hostinger staging/plan/access/operations inputs, optional explicitly budgeted live AI endpoint/credentials/data scope if offered. Keep AI off if the optional provider gate is deferred. These inputs do not prevent local synthetic visual review.
+- BLOCKED: original authentic MANAGEMENT ACCT2023 workbook, provenance and independently approved mappings/expected balances.
+- BLOCKED: qualified Nigerian tax acceptance for the actual entity/effective periods. WHT/CIT/PAYE and automated return calculation/filing remain unavailable product scope.
+- NOT VERIFIED: named authorized Hostinger staging/runtime/extensions/MariaDB/HTTPS, queue/cron, hosted backup/restore/rollback and separately authorized controlled SMTP delivery.
+- DEFERRED: optional live AI acceptance. AI Off and paid fallback disabled remain mandatory without explicit bounded test authorization.
+- NOT VERIFIED: physical-device native installation and hosted cross-browser acceptance; local Chromium diagnostics are separate evidence.
+- LOCAL CLEANUP PARTIAL: automatic approval review rejected redundant UI .env deletion (“blocked by policy”). It is private, ignored, unused by canonical preview and excluded from all packages.
 
-Actual hosted PHP/extensions/MariaDB/HTTPS/SMTP/queue/cron/private-storage/restore remain NOT VERIFIED. The exact lock needs compatible 64-bit PHP >=8.4.1 within all pinned constraints. No live service, paid provider or deployment is authorized.
-
-Direct shell launch of Chrome was automatically rejected with no specific reason; the supported browser connector opened the real login page, and the owner can open the URL manually. This is not an application startup failure. No alternate process-launch bypass was attempted. No Gemini escalation is needed because no reproduced unresolved implementation blocker remains.
+OWNER_INPUTS_REQUIRED.md consolidates exact inputs. No intractable technical defect required Gemini4 escalation. No deployment, spending or external-provider action is authorized.

@@ -1,0 +1,132 @@
+[
+  {
+    "name": "composer-validate",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat validate --strict",
+    "started_utc": "2026-10-21T21:36:38.514146+00:00",
+    "finished_utc": "2026-10-21T21:36:45.514372+00:00",
+    "exit_code": 0,
+    "log": "composer-validate.log",
+    "log_sha256": "1363a48c93d001fce4a173f2c9b8c2be7662b3964a3fec40811360c81d69c80d",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "composer-platform",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat check-platform-reqs --lock --no-dev",
+    "started_utc": "2026-10-21T21:36:45.768460+00:00",
+    "finished_utc": "2026-10-21T21:36:53.025065+00:00",
+    "exit_code": 0,
+    "log": "composer-platform.log",
+    "log_sha256": "83b3bc8d97052707a17e29f2c8e20a3e1bd6b6d4fc7c40f302f6ff0746e4b1ae",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "composer-audit",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat audit --format=json",
+    "started_utc": "2026-10-21T21:36:53.327921+00:00",
+    "finished_utc": "2026-10-21T21:37:12.943991+00:00",
+    "exit_code": 0,
+    "log": "composer-audit.log",
+    "log_sha256": "ab0f24f5bede8ba94fb14a98ae78040765153b4c704cc6ebc0612c8020ffa8e6",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "typecheck",
+    "command": "\"C:\\Program Files\\nodejs\\npm.cmd\" run typecheck",
+    "started_utc": "2026-10-21T21:37:13.373181+00:00",
+    "finished_utc": "2026-10-21T21:37:55.228868+00:00",
+    "exit_code": 0,
+    "log": "typecheck.log",
+    "log_sha256": "8fa1cf5506304e8abac55868e7f1a136c9b1dde57a3981a382da4c21ea129a6f",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "build",
+    "command": "\"C:\\Program Files\\nodejs\\npm.cmd\" run build",
+    "started_utc": "2026-10-21T21:37:55.400955+00:00",
+    "finished_utc": "2026-10-21T21:38:52.049194+00:00",
+    "exit_code": 0,
+    "log": "build.log",
+    "log_sha256": "b380b30ae689931d5dc9aa6fd4575d0c11663e3007a087e69b6f5fce3dfafac6",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "sqlite",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE artisan test --compact",
+    "started_utc": "2026-10-21T21:38:52.291545+00:00",
+    "finished_utc": "2026-10-21T21:40:10.007290+00:00",
+    "exit_code": 0,
+    "log": "sqlite.log",
+    "log_sha256": "28159685206f28ab9c5043a9d2b23d6e94625ba651496d4e23b093c328044bc3",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "mysql",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE scripts/test_mysql.php",
+    "started_utc": "2026-10-21T21:40:10.239453+00:00",
+    "finished_utc": "2026-10-21T21:43:41.665372+00:00",
+    "exit_code": 0,
+    "log": "mysql.log",
+    "log_sha256": "297ca95a2301671ebefb90a997fd6b439442885828551b1ab030c82cca2b2de5",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "pure-ledger",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE scripts/pure_accounting_self_test.php",
+    "started_utc": "2026-10-21T21:43:42.137541+00:00",
+    "finished_utc": "2026-10-21T21:43:42.958240+00:00",
+    "exit_code": 0,
+    "log": "pure-ledger.log",
+    "log_sha256": "7fe2e6d354c03cab06da45d85fa3b6dfbcfe4765470aada6b4f364be851867a8",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "worker-policy",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/service_worker_test.mjs",
+    "started_utc": "2026-10-21T21:43:43.511707+00:00",
+    "finished_utc": "2026-10-21T21:43:45.398396+00:00",
+    "exit_code": 0,
+    "log": "worker-policy.log",
+    "log_sha256": "17beef35d1f54490b2cdb99d0586e56a7c2d243dd5058df140ec175656bcf0fd",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "pwa-management",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/pwa_management_test.mjs",
+    "started_utc": "2026-10-21T21:43:46.529595+00:00",
+    "finished_utc": "2026-10-21T21:43:49.226545+00:00",
+    "exit_code": 0,
+    "log": "pwa-management.log",
+    "log_sha256": "036a643a63ef56b1eb6520992bc142171122f164d0eb8c8d77491fde356d4858",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "privacy-boundary",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/privacy_boundary_test.mjs",
+    "started_utc": "2026-10-21T21:43:49.501704+00:00",
+    "finished_utc": "2026-10-21T21:43:51.682514+00:00",
+    "exit_code": 0,
+    "log": "privacy-boundary.log",
+    "log_sha256": "2d625b661ef68b01b9890f0db0b6308eaf2348433432a278c9ee18e79b97c7cb",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "ui-contracts",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/verify_ui_contracts.mjs",
+    "started_utc": "2026-10-21T21:43:51.897155+00:00",
+    "finished_utc": "2026-10-21T21:43:53.858585+00:00",
+    "exit_code": 0,
+    "log": "ui-contracts.log",
+    "log_sha256": "b65cce2d3bd4b5a2740068b02330da9a25745a8fa22c7bd14f346b8c5327b470",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  },
+  {
+    "name": "settings-browser",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/browser_settings_acceptance.mjs",
+    "started_utc": "2026-10-21T21:43:54.092410+00:00",
+    "finished_utc": "2026-10-21T21:50:06.035997+00:00",
+    "exit_code": 1,
+    "log": "settings-browser.log",
+    "log_sha256": "1f7d42d5187fbd35b94c02c1e85260cc89781b4e48b84c021d3ac045a042a606",
+    "source_revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6"
+  }
+]

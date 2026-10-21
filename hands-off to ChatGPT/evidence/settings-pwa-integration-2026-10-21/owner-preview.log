@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "flow": "Private owner login and real canonical dashboard",
+      "status": "PASS",
+      "company_id": 66
+    },
+    {
+      "flow": "Preserved synthetic owner financial examples",
+      "status": "PASS",
+      "from": "2026-01-01",
+      "to": "2026-10-21",
+      "revenue_minor": 1250000,
+      "expenses_minor": 250000,
+      "profit_minor": 1000000
+    },
+    {
+      "flow": "Normal tenant-owner settings, AI Off and private SMTP diagnostics",
+      "status": "PASS",
+      "platform_administrator": false,
+      "ai_mode": "off",
+      "paid_fallback": false,
+      "mail_transport": "log"
+    },
+    {
+      "flow": "Actual owner mobile drawer",
+      "status": "PASS",
+      "viewport": 390
+    }
+  ],
+  "screenshots": 4
+}

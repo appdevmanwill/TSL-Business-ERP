@@ -1,0 +1,282 @@
+[
+  {
+    "name": "composer-validate",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat validate --strict",
+    "started_utc": "2026-10-21T21:54:36.846845+00:00",
+    "finished_utc": "2026-10-21T21:54:41.132715+00:00",
+    "exit_code": 0,
+    "log": "composer-validate.log",
+    "log_sha256": "1363a48c93d001fce4a173f2c9b8c2be7662b3964a3fec40811360c81d69c80d",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "composer-platform",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat check-platform-reqs --lock --no-dev",
+    "started_utc": "2026-10-21T21:54:41.600670+00:00",
+    "finished_utc": "2026-10-21T21:54:45.640119+00:00",
+    "exit_code": 0,
+    "log": "composer-platform.log",
+    "log_sha256": "83b3bc8d97052707a17e29f2c8e20a3e1bd6b6d4fc7c40f302f6ff0746e4b1ae",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "composer-audit",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer.bat audit --format=json",
+    "started_utc": "2026-10-21T21:54:45.821304+00:00",
+    "finished_utc": "2026-10-21T21:54:53.239755+00:00",
+    "exit_code": 0,
+    "log": "composer-audit.log",
+    "log_sha256": "ab0f24f5bede8ba94fb14a98ae78040765153b4c704cc6ebc0612c8020ffa8e6",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "typecheck",
+    "command": "\"C:\\Program Files\\nodejs\\npm.cmd\" run typecheck",
+    "started_utc": "2026-10-21T21:54:53.451917+00:00",
+    "finished_utc": "2026-10-21T21:55:33.469055+00:00",
+    "exit_code": 0,
+    "log": "typecheck.log",
+    "log_sha256": "8fa1cf5506304e8abac55868e7f1a136c9b1dde57a3981a382da4c21ea129a6f",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "build",
+    "command": "\"C:\\Program Files\\nodejs\\npm.cmd\" run build",
+    "started_utc": "2026-10-21T21:55:33.666931+00:00",
+    "finished_utc": "2026-10-21T21:56:29.807519+00:00",
+    "exit_code": 0,
+    "log": "build.log",
+    "log_sha256": "884f4add617dcd1a5b410d32ee8e3938f2c9418faa47dec02e814125c56b3480",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "sqlite",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE artisan test --compact",
+    "started_utc": "2026-10-21T21:56:30.012532+00:00",
+    "finished_utc": "2026-10-21T21:57:47.714303+00:00",
+    "exit_code": 0,
+    "log": "sqlite.log",
+    "log_sha256": "686b4dc6768c3ac675c52d0ffde72af623ace68560f23ab80c60787c203ddd90",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "mysql",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE scripts/test_mysql.php",
+    "started_utc": "2026-10-21T21:57:47.971277+00:00",
+    "finished_utc": "2026-10-21T22:00:07.499811+00:00",
+    "exit_code": 0,
+    "log": "mysql.log",
+    "log_sha256": "b0de1efa977163be5a7205943a62a5831781cb7df6006e48250ec3ebc3038751",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "pure-ledger",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE scripts/pure_accounting_self_test.php",
+    "started_utc": "2026-10-21T22:00:07.695542+00:00",
+    "finished_utc": "2026-10-21T22:00:08.112474+00:00",
+    "exit_code": 0,
+    "log": "pure-ledger.log",
+    "log_sha256": "7fe2e6d354c03cab06da45d85fa3b6dfbcfe4765470aada6b4f364be851867a8",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "worker-policy",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/service_worker_test.mjs",
+    "started_utc": "2026-10-21T22:00:08.272189+00:00",
+    "finished_utc": "2026-10-21T22:00:08.628979+00:00",
+    "exit_code": 0,
+    "log": "worker-policy.log",
+    "log_sha256": "17beef35d1f54490b2cdb99d0586e56a7c2d243dd5058df140ec175656bcf0fd",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "pwa-management",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/pwa_management_test.mjs",
+    "started_utc": "2026-10-21T22:00:08.773283+00:00",
+    "finished_utc": "2026-10-21T22:00:09.914871+00:00",
+    "exit_code": 0,
+    "log": "pwa-management.log",
+    "log_sha256": "036a643a63ef56b1eb6520992bc142171122f164d0eb8c8d77491fde356d4858",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "privacy-boundary",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/privacy_boundary_test.mjs",
+    "started_utc": "2026-10-21T22:00:10.073320+00:00",
+    "finished_utc": "2026-10-21T22:00:11.477245+00:00",
+    "exit_code": 0,
+    "log": "privacy-boundary.log",
+    "log_sha256": "15f2921c40f0fd03c432a6aa6ac1304c23186e586934b3f914c722957cc80088",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "ui-contracts",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/verify_ui_contracts.mjs",
+    "started_utc": "2026-10-21T22:00:11.817658+00:00",
+    "finished_utc": "2026-10-21T22:00:13.531210+00:00",
+    "exit_code": 0,
+    "log": "ui-contracts.log",
+    "log_sha256": "b65cce2d3bd4b5a2740068b02330da9a25745a8fa22c7bd14f346b8c5327b470",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "public-installability",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" \"hands-off to ChatGPT/evidence/settings-pwa-integration-2026-10-21/public_installability.mjs\"",
+    "started_utc": "2026-10-21T21:56:29.999255+00:00",
+    "finished_utc": "2026-10-21T21:57:01.187351+00:00",
+    "exit_code": 0,
+    "log": "public-installability.log",
+    "log_sha256": "58af1962702b58e34f662cce30c94a7875a567c515536380d4b99a6130eba737",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "settings-browser",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/browser_settings_acceptance.mjs",
+    "started_utc": "2026-10-21T21:57:01.314478+00:00",
+    "finished_utc": "2026-10-21T22:00:59.976281+00:00",
+    "exit_code": 0,
+    "log": "settings-browser.log",
+    "log_sha256": "79fa20ea5427e72576b9d389ef327e5aaffa52b0a0c8806f6732026b4f12ab84",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "preview-browser",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/browser_preview_acceptance.mjs",
+    "started_utc": "2026-10-21T22:01:00.104351+00:00",
+    "finished_utc": "2026-10-21T22:02:09.226124+00:00",
+    "exit_code": 0,
+    "log": "preview-browser.log",
+    "log_sha256": "994d259578b14d9071b5cf71e729aeeb3512ffda9d262ec8181a6c7d9151bc88",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "financial-browser",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/browser_financial_acceptance.mjs",
+    "started_utc": "2026-10-21T22:02:09.369467+00:00",
+    "finished_utc": "2026-10-21T22:08:31.411434+00:00",
+    "exit_code": 0,
+    "log": "financial-browser.log",
+    "log_sha256": "8121ae7b155a3556dba9eaf13435399b509904a56ca3b17c2db670b9bcb9aeaf",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "admin-browser",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/browser_admin_acceptance.mjs",
+    "started_utc": "2026-10-21T22:08:31.547054+00:00",
+    "finished_utc": "2026-10-21T22:11:07.139069+00:00",
+    "exit_code": 0,
+    "log": "admin-browser.log",
+    "log_sha256": "57900e00ef4e55db8de8e7cbee80b4bfe8d3a74d9ec9e6ea01a5fe7e73e03f52",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "prepare-extended-fixture",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE scripts/prepare_browser_acceptance.php",
+    "started_utc": "2026-10-21T22:11:07.329710+00:00",
+    "finished_utc": "2026-10-21T22:11:08.587904+00:00",
+    "exit_code": 0,
+    "log": "prepare-extended-fixture.log",
+    "log_sha256": "c3fff56968dd01443b44a97f60f8ae0d8985f5b6e003a558627d4d0807e2492f",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "extended-browser",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" \"hands-off to ChatGPT/evidence/settings-pwa-integration-2026-10-21/extended_browser.mjs\"",
+    "started_utc": "2026-10-21T22:11:08.722651+00:00",
+    "finished_utc": "2026-10-21T22:14:57.729681+00:00",
+    "exit_code": 0,
+    "log": "extended-browser.log",
+    "log_sha256": "9dd4b99bd3f4fbb4aae2c8fcb14d238c87f5bf04813c35b70faffbee58da3214",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "privacy-browser",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/pwa_privacy_acceptance.mjs",
+    "started_utc": "2026-10-21T22:14:57.878997+00:00",
+    "finished_utc": "2026-10-21T22:19:55.853570+00:00",
+    "exit_code": 0,
+    "log": "privacy-browser.log",
+    "log_sha256": "61778de71697ab9368b422670698645b1e61732f0cec7bc5b0fd8c07a6b3718e",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "concurrency",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE scripts/concurrency_probe.php",
+    "started_utc": "2026-10-21T22:19:56.018022+00:00",
+    "finished_utc": "2026-10-21T22:20:07.713601+00:00",
+    "exit_code": 0,
+    "log": "concurrency.log",
+    "log_sha256": "025f35336f196b641c798a01b608fd01fbb93f09463aa6f1d881b8c739add428",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "restore-drill",
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE scripts/local_restore_drill.php",
+    "started_utc": "2026-10-21T22:20:07.849585+00:00",
+    "finished_utc": "2026-10-21T22:20:28.820981+00:00",
+    "exit_code": 0,
+    "log": "restore-drill.log",
+    "log_sha256": "c495b0c17e69929654c3bd3f0fb08d4cd86e3e98a5ccf81ee1c03c2f4f383c59",
+    "source_revision": "7202096588b19a438ddc6368223c1bf21da3dc31"
+  },
+  {
+    "name": "copy-typecheck",
+    "command": "\"C:\\Program Files\\nodejs\\npm.cmd\" run typecheck",
+    "started_utc": "2026-10-21T22:21:19.354961+00:00",
+    "finished_utc": "2026-10-21T22:21:37.305766+00:00",
+    "exit_code": 0,
+    "log": "copy-typecheck.log",
+    "log_sha256": "8fa1cf5506304e8abac55868e7f1a136c9b1dde57a3981a382da4c21ea129a6f",
+    "source_revision": "5597e64a33f136b13559f713d43373428f1d5009"
+  },
+  {
+    "name": "copy-build",
+    "command": "\"C:\\Program Files\\nodejs\\npm.cmd\" run build",
+    "started_utc": "2026-10-21T22:21:37.317066+00:00",
+    "finished_utc": "2026-10-21T22:22:29.137881+00:00",
+    "exit_code": 0,
+    "log": "copy-build.log",
+    "log_sha256": "bea0aac5a5ec570eb074f27b140ebe956f1a0824940fe37fa20e269b861c6d38",
+    "source_revision": "5597e64a33f136b13559f713d43373428f1d5009"
+  },
+  {
+    "name": "copy-browser",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" \"hands-off to ChatGPT\\evidence\\settings-pwa-integration-2026-10-21\\copy_delta_browser.mjs\"",
+    "started_utc": "2026-10-21T22:22:29.163850+00:00",
+    "finished_utc": "2026-10-21T22:24:21.751121+00:00",
+    "exit_code": 0,
+    "log": "copy-browser.log",
+    "log_sha256": "cba7d2d9ffd9f55a6ea89fa023a34f18bb049f6590d3ad4061f147a7b118593f",
+    "source_revision": "5597e64a33f136b13559f713d43373428f1d5009"
+  },
+  {
+    "name": "copy-installability",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" \"hands-off to ChatGPT\\evidence\\settings-pwa-integration-2026-10-21\\public_installability.mjs\"",
+    "started_utc": "2026-10-21T22:24:21.795820+00:00",
+    "finished_utc": "2026-10-21T22:24:34.778068+00:00",
+    "exit_code": 0,
+    "log": "copy-installability.log",
+    "log_sha256": "c49881510abfaa2d4f8d248d6eed20d80ba23b46e5f65a658e199292e2427f94",
+    "source_revision": "5597e64a33f136b13559f713d43373428f1d5009"
+  },
+  {
+    "name": "copy-worker-update",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" \"hands-off to ChatGPT\\evidence\\settings-pwa-integration-2026-10-21\\pwa_update_browser.mjs\"",
+    "started_utc": "2026-10-21T22:24:34.807757+00:00",
+    "finished_utc": "2026-10-21T22:25:14.024969+00:00",
+    "exit_code": 0,
+    "log": "copy-worker-update.log",
+    "log_sha256": "142449ae344efad5c56bf1da25421fd443550555ac67102cdf112961aab96d0e",
+    "source_revision": "5597e64a33f136b13559f713d43373428f1d5009"
+  },
+  {
+    "name": "owner-preview",
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" \"hands-off to ChatGPT\\evidence\\settings-pwa-integration-2026-10-21\\owner_preview_verify.mjs\"",
+    "started_utc": "2026-10-21T22:26:55.811903+00:00",
+    "finished_utc": "2026-10-21T22:27:17.657476+00:00",
+    "exit_code": 0,
+    "log": "owner-preview.log",
+    "log_sha256": "bea07c398d6959cac28160046af75d5b98550fb0bf37b93d2d433a901d42efdd",
+    "source_revision": "5597e64a33f136b13559f713d43373428f1d5009"
+  }
+]

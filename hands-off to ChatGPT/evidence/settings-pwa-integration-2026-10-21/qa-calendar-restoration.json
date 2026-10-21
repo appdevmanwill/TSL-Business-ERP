@@ -1,0 +1,8 @@
+{
+    "scope": "Synthetic QA fixture only; restore original calendar after failed harness cleanup",
+    "company_id": 50,
+    "previous_timezone": "UTC",
+    "restored_timezone": "Africa\/Lagos",
+    "journal_entries_unchanged": true,
+    "journal_entries_sha256": "c63146de13f13fc2108613a9709bc2a9ae2e6c4b66aea16cd2b121e058846f80"
+}

@@ -1,0 +1,44 @@
+{
+  "notice": "Reproducible local close evidence. This is not a signed professional certification. Earnings remain ledger derived.",
+  "ends_on": "1908-12-31",
+  "closed_at": "2026-10-21T23:11:00+01:00",
+  "closed_by": 50,
+  "starts_on": "1908-01-01",
+  "company_id": 50,
+  "period_count": 12,
+  "journal_count": 0,
+  "trial_balance": [
+    {
+      "code": "1000",
+      "name": "Cash & Bank",
+      "type": "asset",
+      "account_id": 883,
+      "debit_minor": 108,
+      "credit_minor": 0,
+      "balance_minor": 108,
+      "normal_balance": "debit"
+    },
+    {
+      "code": "2100",
+      "name": "Output VAT",
+      "type": "liability",
+      "account_id": 891,
+      "debit_minor": 0,
+      "credit_minor": 8,
+      "balance_minor": 8,
+      "normal_balance": "credit"
+    },
+    {
+      "code": "4000",
+      "name": "Sales Revenue",
+      "type": "income",
+      "account_id": 895,
+      "debit_minor": 0,
+      "credit_minor": 100,
+      "balance_minor": 100,
+      "normal_balance": "credit"
+    }
+  ],
+  "fiscal_year_id": 76,
+  "trial_balance_sha256": "3d8293e597e1f1018414f81d4fa52d3ed0abd4677d7ef4d20a91a6a4b8f1dc7d"
+}

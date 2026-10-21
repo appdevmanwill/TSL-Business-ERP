@@ -1,0 +1,70 @@
+{
+  "revision": "08feae289af7e4982895391ba266ce1cc7d3bbf6",
+  "checks": [
+    {
+      "file": "app/Http/Controllers/AdminController.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in app/Http/Controllers/AdminController.php"
+    },
+    {
+      "file": "app/Http/Controllers/ProfileController.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in app/Http/Controllers/ProfileController.php"
+    },
+    {
+      "file": "app/Http/Controllers/PwaController.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in app/Http/Controllers/PwaController.php"
+    },
+    {
+      "file": "app/Http/Middleware/ApplyRuntimeSettings.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in app/Http/Middleware/ApplyRuntimeSettings.php"
+    },
+    {
+      "file": "app/Http/Middleware/HandleInertiaRequests.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in app/Http/Middleware/HandleInertiaRequests.php"
+    },
+    {
+      "file": "app/Services/SettingService.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in app/Services/SettingService.php"
+    },
+    {
+      "file": "bootstrap/app.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in bootstrap/app.php"
+    },
+    {
+      "file": "resources/views/app.blade.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in resources/views/app.blade.php"
+    },
+    {
+      "file": "routes/web.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in routes/web.php"
+    },
+    {
+      "file": "scripts/concurrency_probe.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in scripts/concurrency_probe.php"
+    },
+    {
+      "file": "scripts/local_restore_drill.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in scripts/local_restore_drill.php"
+    },
+    {
+      "file": "tests/Feature/PwaManifestTest.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in tests/Feature/PwaManifestTest.php"
+    },
+    {
+      "file": "tests/Feature/SettingsLifecycleTest.php",
+      "exit_code": 0,
+      "output": "No syntax errors detected in tests/Feature/SettingsLifecycleTest.php"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+PASS synthetic owner login with AI off
+PASS desktop readable navigation and brand fresh dashboard response
+PASS one account dropdown keyboard escape outside click and focus
+PASS real profile and settings dropdown links
+PASS tenant-controlled real logo upload and brand rendering
+PASS Simple and Professional mode consolidated account action
+PASS light dark system profile choices
+PASS selected company switching replaces branding and rejects previous logo URL
+PASS navigation and account controls at 1440
+PASS navigation and account controls at 768
+PASS navigation and account controls at 390
+PASS read-only role hides settings and server denies writes
+PASS logout removes private company image and protected navigation

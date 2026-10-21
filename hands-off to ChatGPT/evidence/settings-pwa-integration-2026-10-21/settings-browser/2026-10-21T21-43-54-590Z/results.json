@@ -1,0 +1,624 @@
+{
+  "status": "FAIL",
+  "failure": "Chromium manifest/worker installability\n+ actual - expected\n\n+ [\n+   {\n+     errorArguments: [],\n+     errorId: 'in-incognito'\n+   }\n+ ]\n- []\n",
+  "commit": "08feae289af7e4982895391ba266ce1cc7d3bbf6",
+  "build_manifest_sha256": "8357e5ccd81ef2d1dd9487ab525786a6fe4059ef1fac98125e59d36b1aa7d1cf",
+  "script_sha256": "9b72058dfb8be3b9a402cbff28d786eecf97520fcc1a739e8fab505e893c436d",
+  "end_identity": {
+    "commit": "08feae289af7e4982895391ba266ce1cc7d3bbf6",
+    "build_manifest_sha256": "8357e5ccd81ef2d1dd9487ab525786a6fe4059ef1fac98125e59d36b1aa7d1cf",
+    "script_sha256": "9b72058dfb8be3b9a402cbff28d786eecf97520fcc1a739e8fab505e893c436d"
+  },
+  "browser": "155.0.8059.80",
+  "checks": [
+    {
+      "flow": "synthetic fixture login and real server baseline",
+      "status": "PASS",
+      "detail": {
+        "company_id": 50,
+        "ai_mode": "off",
+        "mail_transport": "log",
+        "secret_not_in_props": true
+      }
+    },
+    {
+      "flow": "Settings company appearance saved and reloaded",
+      "status": "PASS",
+      "detail": {
+        "saved_company_theme": "dark",
+        "server_reload": true
+      }
+    },
+    {
+      "flow": "regional preferences persist and affect money and activity display",
+      "status": "PASS",
+      "detail": {
+        "locale": "en-US",
+        "timezone": "UTC",
+        "money_currency_label_observed": true,
+        "activity_timestamp_matches_locale_timezone": true
+      }
+    },
+    {
+      "flow": "personal light dark and system preferences persist",
+      "status": "PASS",
+      "detail": {
+        "saved": [
+          "light",
+          "dark",
+          "system"
+        ],
+        "system_media_change": true
+      }
+    },
+    {
+      "flow": "private manifest label persists and switches with company context",
+      "status": "PASS",
+      "detail": {
+        "manifest_label_applied": true,
+        "private_no_store": true,
+        "all_four_png_dimensions": true,
+        "tenant_switch_separated": true
+      }
+    },
+    {
+      "flow": "blank SMTP password remains private and saved configuration sends no mail",
+      "status": "PASS",
+      "detail": {
+        "blank_secret_preserved": true,
+        "password_not_returned": true,
+        "transport": "log",
+        "no_send_action": true
+      }
+    },
+    {
+      "flow": "AI Off ceiling rejects enabling modes without provider calls",
+      "status": "PASS",
+      "detail": {
+        "only_mode": "off",
+        "tampered_mode_status": 422,
+        "activity_unchanged": true,
+        "paid_fallback": false
+      }
+    },
+    {
+      "flow": "V01 unapplied and rejected report filters retain accepted captions and provenance",
+      "status": "PASS",
+      "detail": {
+        "unsubmitted_labels_accepted": true,
+        "invalid_range_rejected": true,
+        "unchanged_explanation": {
+          "from": "2026-01-01",
+          "to": "2026-10-21",
+          "total_minor": 10836000
+        }
+      }
+    },
+    {
+      "flow": "V01 successful report period matches statements explanations and three exports",
+      "status": "PASS",
+      "detail": {
+        "from": "2026-01-01",
+        "to": "2026-01-01",
+        "all_statements_accepted": true,
+        "exports": [
+          {
+            "extension": "pdf",
+            "status": 200,
+            "bytes": 880933,
+            "sha256": "9f7c9ee5742e83bac330d6a30ccf51d71b461c1bef4913c5e855255903a76498"
+          },
+          {
+            "extension": "xlsx",
+            "status": 200,
+            "bytes": 11242,
+            "sha256": "4a0985348bbf1bdce8360a63aa390daaf11b4c738235d00d4eb52cc344fc9f63"
+          },
+          {
+            "extension": "csv",
+            "status": 200,
+            "bytes": 165,
+            "sha256": "2167608f7dbff0c5b99f5410c5b32c392b1c0f8f9cfb6666ac630e0f9028fc96"
+          }
+        ]
+      }
+    },
+    {
+      "flow": "V01 Dashboard edited filters cannot change explanation scope",
+      "status": "PASS",
+      "detail": {
+        "from": "2026-01-01",
+        "to": "2026-10-21",
+        "total_minor": 10836000
+      }
+    },
+    {
+      "flow": "V03 two real browser contexts identify only their actual current session",
+      "status": "PASS",
+      "detail": {
+        "two_authenticated_contexts": true,
+        "correct_current_boolean": true,
+        "no_session_identifier_exposed": true
+      }
+    },
+    {
+      "flow": "PWA actual diagnostics update check and constrained cache cleanup",
+      "status": "FAIL",
+      "error": "Chromium manifest/worker installability\n+ actual - expected\n\n+ [\n+   {\n+     errorArguments: [],\n+     errorId: 'in-incognito'\n+   }\n+ ]\n- []\n"
+    },
+    {
+      "flow": "final responsive screenshots and V02 V04 V05 V06 V07 V08 browser checks",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 1440,
+          "page_overflow": false,
+          "profile_current_correct": true,
+          "explain_min44": true,
+          "document_inputs": [
+            {
+              "width": 219.375,
+              "height": 44,
+              "name": "Line 1 item description"
+            },
+            {
+              "width": 219.375,
+              "height": 44,
+              "name": "Line 1 general ledger account"
+            },
+            {
+              "width": 95.6875,
+              "height": 44,
+              "name": "Line 1 quantity"
+            },
+            {
+              "width": 140.671875,
+              "height": 44,
+              "name": "Line 1 unit price"
+            },
+            {
+              "width": 196.890625,
+              "height": 44,
+              "name": "Line 1 tax rate"
+            }
+          ],
+          "journal_names": true
+        },
+        {
+          "width": 768,
+          "page_overflow": false,
+          "profile_current_correct": true,
+          "explain_min44": true,
+          "document_inputs": [
+            {
+              "width": 192,
+              "height": 44,
+              "name": "Line 1 item description"
+            },
+            {
+              "width": 192,
+              "height": 44,
+              "name": "Line 1 general ledger account"
+            },
+            {
+              "width": 82,
+              "height": 44,
+              "name": "Line 1 quantity"
+            },
+            {
+              "width": 122,
+              "height": 44,
+              "name": "Line 1 unit price"
+            },
+            {
+              "width": 172,
+              "height": 44,
+              "name": "Line 1 tax rate"
+            }
+          ],
+          "journal_names": true
+        },
+        {
+          "width": 390,
+          "page_overflow": false,
+          "profile_current_correct": true,
+          "explain_min44": true,
+          "document_inputs": [
+            {
+              "width": 192,
+              "height": 44,
+              "name": "Line 1 item description"
+            },
+            {
+              "width": 192,
+              "height": 44,
+              "name": "Line 1 general ledger account"
+            },
+            {
+              "width": 82,
+              "height": 44,
+              "name": "Line 1 quantity"
+            },
+            {
+              "width": 122,
+              "height": 44,
+              "name": "Line 1 unit price"
+            },
+            {
+              "width": 172,
+              "height": 44,
+              "name": "Line 1 tax rate"
+            }
+          ],
+          "journal_names": true
+        }
+      ]
+    },
+    {
+      "flow": "PWA cache excludes private routes and offline financial writes are not queued",
+      "status": "PASS",
+      "detail": {
+        "public_inventory": [
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/offline.html"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/favicon.svg"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/icon-192.png"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/icon-512.png"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/icon-192-maskable.png"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/icon-512-maskable.png"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/Dashboard-Byl2D-No.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/AppLayout-Bkhf99P4.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/calendar-CwdzUx3X.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/app-C-XwuhNw.css"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/app-CBS653WM.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/circle-check-DkR_wQQf.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/Settings-Bh8iSgdf.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/trash-2-G6v_MULr.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/Index-CcORhKh_.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/file-spreadsheet-V1pKQOvF.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/Edit-CkjXAD62.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/Index-BkpNkT7a.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/Form-BfmlwZJc.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/calendar-B8lpDNcW.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/index-DZFJgIsE.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/arrow-left-C6A-rDes.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/plus-7yHMeVrB.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/Index-DWoRLVeu.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/Index-vU4I9eDd.js"
+          },
+          {
+            "cache": "tsl-business-public-v4",
+            "path": "/build/assets/Index-O7s48pfU.js"
+          }
+        ],
+        "generic_offline": true,
+        "financial_write": "network unavailable; no offline replay queue"
+      }
+    },
+    {
+      "flow": "restore effective synthetic fixture settings and personal preferences",
+      "status": "PASS",
+      "detail": {
+        "fixture_only": true,
+        "nonsecret_effective_defaults_restored": true,
+        "existing_smtp_password_untouched": true,
+        "absent_mail_from_email": "A previously absent sender remains a synthetic example.test value; no delivery occurs."
+      }
+    },
+    {
+      "flow": "logout manifest loses company identity and read-only user is denied Settings",
+      "status": "PASS",
+      "detail": {
+        "logout_public_manifest": true,
+        "logged_out_settings_status": 302,
+        "limited_role_status": 403
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "V01-rejected-report-filter.png",
+      "sha256": "beeabadc029a4e957641220b2e2f0fee7ccfef5709220e520681161a2b75fe95"
+    },
+    {
+      "path": "V01-successful-report-filter.png",
+      "sha256": "39f9c4c661e0b387b203533edb806dcb01850a3c592eecc6c4cdd85df2f90aac"
+    },
+    {
+      "path": "V03-correct-current-session.png",
+      "sha256": "85ae768192a63681665c60295f5d6fe74135cec054b98dbc8c19acc711b26731"
+    },
+    {
+      "path": "failure-11.png",
+      "sha256": "3ebc791f4aecf4dd327461841f1c701553d0a7222ef3a908b2030fc2880a0460"
+    },
+    {
+      "path": "settings-1-1440.png",
+      "sha256": "84fd6cb242989c52f2d451ad4fbf31505edd7205e67699a110e8a1289b9dd8e7"
+    },
+    {
+      "path": "settings-2-1440.png",
+      "sha256": "2393c2c27e0513193e05e4421f1595e2375e0c83cfa610e0ecb307b4e30fa29c"
+    },
+    {
+      "path": "settings-3-1440.png",
+      "sha256": "eb30d9ee4eba97d6c469f5da81c7dbf6039e338d848e80e3c2d6429ae381f9c3"
+    },
+    {
+      "path": "settings-4-1440.png",
+      "sha256": "e57403f4902fc8f3f2b61e0912860dcad77421ca95f86ea1da69cd351607ac97"
+    },
+    {
+      "path": "settings-5-1440.png",
+      "sha256": "a552f9056084d3a02dab5e7cc0f0afde5519ef1bb1e54abde4d7964566aa088d"
+    },
+    {
+      "path": "settings-6-1440.png",
+      "sha256": "f8d45dc1cf9a7495f9de93ebb1eea21f7185ee80a7ffdc6c1341548119c02a3a"
+    },
+    {
+      "path": "settings-7-1440.png",
+      "sha256": "b53379e9242b5c74f4a67e2ea0e2755cb7f4d61848b3e6db672608f4a7c2a002"
+    },
+    {
+      "path": "settings-8-1440.png",
+      "sha256": "a5e7d33e21f8133a723ceca6faf2ba9b0b102d1191d1c8929c367f0c2b4e4161"
+    },
+    {
+      "path": "settings-9-1440.png",
+      "sha256": "a9ffbc47b6d77a7da67e981e2a4ab7b0ba359c4b9816e3224589895dcd072e3f"
+    },
+    {
+      "path": "profile-1440.png",
+      "sha256": "4300f97c577dbf101cd093787fef97bb6d2ba7136a4e786f9f071662dd231e67"
+    },
+    {
+      "path": "dashboard-1440.png",
+      "sha256": "eab7c665745d4c27ecf6e337138a2fb054e38e890b6e18d35aabf54c1258878d"
+    },
+    {
+      "path": "report-health-1440.png",
+      "sha256": "3c9abaf7d516723565ad249d9080a0030273037252c4f3c36ce7bf92d5d1c214"
+    },
+    {
+      "path": "invoice-readable-lines-1440.png",
+      "sha256": "fa50ae8d89c1e87d72d1c824edfc4a4a5d0262caa69db6bd45762820e8c9598d"
+    },
+    {
+      "path": "journal-labelled-lines-1440.png",
+      "sha256": "dfb41594d67e5b6a9c0c4b14e3f15ab324ebfdac2ccdc2fc48e8468bffd2844f"
+    },
+    {
+      "path": "migration-1440.png",
+      "sha256": "773fc50bbb368b8b25982ab07138d2ed27a4f452bd16f7196279013ae8eba013"
+    },
+    {
+      "path": "projects-1440.png",
+      "sha256": "9b132caaee2a330b066b300e12dfc98569f26e62750f9f50d8741487d70a6ea0"
+    },
+    {
+      "path": "settings-1-768.png",
+      "sha256": "ae1387acf1b8e998bd2b63202c4a26e40f55f251acc5fc14585ec1665c5d07f4"
+    },
+    {
+      "path": "settings-2-768.png",
+      "sha256": "a373439ee4b9480a8c3ab504a6516565d601ea85bb15b70c0b17b8efe1b3b15b"
+    },
+    {
+      "path": "settings-3-768.png",
+      "sha256": "f16ef42cb2fa2c4d76e540fb1e1c451cbefd8e94bfae91bc2e5cd209356e5eb6"
+    },
+    {
+      "path": "settings-4-768.png",
+      "sha256": "69dbfe2aec1b40737f559854d24455e857cbf8cec9ba0ce43db6e0ae8d865e56"
+    },
+    {
+      "path": "settings-5-768.png",
+      "sha256": "7394807e38452aea6395fd875ee469ca10f4d92ad86459c06f14c4ad952f2ae7"
+    },
+    {
+      "path": "settings-6-768.png",
+      "sha256": "bb05106182698190ef1e359f8fbd3178850639fbc4de4df050deab7dfe329cb8"
+    },
+    {
+      "path": "settings-7-768.png",
+      "sha256": "8197290ae4db72dcb201768217d02b976cba9ffa6807e0fc582aaba59b4c38e6"
+    },
+    {
+      "path": "settings-8-768.png",
+      "sha256": "5bb5d36d1a1be16ddfbc52c94aa5fa4e782aaa25ba019fa63715ea4f74b3e851"
+    },
+    {
+      "path": "settings-9-768.png",
+      "sha256": "dfa6543c4b38383143b49dfed86ac0e21bf3f7cbf38cb44283483d3fe3b76887"
+    },
+    {
+      "path": "profile-768.png",
+      "sha256": "58db2b645e0026bba3ee4d05c8f35d9988295c3f6d80d78058a25ece27d12323"
+    },
+    {
+      "path": "dashboard-768.png",
+      "sha256": "a0c07ac834106ddd25e20d260cd2843a1b6af3b4fba1f9bc727feaee3e025669"
+    },
+    {
+      "path": "report-health-768.png",
+      "sha256": "7af952d1f2469dbcd30e38b4405b9b3c6dc7b5570e392954f798fd046b516946"
+    },
+    {
+      "path": "invoice-readable-lines-768.png",
+      "sha256": "0fa8a97a74e009cec124c55f5f3f9ba8eed2103195da340d15d1b540bb3fe553"
+    },
+    {
+      "path": "journal-labelled-lines-768.png",
+      "sha256": "4a8d5cc51309db00cf7817d42a315396844793d26305d610f0699de04118f6de"
+    },
+    {
+      "path": "migration-768.png",
+      "sha256": "4bbb39e1a363b4bab8df962ac4bc00914f4c2d9b93ece9ef1ed616368b83480b"
+    },
+    {
+      "path": "projects-768.png",
+      "sha256": "5c83e0d8049816d6a955fc30124acf027272c603e0282952f1530edf560eee6d"
+    },
+    {
+      "path": "settings-1-390.png",
+      "sha256": "8ac8df59d522b00cb290d143c0b861c1f0fcc9e23b1007631105a9be1e30970a"
+    },
+    {
+      "path": "settings-2-390.png",
+      "sha256": "03393121e558b7ed0d73f9ef83d7613a45c9a17a8ad246f826bbbb7cd3a754c5"
+    },
+    {
+      "path": "settings-3-390.png",
+      "sha256": "91c119a1dc23e0b975f81b7bdbca9c09bce53f2627f699a241616345264d1d84"
+    },
+    {
+      "path": "settings-4-390.png",
+      "sha256": "0a82aadac874d53181879b4c308f96d4c10bf4865481ae5c13659e9ef6cd34ec"
+    },
+    {
+      "path": "settings-5-390.png",
+      "sha256": "69833e5c4a8441a7668bee09e278d326f8e376c7790fd4bdbcea46720db26330"
+    },
+    {
+      "path": "settings-6-390.png",
+      "sha256": "b9be7a5818479222d2adb8f48c71cfcd58edc822f5405a642782667fe7764a55"
+    },
+    {
+      "path": "settings-7-390.png",
+      "sha256": "6686ce5bf81169b0b038c35456b6a7ff9a8daca2a3263da0162e60b4c9a6f4e0"
+    },
+    {
+      "path": "settings-8-390.png",
+      "sha256": "a8824c2676319a4b3e25f3737613b70fa30a7b49513070b6b95c2acd0769e9c0"
+    },
+    {
+      "path": "settings-9-390.png",
+      "sha256": "9dcfe3c6ee7f773d97d9e76ddf0f53ff2d89973e03733805c2f4acb068361f2a"
+    },
+    {
+      "path": "profile-390.png",
+      "sha256": "d1fe4be5a00e2585215ef0a5ada9bdcfa7bf7d4aca01b834a1c2959296b27f31"
+    },
+    {
+      "path": "dashboard-390.png",
+      "sha256": "fb1214c5d21f8a85c333c28fb40b4538a9f62e16795bd2af7dd7c00d0926b563"
+    },
+    {
+      "path": "report-health-390.png",
+      "sha256": "0b55ef6bdf5db44ce5d5a8cc6a56254a968385b5f6655102fb7613f9e0f4c776"
+    },
+    {
+      "path": "invoice-readable-lines-390.png",
+      "sha256": "3ec2cc2a80e9b27bb2e2e76200c8a4b3fa482d9bb2800861671a06192bdda6aa"
+    },
+    {
+      "path": "journal-labelled-lines-390.png",
+      "sha256": "c69127060b40c13a7d629d449c064baefc97c0905087f136bee2b6466b23fe6d"
+    },
+    {
+      "path": "migration-390.png",
+      "sha256": "a7e0a558115e35087b3e9bc1fac539a6e06491201db2ed0e0cf9fa7b633cb31f"
+    },
+    {
+      "path": "projects-390.png",
+      "sha256": "31f7a258436dbd169ba8d67962b3a8d7b0adff0df4718cb784be701a8fd89589"
+    },
+    {
+      "path": "generic-offline-no-private-data.png",
+      "sha256": "cbd4d0d2c214ed61b8f8f60e4c26ef88b539ffbd11ca4d7bc42e7624c9decaff"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "flow": "PWA cache excludes private routes and offline financial writes are not queued",
+      "message": "Failed to load resource: the server responded with a status of 503 ()"
+    },
+    {
+      "flow": "PWA cache excludes private routes and offline financial writes are not queued",
+      "message": "Connecting to 'http://127.0.0.1:8017/accounting/journals' violates the following Content Security Policy directive: \"default-src 'none'\". Note that 'connect-src' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "flow": "PWA cache excludes private routes and offline financial writes are not queued",
+      "message": "Fetch API cannot load http://127.0.0.1:8017/accounting/journals. Refused to connect because it violates the document's Content Security Policy."
+    }
+  ],
+  "unexpectedNetwork": [],
+  "scope": "Actual canonical local Laravel/MySQL; syntheticQA Settings only; no owner financial writes, real SMTP, paid AI or deployment.",
+  "restore_status": "PASS",
+  "restore_error": null
+}

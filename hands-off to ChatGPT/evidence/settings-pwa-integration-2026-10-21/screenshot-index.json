@@ -1,0 +1,189 @@
+{
+  "source": "5597e64a33f136b13559f713d43373428f1d5009",
+  "screenshots": [
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/dashboard-1440.png",
+      "sha256": "a0ce4dbb9fa6ab5ea837ad88cac3dec09886a9f55325eb95c628b0b44b281937"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-1-1440.png",
+      "sha256": "465a7cface763f287fde7efa8a04fdea8eb2e9a83d66c857c0326203c97c54de"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-2-1440.png",
+      "sha256": "40a38cd0cf2ca86e67a265ebb6fd1709f1b5537d9f52f8a3a4f668951eedc182"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-3-1440.png",
+      "sha256": "4b97f31f3f4e72a395bd2a6141bcd0d86bb31936b9012144c94d1a3b51917472"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-4-1440.png",
+      "sha256": "44d8e09ac56d5aa36dc80b6ae2f208d9dd1eb665dffd667a996c8063e44f1ba3"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-5-1440.png",
+      "sha256": "622d4458e578886b82269551882a798b8f4b53dd9f8facf0f8ce278fa11aeda5"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-6-1440.png",
+      "sha256": "374beac1dc0637c5cbe7733ccc532591f00100bbef33a7c0e61077db2fceb46a"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-7-1440.png",
+      "sha256": "cb645db1fbb3ddd76d6afc98dfd786689d8d5b4b073a675b668259c067bf9e21"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-8-1440.png",
+      "sha256": "2965b0a1192a209fe05de5f156149b722476e1a65b03f92870bfd6b020d2f733"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-9-1440.png",
+      "sha256": "3e29608368e741edbba2ced9ba3887f51d96e9395ab968ca7ee9f6dc7a5b8b3f"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/profile-1440.png",
+      "sha256": "ca758b5b793b9e5f9e8ab63dc5c22b9b002c39b81f85ac904b8cb8fa11570897"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/reports-accepted-period-1440.png",
+      "sha256": "7fff43c1bba9ddd4496134f2ec2094b1c6dea0f694ebf694d1b85599a744bc41"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/invoice-1440.png",
+      "sha256": "39206936cbfc1cffd897fa1104513f84e88e9436c883e9c5741148a9029abfa8"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/dashboard-768.png",
+      "sha256": "88ef1caca671e59a603c0038a57a4f56f69aa145dae1a890f7941b41b621cc94"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/drawer-768.png",
+      "sha256": "8730bf84c69bff9bd208ae0267c09a85b2cf74c44423094e79e6714c50f71045"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-1-768.png",
+      "sha256": "a0e4bfd367b45534bfcaa311704f5592d5ab7e8334b1d056e32c8f6ad3b13ae2"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-2-768.png",
+      "sha256": "82c277be9860d2c81f6448d1cf1a2f9aec85f6120816cfab09243e11c44f160d"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-3-768.png",
+      "sha256": "77b0a809064414f3b1314c4760320fd1a85b6554aee9bc402338a8645bd46333"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-4-768.png",
+      "sha256": "30a38bcb827468de4057f3cdd6a2c268546fe978e4d5f09fc286d9b47be06d3b"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-5-768.png",
+      "sha256": "0afc3967f2c7ccdc8be5fe5245961de18d146d3c92711ba6a0a0e86d4b05c6c8"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-6-768.png",
+      "sha256": "87867ba6b3d4fde064a036118692cacb581ea7a2596f03ee85d5ea36de05e0af"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-7-768.png",
+      "sha256": "21bd2bb9ced8be7006271203486c5839e042e7caee58f6b743af096d6cd4ff17"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-8-768.png",
+      "sha256": "24b270badcdc3140ffb6779c94596fc6ee3e97bfec30ca7bca252815af2054fa"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-9-768.png",
+      "sha256": "e77585e3e51472983d9ddb02e67c8cce19f3ee1cf1510282c470d0496811146f"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/profile-768.png",
+      "sha256": "00dbb35a8dc5906fbafea6312953492785fcba9487be99da0674c7c96a5662c7"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/reports-accepted-period-768.png",
+      "sha256": "fcd302b235bf5ca769cccbed79272b90352245f8c5680587fd62fd4ed57f19da"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/invoice-768.png",
+      "sha256": "3b4a2af0c2b6db379cfd19436eaaad32c834b6507cdd0267a78a5caabb018b48"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/dashboard-390.png",
+      "sha256": "5377d4bc55d2f7f1d79d34d77658de453a2e8b32fc49ba36801c94ba752a51ca"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/drawer-390.png",
+      "sha256": "e3561c6b92ebb6ccb8adb7a8e143b3e0734606f76d6a180463a7c63fe71db063"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-1-390.png",
+      "sha256": "302d47dd6df9ed2fb70f547ac083b9c5f4b797bee2c813a542b17f5294019491"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-2-390.png",
+      "sha256": "c5a935bec3d83ffae533a980cc995094ca3909ad050ddbfde6c3c47d9fc85242"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-3-390.png",
+      "sha256": "581577d533e3524f2bcf14b0bc811bf700b5121679012e94d53757540cf154fb"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-4-390.png",
+      "sha256": "e585440fc845b4c8c1ce3f1d5cb8b3c0281835ce22a5de6c90e28408a4eca15c"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-5-390.png",
+      "sha256": "8cfda7ee90de38935cb9836037e599462a9e07b63ad1c5635a104a62e4a56ee1"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-6-390.png",
+      "sha256": "5eb0a105a1d816319944db01ee0029076d0f6f2e50ee996e299352e2ce69e132"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-7-390.png",
+      "sha256": "247b3abf1f7bacbe7dd4a54344bbe37b52d1508667a97fe2ee3ca7cf3e9fa5b7"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-8-390.png",
+      "sha256": "dd38969e234430ebd535fb8c17e6a64f75ca3cf3a569b0c3ddc13e4cad397cec"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/settings-9-390.png",
+      "sha256": "f31d218c3ba4a4b63e8c8862aee30c1cc6d725442e92fcab03d73be4797e7118"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/profile-390.png",
+      "sha256": "32ddf0082339a10623b6a81531101932c0c13e301104d6c43cedbf164929f69d"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/reports-accepted-period-390.png",
+      "sha256": "e6a129684819e8554ed41efcf675d8a94337bdd56a515e0ebf49fe6be7b434bb"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/final-copy-browser/invoice-390.png",
+      "sha256": "d77dda946ad42db0cd93577fdd2bd8aa72655eef74fd9f1ec2226813cb4790a0"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/owner-preview/owner-dashboard-1440.png",
+      "sha256": "1b129cb8f1596cf8c17dc94bedded272d4cfecf8f54a4f8da9ca278052f01dd4"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/owner-preview/owner-reports-1440.png",
+      "sha256": "8f0bd3f059b7c48aa564f6d29c4478c898de011e3fd850d939ac227d2660e730"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/owner-preview/owner-branding-settings-1440.png",
+      "sha256": "2b289636d2e57ccc9811f58ff43487877ac895978938e9c25638db82b59e838f"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/owner-preview/owner-drawer-390.png",
+      "sha256": "8361d3df94c49a4de494300dc01be1a0d05150b93a9ee4caa9da7bb094e81572"
+    },
+    {
+      "path": "evidence/settings-pwa-integration-2026-10-21/pwa-update-waiting.png",
+      "sha256": "bd4979a3770dc234d07f1ba3bad9cf90b1e792191c4b5869bb454cd52e9fc180"
+    }
+  ]
+}

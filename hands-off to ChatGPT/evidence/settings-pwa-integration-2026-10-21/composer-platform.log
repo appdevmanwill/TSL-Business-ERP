@@ -1,0 +1,26 @@
+Warning: This development build of Composer is over 60 days old. It is recommended to update it by running "C:\Users\NTK\AppData\Local\Microsoft\WinGet\Packages\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\composer.phar self-update" to get the latest version.
+Checking non-dev platform requirements using the lock file
+composer-runtime-api 2.2.2      success                                       
+ext-ctype            *          success provided by symfony/polyfill-ctype    
+ext-dom              20031129   success                                       
+ext-fileinfo         8.4.24     success                                       
+ext-filter           8.4.24     success                                       
+ext-gd               8.4.24     success                                       
+ext-hash             8.4.24     success                                       
+ext-iconv            8.4.24     success                                       
+ext-json             8.4.24     success                                       
+ext-libxml           8.4.24     success                                       
+ext-mbstring         *          success provided by symfony/polyfill-mbstring 
+ext-openssl          8.4.24     success                                       
+ext-pcre             8.4.24     success                                       
+ext-pdo              8.4.24     success                                       
+ext-session          8.4.24     success                                       
+ext-simplexml        8.4.24     success                                       
+ext-tokenizer        8.4.24     success                                       
+ext-xml              8.4.24     success                                       
+ext-xmlreader        8.4.24     success                                       
+ext-xmlwriter        8.4.24     success                                       
+ext-zip              1.22.8     success                                       
+ext-zlib             8.4.24     success                                       
+php                  8.4.24     success                                       
+php-64bit            8.4.24     success                                       

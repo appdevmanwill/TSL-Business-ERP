@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "moves": [
+    {
+      "source": "hands-off to ChatGPT/TSL_Business_PREVIEW_REVIEW_2026-10-21.zip",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/TSL_Business_PREVIEW_REVIEW_2026-10-21.zip",
+      "sha256_before": "71b39abb06f064e69dcfde8a311b365f9ad945a4c143b3ff631f158f754bbe86",
+      "sha256_after": "71b39abb06f064e69dcfde8a311b365f9ad945a4c143b3ff631f158f754bbe86"
+    },
+    {
+      "source": "hands-off to ChatGPT/TSL_Business_PREVIEW_REVIEW_2026-10-21.zip.sha256",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/TSL_Business_PREVIEW_REVIEW_2026-10-21.zip.sha256",
+      "sha256_before": "dd80542e06cd72da0471f617fbc938b20e96b774d29759ade5f30ff835a4d808",
+      "sha256_after": "dd80542e06cd72da0471f617fbc938b20e96b774d29759ade5f30ff835a4d808"
+    },
+    {
+      "source": "hands-off to ChatGPT/ANTIGRAVITY_HANDOFF.md",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/ANTIGRAVITY_HANDOFF.md",
+      "sha256_before": "f3881096e21d6bc17534e0cfb9ef71b4af1a0657c1ff3b84f9df1cf591f0c443",
+      "sha256_after": "f3881096e21d6bc17534e0cfb9ef71b4af1a0657c1ff3b84f9df1cf591f0c443"
+    },
+    {
+      "source": "hands-off to ChatGPT/ANTIGRAVITY_SETTINGS_PWA_HANDOFF.md",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/ANTIGRAVITY_SETTINGS_PWA_HANDOFF.md",
+      "sha256_before": "0f3c652e8aa65a53af061e66478f0681a59c12c8b42b0d58e93e307f3edd2969",
+      "sha256_after": "0f3c652e8aa65a53af061e66478f0681a59c12c8b42b0d58e93e307f3edd2969"
+    },
+    {
+      "source": "hands-off to ChatGPT/ANTIGRAVITY_UI_HANDOFF.md",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/ANTIGRAVITY_UI_HANDOFF.md",
+      "sha256_before": "f3931ca06d980cf69477db5529c446dd45a18285b572a5e06cd7382eeaea345c",
+      "sha256_after": "f3931ca06d980cf69477db5529c446dd45a18285b572a5e06cd7382eeaea345c"
+    },
+    {
+      "source": "hands-off to ChatGPT/ANTIGRAVITY_VISUAL_AUDIT.md",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/ANTIGRAVITY_VISUAL_AUDIT.md",
+      "sha256_before": "36964be25f98edf1f5dfa532680c5bd24dd8e30b9b9da6402258b6fdf348514b",
+      "sha256_after": "36964be25f98edf1f5dfa532680c5bd24dd8e30b9b9da6402258b6fdf348514b"
+    },
+    {
+      "source": "hands-off to ChatGPT/CODEX_BACKEND_CONTRACTS.md",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/CODEX_BACKEND_CONTRACTS.md",
+      "sha256_before": "f9509b673292c6d9587ed44510f332f7c548746a473b86e5ef8cc9ad44746ddc",
+      "sha256_after": "f9509b673292c6d9587ed44510f332f7c548746a473b86e5ef8cc9ad44746ddc"
+    },
+    {
+      "source": "hands-off to ChatGPT/FEATURE_COPY_CHANGELOG.md",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/FEATURE_COPY_CHANGELOG.md",
+      "sha256_before": "c05dda36b4fad8320d785ab7f91dfe9981e7a473198190336a3a9c437289813d",
+      "sha256_after": "c05dda36b4fad8320d785ab7f91dfe9981e7a473198190336a3a9c437289813d"
+    },
+    {
+      "source": "hands-off to ChatGPT/antigravity_ui.bundle",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/antigravity_ui.bundle",
+      "sha256_before": "c5c6edd35ee65fbd00d267661d1a610c4744e44ee1056e7d2898a6b812f30f30",
+      "sha256_after": "c5c6edd35ee65fbd00d267661d1a610c4744e44ee1056e7d2898a6b812f30f30"
+    },
+    {
+      "source": "hands-off to ChatGPT/antigravity_ui.patch",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/antigravity_ui.patch",
+      "sha256_before": "e4a486ff67cc9f059dfdf73a4772400131f2028b318bebcb1e4c864f0c4a3662",
+      "sha256_after": "e4a486ff67cc9f059dfdf73a4772400131f2028b318bebcb1e4c864f0c4a3662"
+    },
+    {
+      "source": "hands-off to ChatGPT/npm-install.log",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/npm-install.log",
+      "sha256_before": "654f7e27f2cba8a350658b241f7bc0d89eef61cc11795750f976413274086a62",
+      "sha256_after": "654f7e27f2cba8a350658b241f7bc0d89eef61cc11795750f976413274086a62"
+    },
+    {
+      "source": "hands-off to ChatGPT/PREVIEW_EVIDENCE_HASHES.sha256",
+      "destination": "hands-off to ChatGPT/history/superseded-root-output-20261021/PREVIEW_EVIDENCE_HASHES.sha256",
+      "sha256_before": "772db7e42be294a556aefc9821fab1a5b2108d74ddeb7f31d906c824ba7b1e1b",
+      "sha256_after": "772db7e42be294a556aefc9821fab1a5b2108d74ddeb7f31d906c824ba7b1e1b"
+    }
+  ],
+  "deleted": [],
+  "retained": [
+    "source/history/worktrees",
+    "databases/private records/credentials",
+    "all unique evidence/references/rollback ZIPs",
+    "UI vendor junction target"
+  ],
+  "blocked": "Redundant private ignored UI .env deletion rejected by automatic review; retained"
+}

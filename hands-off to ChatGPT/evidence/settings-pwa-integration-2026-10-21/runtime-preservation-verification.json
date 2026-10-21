@@ -1,0 +1,29 @@
+{
+  "verified_utc": "2026-10-21T20:57:52.853972+00:00",
+  "canonical_head": "c32960d42dfc4e8e8a939e7938e781f14ee15789",
+  "ui_commit": "49d931781c88974268a909e4a381ff255aa3db92",
+  "owner_tables_compared": 44,
+  "owner_changed_tables": [
+    "owner_identity_preferences",
+    "settings"
+  ],
+  "owner_tables_unchanged": false,
+  "private_file_byte_matches_prior_baseline": {
+    ".env": true,
+    "storage/framework/testing/preview-demo-access.json": true,
+    "storage/framework/testing/preview-acceptance.json": true
+  },
+  "ai_mode": "off",
+  "paid_fallback": false,
+  "scope": "Synthetic tenant rows and children only; authentication session/last-login/cache bookkeeping excluded",
+  "remaining_secret_copy": "UI .env retained because automatic approval review rejected deletion with reason blocked by policy; no further deletion retry authorized",
+  "owner_financial_tables_unchanged": true,
+  "owner_other_tables_unchanged_count": 42,
+  "preference_difference_metadata": {
+    "owner_theme": "dark",
+    "owner_experience_mode": "professional",
+    "owner_updated_at": "2026-10-21 21:36:57",
+    "company_default_theme_updated_at": "2026-10-21 21:40:09",
+    "runtime_task_changed_these": false
+  }
+}

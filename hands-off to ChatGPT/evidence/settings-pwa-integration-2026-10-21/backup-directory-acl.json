@@ -1,0 +1,9 @@
+{
+  "Path": "storage/framework/testing/restore-drills",
+  "Protected": true,
+  "AllowedIdentities": [
+    "NT AUTHORITY\\SYSTEM",
+    "NTK-ELITE\\NTK"
+  ],
+  "Scope": "Backup directory ACL only; source databases and private file bytes unchanged"
+}
