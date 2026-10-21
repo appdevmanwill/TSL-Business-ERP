@@ -112,8 +112,12 @@ async function inspectCaches(label) {
           || /^\/build\/assets\/[^/]+-[a-zA-Z0-9_-]+\.(?:js|css)$/.test(url.pathname);
         const permitted = request.method === 'GET' && url.origin === expectedOrigin && !url.search
           && pathAllowed && !type.toLowerCase().includes('json') && !response.redirected;
+        // Public Inertia JavaScript contains selectors such as script[data-page=].
+        // Those are code, so recognize serialized page shapes only in documents;
+        // synthetic private markers remain forbidden in every cached MIME type.
+        const documentBody = /^(?:text\/html|application\/(?:json|[a-z0-9.+-]+\+json))(?:;|$)/i.test(type);
         const privateBody = text.includes(legacyMarker) || (privateMarker && text.includes(privateMarker))
-          || text.includes('data-page=') || text.includes('"component":"Auth/') || text.includes('"component":"Dashboard"');
+          || (documentBody && (text.includes('data-page=') || text.includes('"component":"Auth/') || text.includes('"component":"Dashboard"')));
         found.push({ cache: name, path: url.pathname, type, permitted, privateBody: Boolean(privateBody) });
         if (!permitted || privateBody) violations.push({ path: url.pathname, reason: privateBody ? 'private_body' : 'not_static_allowlist' });
       }
