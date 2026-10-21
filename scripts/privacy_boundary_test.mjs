@@ -17,7 +17,7 @@ function originHarness() {
   function openTab(sessionValues = new Map()) {
     const events = new Map();
     const routerEvents = new Map();
-    const tab = { reloads: 0, clears: 0, sessionValues };
+    const tab = { reloads: 0, clears: 0, replacements: [], online: true, sessionValues };
     const add = (name, callback) => {
       const callbacks = events.get(name) || new Set();
       callbacks.add(callback);
@@ -28,7 +28,9 @@ function originHarness() {
       clearHistory: () => tab.clears++,
       on: (name, callback) => { routerEvents.set(name, callback); return () => routerEvents.delete(name); },
     };
-    const window = { addEventListener: add, removeEventListener: remove, location: { reload: () => tab.reloads++ } };
+    const window = { addEventListener: add, removeEventListener: remove,
+      navigator: { get onLine() { return tab.online; } },
+      location: { reload: () => tab.reloads++, replace: path => tab.replacements.push(path) } };
     const document = { visibilityState: 'visible', addEventListener: add, removeEventListener: remove };
     const localStorage = {
       getItem: key => values.get(key) ?? null,
@@ -46,6 +48,12 @@ function originHarness() {
     Object.assign(tab, {
       start: flags => exports.startPrivacyBoundaryProtection(flags),
       success: clearHistory => routerEvents.get('success')?.({ detail: { page: { clearHistory } } }),
+      exception: failure => {
+        const event = { detail: { exception: failure }, defaultPrevented: false,
+          preventDefault() { this.defaultPrevented = true; } };
+        routerEvents.get('exception')?.(event);
+        return event.defaultPrevented;
+      },
       dispatch: (name, event = {}) => { for (const callback of events.get(name) || []) callback(event); },
       close: () => tabs.delete(tab),
     });
@@ -106,4 +114,24 @@ test('cleanup detaches storage and navigation listeners', () => {
   first.success(true);
   assert.equal(first.reloads, 0);
   assert.equal(origin.writes, 0);
+  first.online = false;
+  assert.equal(first.exception({ code: 'ERR_NETWORK' }), false);
+  assert.deepEqual(first.replacements, []);
+});
+
+test('offline Inertia network rejection clears history and opens only the public offline page', () => {
+  const tab = originHarness().openTab(); tab.start({}); tab.online = false;
+  assert.equal(tab.exception({ code: 'ERR_NETWORK' }), true);
+  assert.equal(tab.clears, 1);
+  assert.deepEqual(tab.replacements, ['/offline.html']);
+});
+
+test('online network and offline response or programming errors are not suppressed', () => {
+  const tab = originHarness().openTab(); tab.start({});
+  assert.equal(tab.exception({ code: 'ERR_NETWORK' }), false);
+  tab.online = false;
+  assert.equal(tab.exception({ code: 'ERR_NETWORK', response: { status: 500 } }), false);
+  assert.equal(tab.exception(new TypeError('Synthetic programming error')), false);
+  assert.equal(tab.clears, 0);
+  assert.deepEqual(tab.replacements, []);
 });

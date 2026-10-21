@@ -63,6 +63,17 @@ export function startPrivacyBoundaryProtection(initialPage: { clearHistory?: boo
   const removeSuccessListener = router.on('success', event => {
     if (event.detail.page.clearHistory) publishBoundary();
   });
+  const removeExceptionListener = router.on('exception', event => {
+    const failure = event.detail.exception as { code?: string; response?: unknown } | null;
+    // Cleared encrypted history must refetch its route. When disconnected, use
+    // the public offline page instead of an uncaught Inertia network rejection.
+    // Online failures and response/programming errors retain normal handling.
+    if (!window.navigator.onLine && failure?.code === 'ERR_NETWORK' && !failure.response) {
+      event.preventDefault();
+      router.clearHistory();
+      window.location.replace('/offline.html');
+    }
+  });
 
   let suppressInitialBroadcast = false;
   try {
@@ -79,6 +90,7 @@ export function startPrivacyBoundaryProtection(initialPage: { clearHistory?: boo
     channel?.removeEventListener('message', onMessage);
     channel?.close();
     removeSuccessListener();
+    removeExceptionListener();
     if (stopCurrentProtection === stop) stopCurrentProtection = undefined;
   };
   stopCurrentProtection = stop;
