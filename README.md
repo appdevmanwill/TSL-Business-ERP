@@ -56,7 +56,7 @@ This package intentionally does **not** include `vendor/` or `node_modules/`.
 cp .env.example .env
 composer install
 php artisan key:generate
-npm install
+npm ci
 php artisan migrate --seed
 php artisan storage:link
 npm run build
@@ -82,4 +82,4 @@ See `BUILD_STATUS.md` and `HANDOFF_TO_ANTIGRAVITY_CODEX.md` before continuing.
 
 ## Current verified handoff
 
-See `hands-off to ChatGPT/STATUS.md` and `TEST_RESULTS.md` for current backend evidence. Antigravity UI integration and authentic FY2023/hosted acceptance remain outstanding; earlier build notes are historical. No production deployment is authorized by this repository.
+See `hands-off to ChatGPT/STATUS.md`, `TEST_RESULTS.md` and `FEATURE_PARITY.md` for the integrated release candidate and named post-merge evidence. Antigravity commit `a019a94` was merged through reviewed Git ancestry. Authentic FY2023, live provider, legal tax and hosted acceptance remain external gates; earlier build notes are historical. No production deployment is authorized by this repository.
