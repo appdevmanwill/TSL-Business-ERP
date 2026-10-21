@@ -20,31 +20,31 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             Understand your numbers.
           </h1>
           <p>
-            Nigeria and Africa's rule-first financial intelligence platform.
-            Double-entry accounting, configurable VAT, ledger provenance,
-            and optional AI explanations.
+            Modern accounting and financial management for Nigerian businesses.
+            Double-entry bookkeeping, configurable VAT, verified report provenance,
+            and explainable financial records.
           </p>
 
           <div style={{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
               <CheckCircle2 size={18} className="text-success" />
-              <span>Ledger-derived balances and management reports</span>
+              <span>Double-entry balances and management reports</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
               <CheckCircle2 size={18} className="text-success" />
-              <span>Reviewed workbook and CSV trial-balance imports</span>
+              <span>Spreadsheet workbook and CSV migration imports</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
               <CheckCircle2 size={18} className="text-success" />
-              <span>AI explains; accounting rules authorize financial posting</span>
+              <span>Strict accounting rules govern every financial entry</span>
             </div>
           </div>
         </div>
 
         <footer className="auth-hero-footer">
           <span>© 2026 TSL Business</span>
-          <span>Privacy and access controls</span>
-          <span>Privacy & Tenant Isolation</span>
+          <span>Verified Double-Entry Ledger</span>
+          <span>Tenant Isolation</span>
         </footer>
       </section>
 

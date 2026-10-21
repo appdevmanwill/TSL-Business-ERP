@@ -64,7 +64,7 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
 
       <Title
         title="AI Assistant & Intelligence Transparency"
-        sub="Rules First, AI Second. Optional conversational advisory assistance with complete audit history."
+        sub="Optional conversational advisory assistance with complete audit history and verified ledger safeguards."
         actions={
           <span
             className={`badge ${
@@ -97,9 +97,8 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
       >
         <ShieldCheck size={20} className="text-primary" style={{ flexShrink: 0 }} />
         <div>
-          <strong>Rules First Architecture:</strong> TSL Business accounting is 100% deterministic
-          and rule-based. AI never makes ledger entries, posts financial transactions, overrides
-          balances, or circumvents user approvals.
+          <strong>Financial Safeguard Policy:</strong> Your financial records follow consistent double-entry
+          accounting rules. Optional AI can explain information but cannot create, edit, or post financial records.
         </div>
       </div>
 

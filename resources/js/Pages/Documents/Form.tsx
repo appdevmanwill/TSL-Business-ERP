@@ -381,15 +381,15 @@ export default function DocumentsForm({
             </button>
           }
         >
-          <div className="table-wrapper">
-            <table>
+          <div className="table-wrapper table-responsive">
+            <table style={{ minWidth: 640 }}>
               <thead>
                 <tr>
-                  <th style={{ width: '30%' }}>Description</th>
-                  <th style={{ width: '22%' }}>Account</th>
-                  <th style={{ width: '12%' }}>Qty</th>
-                  <th style={{ width: '16%' }}>Unit Price</th>
-                  <th style={{ width: '16%' }}>Tax Code</th>
+                  <th style={{ width: '30%', minWidth: 160 }}>Description</th>
+                  <th style={{ width: '22%', minWidth: 140 }}>Account</th>
+                  <th style={{ width: '12%', minWidth: 70 }}>Qty</th>
+                  <th style={{ width: '16%', minWidth: 100 }}>Unit Price</th>
+                  <th style={{ width: '16%', minWidth: 120 }}>Tax Code</th>
                   <th style={{ width: '4%' }}></th>
                 </tr>
               </thead>
@@ -402,6 +402,7 @@ export default function DocumentsForm({
                         value={line.description}
                         onChange={e => updateLine(idx, 'description', e.target.value)}
                         placeholder="Item or service description"
+                        aria-label={`Line ${idx + 1} item description`}
                         required
                       />
                     </td>
@@ -410,6 +411,7 @@ export default function DocumentsForm({
                         value={line.account_id}
                         required={isCredit}
                         onChange={e => updateLine(idx, 'account_id', e.target.value)}
+                        aria-label={`Line ${idx + 1} general ledger account`}
                       >
                         <option value="">{isCredit ? 'Select original source account' : 'Default Account'}</option>
                         {allowedAccounts.map(acc => (
@@ -426,6 +428,7 @@ export default function DocumentsForm({
                         min="0.0001"
                         value={line.quantity}
                         onChange={e => updateLine(idx, 'quantity', e.target.value)}
+                        aria-label={`Line ${idx + 1} quantity`}
                         required
                       />
                     </td>
@@ -436,6 +439,7 @@ export default function DocumentsForm({
                         min="0"
                         value={line.unit_price}
                         onChange={e => updateLine(idx, 'unit_price', e.target.value)}
+                        aria-label={`Line ${idx + 1} unit price`}
                         required
                       />
                     </td>
@@ -443,6 +447,7 @@ export default function DocumentsForm({
                       <select
                         value={line.tax_code_id}
                         onChange={e => updateLine(idx, 'tax_code_id', e.target.value)}
+                        aria-label={`Line ${idx + 1} tax rate`}
                       >
                         <option value="">No Tax (0%)</option>
                         {taxCodes.map(tc => (
@@ -458,7 +463,8 @@ export default function DocumentsForm({
                           type="button"
                           className="btn-ghost"
                           onClick={() => removeLine(idx)}
-                          title="Remove item"
+                          title={`Remove line ${idx + 1}`}
+                          aria-label={`Remove line ${idx + 1}`}
                           style={{ padding: 4, color: 'var(--tsl-danger)' }}
                         >
                           <Trash2 size={16} />
@@ -470,6 +476,7 @@ export default function DocumentsForm({
               </tbody>
             </table>
           </div>
+
 
           {/* Client Estimate Summary */}
           <div

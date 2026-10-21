@@ -83,7 +83,7 @@ export default function ReportsIndex({
 
       <Title
         title="Financial Statements & Reports"
-        sub="Statutory and management financial accounts derived deterministically from the general ledger."
+        sub="Management financial reports derived deterministically from your verified general ledger."
         actions={
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
             {canExport && <a
@@ -238,7 +238,7 @@ export default function ReportsIndex({
           {/* Income Summary */}
           <Card
             title="Income Summary (P&L)"
-            subtitle={`Period: ${fromDate} to ${toDate}`}
+            subtitle={`Period: ${from} to ${to}`}
             actions={
               <button
                 type="button"
@@ -278,7 +278,7 @@ export default function ReportsIndex({
           {/* Balance Sheet Summary */}
           <Card
             title="Balance Sheet Summary"
-            subtitle={`As at ${toDate}`}
+            subtitle={`As at ${to}`}
             actions={
               <span className={`badge ${balance.balanced ? 'badge-success' : 'badge-danger'}`}>
                 {balance.balanced ? '✓ Balanced' : '⚠ Out of Balance'}
@@ -323,7 +323,7 @@ export default function ReportsIndex({
       {activeTab === 'income' && (
         <Card
           title="Statement of Comprehensive Income"
-          subtitle={`For the period ${fromDate} to ${toDate}`}
+          subtitle={`For the period ${from} to ${to}`}
         >
           <div className="table-wrapper">
             <table>
@@ -424,7 +424,7 @@ export default function ReportsIndex({
       {activeTab === 'balance' && (
         <Card
           title="Statement of Financial Position (Balance Sheet)"
-          subtitle={`As at ${toDate}`}
+          subtitle={`As at ${to}`}
           actions={
             <span className={`badge ${balance.balanced ? 'badge-success' : 'badge-danger'}`}>
               {balance.balanced ? '✓ Verified in Balance' : '⚠ Imbalance Detected'}
@@ -552,7 +552,7 @@ export default function ReportsIndex({
       {activeTab === 'cashflow' && (
         <Card
           title="Statement of Cash Flows"
-          subtitle={`For the period ${fromDate} to ${toDate}`}
+          subtitle={`For the period ${from} to ${to}`}
         >
           {/* Honest Unclassified Disclosure Banner */}
           {!cashflow.classification_complete && (
@@ -646,7 +646,7 @@ export default function ReportsIndex({
 
       {/* 5. Trial Balance */}
       {activeTab === 'trial' && (
-        <Card title="Detailed Trial Balance" subtitle={`As at ${toDate}`}>
+        <Card title="Detailed Trial Balance" subtitle={`As at ${to}`}>
           <div className="table-wrapper">
             <table>
               <thead>
@@ -704,7 +704,7 @@ export default function ReportsIndex({
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: 18 }}>
-                {health.score >= 80 ? 'Statutory Integrity Verified' : 'Compliance Attention Required'}
+                {health.score >= 80 ? 'General Ledger Health: Verified' : 'Ledger Reconciliation Required'}
               </h3>
               <p className="text-muted" style={{ margin: '4px 0 0', fontSize: 13 }}>
                 Trial balance is {health.balanced ? 'balanced' : 'unbalanced'}. Operating profit
@@ -753,7 +753,7 @@ export default function ReportsIndex({
                 }}
               >
                 <CheckCircle2 size={18} />
-                <span>Zero integrity defects detected across double-entry lines and statutory statements.</span>
+                <span>All journal entries balance and debits equal credits across your double-entry accounts.</span>
               </div>
             )}
           </div>
