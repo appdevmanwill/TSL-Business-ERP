@@ -161,10 +161,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Desktop / Drawer Sidebar */}
-      <aside className={`tsl-sidebar ${drawerOpen ? 'drawer-open' : ''}`}>
+      <aside id="tsl-navigation" className={`tsl-sidebar ${drawerOpen ? 'drawer-open' : ''}`}>
         <div className="tsl-brand">
           <div className="tsl-brand-title">
-            <span style={{ fontSize: 20 }}>▥</span>
+            <span style={{ fontSize: 20 }}>â–¥</span>
             <span>TSL Business</span>
           </div>
           <span className="tsl-brand-badge">
@@ -218,12 +218,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               className="tsl-btn-icon"
               onClick={() => setDrawerOpen(!drawerOpen)}
               aria-label="Toggle navigation menu"
+              aria-expanded={drawerOpen}
+              aria-controls="tsl-navigation"
             >
               {drawerOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
 
             <div className="tsl-search-bar">
-              <span className="text-muted">⌕</span>
+              <span className="text-muted">âŒ•</span>
               <input
                 type="text"
                 placeholder="Global search is not available yet"
@@ -277,6 +279,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 type="button"
                 className="tsl-user-badge"
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+                aria-label="Open user menu"
                 aria-expanded={userDropdownOpen}
               >
                 <div className="tsl-avatar-circle">

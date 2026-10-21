@@ -96,7 +96,7 @@ $fixture['today'] = now()->toDateString();
 $fixture['bank_csv_path'] = storage_path('framework/testing/synthetic-bank.csv');
 file_put_contents($fixture['bank_csv_path'], "date,description,amount,reference\n".now()->toDateString().",Synthetic acceptance statement,107.50,SYN-BANK-ACCEPT\n");
 $fixture['migration_csv_path'] = storage_path('framework/testing/synthetic-trial-balance.csv');
-file_put_contents($fixture['migration_csv_path'], "Account,Debit,Credit\nCash & Bank,123.45,0\nShare Capital,0,123.45\n");
+file_put_contents($fixture['migration_csv_path'], "Account,Debit,Credit\nCash & Bank,123.45,0\nShare Capital,0,123.45\nSYNTHETIC RUN ".Str::uuid().",0,0\n");
 $fixture['attachment_path'] = storage_path('framework/testing/synthetic-upload.txt');
 file_put_contents($fixture['attachment_path'], 'Synthetic UI upload evidence for post-integration acceptance.');
 file_put_contents($path, json_encode($fixture, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));

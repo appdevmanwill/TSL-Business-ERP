@@ -11,7 +11,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 out = root / 'hands-off to ChatGPT'
-archive = out / 'TSL_Business_RELEASE_CANDIDATE_2026-10-20.zip'
+archive = out / 'TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip'
 sidecar = archive.with_suffix('.zip.sha256')
 tracked = subprocess.check_output(['git', '-c', 'core.quotepath=false', 'ls-files', '-z'], cwd=root).decode('utf-8').split('\0')
 revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root).decode().strip()

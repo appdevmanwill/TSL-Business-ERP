@@ -1272,3 +1272,17 @@ label:focus-within:has(input[type="file"].sr-only) { outline: 3px solid var(--ts
 
 /* Text accents must contrast with soft panels as well as white surfaces. */
 .tab-btn.active, .mobile-nav-item.active, .tsl-user-dropdown a:hover, .tsl-user-dropdown button:hover, .btn-ghost:hover:not(:disabled) { color: var(--tsl-blue-text); }
+
+/* Keep all mobile header controls reachable without overlapping the menu. */
+@media (max-width: 640px) {
+  .tsl-header { gap: 8px; padding: 0 12px; }
+  .tsl-header-left { flex: 0 0 44px; }
+  .tsl-header-right { flex: 1 1 auto; gap: 8px; justify-content: flex-end; }
+  .tsl-header-right > .tsl-exp-toggle { display: none; }
+  .tsl-company-select { width: 100%; max-width: 140px; min-width: 0; min-height: 44px; }
+  .tsl-header .tsl-btn-icon { width: 44px; height: 44px; flex: 0 0 44px; }
+  .tsl-user-badge { min-width: 44px; min-height: 44px; justify-content: center; padding: 6px; }
+  .tsl-user-badge > span, .tsl-user-badge > svg { display: none; }
+  .tsl-sidebar:not(.drawer-open) { visibility: hidden; }
+  .tsl-sidebar.drawer-open { visibility: visible; }
+}

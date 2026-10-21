@@ -21,7 +21,7 @@ page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text())
 page.on('response', r => { if (r.request().method() !== 'GET') mutations.push({ path: new URL(r.url()).pathname, method: r.request().method(), status: r.status() }); });
 const shot = async name => { await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({ path: fileURLToPath(new URL(name + '.png', folder)), fullPage: true }); };
 async function step(flow, fn) {
-    try { const detail = await fn(); checks.push({ flow, status: 'PASS', ...detail }); }
+    try { const detail = await fn(); checks.push({ flow, ...detail, status: 'PASS' }); }
     catch (error) { checks.push({ flow, status: 'FAIL', error: error.message }); await shot('failure-' + checks.length).catch(() => {}); }
 }
 async function go(path) { const response = await page.goto(base + path); assert.equal(response.status(), 200, path); await page.locator('main').waitFor(); }
@@ -46,7 +46,7 @@ try {
             await p.locator('#password').fill(fixture.password); await p.locator('#password_confirmation').fill(fixture.password);
             await p.getByRole('button', { name: /Create.*Account|Create.*Business|Register/i }).click(); await p.waitForURL('**/dashboard');
             await p.getByRole('heading', { name: /Dashboard|Overview/i }).first().waitFor();
-            const r = await p.request.get(base + '/accounting', { headers: { 'X-Inertia': 'true' } }); const data = (await r.json()).props;
+            const initial=JSON.parse(await p.locator('[data-page]').getAttribute('data-page')); const r = await p.request.get(base + '/accounting', { headers: { 'X-Inertia': 'true', 'X-Inertia-Version':initial.version || '' } }); assert.equal(r.status(),200); const data = (await r.json()).props;
             assert(data.accounts.length >= 18); assert(data.auth.permissions.includes('journals.post'));
             return { accounts: data.accounts.length, ownerPermission: true };
         } finally { await c.close(); }
@@ -107,7 +107,7 @@ try {
         const path = new URL(page.url()).pathname; const data = await props(path);
         for (const item of data.job.items) { const r = await server('/migration/items/' + item.id, { mapped_account_id: item.mapped_account_id || (item.debit_minor ? fixture.cash_account_id : fixture.equity_account_id) }, 'PUT'); assert([302,303].includes(r.status())); }
         const result = await server(path + '/import', { date: fixture.today, confirmation: 'IMPORT HISTORICAL BALANCES' }); assert.equal(result.status(), 422);
-        assert.match((await result.json()).message, /already.*import|same.*source|duplicate/i); return { status: result.status(), scope: 'real HTTP request from authenticated clean Chrome context' };
+        assert.match((await result.json()).message, /already.*import|same.*source|duplicate/i); return { httpStatus: result.status(), scope: 'real HTTP request from authenticated clean Chrome context' };
     });
     await step('Stored synthetic source tampering is rejected before import and original bytes restored', async () => {
         const path = new URL(page.url()).pathname, uuid = path.split('/').at(-1);
@@ -116,7 +116,7 @@ try {
         try {
             const result=await server(path+'/import',{date:fixture.today,confirmation:'IMPORT HISTORICAL BALANCES'});
             assert.equal(result.status(),422);assert.match((await result.json()).message,/Original source checksum cannot be verified/i);
-            return {status:result.status(),original_sha256:tampered.source_sha256,tampered_sha256:tampered.stored_sha256};
+            return {httpStatus:result.status(),original_sha256:tampered.source_sha256,tampered_sha256:tampered.stored_sha256};
         } finally {
             const restored=JSON.parse(execFileSync('php',['scripts/prepare_browser_acceptance.php','--restore-migration',uuid],{cwd:root,encoding:'utf8'}));
             assert.equal(restored.source_sha256,restored.stored_sha256);
@@ -128,8 +128,9 @@ try {
         for(let i=0;i<2;i++) {
             const input=page.getByLabel('Upload evidence attachment',{exact:true});
             const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/attachments/documents/'+doc.id&&r.request().method()==='POST');
-            await input.setInputFiles({name:'synthetic-upload-'+Date.now()+'-'+i+'.txt',mimeType:'text/plain',buffer:Buffer.from('Synthetic browser attachment evidence '+i)});
-            assert.equal((await response).status(),201);await page.waitForLoadState('networkidle');await page.getByLabel('Upload evidence attachment',{exact:true}).waitFor({state:'attached'});
+            const filename='synthetic-upload-'+Date.now()+'-'+i+'.txt';
+            await input.setInputFiles({name:filename,mimeType:'text/plain',buffer:Buffer.from('Synthetic browser attachment evidence '+i)});
+            assert.equal((await response).status(),201);await page.getByText(filename,{exact:true}).waitFor();await page.getByLabel('Upload evidence attachment',{exact:true}).waitFor({state:'attached'});
             assert.equal(await page.getByLabel('Upload evidence attachment',{exact:true}).isEnabled(),true);
         }
         const after=await props('/documents/view/'+doc.id);assert(after.document.attachments.length>=2);
