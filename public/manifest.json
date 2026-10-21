@@ -1,11 +1,12 @@
 {
   "name": "TSL Business",
   "short_name": "TSL Business",
-  "description": "Deterministic Accounting & Financial Management Suite",
-  "start_url": "/?source=pwa",
+  "description": "Bookkeeping, invoicing and financial reports.",
+  "id": "/",
+  "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#0b1528",
   "theme_color": "#0b1528",
   "categories": [

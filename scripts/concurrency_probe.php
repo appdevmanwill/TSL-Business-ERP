@@ -142,5 +142,5 @@ if ($accepted('idempotency') !== 3 || count(array_filter($results['idempotency']
     throw new RuntimeException('Concurrency invariant failed.');
 }
 $report = ['status' => 'PASS', 'scope' => 'Separate PHP processes and MySQL connections against real middleware and domain services; not an HTTP load test.', 'company_id' => $company->id, 'results' => $results, 'posted_journals' => 6, 'quick_transactions' => 4, 'distinct_migration_imports' => 1];
-file_put_contents(base_path('hands-off to ChatGPT/evidence/concurrency-probe.json'), json_encode($report, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+file_put_contents(base_path(getenv('TSL_SETTINGS_ACCEPTANCE') === '1' ? 'hands-off to ChatGPT/evidence/settings-pwa-integration-2026-10-21/concurrency-probe.json' : 'hands-off to ChatGPT/evidence/concurrency-probe.json'), json_encode($report, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
 echo "PASS: concurrent request replay, document posting and duplicate-source import each produced one financial event; distinct simultaneous requests received unique sequential numbers.\n";

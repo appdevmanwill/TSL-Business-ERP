@@ -21,7 +21,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </h1>
           <p>
             Modern accounting and financial management for Nigerian businesses.
-            Double-entry bookkeeping, configurable VAT, verified report provenance,
+            Double-entry bookkeeping, configurable VAT, report provenance,
             and explainable financial records.
           </p>
 
@@ -32,7 +32,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
               <CheckCircle2 size={18} className="text-success" />
-              <span>Spreadsheet workbook and CSV migration imports</span>
+              <span>Reviewed workbook and CSV trial-balance imports</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
               <CheckCircle2 size={18} className="text-success" />
@@ -43,8 +43,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
         <footer className="auth-hero-footer">
           <span>© 2026 TSL Business</span>
-          <span>Verified Double-Entry Ledger</span>
-          <span>Tenant Isolation</span>
+          <span>Double-entry bookkeeping</span>
+          <span>Company access controls</span>
         </footer>
       </section>
 

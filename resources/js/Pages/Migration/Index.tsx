@@ -54,7 +54,7 @@ export default function MigrationIndex({ jobs = [] }: MigrationIndexProps) {
 
       <Title
         title="Financial Migration Studio"
-        sub="Import spreadsheet workbooks and trial balance CSVs with verified account mapping and duplicate prevention."
+        sub="Review a single-period trial balance from a workbook or CSV, confirm account mappings, then explicitly import historical balances."
       />
 
       <ErrorSummary errors={form.errors} />

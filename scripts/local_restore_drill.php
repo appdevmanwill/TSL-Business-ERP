@@ -75,5 +75,5 @@ if ($files) {
     }
 }
 $result = ['status' => 'PASS', 'environment' => 'isolated localhost MySQL 8.4', 'source_schema' => 'tsl_business_candidate', 'restore_schema' => $restore, 'table_counts' => $counts, 'ledger_totals_sha256' => hash('sha256', json_encode($ledger[0])), 'private_file_count' => count($files), 'private_file_hashes' => $files, 'database_dump_sha256' => hash_file('sha256', $folder.'/database.sql'), 'note' => 'Disposable restore schema and private local backup retained. No production access.'];
-file_put_contents(base_path('hands-off to ChatGPT/evidence/restore-drill.json'), json_encode($result, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+file_put_contents(base_path(getenv('TSL_SETTINGS_ACCEPTANCE') === '1' ? 'hands-off to ChatGPT/evidence/settings-pwa-integration-2026-10-21/restore-drill.json' : 'hands-off to ChatGPT/evidence/restore-drill.json'), json_encode($result, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
 echo 'PASS: '.count($counts).' tables restored with matching counts and ledger totals; '.count($files)." private files verified.\n";

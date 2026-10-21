@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Permission;
+use App\Models\AIActivity;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\AIEngineClient;
@@ -16,6 +17,13 @@ use Inertia\Inertia;
 class AdminController extends Controller
 {
     private const SETTING_KEYS = ['default_theme', 'pwa_name', 'menu_configuration', 'locale', 'timezone', 'smtp_host', 'smtp_port', 'smtp_username', 'smtp_password', 'from_email', 'from_name'];
+
+    private const GROUP_KEYS = [
+        'general' => ['default_theme'],
+        'localization' => ['locale', 'timezone'],
+        'pwa' => ['pwa_name', 'menu_configuration'],
+        'mail' => ['smtp_host', 'smtp_port', 'smtp_username', 'smtp_password', 'from_email', 'from_name'],
+    ];
 
     public function users(Request $request, CompanyContext $context)
     {
@@ -91,7 +99,11 @@ class AdminController extends Controller
                 $values[$key] = $settings->get($company->id, $key);
             }
         }
-        $values['ai_mode'] = app(AIEngineClient::class)->effectiveMode($settings->get($company->id, 'ai_mode', 'off'));
+        // Calendar defaults read the authoritative company column, including for
+        // older installations that have a redundant timezone setting.
+        $values['timezone'] = $company->timezone ?: 'Africa/Lagos';
+        $ai = app(AIEngineClient::class);
+        $values['ai_mode'] = $ai->effectiveMode($settings->get($company->id, 'ai_mode', 'off'));
         $values['ai_chat_enabled'] = (bool) $settings->get($company->id, 'ai_chat_enabled', true);
 
         return Inertia::render('Admin/Settings', [
@@ -100,7 +112,22 @@ class AdminController extends Controller
                 ? ['registration_enabled' => (bool) $settings->get(null, 'registration_enabled', config('tsl.registration_enabled'))] : [],
             'companyRecord' => $company->toArray() + ['logo_url' => $company->logoUrl()],
             'canManagePlatformRegistration' => $request->user()->isPlatformAdministrator(),
-            'aiAvailableModes' => ['off', 'chat', 'assist'],
+            'aiAvailableModes' => array_values(array_filter(['off', 'chat', 'assist'], fn ($mode) => $ai->effectiveMode($mode) === $mode)),
+            'pwaBuild' => is_file(public_path('build/manifest.json')) ? substr(hash_file('sha256', public_path('build/manifest.json')), 0, 16) : null,
+            'mailStatus' => [
+                'configured' => ! empty($values['smtp_host']) && ! empty($values['smtp_port']) && ! empty($values['from_email'])
+                    && (empty($values['smtp_username']) || $values['smtp_password_configured']),
+                'transport' => (string) config('mail.default', 'log'),
+                'deliveryVerified' => false,
+                'testAvailable' => false,
+            ],
+            'aiPolicy' => [
+                'server_mode' => in_array(config('services.ntk_ai.mode'), ['off', 'chat', 'assist'], true) ? config('services.ntk_ai.mode') : 'off',
+                'effective_mode' => $values['ai_chat_enabled'] ? $values['ai_mode'] : 'off',
+                'provider_configured' => filled(config('services.ntk_ai.url')) && filled(config('services.ntk_ai.token')),
+                'paid_fallback_enabled' => (bool) config('services.ntk_ai.allow_paid_fallback', false),
+                'activity_count' => AIActivity::where('company_id', $company->id)->count(),
+            ],
         ]);
     }
 
@@ -118,17 +145,25 @@ class AdminController extends Controller
             'settings.menu_configuration.*.label' => 'required|string|max:60',
             'settings.menu_configuration.*.visible' => 'sometimes|boolean',
             'settings.menu_configuration.*.order' => 'sometimes|integer|min:0|max:100',
-            'settings.locale' => 'sometimes|string|max:20', 'settings.timezone' => 'sometimes|timezone',
+            'settings.locale' => 'sometimes|in:en-NG,en-GB,en-US', 'settings.timezone' => 'sometimes|timezone',
             'settings.smtp_host' => 'sometimes|nullable|string|max:255', 'settings.smtp_port' => 'sometimes|integer|min:1|max:65535',
             'settings.smtp_username' => 'sometimes|nullable|string|max:255', 'settings.smtp_password' => 'sometimes|nullable|string|max:1000',
             'settings.from_email' => 'sometimes|email|max:255', 'settings.from_name' => 'sometimes|string|max:100',
         ]);
-        foreach ($data['settings'] as $key => $value) {
-            if ($key === 'smtp_password' && ($value === null || $value === '')) {
-                continue; // Blank secret fields preserve an existing privately stored credential.
-            }
-            $settings->set($company->id, $data['group'], $key, $value, $key === 'smtp_password');
+        if (array_diff(array_keys($data['settings']), self::GROUP_KEYS[$data['group']])) {
+            throw ValidationException::withMessages(['settings' => 'These settings do not belong to the selected group.']);
         }
+        DB::transaction(function () use ($company, $settings, $data) {
+            foreach ($data['settings'] as $key => $value) {
+                if ($key === 'smtp_password' && ($value === null || $value === '')) {
+                    continue; // Blank secret fields preserve an existing privately stored credential.
+                }
+                $settings->set($company->id, $data['group'], $key, $value, $key === 'smtp_password');
+            }
+            if (isset($data['settings']['timezone'])) {
+                $company->update(['timezone' => $data['settings']['timezone']]);
+            }
+        });
 
         return back()->with('success', 'Settings saved.');
     }

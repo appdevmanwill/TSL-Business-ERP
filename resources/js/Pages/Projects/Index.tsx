@@ -65,7 +65,7 @@ export default function ProjectsIndex({
 
       <Title
         title="Projects & Contracts"
-        sub="Track revenue, project budgets, and contract values across client engagements."
+        sub="Register projects, customer links, budgets and contract values by currency."
         actions={canManage &&
           <button
             type="button"
@@ -81,10 +81,10 @@ export default function ProjectsIndex({
 
       <div className="grid grid-cols-3" style={{ marginBottom: 20 }}>
         <StatCard
-          label="Total Active Projects"
+          label="Registered Projects"
           value={String(projects.length)}
           isMoney={false}
-          meta={<span className="text-muted">Ongoing client engagements</span>}
+          meta={<span className="text-muted">Project register</span>}
         />
         <Card title="Contract Values by Currency">{Array.from(totals, ([currency,total]) => <p key={currency}><Money amount={total.contract.toString()} currency={currency}/></p>)}</Card>
         <Card title="Budgets by Currency">{Array.from(totals, ([currency,total]) => <p key={currency}><Money amount={total.budget.toString()} currency={currency}/></p>)}</Card>
@@ -94,7 +94,7 @@ export default function ProjectsIndex({
         {projects.length === 0 ? (
           <EmptyState
             title="No Projects Configured"
-            description="Create projects to track time, direct expenses, and invoices against client milestones."
+            description="Create a project with its customer, budget and contract value. Time tracking and profitability reports are unavailable."
             action={canManage &&
               <button
                 type="button"

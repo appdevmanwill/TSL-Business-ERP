@@ -620,9 +620,11 @@ a {
 }
 
 .stat-card-explain-btn {
-  font-size: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 2px 7px;
+  padding: 8px 12px;
   background: var(--tsl-info-soft);
   color: var(--tsl-info-dark);
   border: 1px solid var(--tsl-info);
@@ -630,7 +632,9 @@ a {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
+  touch-action: manipulation;
   transition: all var(--tsl-transition);
 }
 
@@ -1310,38 +1314,38 @@ label:focus-within:has(input[type="file"].sr-only) { outline: 3px solid var(--ts
 
 /* Responsive tables & Touch targets */
 .table-responsive {
+  min-width: 0;
+  max-width: 100%;
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.table-wrapper table {
-  min-width: 580px;
+.document-lines-table {
+  min-width: 972px;
+  table-layout: fixed;
 }
 
-.stat-card-explain-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
+.journal-lines-table {
+  min-width: 860px;
+  table-layout: fixed;
+}
+
+.document-lines-table input,
+.document-lines-table select,
+.journal-lines-table input,
+.journal-lines-table select {
+  min-height: 44px;
+}
+
+.report-explain-btn {
   min-height: 44px;
   min-width: 44px;
-  padding: 8px 12px;
-  font-size: 12px;
-  font-weight: 500;
-  border-radius: var(--tsl-radius-input);
-  background: var(--tsl-surface-soft);
-  color: var(--tsl-blue-dark);
-  border: 1px solid var(--tsl-border);
-  cursor: pointer;
   touch-action: manipulation;
-  transition: all var(--tsl-transition);
 }
 
-.stat-card-explain-btn:hover {
-  background: var(--tsl-blue-fill);
-  color: #fff;
-  border-color: var(--tsl-blue-fill);
+.session-table-desktop table {
+  min-width: 720px;
 }
 
 /* Mobile session card list view (V02) */

@@ -26,7 +26,7 @@ async function sourceIdentity() {
   };
 }
 const identity = await sourceIdentity();
-const output = new URL(process.env.TSL_PREVIEW_ACCEPTANCE === '1'
+const output = new URL(process.env.TSL_SETTINGS_ACCEPTANCE === '1' ? '../hands-off to ChatGPT/evidence/settings-pwa-integration-2026-10-21/privacy/' : process.env.TSL_PREVIEW_ACCEPTANCE === '1'
   ? '../hands-off to ChatGPT/evidence/preview-2026-10-21/privacy/'
   : '../hands-off to ChatGPT/evidence/post-integration/privacy/', import.meta.url);
 const fixture = JSON.parse(await readFile(new URL('../storage/framework/testing/browser-fixture.json', import.meta.url), 'utf8'));

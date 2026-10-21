@@ -29,6 +29,19 @@ assert.equal(money.decimalToMinor('1e3'), null);
 assert.equal(money.decimalToMinor('1.001'), null);
 assert.match(money.formatMoney('9007199254740991', 'NGN'), /90,071,992,547,409\.91/);
 assert.match(money.formatMoney('-1', 'USD'), /-.*0\.01/);
+let localeAssertions = 0;
+for (const locale of ['en-NG', 'en-GB', 'en-US']) {
+  for (const currency of ['NGN', 'USD', 'GBP']) {
+    for (const minor of [0, 123456, -123456]) {
+      assert.equal(money.formatMoney(minor, currency, true, locale),
+        new Intl.NumberFormat(locale, {style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2}).format(minor / 100));
+      localeAssertions++;
+    }
+  }
+  assert.match(money.formatMoney('9007199254740991', 'NGN', true, locale), /90,071,992,547,409\.91/);
+  assert.match(money.formatMoney('-9007199254740991', 'NGN', true, locale), /-.*90,071,992,547,409\.91/);
+  localeAssertions += 2;
+}
 
 const iconNames = ['Clock','CheckCircle','XCircle','AlertTriangle','Lock','Unlock','Sparkles'];
 const badges = loadSegment('export const StatusBadge:', '/* -------------------------------------------------------------\n * Title', iconNames, iconNames.map(() => () => React.createElement('i')));
@@ -39,4 +52,4 @@ const pagination = loadSegment('export const Pagination:', '/* -----------------
 const markup=renderToStaticMarkup(React.createElement(pagination.Pagination,{p:{last_page:2,links:[{url:'/reports?page=2',active:false,label:'<img src=x onerror=alert(1)>'},{url:null,active:false,label:'<script>alert(1)</script>'}]}}));
 assert.ok(!markup.includes('<img') && !markup.includes('<script>'));
 assert.ok(markup.includes('&lt;img') && markup.includes('&lt;script&gt;'));
-console.log('PASS: 20 monetary-formatting, input-validation, financial-status and plain-text pagination assertions.');
+console.log(`PASS: ${20 + localeAssertions} monetary-formatting, localization, input-validation, financial-status and plain-text pagination assertions.`);

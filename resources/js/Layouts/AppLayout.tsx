@@ -138,7 +138,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }, [drawerOpen]);
 
   // Theme management: light / dark / system
-  const preferenceTheme = auth.user?.preferences?.theme || 'system';
+  const preferenceTheme = auth.user?.preferences?.theme ?? company?.default_theme ?? 'system';
   const [theme, setTheme] = useState<'light' | 'dark' | 'system'>(preferenceTheme);
   const [systemDark, setSystemDark] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   const effectiveTheme = theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;

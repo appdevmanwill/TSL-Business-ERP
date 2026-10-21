@@ -28,6 +28,11 @@ class HandleInertiaRequests extends Middleware
         $response->headers->set('Cache-Control', 'private, no-store, no-cache, must-revalidate, max-age=0');
         $response->headers->set('Pragma', 'no-cache');
         $response->headers->set('Expires', '0');
+        if ($request->routeIs('pwa.manifest')) {
+            // Inertia adds its own Vary header. Keep the manifest's cookie
+            // dependency as well, since its name follows the selected company.
+            $response->setVary(array_unique([...$response->getVary(), 'Cookie']));
+        }
 
         return $response;
     }
@@ -39,6 +44,7 @@ class HandleInertiaRequests extends Middleware
         $roles = [];
         $permissions = [];
         $menu = [];
+        $companyPreferences = ['default_theme' => 'system', 'locale' => 'en-NG'];
         if ($user && $user->status === 'active') {
             $companyId = (int) $request->session()->get('company_id');
             if (! $companyId || $user->isCompanyMember($companyId)) {
@@ -47,6 +53,12 @@ class HandleInertiaRequests extends Middleware
                     $roles = $user->roles()->wherePivot('company_id', $company->id)->pluck('slug')->values();
                     $permissions = $user->roles()->wherePivot('company_id', $company->id)->with('permissions')->get()->flatMap->permissions->pluck('slug')->unique()->values();
                     $menu = app(SettingService::class)->get($company->id, 'menu_configuration', []);
+                    foreach (['default_theme' => ['light', 'dark', 'system'], 'locale' => ['en-NG', 'en-GB', 'en-US']] as $key => $allowed) {
+                        $value = app(SettingService::class)->get($company->id, $key);
+                        if (in_array($value, $allowed, true)) {
+                            $companyPreferences[$key] = $value;
+                        }
+                    }
                 } catch (\RuntimeException) {
                     // An account without active memberships may still log out or recover access.
                 }
@@ -55,7 +67,8 @@ class HandleInertiaRequests extends Middleware
 
         return parent::share($request) + [
             'auth' => ['user' => $user?->only(['id', 'name', 'display_name', 'username', 'email', 'phone', 'job_title', 'avatar_path', 'status', 'preferences']), 'roles' => $roles, 'permissions' => $permissions],
-            'company' => $company ? $company->only(['id', 'name', 'slug', 'base_currency', 'country_code', 'timezone']) + ['logo_url' => $company->logoUrl()] : null,
+            'company' => $company ? $company->only(['id', 'name', 'slug', 'base_currency', 'country_code', 'timezone'])
+                + ['logo_url' => $company->logoUrl(), 'today' => $company->localNow()->toDateString()] + $companyPreferences : null,
             'companies' => $user && $user->status === 'active' ? $user->companies()->wherePivot('status', 'active')->where('companies.active', true)->get(['companies.id', 'companies.name', 'companies.slug']) : [],
             'menuConfig' => $menu,
             'flash' => ['success' => fn () => $request->session()->get('success'), 'error' => fn () => $request->session()->get('error'), 'ai_response' => fn () => $request->session()->get('ai_response')],

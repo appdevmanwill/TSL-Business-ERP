@@ -125,7 +125,7 @@ try {
                 -RedirectStandardError (Join-Path $testingRoot 'preview-web.err.log') | Out-Null
             $webProcess = Wait-PreviewListener 'Web'
         }
-        $health = Invoke-WebRequest -Uri 'http://127.0.0.1:8017/up' -TimeoutSec 15
+        $health = Invoke-WebRequest -Uri 'http://127.0.0.1:8017/up' -TimeoutSec 15 -UseBasicParsing
         if ($health.StatusCode -ne 200) { throw 'The local Laravel health endpoint is not ready.' }
     }
     if ($Action -in @('Start', 'EnsureDemo')) {

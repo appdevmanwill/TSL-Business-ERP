@@ -3,6 +3,7 @@ import { Head, useForm, router, usePage, Link } from '@inertiajs/react';
 import { SharedProps } from '@/types';
 import AppLayout from '@/Layouts/AppLayout';
 import { Card, Title, StatusBadge, ErrorSummary, FieldError } from '@/Components/UI';
+import { getInstallPrompt, clearInstallPrompt, workerCacheName, cleanSupersededPublicCaches, InstallPrompt } from '@/pwa';
 import {
     Building2,
     Palette,
@@ -26,6 +27,9 @@ import {
 } from 'lucide-react';
 
 interface Props {
+    pwaBuild?: string | null;
+    mailStatus: { configured: boolean; transport: string; deliveryVerified: boolean; testAvailable: boolean };
+    aiPolicy: { server_mode: string; effective_mode: string; provider_configured: boolean; paid_fallback_enabled: boolean; activity_count: number };
     settings: {
         default_theme?: 'light' | 'dark' | 'system';
         pwa_name?: string;
@@ -70,11 +74,14 @@ type SettingsTab =
     | 'registration';
 
 export default function Settings({
+    pwaBuild,
+    mailStatus,
+    aiPolicy,
     settings,
     global: globalSettings,
     companyRecord,
     canManagePlatformRegistration = false,
-    aiAvailableModes = ['off', 'chat', 'assist'],
+    aiAvailableModes = ['off'],
 }: Props) {
     const { auth } = usePage<SharedProps>().props;
     const canManageAI = auth.permissions.includes('ai.manage');
@@ -88,10 +95,12 @@ export default function Settings({
     const [isStandalone, setIsStandalone] = useState(false);
     const [isSecure, setIsSecure] = useState(false);
     const [swActive, setSwActive] = useState<boolean | null>(null);
-    const [swVersion, setSwVersion] = useState<string>('tsl-business-public-v3');
+    const [swVersion, setSwVersion] = useState<string | null>(null);
+    const [manifestStatus, setManifestStatus] = useState('Checking manifest…');
+    const [waitingUpdate, setWaitingUpdate] = useState(false);
     const [cacheCleanMessage, setCacheCleanMessage] = useState<string | null>(null);
     const [updateStatus, setUpdateStatus] = useState<string | null>(null);
-    const [installPromptEvent, setInstallPromptEvent] = useState<any>(null);
+    const [installPromptEvent, setInstallPromptEvent] = useState<InstallPrompt | null>(getInstallPrompt);
     const [installOutcome, setInstallOutcome] = useState<string | null>(null);
 
     useEffect(() => {
@@ -103,27 +112,40 @@ export default function Settings({
             setIsSecure(window.isSecureContext);
 
             if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.getRegistration().then((reg) => {
+                navigator.serviceWorker.getRegistration().then(async (reg) => {
                     setSwActive(Boolean(reg && reg.active));
-                });
+                    setSwVersion(await workerCacheName(reg));
+                    setWaitingUpdate(Boolean(reg?.waiting));
+                }).catch(() => setSwActive(false));
             } else {
                 setSwActive(false);
             }
 
-            const handlePrompt = (e: Event) => {
-                e.preventDefault();
-                setInstallPromptEvent(e);
+            const handlePrompt = () => {
+                setInstallPromptEvent(getInstallPrompt());
+                setIsStandalone(window.matchMedia('(display-mode: standalone)').matches);
             };
-            window.addEventListener('beforeinstallprompt', handlePrompt);
-            return () => window.removeEventListener('beforeinstallprompt', handlePrompt);
+            fetch('/pwa/manifest.json', { credentials: 'same-origin', cache: 'no-store' })
+                .then(async response => {
+                    if (!response.ok) throw new Error('Manifest unavailable');
+                    const manifest = await response.json();
+                    const icons = manifest.icons || [];
+                    const valid = [192, 512].every(size => ['any', 'maskable'].every(purpose =>
+                        icons.some((icon: { src: string; sizes: string; type: string; purpose: string }) =>
+                            icon.sizes === `${size}x${size}` && icon.type === 'image/png' && icon.purpose === purpose &&
+                            new URL(icon.src, location.origin).origin === location.origin)));
+                    setManifestStatus(valid && manifest.name ? `Available: ${manifest.name} · 192/512 PNG and maskable icons` : 'Manifest needs review');
+                }).catch(() => setManifestStatus('Manifest unavailable; reconnect and reload'));
+            window.addEventListener('tsl:install-readiness', handlePrompt);
+            return () => window.removeEventListener('tsl:install-readiness', handlePrompt);
         }
-    }, []);
+    }, [settings.pwa_name]);
 
     // Forms
     const generalForm = useForm({
         group: 'general',
         settings: {
-            default_theme: settings.default_theme || 'light',
+            default_theme: settings.default_theme || 'system',
         },
     });
 
@@ -151,7 +173,6 @@ export default function Settings({
         group: 'pwa',
         settings: {
             pwa_name: settings.pwa_name || 'TSL Business',
-            menu_configuration: settings.menu_configuration || [],
         },
     });
 
@@ -192,7 +213,7 @@ export default function Settings({
 
     const submitRegistration = (e: React.FormEvent) => {
         e.preventDefault();
-        regForm.put('/admin/settings/platform/registration');
+        regForm.put('/admin/settings/registration');
     };
 
     const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -219,13 +240,16 @@ export default function Settings({
 
     const handleInstallClick = async () => {
         if (!installPromptEvent) return;
-        installPromptEvent.prompt();
-        const choiceResult = await installPromptEvent.userChoice;
-        if (choiceResult.outcome === 'accepted') {
-            setInstallOutcome('Installed successfully. Welcome to TSL Business standalone app.');
-            setInstallPromptEvent(null);
-        } else {
-            setInstallOutcome('Installation prompt dismissed.');
+        try {
+            await installPromptEvent.prompt();
+            const choiceResult = await installPromptEvent.userChoice;
+            setInstallOutcome(choiceResult.outcome === 'accepted'
+                ? 'Install request accepted. Your browser will confirm when installation finishes.'
+                : 'Installation prompt dismissed.');
+        } catch {
+            setInstallOutcome('The browser could not open this install prompt. Check its app installation menu.');
+        } finally {
+            clearInstallPrompt(); setInstallPromptEvent(null);
         }
     };
 
@@ -239,10 +263,11 @@ export default function Settings({
             const reg = await navigator.serviceWorker.getRegistration();
             if (reg) {
                 await reg.update();
+                setWaitingUpdate(Boolean(reg.waiting));
                 if (reg.waiting) {
                     setUpdateStatus('A new build is ready. Click "Reload App" to activate it.');
                 } else {
-                    setUpdateStatus('You are running the latest verified build.');
+                    setUpdateStatus('Update check completed. No waiting update detected; an update may still be downloading.');
                 }
             } else {
                 setUpdateStatus('No active service worker registered.');
@@ -258,19 +283,11 @@ export default function Settings({
             return;
         }
         try {
-            const keys = await window.caches.keys();
-            let cleared = 0;
-            for (const key of keys) {
-                if (key.startsWith('tsl-business-') && key !== 'tsl-business-public-v3') {
-                    await window.caches.delete(key);
-                    cleared++;
-                }
-            }
-            setCacheCleanMessage(
-                cleared > 0
-                    ? `Cleaned ${cleared} superseded public asset cache(s). Current public-v3 cache retained.`
-                    : 'Public asset cache is verified and up to date. No stale assets found.'
-            );
+            const reg = await navigator.serviceWorker.getRegistration();
+            const current = await workerCacheName(reg);
+            if (!current) { setCacheCleanMessage('Active worker version unavailable. No caches changed.'); return; }
+            const cleared = await cleanSupersededPublicCaches(current);
+            setCacheCleanMessage(`Removed ${cleared} superseded public cache(s). Current public cache and other browser storage retained.`);
         } catch (err: any) {
             setCacheCleanMessage(`Cache cleanup error: ${err.message}`);
         }
@@ -285,11 +302,14 @@ export default function Settings({
         { value: 'UTC', label: 'Coordinated Universal Time (UTC)' },
         { value: 'America/New_York', label: 'Eastern Time (New York, EST/EDT)' },
     ];
+    if (!timezones.some(zone => zone.value === locForm.data.settings.timezone)) {
+        timezones.push({ value: locForm.data.settings.timezone, label: locForm.data.settings.timezone });
+    }
 
     const locales = [
-        { value: 'en-NG', label: 'English (Nigeria) — NGN formatting, DD/MM/YYYY' },
-        { value: 'en-GB', label: 'English (United Kingdom) — DD/MM/YYYY' },
-        { value: 'en-US', label: 'English (United States) — MM/DD/YYYY' },
+        { value: 'en-NG', label: 'English (Nigeria)' },
+        { value: 'en-GB', label: 'English (United Kingdom)' },
+        { value: 'en-US', label: 'English (United States)' },
     ];
 
     return (
@@ -382,7 +402,7 @@ export default function Settings({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                     <Card
                         title="Company Logo & Visual Identity"
-                        subtitle="Upload your business logo for document headers, dashboard branding, and invoices."
+                        subtitle="Upload a private company logo for the sidebar and this settings page."
                     >
                         <form onSubmit={submitLogo} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
@@ -417,12 +437,12 @@ export default function Settings({
                                         id="company_logo_input"
                                         ref={logoInput}
                                         type="file"
-                                        accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                                        accept="image/png,image/jpeg,image/webp"
                                         onChange={handleLogoUpload}
                                         style={{ fontSize: 13 }}
                                     />
                                     <div className="field-hint" style={{ marginTop: 4 }}>
-                                        Accepted formats: PNG, JPEG, WEBP, SVG. Maximum file size: 2MB.
+                                        PNG, JPEG or WebP. Up to 2 MiB and 2048 × 2048 pixels.
                                     </div>
                                     <FieldError error={logoForm.errors.logo} />
                                 </div>
@@ -451,8 +471,8 @@ export default function Settings({
                     </Card>
 
                     <Card
-                        title="Legal Entity & Statutory Registry"
-                        subtitle="Registered business identification details configured during workspace provisioning."
+                        title="Company Details"
+                        subtitle="Read-only company details recorded when this workspace was created."
                     >
                         <div className="grid grid-cols-2" style={{ gap: 16 }}>
                             <div className="form-group">
@@ -464,12 +484,12 @@ export default function Settings({
                                 <input type="text" value={companyRecord?.slug || ''} disabled style={{ background: 'var(--tsl-surface-soft)' }} />
                             </div>
                             <div className="form-group">
-                                <label>Country of Incorporation</label>
+                                <label>Country Code</label>
                                 <input type="text" value={companyRecord?.country_code || 'NG'} disabled style={{ background: 'var(--tsl-surface-soft)' }} />
                             </div>
                             <div className="form-group">
                                 <label>Functional Base Currency</label>
-                                <input type="text" value={`${companyRecord?.base_currency || 'NGN'} (Nigerian Naira)`} disabled style={{ background: 'var(--tsl-surface-soft)' }} />
+                                <input type="text" value={companyRecord?.base_currency || 'NGN'} disabled style={{ background: 'var(--tsl-surface-soft)' }} />
                             </div>
                         </div>
                         <div
@@ -487,7 +507,7 @@ export default function Settings({
                         >
                             <Info size={18} style={{ flexShrink: 0 }} />
                             <span>
-                                To maintain double-entry audit integrity, statutory company identifiers and base currency (NGN) are immutable after initial ledger creation.
+                                Company identifiers and base currency cannot be changed on this page. Existing ledger currency and exchange rates remain authoritative.
                             </span>
                         </div>
                     </Card>
@@ -499,7 +519,7 @@ export default function Settings({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                     <Card
                         title="Company Default Theme"
-                        subtitle="Sets the initial theme for new sessions and unauthenticated views for this business workspace."
+                        subtitle="Used by staff who have not selected a personal theme. Personal preferences take priority."
                     >
                         <ErrorSummary errors={generalForm.errors} />
                         <form onSubmit={submitGeneral} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -534,20 +554,20 @@ export default function Settings({
 
                     <Card
                         title="Accessibility & Layout Controls"
-                        subtitle="Designed for WCAG 2.1 AA compliance across mobile, tablet, and desktop viewports."
+                        subtitle="Keyboard navigation and responsive layouts are supported. This is not an accessibility certification."
                     >
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontSize: 13 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                                 <CheckCircle2 size={18} style={{ color: 'var(--tsl-success)' }} />
-                                <span><strong>Touch Target Size:</strong> Minimum 44×44px interactive targets enabled across mobile layouts.</span>
+                                <span><strong>Touch Target Size:</strong> Report explanation controls provide at least 44 × 44px targets.</span>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                                 <CheckCircle2 size={18} style={{ color: 'var(--tsl-success)' }} />
-                                <span><strong>Color Contrast:</strong> Minimum 4.5:1 text contrast ratio maintained across light and dark modes.</span>
+                                <span><strong>Color Contrast:</strong> Choose light, dark or system appearance under Profile & Preferences.</span>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                                 <CheckCircle2 size={18} style={{ color: 'var(--tsl-success)' }} />
-                                <span><strong>Screen Reader Support:</strong> Explicit accessible names (`aria-label`) provided for repeating document and journal inputs.</span>
+                                <span><strong>Screen Reader Support:</strong> Document and journal line inputs have row-specific accessible names.</span>
                             </div>
                         </div>
                     </Card>
@@ -559,7 +579,7 @@ export default function Settings({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                     <Card
                         title="Timezone & Regional Formatting"
-                        subtitle="Configure date presentation, time calculations, and standard calendar formatting for this company."
+                        subtitle="Set the company calendar timezone and money display locale. The interface remains in English."
                     >
                         <ErrorSummary errors={locForm.errors} />
                         <form onSubmit={submitLocalization} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -583,12 +603,12 @@ export default function Settings({
                                         ))}
                                     </select>
                                     <div className="field-hint">
-                                        Used for statement period cutoffs and audit timestamp displays.
+                                        Used for the company’s default calendar date and reporting date ranges. Existing posting dates are unchanged.
                                     </div>
                                 </div>
 
                                 <div className="form-group">
-                                    <label htmlFor="company_locale">Regional Locale & Date Format</label>
+                                    <label htmlFor="company_locale">Money Display Locale</label>
                                     <select
                                         id="company_locale"
                                         value={locForm.data.settings.locale}
@@ -606,7 +626,7 @@ export default function Settings({
                                         ))}
                                     </select>
                                     <div className="field-hint">
-                                        Governs date picker calendar format and standard number displays.
+                                        Changes currency number presentation. Date inputs use your browser format and submit ISO dates; reports retain accepted ISO dates.
                                     </div>
                                 </div>
                             </div>
@@ -628,7 +648,7 @@ export default function Settings({
                                 <strong>Base Currency:</strong> {companyRecord?.base_currency || 'NGN'}. All general ledger balances are calculated deterministically in two-decimal minor units (kobo). Multi-currency conversions are pegged at explicit transaction exchange rates without modifying historical balances.
                             </p>
                             <p style={{ margin: 0, color: 'var(--tsl-text-muted)' }}>
-                                Fiscal periods are closed sequentially under the Financial Close workspace.
+                                Manage period checklists, locks and year close in the Financial Close workspace.
                             </p>
                         </div>
                     </Card>
@@ -641,7 +661,7 @@ export default function Settings({
                     {/* Real Installation Readiness Card */}
                     <Card
                         title="Progressive Web App (PWA) Diagnostics"
-                        subtitle="Real-time installation status and standards compliance on this device."
+                        subtitle="Observed manifest, worker and browser installation status on this device."
                         actions={
                             <span className={`badge ${isStandalone ? 'badge-success' : 'badge-neutral'}`}>
                                 {isStandalone ? '✓ Running in Standalone App Window' : 'Running in Web Browser'}
@@ -653,7 +673,7 @@ export default function Settings({
                                 <div style={{ fontSize: 12, color: 'var(--tsl-text-muted)', marginBottom: 4 }}>Application Manifest</div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
                                     <CheckCircle2 size={16} style={{ color: 'var(--tsl-success)' }} />
-                                    <span>Standards-Compliant (192px/512px PNG + Maskable)</span>
+                                    <span>{manifestStatus}</span>
                                 </div>
                             </div>
 
@@ -680,7 +700,7 @@ export default function Settings({
                                     {swActive ? (
                                         <>
                                             <CheckCircle2 size={16} style={{ color: 'var(--tsl-success)' }} />
-                                            <span>Active (Cache: {swVersion})</span>
+                                            <span>Active (Cache: {swVersion || 'version unavailable'})</span>
                                         </>
                                     ) : (
                                         <>
@@ -707,7 +727,7 @@ export default function Settings({
                                     ) : (
                                         <>
                                             <Info size={16} style={{ color: 'var(--tsl-text-muted)' }} />
-                                            <span>Manual Browser Install Supported</span>
+                                            <span>No native install prompt observed; availability depends on your browser</span>
                                         </>
                                     )}
                                 </div>
@@ -753,8 +773,9 @@ export default function Settings({
                     {/* Version & Update Detection Card */}
                     <Card
                         title="Version & Safe Update Management"
-                        subtitle="Ensure your local browser runs the latest verified build assets without risking unsaved entries."
+                        subtitle="Check the worker for updates. Save or leave any open entry before reloading."
                     >
+                        <p style={{ fontSize: 13 }}>Loaded build fingerprint: <code>{pwaBuild || 'unavailable'}</code></p>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
                             <button
                                 type="button"
@@ -772,6 +793,14 @@ export default function Settings({
                             </button>
                         </div>
 
+                        {waitingUpdate && <button type="button" className="btn btn-secondary" onClick={async () => {
+                            if (!confirm('Save any open entry first. Reload this app now?')) return;
+                            const registration = await navigator.serviceWorker.getRegistration();
+                            if (registration?.waiting) {
+                                navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+                                registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+                            } else location.reload();
+                        }}>Reload App</button>}
                         {updateStatus && (
                             <div style={{ marginTop: 12, fontSize: 13, color: 'var(--tsl-blue-dark)' }}>
                                 {updateStatus}
@@ -799,9 +828,9 @@ export default function Settings({
                         >
                             <ShieldCheck size={20} style={{ flexShrink: 0, marginTop: 1 }} />
                             <div>
-                                <strong>Financial Data Privacy & Offline Safety Guarantee:</strong>
+                                <strong>Offline Limitations:</strong>
                                 <div style={{ marginTop: 4 }}>
-                                    Private accounting records, invoices, customer details, bank transactions, and ledger entries are <strong>never stored in the browser offline cache</strong>. All accounting writes require a live server connection. Offline queues that risk double-posting or desynchronization are strictly prohibited.
+                                    The service worker caches only approved public icons, scripts, styles and a generic offline page. It never caches financial responses or private company logos. Viewing private pages and posting require a connection. Financial writes are not queued offline. An open page can remain visible in memory until it is closed or signed out.
                                 </div>
                             </div>
                         </div>
@@ -828,7 +857,7 @@ export default function Settings({
                                     }
                                 />
                                 <div className="field-hint">
-                                    Stored in company settings. Note: In this release, dynamic tenant manifest generation requires the server route contract documented in CODEX_BACKEND_CONTRACTS.md; the global static manifest provides the tested TSL Business identity.
+                                    Used by the authenticated company manifest. Generic public icons stay unchanged. Browser-managed installed names may require reinstalling; a label can remain visible on your device after logout. Use a non-sensitive label.
                                 </div>
                             </div>
 
@@ -847,10 +876,10 @@ export default function Settings({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                     <Card
                         title="Email Delivery Configuration (SMTP)"
-                        subtitle="Configure transactional mail transport for customer invoices, statements, and payment receipts."
+                        subtitle="Save the company SMTP configuration. Delivery and document email workflows are not verified here."
                         actions={
-                            settings.smtp_password_configured && settings.smtp_host ? (
-                                <StatusBadge status="active" label="Credentials Configured" />
+                            mailStatus.configured ? (
+                                <StatusBadge status="active" label="Configuration Saved — Delivery Not Verified" />
                             ) : (
                                 <StatusBadge status="warning" label="Not Fully Configured" />
                             )
@@ -886,7 +915,7 @@ export default function Settings({
                                         onChange={(e) =>
                                             mailForm.setData('settings', {
                                                 ...mailForm.data.settings,
-                                                smtp_port: parseInt(e.target.value, 10) || 587,
+                                                smtp_port: Number(e.target.value),
                                             })
                                         }
                                     />
@@ -990,7 +1019,7 @@ export default function Settings({
                                 color: 'var(--tsl-text-muted)',
                             }}
                         >
-                            <strong>Outbound Delivery Note:</strong> Saved settings dynamically configure Laravel's mail transport for this tenant session. Live test sending, queue retry policies, and delivery logs require the SMTP backend verification contract documented for Codex in <span style={{ fontFamily: 'monospace' }}>CODEX_BACKEND_CONTRACTS.md</span>.
+                            <strong>Outbound Delivery:</strong> Saved values apply to the configured SMTP transport when selected by the server. Current transport: <strong>{mailStatus.transport}</strong>. Delivery is not verified. Test sending is unavailable until the owner authorizes a controlled email test. Saving does not send a message.
                         </div>
                     </Card>
                 </div>
@@ -1009,12 +1038,13 @@ export default function Settings({
                             </span>
                         }
                     >
+                        <p style={{ fontSize: 13 }}>Provider configuration: {aiPolicy.provider_configured ? 'Present; connection not tested' : 'Not configured'}. Paid fallback: {aiPolicy.paid_fallback_enabled ? 'Allowed by server' : 'Disabled'}. Company AI request records: {aiPolicy.activity_count}.</p>
                         <div className="grid grid-cols-2" style={{ gap: 16 }}>
                             <div style={{ padding: 14, background: 'var(--tsl-surface-soft)', borderRadius: 'var(--tsl-radius-card)' }}>
                                 <div style={{ fontSize: 12, color: 'var(--tsl-text-muted)', marginBottom: 4 }}>External AI Network Calls</div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
                                     <CheckCircle2 size={16} style={{ color: 'var(--tsl-success)' }} />
-                                    <span>Disabled (Zero live external API calls)</span>
+                                    <span>{aiPolicy.effective_mode === 'off' ? 'Disabled by server policy' : 'Advisory mode permitted by server'}</span>
                                 </div>
                             </div>
 
@@ -1063,7 +1093,7 @@ export default function Settings({
                                         aiForm.setData('ai_mode', e.target.value as 'off' | 'chat' | 'assist')
                                     }
                                 >
-                                    <option value="off">Off — Strict manual operations only (Zero AI activity)</option>
+                                    <option value="off">Off — Accounting works without AI</option>
                                     {aiAvailableModes.includes('chat') && (
                                         <option value="chat">Chat — Natural language assistance on verified records</option>
                                     )}
@@ -1072,7 +1102,7 @@ export default function Settings({
                                     )}
                                 </select>
                                 <div className="field-hint">
-                                    Options are capped by the server environment ceiling (`AI_MODE` in server configuration).
+                                    The server limits which modes are available. Agent execution is unavailable; AI cannot authorize or post financial entries.
                                 </div>
                                 <FieldError error={aiForm.errors.ai_mode} />
                             </div>
@@ -1109,27 +1139,27 @@ export default function Settings({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                     <Card
                         title="Team Access & Role Administration"
-                        subtitle="Invite colleagues, assign operational roles, and manage company permissions."
-                        actions={
-                            <Link href="/users" className="btn btn-primary">
+                        subtitle="Create company users with existing roles and manage membership status."
+                        actions={auth.permissions.includes('users.manage') ? (
+                            <Link href="/admin/users" className="btn btn-primary">
                                 <Users size={14} /> Open User Management
                             </Link>
-                        }
+                        ) : undefined}
                     >
                         <p style={{ fontSize: 13, color: 'var(--tsl-text)', margin: '0 0 16px' }}>
-                            TSL Business enforces strict role-based access control (RBAC) to protect your financial records and ensure segregation of duties.
+                            Server permissions control each action. Role definitions and the permissions shown in User Management are authoritative.
                         </p>
 
                         <div className="grid grid-cols-2" style={{ gap: 16 }}>
                             <div style={{ padding: 14, background: 'var(--tsl-surface-soft)', borderRadius: 'var(--tsl-radius-card)' }}>
                                 <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>Owner</div>
                                 <div style={{ fontSize: 13, color: 'var(--tsl-text-muted)' }}>
-                                    Full administrative authority, including company deletion, subscription management, and system settings.
+                                    Manages company settings and the actions granted to the owner role. Company deletion and subscriptions are unavailable.
                                 </div>
                             </div>
 
                             <div style={{ padding: 14, background: 'var(--tsl-surface-soft)', borderRadius: 'var(--tsl-radius-card)' }}>
-                                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>Administrator</div>
+                                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>Company Administrator</div>
                                 <div style={{ fontSize: 13, color: 'var(--tsl-text-muted)' }}>
                                     Manages team accounts, company defaults, contacts, and day-to-day operations.
                                 </div>
@@ -1182,21 +1212,21 @@ export default function Settings({
                     </Card>
 
                     <Card
-                        title="Security Roadmap (Upcoming Features)"
-                        subtitle="Planned enterprise security controls currently scheduled for future releases."
+                        title="Unavailable Security Features"
+                        subtitle="These controls are not implemented in this release."
                     >
                         <div className="grid grid-cols-2" style={{ gap: 16 }}>
                             <div style={{ padding: 14, border: '1px dashed var(--tsl-border-strong)', borderRadius: 'var(--tsl-radius-card)' }}>
                                 <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 2 }}>Two-Factor Authentication (2FA / TOTP)</div>
                                 <div style={{ fontSize: 12, color: 'var(--tsl-text-muted)' }}>
-                                    Planned for Codex backend implementation with Google Authenticator / standard TOTP apps.
+                                    Not available in this release.
                                 </div>
                             </div>
 
                             <div style={{ padding: 14, border: '1px dashed var(--tsl-border-strong)', borderRadius: 'var(--tsl-radius-card)' }}>
                                 <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 2 }}>Passkeys / WebAuthn (FIDO2)</div>
                                 <div style={{ fontSize: 12, color: 'var(--tsl-text-muted)' }}>
-                                    Planned biometric authentication using TouchID, Windows Hello, and hardware keys.
+                                    Not available in this release.
                                 </div>
                             </div>
                         </div>
@@ -1218,7 +1248,7 @@ export default function Settings({
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                                 <CheckCircle2 size={18} style={{ color: 'var(--tsl-success)' }} />
-                                <span><strong>Audit Trail Tracking:</strong> User identity, creation timestamp, and update history are recorded on every transaction.</span>
+                                <span><strong>Audit Trail Tracking:</strong> Supported financial actions record audit events with their source and user context.</span>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                                 <CheckCircle2 size={18} style={{ color: 'var(--tsl-success)' }} />
@@ -1228,21 +1258,21 @@ export default function Settings({
                     </Card>
 
                     <Card
-                        title="External Integrations Roadmap"
-                        subtitle="Future data connectors requiring dedicated backend contracts before activation."
+                        title="Unavailable External Integrations"
+                        subtitle="These integrations are not available in this release."
                     >
                         <div className="grid grid-cols-2" style={{ gap: 16 }}>
                             <div style={{ padding: 14, border: '1px dashed var(--tsl-border-strong)', borderRadius: 'var(--tsl-radius-card)' }}>
                                 <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 2 }}>Automated Cloud Backups (S3 / Backblaze B2)</div>
                                 <div style={{ fontSize: 12, color: 'var(--tsl-text-muted)' }}>
-                                    Scheduled cryptographic database snapshots with off-site retention.
+                                    Not configured. Hosted backup and restore require separate target verification.
                                 </div>
                             </div>
 
                             <div style={{ padding: 14, border: '1px dashed var(--tsl-border-strong)', borderRadius: 'var(--tsl-radius-card)' }}>
                                 <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 2 }}>Direct Bank Feeds (Open Banking)</div>
                                 <div style={{ fontSize: 12, color: 'var(--tsl-text-muted)' }}>
-                                    Automated statement synchronization via regulated banking APIs.
+                                    Not available. Use the supported statement import and reconciliation workflow.
                                 </div>
                             </div>
                         </div>
@@ -1271,7 +1301,7 @@ export default function Settings({
                                 </label>
                             </div>
                             <div className="field-hint">
-                                When disabled, only authorized administrators can invite or provision new users.
+                                When disabled, public registration stops. Authorized company administrators can still create users using existing roles.
                             </div>
 
                             <div>

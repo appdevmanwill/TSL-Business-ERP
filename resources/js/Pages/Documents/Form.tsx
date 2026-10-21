@@ -381,16 +381,17 @@ export default function DocumentsForm({
             </button>
           }
         >
-          <div className="table-wrapper table-responsive">
-            <table style={{ minWidth: 640 }}>
+          <p className="field-hint">On smaller screens, scroll the line items horizontally to reach every field.</p>
+          <div className="table-wrapper table-responsive" role="region" aria-label="Document line items" tabIndex={0}>
+            <table className="document-lines-table">
               <thead>
                 <tr>
-                  <th style={{ width: '30%', minWidth: 160 }}>Description</th>
-                  <th style={{ width: '22%', minWidth: 140 }}>Account</th>
-                  <th style={{ width: '12%', minWidth: 70 }}>Qty</th>
-                  <th style={{ width: '16%', minWidth: 100 }}>Unit Price</th>
-                  <th style={{ width: '16%', minWidth: 120 }}>Tax Code</th>
-                  <th style={{ width: '4%' }}></th>
+                  <th style={{ width: 220 }}>Description</th>
+                  <th style={{ width: 220 }}>Account</th>
+                  <th style={{ width: 110 }}>Qty</th>
+                  <th style={{ width: 150 }}>Unit Price</th>
+                  <th style={{ width: 200 }}>Tax Code</th>
+                  <th style={{ width: 72 }}><span className="sr-only">Remove line</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -465,7 +466,7 @@ export default function DocumentsForm({
                           onClick={() => removeLine(idx)}
                           title={`Remove line ${idx + 1}`}
                           aria-label={`Remove line ${idx + 1}`}
-                          style={{ padding: 4, color: 'var(--tsl-danger)' }}
+                          style={{ minWidth: 44, minHeight: 44, padding: 8, color: 'var(--tsl-danger)' }}
                         >
                           <Trash2 size={16} />
                         </button>
@@ -497,7 +498,7 @@ export default function DocumentsForm({
               }}
             >
               <div className="text-muted" style={{ fontSize: 11, marginBottom: 8, fontStyle: 'italic' }}>
-                Client Preview Estimate (Server calculated totals are authoritative on persist):
+                Estimated totals. Saving the draft calculates and confirms the final amounts.
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                 <span>Subtotal:</span>

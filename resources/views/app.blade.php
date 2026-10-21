@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-title" content="TSL Business">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/icon-192.png">
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="{{ route('pwa.manifest') }}" crossorigin="use-credentials">
     <title inertia>{{ config('app.name', 'TSL Business') }}</title>
     @viteReactRefresh
     @vite('resources/js/app.tsx')

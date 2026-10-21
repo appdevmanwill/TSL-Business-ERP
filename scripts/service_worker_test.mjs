@@ -27,7 +27,7 @@ vm.runInNewContext(source, { URL, Request, Response, Headers, caches, self: {
     requests.push(request);
     if (offline) throw new TypeError('Synthetic offline');
     const url = request.url || request;
-    return fake(url, url.endsWith('/offline.html') ? '<h1>You are offline</h1>' : 'PUBLIC', url.endsWith('.html') ? 'text/html' : url.endsWith('.svg') ? 'image/svg+xml' : url.endsWith('.css') ? 'text/css' : 'text/javascript');
+    return fake(url, url.endsWith('/offline.html') ? '<h1>You are offline</h1>' : 'PUBLIC', url.endsWith('.html') ? 'text/html' : url.endsWith('.svg') ? 'image/svg+xml' : url.endsWith('.png') ? 'image/png' : url.endsWith('.css') ? 'text/css' : 'text/javascript');
 } });
 async function event(name, request) {
     const pending = []; let response, intercepted = false;
@@ -39,16 +39,17 @@ async function event(name, request) {
 const request = (path, options = {}) => ({ url: new URL(path, origin).href, method: 'GET', mode: 'cors', headers: new Headers(), ...options });
 async function test(name, fn) { await fn(); checks.push({ flow: name, status: 'PASS' }); }
 await test('Install fetches only explicit public assets with credentials omitted', async () => {
-    await event('install'); assert.deepEqual(requests.map(r => new URL(r.url).pathname), ['/offline.html', '/favicon.svg']);
+    await event('install'); assert.deepEqual(requests.map(r => new URL(r.url).pathname), ['/offline.html', '/favicon.svg', '/icon-192.png', '/icon-512.png', '/icon-192-maskable.png', '/icon-512-maskable.png']);
     assert(requests.every(r => r.credentials === 'omit')); assert(!requests.some(r => new URL(r.url).pathname === '/'));
 });
 await test('Activation purges unsafe legacy TSL cache and preserves unrelated caches', async () => {
     await (await caches.open('tsl-business-static-v1')).put(origin + '/', fake(origin + '/', 'PRIVATE_ACCOUNT_A', 'text/html'));
-    await caches.open('unrelated-sentinel'); await event('activate');
+    await caches.open('unrelated-sentinel'); await caches.open('tsl-business-private-sentinel'); await event('activate');
     assert(!stores.has('tsl-business-static-v1')); assert(stores.has('unrelated-sentinel'));
+    assert(stores.has('tsl-business-private-sentinel'));
 });
 await test('Financial/auth/JSON/download and write requests never enter caching handler', async () => {
-    for (const path of ['/', '/login', '/dashboard', '/reports', '/reports/explain', '/reports/management.pdf', '/attachments/1/download', '/manifest.json']) {
+    for (const path of ['/', '/login', '/dashboard', '/reports', '/reports/explain', '/reports/management.pdf', '/attachments/1/download', '/manifest.json', '/pwa/manifest.json', '/companies/1/logo']) {
         assert.equal((await event('fetch', request(path))).intercepted, false, path);
     }
     assert.equal((await event('fetch', request('/transactions', { method: 'POST' }))).intercepted, false);
@@ -57,24 +58,24 @@ await test('Financial/auth/JSON/download and write requests never enter caching 
 });
 await test('Only same-origin versioned JavaScript/CSS is cached', async () => {
     assert.equal((await event('fetch', request('/build/assets/main-abcdefgh.js'))).intercepted, true);
-    const cache = await caches.open('tsl-business-public-v2'); assert(await cache.match(origin + '/build/assets/main-abcdefgh.js'));
+    const cache = await caches.open('tsl-business-public-v4'); assert(await cache.match(origin + '/build/assets/main-abcdefgh.js'));
     for (const path of ['/build/manifest.json', '/build/assets/private.json', '/build/assets/main.js', '/build/assets/main-abcdefgh.js?user=1']) assert.equal((await event('fetch', request(path))).intercepted, false);
 });
 await test('Private/no-store/no-cache, HTML and redirected static responses are rejected', async () => {
-    const cache = await caches.open('tsl-business-public-v2'); let i = 0;
+    const cache = await caches.open('tsl-business-public-v4'); let i = 0;
     for (const policy of ['private', 'no-store', 'no-cache']) { cacheControl = policy; const path = `/build/assets/test${i++}-abcdefgh.js`; await event('fetch', request(path)); assert.equal(await cache.match(origin + path), undefined); }
     cacheControl = ''; mimeOverride = 'text/html'; const path = '/build/assets/html-abcdefgh.js'; await event('fetch', request(path)); assert.equal(await cache.match(origin + path), undefined);
     mimeOverride = ''; redirected = true; const redirect = '/build/assets/redirect-abcdefgh.js'; await event('fetch', request(redirect)); assert.equal(await cache.match(origin + redirect), undefined); redirected = false;
 });
 await test('Online navigation is network-only; offline navigation is generic503 with no private fallback', async () => {
-    const before = [...stores.get('tsl-business-public-v2').keys()];
-    await event('fetch', request('/dashboard', { mode: 'navigate' })); assert.deepEqual([...stores.get('tsl-business-public-v2').keys()], before);
+    const before = [...stores.get('tsl-business-public-v4').keys()];
+    await event('fetch', request('/dashboard', { mode: 'navigate' })); assert.deepEqual([...stores.get('tsl-business-public-v4').keys()], before);
     offline = true; const result = await event('fetch', request('/dashboard', { mode: 'navigate' }));
     assert.equal(result.response.status, 503); assert.equal(result.response.headers.get('Cache-Control'), 'no-store');
     const body = await result.response.text(); assert(body.includes('You are offline')); assert(!body.includes('PRIVATE_ACCOUNT_A'));
 });
 const result = { status: 'PASS', checks, worker_sha256: createHash('sha256').update(source).digest('hex'), scope: 'Executable worker policy tests; real browser/session acceptance recorded separately.' };
-const folder = new URL(process.env.TSL_PREVIEW_ACCEPTANCE === '1'
+const folder = new URL(process.env.TSL_SETTINGS_ACCEPTANCE === '1' ? '../hands-off to ChatGPT/evidence/settings-pwa-integration-2026-10-21/' : process.env.TSL_PREVIEW_ACCEPTANCE === '1'
     ? '../hands-off to ChatGPT/evidence/preview-2026-10-21/'
     : '../hands-off to ChatGPT/evidence/post-integration/', import.meta.url);
 await mkdir(folder, { recursive: true }); await writeFile(new URL('service-worker-policy.json', folder), JSON.stringify(result, null, 2));

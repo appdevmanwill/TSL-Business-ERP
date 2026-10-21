@@ -83,7 +83,7 @@ export default function ReportsIndex({
 
       <Title
         title="Financial Statements & Reports"
-        sub="Management financial reports derived deterministically from your verified general ledger."
+        sub="Management financial reports calculated from posted general ledger entries."
         actions={
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
             {canExport && <a
@@ -157,6 +157,7 @@ export default function ReportsIndex({
       </div>
 
       {filtersChanged && <p role="status" className="field-hint">Date edits are not applied yet. Tables, downloads and explanations still use {from} to {to}; select Update Period to apply your changes.</p>}
+      <p className="field-hint">Applied reporting period: {from} to {to}.</p>
 
       {/* Primary KPIs */}
       <div className="grid grid-cols-4" style={{ marginBottom: 20 }}>
@@ -242,7 +243,7 @@ export default function ReportsIndex({
             actions={
               <button
                 type="button"
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost report-explain-btn"
                 onClick={() => setExplainMetric('profit')}
               >
                 <Sparkles size={12} /> Explain Net Profit
@@ -578,8 +579,7 @@ export default function ReportsIndex({
                   <strong>
                     <Money amount={cashflow.unclassified} currency={baseCurrency} />
                   </strong>
-                  . Reconciled net movements are not falsely labeled as complete statutory cash flow
-                  until every contributing entry is mapped.
+                  . These movements remain separately disclosed until every contributing entry is classified.
                 </div>
               </div>
             </div>
@@ -682,9 +682,9 @@ export default function ReportsIndex({
         </Card>
       )}
 
-      {/* 6. Health & Compliance Check */}
+      {/* 6. Bounded balance-sheet and operating-result checks */}
       {activeTab === 'health' && (
-        <Card title="Financial Health & Integrity Audit" subtitle="Rule-first statutory checks">
+        <Card title="Ledger Balance & Profit Check" subtitle={`Balance sheet at ${to}; operating result from ${from} to ${to}`}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 20 }}>
             <div
               style={{
@@ -704,10 +704,10 @@ export default function ReportsIndex({
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: 18 }}>
-                {health.score >= 80 ? 'General Ledger Health: Verified' : 'Ledger Reconciliation Required'}
+                {health.score >= 80 ? 'No balance or loss alerts' : 'Review balance and profit alerts'}
               </h3>
               <p className="text-muted" style={{ margin: '4px 0 0', fontSize: 13 }}>
-                Trial balance is {health.balanced ? 'balanced' : 'unbalanced'}. Operating profit
+                Balance sheet is {health.balanced ? 'balanced' : 'unbalanced'}. Operating profit
                 margin is {(health.profit_margin * 100).toFixed(1)}%.
               </p>
             </div>
@@ -753,10 +753,13 @@ export default function ReportsIndex({
                 }}
               >
                 <CheckCircle2 size={18} />
-                <span>All journal entries balance and debits equal credits across your double-entry accounts.</span>
+                <span>The balance-sheet equation balances and the selected period has no operating loss.</span>
               </div>
             )}
           </div>
+          <p className="field-hint" style={{ marginTop: 16 }}>
+            This indicator checks the balance-sheet equation and whether the period is loss-making. It does not certify source records, tax compliance or professional audit completion.
+          </p>
         </Card>
       )}
 

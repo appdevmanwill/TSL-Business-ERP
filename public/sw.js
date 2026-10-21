@@ -1,6 +1,6 @@
 /* Public assets only. Accounting pages and writes always require the server. */
 const CACHE_PREFIX = 'tsl-business-';
-const CACHE_NAME = `${CACHE_PREFIX}public-v3`;
+const CACHE_NAME = `${CACHE_PREFIX}public-v4`;
 const PUBLIC_ASSETS = [
     '/offline.html',
     '/favicon.svg',
@@ -47,14 +47,14 @@ self.addEventListener('install', (event) => {
             if (!safeResponse(url, response)) throw new Error('Public offline asset is unavailable or unsafe.');
             await cache.put(url.href, response);
         }
-        await self.skipWaiting();
+        // Updates wait for the user's explicit reload; an open entry is never interrupted.
     })());
 });
 
 self.addEventListener('activate', (event) => {
     event.waitUntil((async () => {
         // Remove unsafe root cache and superseded TSL caches, only.
-        await Promise.all((await caches.keys()).filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME).map(name => caches.delete(name)));
+        await Promise.all((await caches.keys()).filter(name => /^tsl-business-(?:public-v\d+|static-v1)$/.test(name) && name !== CACHE_NAME).map(name => caches.delete(name)));
         const cache = await caches.open(CACHE_NAME);
         for (const request of await cache.keys()) {
             const url = new URL(request.url);
@@ -65,6 +65,9 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'PUBLIC_CACHE_STATUS' && event.ports?.[0]) {
+        event.ports[0].postMessage({ cache_name: CACHE_NAME, version: 'public-v4' });
+    }
     if (event.data && event.data.type === 'SKIP_WAITING') {
         self.skipWaiting();
     }

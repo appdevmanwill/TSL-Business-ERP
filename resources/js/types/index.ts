@@ -43,6 +43,9 @@ export type Company = {
   base_currency: string;
   country_code: string;
   timezone: string;
+  today?: string;
+  locale?: 'en-NG' | 'en-GB' | 'en-US';
+  default_theme?: 'light' | 'dark' | 'system';
   logo_url: string | null;
 };
 

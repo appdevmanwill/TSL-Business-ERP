@@ -12,8 +12,19 @@ class ProfileController extends Controller
 {
     public function edit(Request $request)
     {
-        return Inertia::render('Profile/Edit', ['sessions' => DB::table('sessions')->where('user_id', $request->user()->id)
-            ->orderByDesc('last_activity')->get(['ip_address', 'user_agent', 'last_activity'])]);
+        $currentSessionId = $request->session()->getId();
+        $sessions = DB::table('sessions')->where('user_id', $request->user()->id)
+            ->where('last_activity', '>=', now()->timestamp - (int) config('session.lifetime', 120) * 60)
+            ->orderByDesc('last_activity')->get(['id', 'ip_address', 'user_agent', 'last_activity'])
+            ->map(fn ($session) => [
+                'ip_address' => $session->ip_address,
+                'user_agent' => $session->user_agent,
+                'last_activity' => $session->last_activity,
+                'is_current' => hash_equals($currentSessionId, $session->id),
+            ]);
+
+        // Session identifiers are compared only on the server and never sent in props.
+        return Inertia::render('Profile/Edit', ['sessions' => $sessions]);
     }
 
     public function update(Request $request)

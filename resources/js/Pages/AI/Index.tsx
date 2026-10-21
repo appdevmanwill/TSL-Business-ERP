@@ -64,7 +64,7 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
 
       <Title
         title="AI Assistant & Intelligence Transparency"
-        sub="Optional conversational advisory assistance with complete audit history and verified ledger safeguards."
+        sub="Optional advisory explanations and recent request activity. Accounting works with AI Off."
         actions={
           <span
             className={`badge ${
@@ -148,7 +148,7 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
               <h4 style={{ margin: 0, fontSize: 16 }}>AI Intelligence is Turned Off</h4>
               <p className="text-muted" style={{ margin: 0, maxWidth: 380, fontSize: 13 }}>
                 All core accounting features—including invoicing, payments, bank reconciliation,
-                migration, and statutory reports—remain fully active without AI.
+                migration, and financial reports—remain available without AI.
               </p>
             </div>
           ) : (
@@ -211,7 +211,7 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
                       </span>
                       {aiResponse.model && (
                         <span>
-                          Model: {aiResponse.model} ({aiResponse.provider || 'Local'})
+                          Model: {aiResponse.model} ({aiResponse.provider || 'Provider not reported'})
                         </span>
                       )}
                     </div>
@@ -272,7 +272,7 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
               }}
             >
               <div className="font-semibold" style={{ fontSize: 13, marginBottom: 2 }}>
-                1. Mode: OFF (Ceiling Default)
+                1. Mode: OFF
               </div>
               <div className="text-muted" style={{ fontSize: 12 }}>
                 No AI calls are dispatched. Completely manual, rule-based accounting operations.
@@ -308,8 +308,8 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
                 3. Mode: ASSIST (Advisory Suggestions)
               </div>
               <div className="text-muted" style={{ fontSize: 12 }}>
-                Suggests category accounts and tax codes during data entry. All suggestions require
-                human user selection.
+                Uses the advisory chat request for explanations. Inline category and tax-code suggestions
+                during data entry are unavailable.
               </div>
             </div>
 
@@ -334,13 +334,13 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
 
       {/* Activity Timeline Table */}
       <Card
-        title="AI Activity Audit Log"
-        subtitle="Transparent audit records for all intelligence operations (safe fields only)"
+        title="Recent AI Request Activity"
+        subtitle="Up to 30 recorded requests for this company; safe status fields only"
       >
         {activity.length === 0 ? (
           <EmptyState
             title="No AI Activity Logged"
-            description="All intelligence requests are immutably logged for audit governance."
+            description="No recent recorded requests are available. Requests rejected while AI is Off do not call a provider."
             icon={Bot}
           />
         ) : (
@@ -365,13 +365,13 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
                     <td>
                       <span className="badge badge-neutral uppercase">{act.mode}</span>
                     </td>
-                    <td>{act.model || 'Deterministic'}</td>
-                    <td>{act.provider || 'Local'}</td>
+                    <td>{act.model || 'Not reported'}</td>
+                    <td>{act.provider || 'Not reported'}</td>
                     <td>
                       {act.paid ? (
-                        <span className="badge badge-warning">Paid Frontier</span>
+                        <span className="badge badge-warning">Paid flag recorded</span>
                       ) : (
-                        <span className="badge badge-success">Free Tier</span>
+                        <span className="badge badge-neutral">No paid flag recorded</span>
                       )}
                     </td>
                     <td>

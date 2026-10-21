@@ -52,16 +52,17 @@ export const decimalToMinor = (value: string): bigint | null => {
 export const formatMoney = (
   amount: Minor | Decimal | null | undefined,
   currency = 'NGN',
-  isMinor = true
+  isMinor = true,
+  locale = 'en-NG'
 ): string => {
   if (amount === null || amount === undefined) return '—';
   try {
-    if (!isMinor) return new Intl.NumberFormat('en-NG', { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(amount));
+    if (!isMinor) return new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(amount));
     const decimal = minorToDecimal(amount);
     const negative = decimal.startsWith('-');
     const [whole, fraction] = decimal.replace('-', '').split('.');
-    const formatter = new Intl.NumberFormat('en-NG', { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const groupedWhole = new Intl.NumberFormat('en-NG', { maximumFractionDigits: 0 }).format(BigInt(whole));
+    const formatter = new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const groupedWhole = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(BigInt(whole));
     // Format a signed template, then replace its digits with the exact BigInt parts.
     let emittedInteger = false;
     return formatter.formatToParts(negative ? -1 : 1).map(part => {
@@ -81,10 +82,11 @@ export const Money: React.FC<MoneyProps> = ({
   mask = false,
   className = '',
 }) => {
+  const { company } = usePage<SharedProps>().props;
   if (mask) {
     return <span className={`money ${className}`}>••••••</span>;
   }
-  const formatted = formatMoney(amount, currency, isMinor);
+  const formatted = formatMoney(amount, currency, isMinor, company?.locale || 'en-NG');
   const isNegative = typeof amount === 'number' ? amount < 0 : parseFloat(String(amount || 0)) < 0;
   return (
     <span
@@ -214,7 +216,8 @@ export const StatCard: React.FC<{
             onExplain();
           }}
           className="stat-card-explain-btn"
-          title="Explain this number from the verified general ledger"
+          title="View the posted ledger entries behind this number"
+          aria-label={`Explain ${label}`}
         >
           <Sparkles size={10} />
           Explain

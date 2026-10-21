@@ -8,11 +8,13 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('C:/Users/NTK/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const root = fileURLToPath(new URL('../', import.meta.url));
-const output = new URL('../hands-off to ChatGPT/evidence/preview-2026-10-21/browser/', import.meta.url);
+const output = new URL(process.env.TSL_SETTINGS_ACCEPTANCE === '1' ? '../hands-off to ChatGPT/evidence/settings-pwa-integration-2026-10-21/browser/' : '../hands-off to ChatGPT/evidence/preview-2026-10-21/browser/', import.meta.url);
 await mkdir(output, { recursive: true });
-const owner = JSON.parse(await readFile(root + 'storage/framework/testing/preview-demo-access.json', 'utf8'));
+const settingsBatch = process.env.TSL_SETTINGS_ACCEPTANCE === '1';
+const owner = JSON.parse(await readFile(root + (settingsBatch ? 'storage/framework/testing/browser-fixture.json' : 'storage/framework/testing/preview-demo-access.json'), 'utf8'));
 const fixture = JSON.parse(await readFile(root + 'storage/framework/testing/preview-acceptance.json', 'utf8'));
-assert.equal(owner.username, 'synthetic-preview-owner'); assert.equal(fixture.company_id, owner.company_id);
+if (settingsBatch) { assert(owner.username.startsWith('synthetic-qa-')); fixture.second_company_id = owner.privacy_second_company_id; }
+else { assert.equal(owner.username, 'synthetic-preview-owner'); assert.equal(fixture.company_id, owner.company_id); }
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const identity = async () => ({ commit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
   build_manifest_sha256: hash(await readFile(root + 'public/build/manifest.json')) });
@@ -41,7 +43,7 @@ try {
     await login(owner.username, owner.password);
     if (await page.locator('.tsl-company-select').inputValue() !== String(owner.company_id)) await action(() => page.locator('.tsl-company-select').selectOption(String(owner.company_id)));
     await go('/dashboard'); assert.equal(await page.getByRole('button', { name: 'Open user menu', exact: true }).count(), 1);
-    await shot('desktop-dashboard'); return { company: 'Synthetic Owner Preview Business', avatar_controls: 1 };
+    await shot('desktop-dashboard'); return { company_id: owner.company_id, avatar_controls: 1 };
   });
   await check('desktop readable navigation and brand fresh dashboard response', async () => {
     assert(await page.locator('.tsl-nav-link').filter({ hasText: 'Tax overview' }).isVisible());
@@ -62,20 +64,20 @@ try {
     await menu(); await action(() => page.getByRole('link', { name: 'Profile & Preferences', exact: true }).click());
     assert.equal(new URL(page.url()).pathname, '/profile'); await page.getByRole('button', { name: 'Update Profile', exact: true }).waitFor();
     await shot('profile'); await menu(); await action(() => page.locator('#tsl-account-actions').getByRole('link', { name: 'Settings', exact: true }).click());
-    assert.equal(new URL(page.url()).pathname, '/admin/settings'); await page.getByRole('heading', { name: 'Company logo', exact: true }).waitFor();
+    assert.equal(new URL(page.url()).pathname, '/admin/settings'); await page.getByRole('heading', { name: 'Company Logo & Visual Identity', exact: true }).waitFor();
     return { profile_edit_form: true, real_settings: true };
   });
   await check('tenant-controlled real logo upload and brand rendering', async () => {
-    await page.locator('#company-logo').setInputFiles(root + 'storage/framework/testing/preview-company-logo.png');
-    await action(() => page.getByRole('button', { name: 'Save company logo', exact: true }).click());
+    await page.locator('#company_logo_input').setInputFiles(root + 'storage/framework/testing/preview-company-logo.png');
+    await action(() => page.getByRole('button', { name: 'Save Company Logo', exact: true }).click());
     await page.getByText('Company logo updated.', { exact: true }).waitFor();
     const image = page.locator('.tsl-company-logo'); await image.waitFor();
     await page.waitForFunction(() => { const image = document.querySelector('.tsl-company-logo'); return image?.complete && image.naturalWidth === 96; });
     const response = await page.request.get('http://127.0.0.1:8017/companies/' + owner.company_id + '/logo');
     assert.equal(response.status(), 200); assert.match(response.headers()['cache-control'], /private/); assert.match(response.headers()['cache-control'], /no-store/);
     const firstUrl = await image.getAttribute('src');
-    await page.locator('#company-logo').setInputFiles(root + 'storage/framework/testing/preview-company-logo-replacement.png');
-    await action(() => page.getByRole('button', { name: 'Save company logo', exact: true }).click());
+    await page.locator('#company_logo_input').setInputFiles(root + 'storage/framework/testing/preview-company-logo-replacement.png');
+    await action(() => page.getByRole('button', { name: 'Save Company Logo', exact: true }).click());
     await page.waitForFunction(previous => document.querySelector('.tsl-company-logo')?.getAttribute('src') !== previous, firstUrl);
     await page.waitForFunction(() => { const image = document.querySelector('.tsl-company-logo'); return image?.complete && image.naturalWidth === 64; });
     await shot('company-branding-settings'); return { real_upload: true, private_controlled_image: true, safe_fallback_before_upload: true };
@@ -97,7 +99,7 @@ try {
   });
   await check('selected company switching replaces branding and rejects previous logo URL', async () => {
     await action(() => page.locator('.tsl-company-select').selectOption(String(fixture.second_company_id)));
-    await go('/dashboard'); assert((await page.locator('.tsl-brand').innerText()).includes('Synthetic Preview Second Company'));
+    await go('/dashboard'); const selectedCompany = await page.locator('.tsl-company-select option:checked').innerText(); assert((await page.locator('.tsl-brand').innerText()).includes(selectedCompany));
     assert.equal(await page.locator('.tsl-company-logo').count(), 0);
     const denied = await page.request.get('http://127.0.0.1:8017/companies/' + owner.company_id + '/logo'); assert.equal(denied.status(), 404);
     await action(() => page.locator('.tsl-company-select').selectOption(String(owner.company_id))); await go('/dashboard');

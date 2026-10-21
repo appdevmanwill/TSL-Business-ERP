@@ -13,7 +13,7 @@ try { playwright = require('playwright'); }
 catch { playwright = require('C:/Users/NTK/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'); }
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = 'http://127.0.0.1:8017';
-const folder = new URL('../hands-off to ChatGPT/evidence/post-integration/admin-browser/', import.meta.url);
+const folder = new URL(process.env.TSL_SETTINGS_ACCEPTANCE === '1' ? '../hands-off to ChatGPT/evidence/settings-pwa-integration-2026-10-21/admin-browser/' : '../hands-off to ChatGPT/evidence/post-integration/admin-browser/', import.meta.url);
 await mkdir(folder, {recursive:true});
 const fixture = JSON.parse(await readFile(new URL('../storage/framework/testing/browser-fixture.json', import.meta.url), 'utf8'));
 const stamp = Date.now().toString(36);

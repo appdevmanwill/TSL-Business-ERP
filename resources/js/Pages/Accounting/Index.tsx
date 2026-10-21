@@ -228,7 +228,7 @@ export default function AccountingIndex({
 
       <Title
         title="Double-Entry Accounting Core"
-        sub="One authoritative general ledger, verified debit/credit balance, and audit provenance."
+        sub="Review the trial balance, accounts, posted journals and supporting ledger entries."
         actions={
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
             <button
@@ -769,8 +769,9 @@ export default function AccountingIndex({
           </div>
 
           {/* Lines Table */}
-          <div className="table-wrapper">
-            <table>
+          <p className="field-hint">On smaller screens, scroll the journal lines horizontally to reach every field.</p>
+          <div className="table-wrapper" role="region" aria-label="Journal lines" tabIndex={0}>
+            <table className="journal-lines-table">
               <thead>
                 <tr>
                   <th style={{ width: '40%' }}>Account</th>
@@ -838,7 +839,7 @@ export default function AccountingIndex({
                           className="btn-ghost"
                           onClick={() => removeJournalLine(idx)}
                           aria-label={`Remove journal line ${idx + 1}`}
-                          style={{ color: 'var(--tsl-danger)', padding: 4 }}
+                          style={{ color: 'var(--tsl-danger)', minWidth: 44, minHeight: 44, padding: 8 }}
                         >
                           <Trash2 size={15} />
                         </button>

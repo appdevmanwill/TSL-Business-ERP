@@ -2,9 +2,11 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/react';
 import { startPrivacyBoundaryProtection } from './privacy';
+import { startInstallPromptCapture } from './pwa';
 import '../css/app.css';
 
 const pages = import.meta.glob('./Pages/**/*.tsx');
+startInstallPromptCapture();
 
 createInertiaApp({
     title: (title) => (title ? `${title} · TSL Business` : 'TSL Business'),

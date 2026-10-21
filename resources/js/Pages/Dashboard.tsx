@@ -64,6 +64,7 @@ export default function Dashboard({
   // Date filter state
   const [fromDate, setFromDate] = useState(from || '');
   const [toDate, setToDate] = useState(to || '');
+  const filtersChanged = fromDate !== from || toDate !== to;
 
   // Explain This Number modal state
   const [explainMetric, setExplainMetric] = useState<
@@ -80,17 +81,18 @@ export default function Dashboard({
   };
 
   const handlePreset = (preset: 'ytd' | 'mtd' | 'all') => {
-    const today = new Date();
-    const toStr = today.toISOString().split('T')[0];
+    // The server supplies today's company date; browser timezone cannot change its year/month.
+    const toStr = company?.today;
+    if (!toStr) return;
+    const year = toStr.slice(0, 4);
     let fromStr = '';
 
     if (preset === 'ytd') {
-      fromStr = `${today.getFullYear()}-01-01`;
+      fromStr = `${year}-01-01`;
     } else if (preset === 'mtd') {
-      const month = String(today.getMonth() + 1).padStart(2, '0');
-      fromStr = `${today.getFullYear()}-${month}-01`;
+      fromStr = `${toStr.slice(0, 7)}-01`;
     } else {
-      fromStr = `${today.getFullYear() - 1}-01-01`;
+      fromStr = `${Number(year) - 1}-01-01`;
     }
 
     setFromDate(fromStr);
@@ -192,6 +194,11 @@ export default function Dashboard({
         </div>
       </div>
 
+      <p className="field-hint" role="status">
+        Applied reporting period: {from} to {to}.
+        {filtersChanged && ' Date edits are not applied yet. Figures and explanations still use this period.'}
+      </p>
+
       {/* Primary KPI Cards */}
       <div className="grid grid-cols-4" style={{ marginBottom: 20 }}>
         <StatCard
@@ -254,11 +261,11 @@ export default function Dashboard({
       <div className="grid grid-cols-2" style={{ marginBottom: 20 }}>
         {/* Financial Health / Integrity Card */}
         <Card
-          title="Financial Health & Integrity"
-          subtitle="General ledger balance check and financial indicators"
+          title="Ledger Balance & Profit Check"
+          subtitle={`Balance sheet at ${to}; operating result from ${from} to ${to}`}
           actions={
             <span className={`badge ${health.balanced ? 'badge-success' : 'badge-danger'}`}>
-              {health.balanced ? 'Trial Balance: Balanced' : 'Out of Balance'}
+              {health.balanced ? 'Balance Sheet: Balanced' : 'Out of Balance'}
             </span>
           }
         >
@@ -283,8 +290,8 @@ export default function Dashboard({
             <div style={{ flex: 1 }}>
               <h4 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>
                 {health.score >= 80
-                  ? 'General Ledger Balanced & Healthy'
-                  : 'Ledger Attention Required'}
+                  ? 'No balance or loss alerts'
+                  : 'Review balance and profit alerts'}
               </h4>
               <p className="text-muted" style={{ margin: '4px 0 0', fontSize: 13 }}>
                 Profit margin: <strong>{(health.profit_margin * 100).toFixed(1)}%</strong>
@@ -534,8 +541,8 @@ export default function Dashboard({
       {/* Deterministic Explain This Number Modal */}
       <ExplainModal
         metric={explainMetric}
-        from={fromDate}
-        to={toDate}
+        from={from}
+        to={to}
         isOpen={explainMetric !== null}
         onClose={() => setExplainMetric(null)}
       />

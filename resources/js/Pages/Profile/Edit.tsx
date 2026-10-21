@@ -8,7 +8,7 @@ interface SessionItem {
     ip_address: string;
     user_agent: string;
     last_activity: number;
-    is_current?: boolean;
+    is_current: boolean;
 }
 
 interface Props {
@@ -16,7 +16,7 @@ interface Props {
 }
 
 export default function ProfileEdit({ sessions = [] }: Props) {
-    const { auth } = usePage<SharedProps>().props;
+    const { auth, company } = usePage<SharedProps>().props;
     const user = auth.user;
 
     const profileForm = useForm({
@@ -27,7 +27,7 @@ export default function ProfileEdit({ sessions = [] }: Props) {
         phone: user?.phone || '',
         job_title: user?.job_title || '',
         experience_mode: (user?.preferences?.experience_mode || 'professional') as 'simple' | 'professional',
-        theme: (user?.preferences?.theme || 'system') as 'light' | 'dark' | 'system',
+        theme: (user?.preferences?.theme ?? company?.default_theme ?? 'system') as 'light' | 'dark' | 'system',
     });
 
     const passwordForm = useForm({
@@ -52,9 +52,9 @@ export default function ProfileEdit({ sessions = [] }: Props) {
 
     const formatActivity = (timestamp: number) => {
         try {
-            return new Date(timestamp * 1000).toLocaleString();
+            return new Date(timestamp * 1000).toLocaleString(company?.locale || 'en-NG', { timeZone: company?.timezone || 'Africa/Lagos' });
         } catch {
-            return String(timestamp);
+            return 'Activity time unavailable';
         }
     };
 
@@ -241,7 +241,7 @@ export default function ProfileEdit({ sessions = [] }: Props) {
 
                 {/* Active Sessions Card (V02 & V03) */}
                 <Card title="Active Browser Sessions">
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: '1rem' }}>
+                    <p style={{ color: 'var(--tsl-text-muted)', fontSize: '0.875rem', marginBottom: '1rem' }}>
                         Devices currently or recently authenticated with your account.
                     </p>
                     {sessions.length === 0 ? (
@@ -273,7 +273,7 @@ export default function ProfileEdit({ sessions = [] }: Props) {
                             </div>
 
                             {/* Desktop table view */}
-                            <div className="session-table-desktop table-responsive">
+                            <div className="session-table-desktop table-responsive" role="region" aria-label="Active browser sessions table" tabIndex={0}>
                                 <table className="table">
                                     <thead>
                                         <tr>
