@@ -56,7 +56,8 @@ async function login(username, password, target = page) {
   await target.locator('.tsl-shell main').waitFor();
 }
 async function props(path, target = page) {
-  const response = await target.request.get(origin + path, {headers:{'X-Inertia':'true',Accept:'text/html, application/xhtml+xml'}});
+  const version = await target.locator('#app').evaluate(el => JSON.parse(el.dataset.page).version);
+  const response = await target.request.get(origin + path, {headers:{'X-Inertia':'true','X-Inertia-Version':version,Accept:'text/html, application/xhtml+xml'}});
   assert.equal(response.status(),200,'Inertia ' + path);
   return (await response.json()).props;
 }
