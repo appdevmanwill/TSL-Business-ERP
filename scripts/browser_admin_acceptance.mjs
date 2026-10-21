@@ -88,12 +88,12 @@ try {
   await page.getByLabel('Display Name',{exact:true}).fill('Synthetic Admin Browser QA');
   await mutation(page,()=>page.getByRole('button',{name:'Update Profile',exact:true}).click());await success(page,'Profile updated.');
   for(const theme of ['light','dark','system']) {
-    await page.getByLabel('Interface Theme',{exact:true}).selectOption(theme);await mutation(page,()=>page.getByRole('button',{name:'Update Profile',exact:true}).click());await success(page,'Profile updated.');
+    await page.getByLabel(/^Interface Theme/).selectOption(theme);await mutation(page,()=>page.getByRole('button',{name:'Update Profile',exact:true}).click());await success(page,'Profile updated.');
     await page.emulateMedia({colorScheme:'dark'});await page.waitForFunction(expected=>document.documentElement.dataset.theme===expected,theme==='light'?'light':'dark');
     if(theme==='system'){await page.emulateMedia({colorScheme:'light'});await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');}
     check('profile theme '+theme);
   }
-  await page.getByLabel('Display Name',{exact:true}).fill(originalDisplay);await page.getByLabel('Interface Theme',{exact:true}).selectOption(originalTheme);
+  await page.getByLabel('Display Name',{exact:true}).fill(originalDisplay);await page.getByLabel(/^Interface Theme/).selectOption(originalTheme);
   await mutation(page,()=>page.getByRole('button',{name:'Update Profile',exact:true}).click());await success(page,'Profile updated.');check('profile save and original preference restoration');await shot(page,'profile.png');
 
   // Create the limited synthetic member through the actual admin form.
@@ -116,9 +116,9 @@ try {
   await shot(limitedPage,'limited-mobile.png');await limited.close();limited=null;activePage=page;
 
   phase='general settings';await go(page,'/admin/settings');const settingProps=await currentProps(page,'/admin/settings');
-  const savedDefault=settingProps.settings.default_theme || 'light';await page.getByLabel('Default Company Theme',{exact:true}).selectOption('system');
+  const savedDefault=settingProps.settings.default_theme || 'light';await page.getByLabel(/^Default Company Theme/).selectOption('system');
   await mutation(page,()=>page.getByRole('button',{name:'Save General Settings',exact:true}).click());await success(page,'Settings saved.');
-  await page.getByLabel('Default Company Theme',{exact:true}).selectOption(savedDefault);await mutation(page,()=>page.getByRole('button',{name:'Save General Settings',exact:true}).click());await success(page,'Settings saved.');
+  await page.getByLabel(/^Default Company Theme/).selectOption(savedDefault);await mutation(page,()=>page.getByRole('button',{name:'Save General Settings',exact:true}).click());await success(page,'Settings saved.');
   check('general settings save and restoration',{smtp:'not modified'});
 
   // The first disposable historical year exercises all nine actual UI checklist reviews.
