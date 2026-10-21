@@ -1,0 +1,71 @@
+{
+  "status": "FAIL",
+  "source_revision": "04a41c8416cfacb7ae3347fe002f07eba3cdf2d7",
+  "script": "scripts/pwa_privacy_acceptance.mjs",
+  "script_sha256": "21c44e5caeaeea97155c903206ce267b40db72e65da820eaee39d75e46246e9d",
+  "worker_sha256": "1fdb9715186de1026bfa54794549f360f6483e0ec0bd6712044b08d0c0e76a77",
+  "build_manifest_sha256": "9457363405de1ceb1e6c0962924d3074405426dffde1d96c72ae5376547c2c0b",
+  "end_identity": {
+    "source_revision": "04a41c8416cfacb7ae3347fe002f07eba3cdf2d7",
+    "script": "scripts/pwa_privacy_acceptance.mjs",
+    "script_sha256": "21c44e5caeaeea97155c903206ce267b40db72e65da820eaee39d75e46246e9d",
+    "worker_sha256": "1fdb9715186de1026bfa54794549f360f6483e0ec0bd6712044b08d0c0e76a77",
+    "build_manifest_sha256": "9457363405de1ceb1e6c0962924d3074405426dffde1d96c72ae5376547c2c0b"
+  },
+  "environment": "isolated clean Chrome; real localhost Laravel at 127.0.0.1:8017; synthetic data only",
+  "checks": [
+    {
+      "flow": "legacy private cache removal, unrelated cache retention and activated controller",
+      "status": "PASS"
+    },
+    {
+      "flow": "private history encryption and no-store page/JSON/export/attachment policy",
+      "status": "PASS"
+    },
+    {
+      "flow": "logout invalidates private history before offline Back/Forward and reload",
+      "status": "PASS"
+    },
+    {
+      "flow": "logout invalidates another open tab and its offline history",
+      "status": "PASS"
+    },
+    {
+      "flow": "company switch invalidates previous company history and offline financial page",
+      "status": "PASS"
+    },
+    {
+      "flow": "different account cannot restore prior account or fetch its private attachment",
+      "status": "PASS"
+    },
+    {
+      "flow": "offline POST is not queued or replayed after reconnect",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [
+    {
+      "message": "Network Error",
+      "flow": "logout invalidates private history before offline Back/Forward and reload",
+      "path": "/transactions",
+      "stack": "AxiosError: Network Error\n    at A.onerror (http://127.0.0.1:8017/build/assets/app-CkrcliZK.js:15:19968)"
+    },
+    {
+      "message": "Network Error",
+      "flow": "company switch invalidates previous company history and offline financial page",
+      "path": "/transactions",
+      "stack": "AxiosError: Network Error\n    at A.onerror (http://127.0.0.1:8017/build/assets/app-CkrcliZK.js:15:19968)"
+    },
+    {
+      "message": "Network Error",
+      "flow": "different account cannot restore prior account or fetch its private attachment",
+      "path": "/login",
+      "stack": "AxiosError: Network Error\n    at A.onerror (http://127.0.0.1:8017/build/assets/app-CkrcliZK.js:15:19968)"
+    }
+  ],
+  "error": "Browser JavaScript errors occurred during privacy acceptance.\n+ actual - expected\n\n+ [\n+   {\n+     flow: 'logout invalidates private history before offline Back/Forward and reload',\n+     message: 'Network Error',\n+     path: '/transactions',\n+     stack: 'AxiosError: Network Error\\n' +\n+       '    at A.onerror (http://127.0.0.1:8017/build/assets/app-CkrcliZK.js:15:19968)'\n+   },\n+   {\n+     flow: 'company switch invalidates previous company history and offline financial page',\n+     message: 'Network Error',\n+     path: '/transactions',\n+     stack: 'AxiosError: Network Error\\n' +\n+       '    at A.onerror (http://127.0.0.1:8017/build/assets/app-CkrcliZK.js:15:19968)'\n+   },\n+   {\n+     flow: 'different account cannot restore prior account or fetch its private attachment',\n+     message: 'Network Error',\n+     path: '/login',\n+     stack: 'AxiosError: Network Error\\n' +\n+       '    at A.onerror (http://127.0.0.1:8017/build/assets/app-CkrcliZK.js:15:19968)'\n+   }\n+ ]\n- []\n",
+  "limitations": [
+    "Offline POST absence is verified in the displayed latest transaction page and worker sync tags; this script does not certify arbitrary offline ledger replay.",
+    "Already visible information cannot be remotely revoked while a device remains disconnected; boundary events protect cooperating open tabs and later navigation."
+  ]
+}

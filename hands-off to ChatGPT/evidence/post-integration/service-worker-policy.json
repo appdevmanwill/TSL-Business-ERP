@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "flow": "Install fetches only explicit public assets with credentials omitted",
+      "status": "PASS"
+    },
+    {
+      "flow": "Activation purges unsafe legacy TSL cache and preserves unrelated caches",
+      "status": "PASS"
+    },
+    {
+      "flow": "Financial/auth/JSON/download and write requests never enter caching handler",
+      "status": "PASS"
+    },
+    {
+      "flow": "Only same-origin versioned JavaScript/CSS is cached",
+      "status": "PASS"
+    },
+    {
+      "flow": "Private/no-store/no-cache, HTML and redirected static responses are rejected",
+      "status": "PASS"
+    },
+    {
+      "flow": "Online navigation is network-only; offline navigation is generic503 with no private fallback",
+      "status": "PASS"
+    }
+  ],
+  "worker_sha256": "1fdb9715186de1026bfa54794549f360f6483e0ec0bd6712044b08d0c0e76a77",
+  "scope": "Executable worker policy tests; real browser/session acceptance recorded separately."
+}

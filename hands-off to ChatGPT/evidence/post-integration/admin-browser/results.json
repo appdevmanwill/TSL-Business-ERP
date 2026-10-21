@@ -1,0 +1,120 @@
+{
+  "environment": "isolated Chrome, real local Laravel/MySQL, synthetic company only",
+  "commit": "a542a233d5186ffa507724044686e674cb559045",
+  "source_sha256": {
+    "resources/js/Components/UI.tsx": "0eea2a4ebb64621ee554f118df17167614f86ed64d13303de69fa3168da41295",
+    "resources/js/Layouts/AppLayout.tsx": "155a5067c861fd52d1dac32f6eb4f2dd85e51a4119caed46fbe7cac5e4b3f96d",
+    "resources/js/Pages/Accounting/Close.tsx": "a5d870b8841e71772e73ffc4cd482b6f7e3a8b632fd4b26224d22865fe35716b",
+    "resources/js/Pages/Admin/Users.tsx": "e28b8ea8b6574bc18afd27078dd491ad8c821d8ef84c44d83afa8a40d135c49b",
+    "resources/js/Pages/Admin/Settings.tsx": "89ad472d5dd93cc188f8df3fe5d6e1fcc76837f6fd3cbe82ae147f629d41270c",
+    "scripts/browser_admin_acceptance.mjs": "0e7bbaa919b00fa925c133bc50424a795712f00a4470cdcf4678bfcc33088ecd"
+  },
+  "checks": [
+    {
+      "flow": "server-assisted fixture preparation",
+      "status": "PASS",
+      "scope": "company-scoped limited role; two unused historical years; no secrets exported"
+    },
+    {
+      "flow": "owner login on real Laravel",
+      "status": "PASS"
+    },
+    {
+      "flow": "profile theme light",
+      "status": "PASS"
+    },
+    {
+      "flow": "profile theme dark",
+      "status": "PASS"
+    },
+    {
+      "flow": "profile theme system",
+      "status": "PASS"
+    },
+    {
+      "flow": "profile save and original preference restoration",
+      "status": "PASS"
+    },
+    {
+      "flow": "modal Tab remains inside dialog",
+      "status": "PASS"
+    },
+    {
+      "flow": "modal Escape restores invoking control focus",
+      "status": "PASS"
+    },
+    {
+      "flow": "company user creation with limited non-owner role",
+      "status": "PASS"
+    },
+    {
+      "flow": "company member suspension",
+      "status": "PASS"
+    },
+    {
+      "flow": "company member reactivation",
+      "status": "PASS"
+    },
+    {
+      "flow": "view-only transactions hide posting form",
+      "status": "PASS"
+    },
+    {
+      "flow": "view-only contacts hide write controls",
+      "status": "PASS"
+    },
+    {
+      "flow": "mobile navigation respects permissions",
+      "status": "PASS"
+    },
+    {
+      "flow": "limited user report export denied by server",
+      "status": "PASS"
+    },
+    {
+      "flow": "unrelated company switch denied",
+      "status": "PASS"
+    },
+    {
+      "flow": "general settings save and restoration",
+      "status": "PASS",
+      "smtp": "not modified"
+    },
+    {
+      "flow": "historical fiscal year creation through UI",
+      "status": "PASS"
+    },
+    {
+      "flow": "nine mandatory close reviews completed by keyboard and real UI",
+      "status": "PASS"
+    },
+    {
+      "flow": "period lock through confirmation",
+      "status": "PASS"
+    },
+    {
+      "flow": "period reopen invalidates all nine checklist attestations",
+      "status": "PASS"
+    },
+    {
+      "flow": "server-assisted FY-close prerequisites",
+      "status": "PASS",
+      "periods": 12,
+      "scope": "second synthetic historical year; nine evidence reviews per period plus locks"
+    },
+    {
+      "flow": "closed fiscal-year controls and report availability use server status",
+      "status": "PASS"
+    },
+    {
+      "flow": "UI fiscal-year close and reproducible JSON snapshot download",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "networkErrors": [],
+  "limitations": [
+    "Real production, SMTP delivery, genuine FY2023 workbook and complete UI parity are outside this harness.",
+    "Server-assisted role and second-year close setup are explicitly labeled."
+  ]
+}

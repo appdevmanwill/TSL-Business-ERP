@@ -1,0 +1,30 @@
+{
+  "environment": "isolated Chrome, real local Laravel/MySQL, synthetic company only",
+  "commit": "d02a3b5574974a318ddccde43aa7debbf1a10acb",
+  "source_sha256": {
+    "resources/js/Components/UI.tsx": "b0dfa0035284a514f2ee9a54d189dbbc7e37233c155f8bcc426307e5f262232b",
+    "resources/js/Layouts/AppLayout.tsx": "3aee02600ea5e71a64513811934822ca8d7889db23f8baeb0559b8fed4084d2f",
+    "resources/js/Pages/Accounting/Close.tsx": "a5d870b8841e71772e73ffc4cd482b6f7e3a8b632fd4b26224d22865fe35716b",
+    "resources/js/Pages/Admin/Users.tsx": "e28b8ea8b6574bc18afd27078dd491ad8c821d8ef84c44d83afa8a40d135c49b",
+    "resources/js/Pages/Admin/Settings.tsx": "89ad472d5dd93cc188f8df3fe5d6e1fcc76837f6fd3cbe82ae147f629d41270c",
+    "scripts/browser_admin_acceptance.mjs": "27d62b2b4d5f3628ed801bc93696b55660e864e86986be2eb9f543ff46d420cd"
+  },
+  "checks": [
+    {
+      "flow": "server-assisted fixture preparation",
+      "status": "PASS",
+      "scope": "company-scoped limited role; two unused historical years; no secrets exported"
+    },
+    {
+      "flow": "admin browser execution",
+      "status": "FAIL",
+      "error": "page.goto: Timeout 30000ms exceeded."
+    }
+  ],
+  "pageErrors": [],
+  "networkErrors": [],
+  "limitations": [
+    "Real production, SMTP delivery, genuine FY2023 workbook and complete UI parity are outside this harness.",
+    "Server-assisted role and second-year close setup are explicitly labeled."
+  ]
+}

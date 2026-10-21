@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "composer_advisories": 0,
+  "composer_abandoned": 0,
+  "npm_reported_vulnerabilities": 0,
+  "composer_development_build_age_warning": "retained in raw log; validation/platform/install passed",
+  "scope": "Dated dependency audit snapshot; not a guarantee against unknown vulnerabilities",
+  "lock_sha256": {
+    "composer.lock": "1f197f10ee2ba9fd50a7a88c94edd617266c5631a3cfd3c8074619a94f423184",
+    "package-lock.json": "719665f00b47af5f0d2a9adfba14e3fb0c2b37b9061db0b872952456967df3ab"
+  },
+  "installation_note": "Fresh composer install and npm ci completed earlier in the consolidated post-merge batch; dependency locks have not changed since installation. Final validate/platform/audits/typecheck passed on the frozen candidate."
+}

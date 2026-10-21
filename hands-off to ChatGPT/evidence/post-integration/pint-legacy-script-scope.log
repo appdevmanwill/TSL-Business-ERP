@@ -1,0 +1,1 @@
+{"tool":"pint","result":"fail","files":[{"path":"scripts\\pure_accounting_self_test.php","fixers":["single_space_around_construct","blank_line_after_opening_tag","control_structure_braces","whitespace_after_comma_in_array","no_multiple_statements_per_line","braces_position","statement_indentation","binary_operator_spaces"]}]}

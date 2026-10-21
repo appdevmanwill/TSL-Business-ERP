@@ -1,0 +1,26 @@
+{
+  "source_revision": "a542a233d5186ffa507724044686e674cb559045",
+  "branch": "codex/master-integration",
+  "local_config_nonsecret": {
+    "APP_ENV": "local",
+    "APP_DEBUG": "false",
+    "APP_URL": "http://127.0.0.1:8017",
+    "DB_CONNECTION": "mysql",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "33316",
+    "DB_DATABASE": "tsl_business_candidate",
+    "SESSION_DRIVER": "database",
+    "QUEUE_CONNECTION": "database",
+    "MAIL_MAILER": "log",
+    "AI_MODE": "off"
+  },
+  "network_scope": "Application verification targeted localhost; dependency registries used for installation/audits; no production or provider mutations",
+  "versions": {
+    "php": "PHP 8.4.24 (cli) (built: Jul 29 2026 06:00:56) (ZTS Visual C++ 2022 x64)",
+    "node": "v26.7.0",
+    "composer": "Composer 2.10 development build; exact validation/platform logs retained"
+  },
+  "test_database": "separate guarded tsl_business_tests at 127.0.0.1:33316; SQLite :memory:",
+  "timezone": "Africa/Lagos",
+  "date": "2026-10-21"
+}

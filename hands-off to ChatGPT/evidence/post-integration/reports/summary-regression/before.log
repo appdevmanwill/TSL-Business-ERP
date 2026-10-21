@@ -1,0 +1,23 @@
+PHPUnit 12.5.40 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.24
+Configuration: C:\Users\NTK\Projects\TSL-Nsikan\TSL_integration_financial\phpunit.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:06.683, Memory: 74.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\FinancialAggregateContractTest::test_executive_summary_preserves_maximum_supported_decimal_through_xlsx_round_trip
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'s'
++'n'
+
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_integration_financial\tests\Feature\FinancialAggregateContractTest.php:68
+
+FAILURES!
+Tests: 1, Assertions: 1, Failures: 1.

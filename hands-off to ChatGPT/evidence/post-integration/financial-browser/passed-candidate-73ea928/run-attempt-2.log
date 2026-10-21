@@ -1,0 +1,27 @@
+PASS Synthetic owner login in clean Chrome
+PASS Income VAT confirmation, exact same-UUID retry and no duplicate journal
+PASS Expense VAT form with explicit posting confirmation
+PASS Accounting validation stays visible and commits nothing
+PASS Invoice VAT draft creation and explicit ledger posting
+PASS Second invoice VAT draft creation and posting
+PASS Supplier bill VAT draft creation and explicit posting
+PASS Source credit copies original account and VAT line
+FAIL Two-document partial receipt allocations: locator.waitFor: Timeout 45000ms exceeded.
+Call log:
+[2m  - waiting for getByText('Payment posted.', { exact: true }) to be visible[22m
+
+FAIL Two-document final receipt allocations exhaust balances: locator.waitFor: Timeout 45000ms exceeded.
+Call log:
+[2m  - waiting for getByText('Payment posted.', { exact: true }) to be visible[22m
+
+FAIL Supplier bill settlement through payment direction: locator.waitFor: Timeout 45000ms exceeded.
+Call log:
+[2m  - waiting for getByText('Payment posted.', { exact: true }) to be visible[22m
+
+PASS Foreign invoice preserves original functional-currency rate
+FAIL Cross-currency receipt uses distinct document and payment allocations: locator.waitFor: Timeout 45000ms exceeded.
+Call log:
+[2m  - waiting for getByText('Payment posted.', { exact: true }) to be visible[22m
+
+PASS Manual journal reversal preserves original lines and rejects repeat
+{"passed":11,"failed":4,"page_errors":0}

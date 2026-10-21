@@ -1,0 +1,1 @@
+{"checks":[{"flow":"server-assisted fixture preparation","status":"PASS","scope":"company-scoped limited role; two unused historical years; no secrets exported"},{"flow":"admin browser execution","status":"FAIL","error":"page.goto: Timeout 30000ms exceeded."}],"pageErrorCount":0,"networkErrorCount":0}

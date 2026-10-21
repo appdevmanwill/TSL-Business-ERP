@@ -1,0 +1,5 @@
+{"flow":"legacy private cache removal, unrelated cache retention and activated controller","status":"STARTED"}
+{"flow":"legacy private cache removal, unrelated cache retention and activated controller","status":"PASS"}
+{"flow":"private history encryption and no-store page/JSON/export/attachment policy","status":"STARTED"}
+{"flow":"private history encryption and no-store page/JSON/export/attachment policy","status":"FAIL"}
+{"status":"FAIL","checks":[{"flow":"legacy private cache removal, unrelated cache retention and activated controller","status":"PASS"},{"flow":"private history encryption and no-store page/JSON/export/attachment policy","status":"FAIL"}],"pageErrorCount":0}

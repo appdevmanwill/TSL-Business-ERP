@@ -1,0 +1,9 @@
+Code,Account,Type,Debit,Credit,Balance
+1000,"Cash & Bank",asset,15986.63,121.43,15865.20
+1100,"Accounts Receivable",asset,31505.00,15236.50,16268.50
+1150,"Input VAT",asset,10.50,0.00,10.50
+2000,"Accounts Payable",liability,53.75,107.50,53.75
+2100,"Output VAT",liability,3.00,150.00,147.00
+3000,"Share Capital",equity,24.68,148.13,123.45
+4000,"Sales Revenue",income,40.00,32000.00,31960.00
+6000,"Operating Expenses",expense,140.00,0.00,140.00

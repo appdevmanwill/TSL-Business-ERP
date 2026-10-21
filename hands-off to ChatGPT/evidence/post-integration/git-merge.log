@@ -1,0 +1,5 @@
+Auto-merging resources/css/app.css
+CONFLICT (content): Merge conflict in resources/css/app.css
+Auto-merging resources/views/app.blade.php
+CONFLICT (content): Merge conflict in resources/views/app.blade.php
+Automatic merge failed; fix conflicts and then commit the result.

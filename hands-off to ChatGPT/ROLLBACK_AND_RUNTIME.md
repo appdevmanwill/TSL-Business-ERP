@@ -1,46 +1,26 @@
-# Preservation, runtime and next integration
+# Preservation and local runtime
 
-## Checkpoints
+## Source recovery
 
-- Supplied source checkpoint: `8fba6ed`.
-- Preserved security implementation: original `456fca2` (14 files), integrated as `fe2e6ab`, with subsequent bounded follow-ups.
-- Accounting implementation: original `9a866bf`, integrated as `12e1255`.
-- Consolidated backend baseline: `22e334a`; final source revision is recorded in `SOURCE_REVISION.txt`.
-- Canonical checkout: `C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel`, branch `codex/master-integration`.
-- Frontend checkout verified with Git: `C:/Users/NTK/Projects/TSL-Nsikan/TSL_antigravity_ui`, branch `antigravity/ui`. Canonical `ui_worktree` is a junction to it. Do not create a replacement or reset its in-progress work.
+- Canonical checkout: `C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel`, `codex/master-integration`.
+- Original supplied source checkpoint: `8fba6ed`. The original 14-file security patch `456fca2` is preserved and integrated as `fe2e6ab`.
+- Backend checkpoint: `b3382dc1725`; recovery reference: `codex/premerge-backend-20261020`. Private premerge status/diff snapshots are retained under ignored `storage/framework/testing/premerge-20261020`.
+- Delivered UI worktree: `C:/Users/NTK/Projects/TSL-Nsikan/TSL_antigravity_ui`, `antigravity/ui`, `a019a9444fc01ee497249fa67f6191df3205294a`. The canonical `ui_worktree` junction points there. It was not reset or overwritten.
+- UI merge: `3bff9381c60a6bea7eb5c1be721e7986e11156c6`. Source revision and follow-up history are recorded in SOURCE_REVISION.txt and CHANGES.md.
 
-No original source or frontend changes were discarded. Review history/diffs before choosing a checkpoint. A safe source comparison can use a separate detached worktree; do not reset the active canonical checkout or restore old source over current work.
+Use a separate detached worktree for comparison/recovery. Do not reset the canonical source or restore historical ZIPs over current files. Older evidence and the original UI bundle/patch remain local; the new canonical ZIP supersedes the premerge review package.
 
-## Local runtime
+## Runtime and data boundary
 
-- Laravel: `http://127.0.0.1:8017`.
-- Private, isolated MySQL instance: `127.0.0.1:33316`; schemas `tsl_business_candidate` and `tsl_business_tests`.
-- Existing system MySQL service on its original port was not reconfigured.
-- Generated app/database/login secrets remain in ignored `.env` and `storage/framework/testing/`; never copy them into the review ZIP or chat. The UI agent can read the generated synthetic browser fixture privately at `storage/framework/testing/browser-fixture.json` if required.
-- Private dumps/restored files and disposable restore schemas are retained locally. `evidence/restore-drill.json` identifies their measured proof without exporting credentials or SQL dumps.
+- Laravel: `http://127.0.0.1:8017`, direct local PHP development server using Laravel's installed router and `public` working directory.
+- Private isolated MySQL 8.4: `127.0.0.1:33316`, schemas `tsl_business_candidate` and `tsl_business_tests`. The existing system MySQL service was not reconfigured.
+- `.env` has local-only generated credentials, `APP_DEBUG=false`, `AI_MODE=off`, database sessions/queue and log mail. Private synthetic fixture/admin secrets remain in ignored `storage/framework/testing/`.
+- Guarded test setup refuses destructive database operations outside SQLite `:memory:` or explicitly named localhost MySQL test schema. Browser helpers submit only synthetic candidate data.
+- Restore drill makes a fresh disposable schema, compares all row counts, ledger aggregates and restored private-file hashes. Dumps/private ZIPs remain ignored locally; no customer data or credentials are exported.
+- Dependency directories are excluded. Reinstall from genuine lockfiles; the portable archive includes the verified production asset build. The review ZIP is a source candidate, not an unattended production installer.
 
-The helper scripts refuse environments other than the named isolated runtime. `tests/TestCase.php` refuses destructive test setup outside in-memory SQLite or the explicit localhost MySQL test schema. These helpers are not production backup automation.
+## Reverification
 
-## Reverification commands
+Run the exact commands and environment guards in TEST_RESULTS.md. Run browser suites sequentially on one frozen source/build with the isolated candidate server. Do not run migration-fresh against the candidate or a real database. An initial `artisan serve` process stalled its redirected output pipe; the direct installed Laravel router was verified and used for final browser execution. That was a local runner repair, not an application rewrite.
 
-```text
-composer install --no-interaction --prefer-dist
-composer validate --strict
-composer check-platform-reqs
-npm ci
-npm run typecheck
-npm run build
-php artisan test --compact
-php scripts/test_mysql.php
-php scripts/concurrency_probe.php
-node scripts/browser_acceptance.mjs
-php scripts/local_restore_drill.php
-```
-
-The browser helper uses a clean Chrome context and private synthetic fixture. It writes real form submissions into the synthetic candidate; repeated runs intentionally create additional test events. The concurrency probe creates a separate synthetic company. Neither is suitable for real books. The browser helper is baseline QA and may need selector adaptation after the delivered UI changes, with failures investigated rather than hidden.
-
-## UI integration gate
-
-Wait for committed Antigravity delivery and its evidence. Verify the actual worktree/branch/commit with Git again. Preserve the backend revision and review the complete UI diff, then integrate with local conflict resolution. Keep source/financial/security code authoritative and reconcile the contract, including stable UUIDs, fiscalYears props, error responses, safe AI text, source credits and attachments. Run the entire automated and real-browser regression suite afterward and regenerate manifests, ZIP and SHA-256. Do not mark the project complete while this gate remains outstanding.
-
-Production rollback requires separately verified hosted DB/private-storage backups and an owner-approved data reconciliation plan. No production restore/deployment authority is implied by these local checkpoints.
+Production rollback requires independently verified hosted DB/private-storage backups and an approved data reconciliation plan. No production deployment or restore is authorized by these local checkpoints.

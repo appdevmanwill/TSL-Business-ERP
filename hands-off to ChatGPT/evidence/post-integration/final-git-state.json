@@ -1,0 +1,17 @@
+{
+  "canonical_path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel",
+  "canonical_branch": "codex/master-integration",
+  "tested_source_revision": "a542a233d5186ffa507724044686e674cb559045",
+  "ui_path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_antigravity_ui",
+  "ui_branch": "antigravity/ui",
+  "ui_head": "a019a9444fc01ee497249fa67f6191df3205294a",
+  "ui_status": "",
+  "common_ancestor": "4bb5bf89cbbe59730e79067a901f399975a90257",
+  "merge_commit": "3bff9381c60a6bea7eb5c1be721e7986e11156c6",
+  "recovery_reference": "b3382dc1725db2f2f410cc24f262e797a0990dd2",
+  "tracked_env_files": "",
+  "current_nonhandoff_tracked_diff": "",
+  "production_mutation": "none; local Git only, no remote push/tag/deploy",
+  "canonical_head_at_acceptance": "a542a233d5186ffa507724044686e674cb559045",
+  "original_UI_and_security_ancestors_verified": true
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\hands-off to ChatGPT\evidence\post-integration\verify_release_evidence.py", line 22, in <module>
+    assert match, f'No complete passing suite: {name}'
+           ^^^^^
+AssertionError: No complete passing suite: tests-release-sqlite.log

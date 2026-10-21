@@ -1,0 +1,22 @@
+{
+  "probe": "Actual UI formatter loaded from canonical source; numeric JSON parsed by native Node; no browser/server/database",
+  "unsafeAggregate": {
+    "parsedLiabilities": 9007199254740992,
+    "liabilitiesSafe": false,
+    "individualLiabilityDisplay": "—",
+    "exactCombinedMinor": 2,
+    "clientCombinedMinor": 1,
+    "clientCombinedIsSafe": true,
+    "clientCombinedDisplay": "₦0.01",
+    "expectedCombinedDisplay": "₦0.02",
+    "silentWrongCombinedTotal": true
+  },
+  "contraRows": {
+    "actualRevenue": -1000,
+    "displayedRevenueRow": "₦10.00",
+    "expectedRevenueRow": "-₦10.00",
+    "actualExpenses": -500,
+    "displayedExpenseRow": "₦5.00",
+    "expectedExpenseRow": "-₦5.00"
+  }
+}

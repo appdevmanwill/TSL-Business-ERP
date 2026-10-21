@@ -1,0 +1,18 @@
+{
+  "inspected_at": "2026-10-21T04:34:52.1259312Z",
+  "canonical_head_at_manifest": "f1892b16d2b0461b8effa438bc051b53a1a75d40",
+  "scope": "Read-only source inspection; pure PHP and Node only; no Laravel bootstrap, DB, browser, or server requests",
+  "source_hashes": {
+    "app/Services/Money.php": "02b86e0d2d77f64525be3c480ab0bfe22f2e5964bd4f8259552767f8e54de3ca",
+    "app/Domain/Accounting/LedgerInvariant.php": "d1492da1e54d47614f10530afb7c90f55d22b0c206c7094b7d183f9d1f6c2fb0",
+    "app/Services/FinancialStatementService.php": "a8ca515be0ef9c9f54146ce88b7fefe5208b76bdb4a407375b70821b482f9fdb",
+    "app/Services/PaymentService.php": "5aa5c037bf66c8be4db026fe2fa2fe4c7d40849b0d2c141a74813d3cc4e5599f",
+    "app/Services/DocumentService.php": "0127d250e4e0fdf0c13790f9e3e8aa098dc37f7a02773c1e14cfdd88fdca0a49",
+    "app/Http/Middleware/IdempotentPosting.php": "c0b6d4c1870017f26ef664fa5dd8e6a13e81097d2c52be455c5498578ce85fc4",
+    "app/Http/Controllers/LedgerEvidenceController.php": "0a3f58dccf610717dc48ef2726fd21d58d7c55edcd9870c76fd541caa90844db",
+    "resources/js/Components/UI.tsx": "0eea2a4ebb64621ee554f118df17167614f86ed64d13303de69fa3168da41295",
+    "resources/js/Pages/Reports/Index.tsx": "e556e9fa73f21aed0727a054a8ffbfe58c676017a813025f5aa3193f8220327e",
+    "tests/Feature/CalendarDateContractTest.php": "89c9a8503c8985eee1d8fe99f997b8030bfca636d54775f6ca9a123ceb785fd9",
+    "tests/Feature/FinancialFrontendContractTest.php": "37ef33ea3f19ce999e9c32e4733dc776ca74893994022361093b28e7cd7dc793"
+  }
+}

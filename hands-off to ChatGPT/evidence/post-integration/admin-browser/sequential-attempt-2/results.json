@@ -1,0 +1,67 @@
+{
+  "environment": "isolated Chrome, real local Laravel/MySQL, synthetic company only",
+  "commit": "48cc9f81bbf9558398c17cedc00777f42f12598c",
+  "source_sha256": {
+    "resources/js/Components/UI.tsx": "0eea2a4ebb64621ee554f118df17167614f86ed64d13303de69fa3168da41295",
+    "resources/js/Layouts/AppLayout.tsx": "16d08b452e101632ff4a7dd462eeeff83e4fa14e0e9cc3b56ceaf8268640f9b6",
+    "resources/js/Pages/Accounting/Close.tsx": "a5d870b8841e71772e73ffc4cd482b6f7e3a8b632fd4b26224d22865fe35716b",
+    "resources/js/Pages/Admin/Users.tsx": "e28b8ea8b6574bc18afd27078dd491ad8c821d8ef84c44d83afa8a40d135c49b",
+    "resources/js/Pages/Admin/Settings.tsx": "89ad472d5dd93cc188f8df3fe5d6e1fcc76837f6fd3cbe82ae147f629d41270c",
+    "scripts/browser_admin_acceptance.mjs": "01af3bbe40b0e29bc17753c626476462d475049cb75ac127265e3c3da244958c"
+  },
+  "checks": [
+    {
+      "flow": "server-assisted fixture preparation",
+      "status": "PASS",
+      "scope": "company-scoped limited role; two unused historical years; no secrets exported"
+    },
+    {
+      "flow": "owner login on real Laravel",
+      "status": "PASS"
+    },
+    {
+      "flow": "profile theme light",
+      "status": "PASS"
+    },
+    {
+      "flow": "profile theme dark",
+      "status": "PASS"
+    },
+    {
+      "flow": "profile theme system",
+      "status": "PASS"
+    },
+    {
+      "flow": "profile save and original preference restoration",
+      "status": "PASS"
+    },
+    {
+      "flow": "modal Tab remains inside dialog",
+      "status": "PASS"
+    },
+    {
+      "flow": "modal Escape restores invoking control focus",
+      "status": "PASS"
+    },
+    {
+      "flow": "company user creation with limited non-owner role",
+      "status": "PASS"
+    },
+    {
+      "flow": "company member suspension",
+      "status": "PASS"
+    },
+    {
+      "flow": "admin browser execution",
+      "phase": "company user administration",
+      "status": "FAIL",
+      "error": "locator.waitFor: Error: strict mode violation: locator('tbody tr').filter({ hasText: 'admin_qa_mvhmlucn' }).locator('.badge').filter({ hasText: /^active$/i }) resolved to 2 elements:"
+    }
+  ],
+  "pageErrors": [],
+  "networkErrors": [],
+  "limitations": [
+    "Real production, SMTP delivery, genuine FY2023 workbook and complete UI parity are outside this harness.",
+    "Server-assisted role and second-year close setup are explicitly labeled."
+  ]
+}

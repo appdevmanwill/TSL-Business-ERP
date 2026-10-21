@@ -1,0 +1,25 @@
+[PASS] server-assisted fixture preparation
+[PASS] owner login on real Laravel
+[PASS] profile theme light
+[PASS] profile theme dark
+[PASS] profile theme system
+[PASS] profile save and original preference restoration
+[PASS] modal Tab remains inside dialog
+[PASS] modal Escape restores invoking control focus
+[PASS] company user creation with limited non-owner role
+[PASS] company member suspension
+[PASS] company member reactivation
+[PASS] view-only transactions hide posting form
+[PASS] view-only contacts hide write controls
+[PASS] mobile navigation respects permissions
+[PASS] limited user report export denied by server
+[PASS] unrelated company switch denied
+[PASS] general settings save and restoration
+[PASS] historical fiscal year creation through UI
+[PASS] nine mandatory close reviews completed by keyboard and real UI
+[PASS] period lock through confirmation
+[PASS] period reopen invalidates all nine checklist attestations
+[PASS] server-assisted FY-close prerequisites
+[PASS] closed fiscal-year controls and report availability use server status
+[PASS] UI fiscal-year close and reproducible JSON snapshot download
+{"checks":[{"flow":"server-assisted fixture preparation","status":"PASS","scope":"company-scoped limited role; two unused historical years; no secrets exported"},{"flow":"owner login on real Laravel","status":"PASS"},{"flow":"profile theme light","status":"PASS"},{"flow":"profile theme dark","status":"PASS"},{"flow":"profile theme system","status":"PASS"},{"flow":"profile save and original preference restoration","status":"PASS"},{"flow":"modal Tab remains inside dialog","status":"PASS"},{"flow":"modal Escape restores invoking control focus","status":"PASS"},{"flow":"company user creation with limited non-owner role","status":"PASS"},{"flow":"company member suspension","status":"PASS"},{"flow":"company member reactivation","status":"PASS"},{"flow":"view-only transactions hide posting form","status":"PASS"},{"flow":"view-only contacts hide write controls","status":"PASS"},{"flow":"mobile navigation respects permissions","status":"PASS"},{"flow":"limited user report export denied by server","status":"PASS"},{"flow":"unrelated company switch denied","status":"PASS"},{"flow":"general settings save and restoration","status":"PASS","smtp":"not modified"},{"flow":"historical fiscal year creation through UI","status":"PASS"},{"flow":"nine mandatory close reviews completed by keyboard and real UI","status":"PASS"},{"flow":"period lock through confirmation","status":"PASS"},{"flow":"period reopen invalidates all nine checklist attestations","status":"PASS"},{"flow":"server-assisted FY-close prerequisites","status":"PASS","periods":12,"scope":"second synthetic historical year; nine evidence reviews per period plus locks"},{"flow":"closed fiscal-year controls and report availability use server status","status":"PASS"},{"flow":"UI fiscal-year close and reproducible JSON snapshot download","status":"PASS"}],"pageErrorCount":0,"networkErrorCount":0}

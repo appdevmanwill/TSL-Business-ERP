@@ -1,0 +1,7 @@
+{
+  "acceptance": "NOT VERIFIED; sequential rerun required",
+  "source_commit": "d02a3b5574974a318ddccde43aa7debbf1a10acb",
+  "status": "COMPLETED_WITH_NAVIGATION_TIMEOUT",
+  "reason": "At the root-requested stop check, the admin helper had already exited. No matching admin Node helper or descendants remained and no process was terminated. Actual results.json records the initial page.goto 30000 ms timeout under the parallel browser run.",
+  "terminated_processes": []
+}

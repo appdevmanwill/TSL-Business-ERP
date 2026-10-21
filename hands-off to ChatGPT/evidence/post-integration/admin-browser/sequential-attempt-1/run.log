@@ -1,0 +1,3 @@
+[PASS] server-assisted fixture preparation
+[PASS] owner login on real Laravel
+{"checks":[{"flow":"server-assisted fixture preparation","status":"PASS","scope":"company-scoped limited role; two unused historical years; no secrets exported"},{"flow":"owner login on real Laravel","status":"PASS"},{"flow":"admin browser execution","phase":"profile and theme","status":"FAIL","error":"locator.selectOption: Timeout 45000ms exceeded."}],"pageErrorCount":0,"networkErrorCount":0}

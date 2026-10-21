@@ -1,0 +1,18 @@
+[
+  {
+    "finished_utc": "2026-10-21T05:32:01.2290787Z",
+    "suite": "privacy",
+    "command": "node scripts/pwa_privacy_acceptance.mjs",
+    "started_utc": "2026-10-21T05:29:32.4400600Z",
+    "exit_code": 0,
+    "log": "hands-off to ChatGPT/evidence/post-integration/privacy/run.log"
+  },
+  {
+    "finished_utc": "2026-10-21T05:36:50.6675690Z",
+    "suite": "financial",
+    "command": "node scripts/browser_financial_acceptance.mjs",
+    "started_utc": "2026-10-21T05:32:01.4544116Z",
+    "exit_code": 1,
+    "log": "hands-off to ChatGPT/evidence/post-integration/financial-browser/run.log"
+  }
+]

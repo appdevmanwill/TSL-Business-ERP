@@ -1,0 +1,124 @@
+[
+  {
+    "label": "activated worker",
+    "found": [
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/offline.html",
+        "type": "text/html; charset=UTF-8",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/favicon.svg",
+        "type": "image/svg+xml",
+        "permitted": true,
+        "privateBody": false
+      }
+    ],
+    "violations": []
+  },
+  {
+    "label": "private routes fetched",
+    "found": [
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/offline.html",
+        "type": "text/html; charset=UTF-8",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/favicon.svg",
+        "type": "image/svg+xml",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/build/assets/app-BUL3O9N_.css",
+        "type": "text/css; charset=UTF-8",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/build/assets/app-BaOc00Ch.js",
+        "type": "application/javascript",
+        "permitted": true,
+        "privateBody": true
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/build/assets/Login-DwszSL5g.js",
+        "type": "application/javascript",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/build/assets/AuthLayout-BeC0Z_4n.js",
+        "type": "application/javascript",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/build/assets/circle-check-DdyBd4OY.js",
+        "type": "application/javascript",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/build/assets/eye-BP0FiEAd.js",
+        "type": "application/javascript",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/build/assets/Dashboard-qlcU_JGX.js",
+        "type": "application/javascript",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/build/assets/AppLayout-CTUU_enV.js",
+        "type": "application/javascript",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/build/assets/calendar-CxViRGBN.js",
+        "type": "application/javascript",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/build/assets/Index-CLtbHsUt.js",
+        "type": "application/javascript",
+        "permitted": true,
+        "privateBody": false
+      },
+      {
+        "cache": "tsl-business-public-v2",
+        "path": "/build/assets/file-spreadsheet-46iEHHTK.js",
+        "type": "application/javascript",
+        "permitted": true,
+        "privateBody": false
+      }
+    ],
+    "violations": [
+      {
+        "path": "/build/assets/app-BaOc00Ch.js",
+        "reason": "private_body"
+      }
+    ]
+  }
+]

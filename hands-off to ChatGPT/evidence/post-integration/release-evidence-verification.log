@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "tested_source_revision": "a542a233d5186ffa507724044686e674cb559045",
+  "sqlite": {
+    "tests": 99,
+    "assertions": 947
+  },
+  "mysql": {
+    "tests": 99,
+    "assertions": 947
+  },
+  "browser_flows": {
+    "financial": 16,
+    "general_responsive": 16,
+    "admin_close": 24,
+    "privacy": 7
+  },
+  "frozen_source_files_verified": 202,
+  "build_manifest_sha256": "1532e0b1282fa5da8af22340e752a19a9a31d2c63ff4183ad905eb42b561e8d6",
+  "private_files_restored": 138,
+  "tables_restored": 59,
+  "release_verdict": "Local release candidate; production NO-GO pending external gates; no deployment authorized"
+}

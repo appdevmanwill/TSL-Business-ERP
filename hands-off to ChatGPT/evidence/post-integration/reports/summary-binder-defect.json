@@ -1,0 +1,9 @@
+{
+    "status": "DEFECT FOUND",
+    "scope": "standalone actual PhpSpreadsheet summary binder; no database\/browser mutation",
+    "input_decimal": "90071992547409.91",
+    "cell_type": "n",
+    "cell_value": 90071992547409.9,
+    "formatted_to_two_decimals": "90071992547409.91",
+    "source_revision": "aa933227da3fd0e3469dfb364b9352aa99943dba"
+}

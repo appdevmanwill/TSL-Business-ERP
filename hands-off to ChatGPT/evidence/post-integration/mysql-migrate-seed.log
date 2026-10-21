@@ -1,0 +1,21 @@
+Guard verified: 127.0.0.1:33316 / tsl_business_tests (disposable).
+
+  Dropping all tables ........................................................................................ 5s DONE
+
+   INFO  Preparing database.  
+
+  Creating migration table ............................................................................. 188.45ms DONE
+
+   INFO  Running migrations.  
+
+  0001_01_01_000000_create_system_tables ..................................................................... 1s DONE
+  2026_10_17_000100_create_tsl_core ......................................................................... 17s DONE
+  2026_10_17_000200_create_operations ....................................................................... 14s DONE
+  2026_10_17_000300_create_intelligence_reporting_governance ................................................ 12s DONE
+  2026_10_20_000400_harden_tenant_and_import_controls ........................................................ 1s DONE
+RuntimeException: Fresh test migrations/seeding did not satisfy the empty-user permission catalogue contract.
+  2026_10_20_000500_create_posting_request_receipts .......................................................... 1s DONE
+
+
+   INFO  Seeding database.  
+

@@ -1,0 +1,21 @@
+Guard verified: 127.0.0.1:33316 / tsl_business_tests (disposable).
+
+  Dropping all tables ........................................................................................ 2s DONE
+
+   INFO  Preparing database.  
+
+  Creating migration table ............................................................................. 101.43ms DONE
+
+   INFO  Running migrations.  
+
+  0001_01_01_000000_create_system_tables ..................................................................... 1s DONE
+  2026_10_17_000100_create_tsl_core ......................................................................... 12s DONE
+  2026_10_17_000200_create_operations ....................................................................... 14s DONE
+  2026_10_17_000300_create_intelligence_reporting_governance ................................................. 9s DONE
+  2026_10_20_000400_harden_tenant_and_import_controls .................................................. 884.51ms DONE
+  2026_10_20_000500_create_posting_request_receipts .................................................... 705.39ms DONE
+
+
+   INFO  Seeding database.  
+
+PASS: fresh MySQL migrations and permission-only seed; no demo credentials or users.

@@ -1,0 +1,10 @@
+PHPUnit 12.5.40 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.24
+Configuration: C:\Users\NTK\Projects\TSL-Nsikan\TSL_integration_financial\phpunit.xml
+
+..........                                                        10 / 10 (100%)
+
+Time: 00:15.268, Memory: 68.00 MB
+
+OK (10 tests, 210 assertions)

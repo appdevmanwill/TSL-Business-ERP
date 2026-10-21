@@ -1,0 +1,47 @@
+{
+  "status": "FAIL",
+  "source_revision": "2babf05e6cf2c212c2532b7c2ecd33e2d10c8981",
+  "script": "scripts/pwa_privacy_acceptance.mjs",
+  "script_sha256": "09ea08ca80a4d696295ae9c4622facbba4b1dc762171b74e73f05627331f3838",
+  "worker_sha256": "1fdb9715186de1026bfa54794549f360f6483e0ec0bd6712044b08d0c0e76a77",
+  "build_manifest_sha256": "9457363405de1ceb1e6c0962924d3074405426dffde1d96c72ae5376547c2c0b",
+  "end_identity": {
+    "source_revision": "2babf05e6cf2c212c2532b7c2ecd33e2d10c8981",
+    "script": "scripts/pwa_privacy_acceptance.mjs",
+    "script_sha256": "09ea08ca80a4d696295ae9c4622facbba4b1dc762171b74e73f05627331f3838",
+    "worker_sha256": "1fdb9715186de1026bfa54794549f360f6483e0ec0bd6712044b08d0c0e76a77",
+    "build_manifest_sha256": "9457363405de1ceb1e6c0962924d3074405426dffde1d96c72ae5376547c2c0b"
+  },
+  "environment": "isolated clean Chrome; real localhost Laravel at 127.0.0.1:8017; synthetic data only",
+  "checks": [
+    {
+      "flow": "legacy private cache removal, unrelated cache retention and activated controller",
+      "status": "PASS"
+    },
+    {
+      "flow": "private history encryption and no-store page/JSON/export/attachment policy",
+      "status": "PASS"
+    },
+    {
+      "flow": "logout invalidates private history before offline Back/Forward and reload",
+      "status": "PASS"
+    },
+    {
+      "flow": "logout invalidates another open tab and its offline history",
+      "status": "PASS"
+    },
+    {
+      "flow": "company switch invalidates previous company history and offline financial page",
+      "status": "FAIL",
+      "detail": "page.waitForURL: Timeout 60000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"domcontentloaded\"\n  navigated to \"http://127.0.0.1:8017/transactions\"\n============================================================"
+    }
+  ],
+  "pageErrors": [
+    "Network Error"
+  ],
+  "error": "page.waitForURL: Timeout 60000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"domcontentloaded\"\n  navigated to \"http://127.0.0.1:8017/transactions\"\n============================================================",
+  "limitations": [
+    "Offline POST absence is verified in the displayed latest transaction page and worker sync tags; this script does not certify arbitrary offline ledger replay.",
+    "Already visible information cannot be remotely revoked while a device remains disconnected; boundary events protect cooperating open tabs and later navigation."
+  ]
+}

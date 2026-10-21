@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_revision": "a542a233d5186ffa507724044686e674cb559045",
+  "pdf_pages": 4,
+  "statement_sections_present": true,
+  "xlsx_sheets": 5,
+  "formula_cells": 0,
+  "all_monetary_cells_exact_decimal_text": true,
+  "csv_xlsx_trial_rows_equal": 11,
+  "trial_debit": "144109.00",
+  "trial_credit": "144109.00",
+  "pnl_balance_cash_arithmetic": "PASS",
+  "download_sha256": {
+    "synthetic-management.pdf": "df716a977efe6d1b3afa6e885b856aa54131c3bf070657368404b1b110d8e2af",
+    "synthetic-management.xlsx": "66395fe1565f995b7bb55dfc825ce01c3bb6fd6ec5170dc6e7aa5110fe81bd07",
+    "synthetic-management.csv": "3c3a030333413fadac7c8e8c6a7dce2f9a70f02c1fcd6c419ddc7cf36b3f7579"
+  },
+  "scope": "Actual synthetic browser downloads; independent parsers and Decimal checks. Not authentic FY2023 acceptance. Visual rendering is reviewed separately."
+}

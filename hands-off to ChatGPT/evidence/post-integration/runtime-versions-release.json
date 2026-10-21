@@ -1,0 +1,14 @@
+{
+  "chrome": "155.0.8059.80",
+  "php": "PHP 8.4.24 (cli) (built: Jul 29 2026 06:00:56) (ZTS Visual C++ 2022 x64)",
+  "npm": "11.19.0",
+  "operating_system": "Microsoft Windows NT 10.0.26200.0",
+  "libraries": {
+    "react": "19.3.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "playwright": "1.62.1"
+  },
+  "composer": "Composer version 2.10-dev+5cc5e41f000ab5d95fb170e79487af39484d69dd (2.10-dev) 2026-06-02 20:08:16",
+  "node": "v26.7.0"
+}

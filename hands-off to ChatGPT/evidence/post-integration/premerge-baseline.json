@@ -1,0 +1,27 @@
+{
+  "canonical": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel",
+  "branch": "codex/master-integration",
+  "head": "b3382dc1725db2f2f410cc24f262e797a0990dd2",
+  "ui_head": "a019a9444fc01ee497249fa67f6191df3205294a",
+  "merge_base": "4bb5bf89cbbe59730e79067a901f399975a90257",
+  "ui_worktree": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_antigravity_ui",
+  "ui_status": "",
+  "preserved": [
+    {
+      "path": "resources/views/app.blade.php",
+      "sha256": "e4450efe13e3352bf8d3c128ae7d4d0b95b8114cf774c6474359a7b00827a1e1",
+      "matches_delivered_ui": true
+    },
+    {
+      "path": "public/sw.js",
+      "sha256": "16fc2a9c69278e8ccd65fdb9624f6f6858d4a8210f36d320bda1be8cc1964ed5",
+      "matches_delivered_ui": true
+    },
+    {
+      "path": "public/manifest.json",
+      "sha256": "4521c7a63b37cfb4816958ad46047a9d72a4e68cfa22f9d7aa30cd0121027bbb",
+      "matches_delivered_ui": true
+    }
+  ],
+  "recovery_ref": "codex/premerge-backend-20261020"
+}

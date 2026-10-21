@@ -1,0 +1,11 @@
+[PASS] server-assisted fixture preparation
+[PASS] owner login on real Laravel
+[PASS] profile theme light
+[PASS] profile theme dark
+[PASS] profile theme system
+[PASS] profile save and original preference restoration
+[PASS] modal Tab remains inside dialog
+[PASS] modal Escape restores invoking control focus
+[PASS] company user creation with limited non-owner role
+[PASS] company member suspension
+{"checks":[{"flow":"server-assisted fixture preparation","status":"PASS","scope":"company-scoped limited role; two unused historical years; no secrets exported"},{"flow":"owner login on real Laravel","status":"PASS"},{"flow":"profile theme light","status":"PASS"},{"flow":"profile theme dark","status":"PASS"},{"flow":"profile theme system","status":"PASS"},{"flow":"profile save and original preference restoration","status":"PASS"},{"flow":"modal Tab remains inside dialog","status":"PASS"},{"flow":"modal Escape restores invoking control focus","status":"PASS"},{"flow":"company user creation with limited non-owner role","status":"PASS"},{"flow":"company member suspension","status":"PASS"},{"flow":"admin browser execution","phase":"company user administration","status":"FAIL","error":"locator.waitFor: Error: strict mode violation: locator('tbody tr').filter({ hasText: 'admin_qa_mvhmlucn' }).locator('.badge').filter({ hasText: /^active$/i }) resolved to 2 elements:"}],"pageErrorCount":0,"networkErrorCount":0}

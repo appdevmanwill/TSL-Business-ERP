@@ -1,0 +1,9 @@
+{
+  "archive": "TSL_Business_REVIEW_CANDIDATE_2026-10-20.zip",
+  "sha256": "e9c576213f399238fa252063a9e92a127e26d5a31f6df6d5d49a521419c762f9",
+  "sidecar_matches": true,
+  "crc_ok": true,
+  "entries": 323,
+  "superseded_by": "TSL_Business_RELEASE_CANDIDATE_2026-10-20.zip",
+  "preservation": "Original archive and checksum retained locally; final packaging exports only current post-integration evidence."
+}

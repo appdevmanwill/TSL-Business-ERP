@@ -1,0 +1,5 @@
+FAIL Synthetic owner login in clean Chrome: page.waitForURL: Timeout 15000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "**/dashboard" until "load"
+============================================================
+{"passed":1,"failed":2,"page_errors":0}

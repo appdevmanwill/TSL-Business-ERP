@@ -1,0 +1,35 @@
+{
+  "status": "PRESERVED",
+  "files": [
+    {
+      "path": "hands-off to ChatGPT/ANTIGRAVITY_UI_HANDOFF.md",
+      "bytes": 12415,
+      "sha256": "f3931ca06d980cf69477db5529c446dd45a18285b572a5e06cd7382eeaea345c"
+    },
+    {
+      "path": "hands-off to ChatGPT/antigravity_ui.bundle",
+      "bytes": 94153,
+      "sha256": "c5c6edd35ee65fbd00d267661d1a610c4744e44ee1056e7d2898a6b812f30f30"
+    },
+    {
+      "path": "hands-off to ChatGPT/antigravity_ui.patch",
+      "bytes": 1010090,
+      "sha256": "e4a486ff67cc9f059dfdf73a4772400131f2028b318bebcb1e4c864f0c4a3662"
+    },
+    {
+      "path": "hands-off to ChatGPT/history/premerge/TSL_Business_REVIEW_CANDIDATE_2026-10-20.zip",
+      "bytes": 46426375,
+      "sha256": "e9c576213f399238fa252063a9e92a127e26d5a31f6df6d5d49a521419c762f9"
+    },
+    {
+      "path": "files/TSL_Business_CODEX_INSTRUCTIONS_Place_in_Project_Root_2026-10-20.zip",
+      "bytes": 6933,
+      "sha256": "f867589726d2df60df2890820df2aba18d51c6ff486e4ba0ac30530a68281a94"
+    }
+  ],
+  "notes": [
+    "Original UTF-16 LE patch was not force-applied.",
+    "The existing repository contains the actual ancestry; a source ZIP is not Git history.",
+    "Premerge review ZIP is historical and superseded by the new release candidate."
+  ]
+}

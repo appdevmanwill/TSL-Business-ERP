@@ -1,0 +1,113 @@
+
+  [90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\FinancialAggregateContractTest[22m [90m>[39m three valid journals cannot transport a rounded combined b…   
+[39;1m  Expected response status code [422] but received 409.
+Failed asserting that 409 is identical to 422.
+
+The following exception occurred during the last request:
+
+App\Exceptions\FinancialRangeException: Financial totals exceed the supported monetary range. Review the selected reporting scope with your accountant. in C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Domain\Accounting\SupportedMinor.php:19
+Stack trace:
+#0 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\FinancialStatementService.php(29): App\Domain\Accounting\SupportedMinor::amount(9007199254740993)
+#1 [internal function]: App\Services\FinancialStatementService->{closure:App\Services\FinancialStatementService::trialBalance():26}(Object(App\Models\JournalLine), 0)
+#2 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Collections\Arr.php(868): array_map(Object(Closure), Array, Array)
+#3 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Collections\Collection.php(844): Illuminate\Support\Arr::map(Array, Object(Closure))
+#4 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Collection.php(433): Illuminate\Support\Collection->map(Object(Closure))
+#5 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\FinancialStatementService.php(26): Illuminate\Database\Eloquent\Collection->map(Object(Closure))
+#6 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\FinancialStatementService.php(41): App\Services\FinancialStatementService->trialBalance(1, '2026-10-21', '2026-01-01')
+#7 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Http\Controllers\ReportController.php(21): App\Services\FinancialStatementService->incomeStatement(1, '2026-01-01', '2026-10-21')
+#8 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\ReportController->index(Object(Illuminate\Http\Request), Object(App\Services\CompanyContext), Object(App\Services\FinancialStatementService), Object(App\Services\FinancialHealthService))
+#9 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Routing\Route.php(276): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\ReportController), 'index')
+#10 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Routing\Route.php(216): Illuminate\Routing\Route->runController()
+#11 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Routing\Router.php(834): Illuminate\Routing\Route->run()
+#12 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():833}(Object(Illuminate\Http\Request))
+#13 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Http\Middleware\EnsurePermission.php(18): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#14 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\EnsurePermission->handle(Object(Illuminate\Http\Request), Object(Closure), 'reports.view')
+#15 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Http\Middleware\EnsureCompanyContext.php(31): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#16 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\EnsureCompanyContext->handle(Object(Illuminate\Http\Request), Object(Closure))
+#17 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\inertiajs\inertia-laravel\src\Middleware.php(122): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#18 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Http\Middleware\HandleInertiaRequests.php(25): Inertia\Middleware->handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\HandleInertiaRequests->handle(Object(Illuminate\Http\Request), Object(Closure))
+#20 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Http\Middleware\ApplyRuntimeSettings.php(2): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#21 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\ApplyRuntimeSettings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#22 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(52): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#23 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#24 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Session\Middleware\AuthenticateSession.php(70): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#25 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\AuthenticateSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#26 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Auth\Middleware\Authenticate.php(63): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#27 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Auth\Middleware\Authenticate->handle(Object(Illuminate\Http\Request), Object(Closure))
+#28 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(104): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#29 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle(Object(Illuminate\Http\Request), Object(Closure))
+#30 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#31 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#33 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#34 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#35 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#36 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#37 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#38 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#40 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Routing\Router.php(833): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#41 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Routing\Router.php(812): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#42 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Routing\Router.php(776): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#43 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Routing\Router.php(765): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#44 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#45 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
+#46 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#47 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#50 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#52 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#53 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#54 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#55 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#56 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#57 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#58 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#59 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#60 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#61 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
+#62 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#63 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
+#64 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#65 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#66 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#67 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#68 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase->call('GET', '/reports', Array, Array, Array, Array)
+#69 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\FinancialAggregateContractTest.php(108): Illuminate\Foundation\Testing\TestCase->get('/reports', Array)
+#70 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\phpunit\phpunit\src\Framework\TestCase.php(1320): Tests\Feature\FinancialAggregateContractTest->test_three_valid_journals_cannot_transport_a_rounded_combined_balance()
+#71 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\phpunit\phpunit\src\Framework\TestCase.php(1357): PHPUnit\Framework\TestCase->invokeTestMethod('test_three_vali...', Array)
+#72 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase->runTest()
+#73 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(98): PHPUnit\Framework\TestCase->runBare()
+#74 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\FinancialAggregateContractTest))
+#75 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestCase->run()
+#76 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite->run()
+#77 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite->run()
+#78 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#79 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\phpunit\phpunit\src\TextUI\Application.php(228): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#80 C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#81 {main}
+
+----------------------------------------------------------------------------------
+
+Financial totals exceed the supported monetary range. Review the selected reporting scope with your accountant.[39;22m
+
+  at [32mtests\Feature\FinancialAggregateContractTest.php[39m:[32m108[39m
+    104▕             self::assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
+    105▕             self::assertDoesNotMatchRegularExpression('/900719925474099[23]|SQLSTATE|select .* from|Synthetic aggregate boundary/i', $response->getContent());
+    106▕         }
+    107▕         $this->getJson('/reports')->assertStatus(422)->assertExactJson(['message' => FinancialRangeException::MESSAGE]);
+  ➜ 108▕         $this->get('/reports', ['X-Inertia' => 'true', 'Accept' => 'text/html'])->assertStatus(422)
+    109▕             ->assertHeader('X-Inertia', 'true')->assertJsonPath('component', 'Errors/FinancialRange')
+    110▕             ->assertJsonMissingPath('props.balance')->assertJsonPath('props.message', FinancialRangeException::MESSAGE);
+    111▕         // Even a safe net cannot conceal unsupported gross evidence totals.
+    112▕         $this->getJson('/reports/explain?metric=cash')->assertStatus(422)->assertExactJson(['message' => FinancialRangeException::MESSAGE]);
+
+
+  [90mTests:[39m    [31;1m1 failed[39;22m[90m,[39m[39m [39m[32;1m95 passed[39;22m[90m (828 assertions)[39m
+  [90mDuration:[39m [39m125.63s[39m
+

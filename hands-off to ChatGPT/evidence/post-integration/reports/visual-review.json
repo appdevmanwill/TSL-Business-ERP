@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "source_revision": "a542a233d5186ffa507724044686e674cb559045",
+  "method": "Actual browser-downloaded management PDF rendered using pdftoppm and all four PNGs visually inspected",
+  "checks": [
+    "Readable headings and amounts",
+    "No clipping/overlap/black boxes observed",
+    "All four statement sections present",
+    "Displayed balance/cash reconciliation notices clear"
+  ],
+  "pages": {
+    "page-1.png": "9ebb5f6069232ead0e492275835c7387bf8e24d5c5622257e96b8d511b9679f5",
+    "page-2.png": "6ff753eeed8d78fee16828a08f693a7b1f0a3e62a0f4ad25e1c130f81192bc78",
+    "page-3.png": "f0c5443c4ee9ddd0a0fc87254f2a56d61889355b52972725fde6d8256fec83a2",
+    "page-4.png": "68a2fa952bb46c15397ead3c96b20436e8db03ea93595e9731588ad0549b2d25"
+  },
+  "scope": "Synthetic local data; no real FY2023 or hosted acceptance"
+}

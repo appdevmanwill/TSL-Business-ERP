@@ -1,0 +1,34 @@
+[
+  {
+    "suite": "financial",
+    "finished_utc": "2026-10-21T05:43:03.3121269Z",
+    "command": "node scripts/browser_financial_acceptance.mjs",
+    "exit_code": 0,
+    "started_utc": "2026-10-21T05:37:55.3070356Z",
+    "log": "hands-off to ChatGPT/evidence/post-integration/financial-browser/run.log"
+  },
+  {
+    "suite": "general-responsive",
+    "finished_utc": "2026-10-21T05:47:19.1929212Z",
+    "command": "node scripts/browser_acceptance.mjs",
+    "exit_code": 0,
+    "started_utc": "2026-10-21T05:43:03.5085735Z",
+    "log": "hands-off to ChatGPT/evidence/post-integration/browser/run.log"
+  },
+  {
+    "suite": "admin-close",
+    "finished_utc": "2026-10-21T05:53:03.4319567Z",
+    "command": "node scripts/browser_admin_acceptance.mjs",
+    "exit_code": 0,
+    "started_utc": "2026-10-21T05:47:19.3315051Z",
+    "log": "hands-off to ChatGPT/evidence/post-integration/admin-browser/run.log"
+  },
+  {
+    "suite": "privacy",
+    "finished_utc": "2026-10-21T05:58:20.5567992Z",
+    "command": "node scripts/pwa_privacy_acceptance.mjs",
+    "exit_code": 0,
+    "started_utc": "2026-10-21T05:53:03.4457401Z",
+    "log": "hands-off to ChatGPT/evidence/post-integration/privacy/run.log"
+  }
+]

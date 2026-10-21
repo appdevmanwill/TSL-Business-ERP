@@ -1,0 +1,13 @@
+{
+  "notice": "Reproducible local close evidence. This is not a signed professional certification. Earnings remain ledger derived.",
+  "ends_on": "1902-12-31",
+  "closed_at": "2026-10-21T05:47:31+01:00",
+  "closed_by": 50,
+  "starts_on": "1902-01-01",
+  "company_id": 50,
+  "period_count": 12,
+  "journal_count": 0,
+  "trial_balance": [],
+  "fiscal_year_id": 63,
+  "trial_balance_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

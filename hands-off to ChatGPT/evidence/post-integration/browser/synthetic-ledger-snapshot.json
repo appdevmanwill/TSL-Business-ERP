@@ -1,0 +1,767 @@
+{
+  "company_id": 50,
+  "entries": 129,
+  "debit_minor": 14540900,
+  "credit_minor": 14540900,
+  "balanced": true,
+  "documents": [
+    {
+      "id": 26,
+      "type": "bill",
+      "number": "BILL-000001",
+      "status": "posted",
+      "balance_minor": 5375,
+      "total_minor": 5375
+    },
+    {
+      "id": 31,
+      "type": "bill",
+      "number": "BILL-000002",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 5375
+    },
+    {
+      "id": 36,
+      "type": "bill",
+      "number": "BILL-000003",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 5375
+    },
+    {
+      "id": 41,
+      "type": "bill",
+      "number": "BILL-000004",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 5375
+    },
+    {
+      "id": 46,
+      "type": "bill",
+      "number": "BILL-000005",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 5375
+    },
+    {
+      "id": 14,
+      "type": "invoice",
+      "number": "INV-000001",
+      "status": "posted",
+      "balance_minor": 26875,
+      "total_minor": 26875
+    },
+    {
+      "id": 15,
+      "type": "invoice",
+      "number": "INV-000002",
+      "status": "posted",
+      "balance_minor": 26875,
+      "total_minor": 26875
+    },
+    {
+      "id": 16,
+      "type": "invoice",
+      "number": "INV-000003",
+      "status": "posted",
+      "balance_minor": 26875,
+      "total_minor": 26875
+    },
+    {
+      "id": 22,
+      "type": "invoice",
+      "number": "INV-000004",
+      "status": "posted",
+      "balance_minor": 26875,
+      "total_minor": 26875
+    },
+    {
+      "id": 24,
+      "type": "invoice",
+      "number": "INV-000005",
+      "status": "posted",
+      "balance_minor": 8600,
+      "total_minor": 10750
+    },
+    {
+      "id": 25,
+      "type": "invoice",
+      "number": "INV-000006",
+      "status": "posted",
+      "balance_minor": 10750,
+      "total_minor": 10750
+    },
+    {
+      "id": 28,
+      "type": "invoice",
+      "number": "INV-000007",
+      "status": "posted",
+      "balance_minor": 1000,
+      "total_minor": 1000
+    },
+    {
+      "id": 29,
+      "type": "invoice",
+      "number": "INV-000008",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 10750
+    },
+    {
+      "id": 30,
+      "type": "invoice",
+      "number": "INV-000009",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 10750
+    },
+    {
+      "id": 33,
+      "type": "invoice",
+      "number": "INV-000010",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 1000
+    },
+    {
+      "id": 34,
+      "type": "invoice",
+      "number": "INV-000011",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 10750
+    },
+    {
+      "id": 35,
+      "type": "invoice",
+      "number": "INV-000012",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 10750
+    },
+    {
+      "id": 38,
+      "type": "invoice",
+      "number": "INV-000013",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 1000
+    },
+    {
+      "id": 39,
+      "type": "invoice",
+      "number": "INV-000014",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 10750
+    },
+    {
+      "id": 40,
+      "type": "invoice",
+      "number": "INV-000015",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 10750
+    },
+    {
+      "id": 43,
+      "type": "invoice",
+      "number": "INV-000016",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 1000
+    },
+    {
+      "id": 44,
+      "type": "invoice",
+      "number": "INV-000017",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 10750
+    },
+    {
+      "id": 45,
+      "type": "invoice",
+      "number": "INV-000018",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 10750
+    },
+    {
+      "id": 48,
+      "type": "invoice",
+      "number": "INV-000019",
+      "status": "paid",
+      "balance_minor": 0,
+      "total_minor": 1000
+    },
+    {
+      "id": 27,
+      "type": "sales_credit",
+      "number": "SCN-000001",
+      "status": "posted",
+      "balance_minor": 0,
+      "total_minor": 2150
+    },
+    {
+      "id": 32,
+      "type": "sales_credit",
+      "number": "SCN-000002",
+      "status": "posted",
+      "balance_minor": 0,
+      "total_minor": 2150
+    },
+    {
+      "id": 37,
+      "type": "sales_credit",
+      "number": "SCN-000003",
+      "status": "posted",
+      "balance_minor": 0,
+      "total_minor": 2150
+    },
+    {
+      "id": 42,
+      "type": "sales_credit",
+      "number": "SCN-000004",
+      "status": "posted",
+      "balance_minor": 0,
+      "total_minor": 2150
+    },
+    {
+      "id": 47,
+      "type": "sales_credit",
+      "number": "SCN-000005",
+      "status": "posted",
+      "balance_minor": 0,
+      "total_minor": 2150
+    }
+  ],
+  "transactions": [
+    {
+      "id": 3,
+      "type": "income",
+      "description": "SYN-UI-1792509563887",
+      "subtotal_minor": 10000,
+      "tax_minor": 750,
+      "total_minor": 10750
+    },
+    {
+      "id": 4,
+      "type": "income",
+      "description": "SYN-UI-1792509906723",
+      "subtotal_minor": 10000,
+      "tax_minor": 750,
+      "total_minor": 10750
+    },
+    {
+      "id": 5,
+      "type": "income",
+      "description": "SYN-UI-1792510258678",
+      "subtotal_minor": 10000,
+      "tax_minor": 750,
+      "total_minor": 10750
+    },
+    {
+      "id": 12,
+      "type": "income",
+      "description": "SYN-UI-1792512079718",
+      "subtotal_minor": 10000,
+      "tax_minor": 750,
+      "total_minor": 10750
+    },
+    {
+      "id": 17,
+      "type": "income",
+      "description": "SYN-FIN-1792515294284-income",
+      "subtotal_minor": 10000,
+      "tax_minor": 750,
+      "total_minor": 10750
+    },
+    {
+      "id": 18,
+      "type": "expense",
+      "description": "SYN-FIN-1792515294284-expense",
+      "subtotal_minor": 2000,
+      "tax_minor": 150,
+      "total_minor": 2150
+    },
+    {
+      "id": 20,
+      "type": "income",
+      "description": "SYN-FIN-1792515922359-income",
+      "subtotal_minor": 10000,
+      "tax_minor": 750,
+      "total_minor": 10750
+    },
+    {
+      "id": 21,
+      "type": "expense",
+      "description": "SYN-FIN-1792515922359-expense",
+      "subtotal_minor": 2000,
+      "tax_minor": 150,
+      "total_minor": 2150
+    },
+    {
+      "id": 23,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 12a04a74-8919-48bf-90fe-5b054bec75f4",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 24,
+      "type": "expense",
+      "description": "Synthetic evidence pagination dad104b1-6a92-4fdb-a776-24b092b221b9",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 25,
+      "type": "expense",
+      "description": "Synthetic evidence pagination d8729e52-19f2-4c5d-baef-fbb7e5b67549",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 26,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 77b29e8e-27a0-49b8-9ece-135d5d18ddbc",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 27,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 759a4baa-acf2-495c-b6fd-f7bd029f4fe7",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 28,
+      "type": "expense",
+      "description": "Synthetic evidence pagination e2e4af1e-e8ca-4ee7-b071-399b959e5cfa",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 29,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 357d5a2b-2a95-40d4-b115-7a3ad971f7fb",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 30,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 094a834b-7f87-484a-a77a-5b766dbe77c3",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 31,
+      "type": "expense",
+      "description": "Synthetic evidence pagination c79bcdb2-31fe-4812-8394-7d160f62a45b",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 32,
+      "type": "expense",
+      "description": "Synthetic evidence pagination ecb3da8f-c090-4527-b711-9ec451c5d333",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 33,
+      "type": "expense",
+      "description": "Synthetic evidence pagination baea30fe-338f-4a0b-a929-7c4d4099667c",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 34,
+      "type": "expense",
+      "description": "Synthetic evidence pagination aa52e4ec-1235-4769-952c-fb504c6a12d1",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 35,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 8ed5c907-c56b-4039-858c-0a95e196c339",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 36,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 8e13d36f-210f-492c-8d22-d3fade1b2174",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 37,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 71f3971b-87cb-42cf-b099-37e1ecadeb0b",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 38,
+      "type": "expense",
+      "description": "Synthetic evidence pagination ad0ac00f-4d29-4c37-ba13-1d803da6f6fe",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 39,
+      "type": "expense",
+      "description": "Synthetic evidence pagination ebf5c4fb-b939-4a85-bab9-c999d70c6be0",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 40,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 854e06d2-2c6a-4b09-8175-6c490662b0f7",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 41,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 95fcad30-66ee-442e-a56d-252a24f6c5be",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 42,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 4b1bfff4-c00d-41a4-aafa-ef2573a0aec6",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 43,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 8d95d3a0-a954-48a3-8868-c483d88fcba6",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 44,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 2ef006bb-dd04-4903-9545-58a224788d29",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 45,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 9d85fa38-26a6-43bb-ae58-718f224ae8e3",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 46,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 4d89c13a-0dff-401b-a983-24f943a959b1",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 47,
+      "type": "expense",
+      "description": "Synthetic evidence pagination ac2e33a5-3dcd-4720-bf4a-f6d99c669129",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 48,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 4c95f50b-7554-4ae5-903a-fd377f6e3c1f",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 49,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 78c07e3e-bc5f-4e1e-abfd-750a3c56935f",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 50,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 502026fd-1f07-4fb0-b578-4eb72925a7b4",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 51,
+      "type": "expense",
+      "description": "Synthetic evidence pagination a0178feb-e5f0-469c-b90d-730a7c13c78c",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 52,
+      "type": "expense",
+      "description": "Synthetic evidence pagination dbaf8656-0a74-4de0-b41c-d29b12e468c8",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 53,
+      "type": "expense",
+      "description": "Synthetic evidence pagination c47e29e1-0abd-4ef2-bb49-aac222e9fcaa",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 54,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 34d75342-c22a-4687-a9dd-1287a548fd2b",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 55,
+      "type": "expense",
+      "description": "Synthetic evidence pagination df26b407-509b-4b70-a15a-06cd49ca74d9",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 56,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 9f98e9ba-31c4-4c07-a0f2-9876cdb8779a",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 57,
+      "type": "expense",
+      "description": "Synthetic evidence pagination a4d0fe5b-d651-49d3-9b8f-e8d891d7ce4f",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 58,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 87ec6c15-97a8-40bf-a588-b82272020b05",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 59,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 2931791b-4051-4fe7-b06f-ee47768bc29e",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 60,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 98493ba8-84e6-4095-9b2c-5d229b73259c",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 61,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 96e69c17-2fc4-4c69-ac9e-6ab6b18bb989",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 62,
+      "type": "expense",
+      "description": "Synthetic evidence pagination d5f35df6-ce10-4a0b-ad72-af03987eb9c8",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 63,
+      "type": "expense",
+      "description": "Synthetic evidence pagination eb5b0d1f-8b09-463b-b512-7e8d20894f1e",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 64,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 26bd95ec-863e-4a53-a8ef-7522c041f2f7",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 65,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 689b9471-4936-4180-8f72-2d1547a820e6",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 66,
+      "type": "expense",
+      "description": "Synthetic evidence pagination f189da35-f9f2-4beb-9539-160fe04d4082",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 67,
+      "type": "expense",
+      "description": "Synthetic evidence pagination a1f0a8e1-9eb4-416e-aa1a-da936288a0b5",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 68,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 4e5a94a0-2508-482a-be59-13aff9423514",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 69,
+      "type": "expense",
+      "description": "Synthetic evidence pagination 918bb0f1-d4ba-463d-b056-651dc35bf40c",
+      "subtotal_minor": 1,
+      "tax_minor": 0,
+      "total_minor": 1
+    },
+    {
+      "id": 70,
+      "type": "income",
+      "description": "SYN-FIN-1792560723814-income",
+      "subtotal_minor": 10000,
+      "tax_minor": 750,
+      "total_minor": 10750
+    },
+    {
+      "id": 71,
+      "type": "expense",
+      "description": "SYN-FIN-1792560723814-expense",
+      "subtotal_minor": 2000,
+      "tax_minor": 150,
+      "total_minor": 2150
+    },
+    {
+      "id": 72,
+      "type": "income",
+      "description": "SYN-FIN-1792560723814-invalid-period",
+      "subtotal_minor": 100,
+      "tax_minor": 8,
+      "total_minor": 108
+    },
+    {
+      "id": 73,
+      "type": "income",
+      "description": "SYN-FIN-1792561076388-income",
+      "subtotal_minor": 10000,
+      "tax_minor": 750,
+      "total_minor": 10750
+    },
+    {
+      "id": 74,
+      "type": "expense",
+      "description": "SYN-FIN-1792561076388-expense",
+      "subtotal_minor": 2000,
+      "tax_minor": 150,
+      "total_minor": 2150
+    },
+    {
+      "id": 76,
+      "type": "income",
+      "description": "SYN-FIN-1792562550669-income",
+      "subtotal_minor": 10000,
+      "tax_minor": 750,
+      "total_minor": 10750
+    },
+    {
+      "id": 77,
+      "type": "expense",
+      "description": "SYN-FIN-1792562550669-expense",
+      "subtotal_minor": 2000,
+      "tax_minor": 150,
+      "total_minor": 2150
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": 1,
+      "bank_account_id": 4,
+      "period_end": "2026-10-20",
+      "statement_balance_minor": 1574175,
+      "ledger_balance_minor": 1574175,
+      "difference_minor": 0,
+      "status": "completed",
+      "completed_by": 50,
+      "completed_at": "2026-10-20 18:09:37",
+      "created_at": "2026-10-20 18:09:37",
+      "updated_at": "2026-10-20 18:09:37"
+    },
+    {
+      "id": 2,
+      "bank_account_id": 4,
+      "period_end": "2026-10-21",
+      "statement_balance_minor": 6178996,
+      "ledger_balance_minor": 6178996,
+      "difference_minor": 0,
+      "status": "completed",
+      "completed_by": 50,
+      "completed_at": "2026-10-21 07:07:47",
+      "created_at": "2026-10-21 05:33:44",
+      "updated_at": "2026-10-21 07:07:47"
+    }
+  ]
+}

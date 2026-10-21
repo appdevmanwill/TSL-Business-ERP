@@ -1,0 +1,15 @@
+PASS Synthetic owner login in clean Chrome
+PASS Income VAT confirmation, exact same-UUID retry and no duplicate journal
+PASS Expense VAT form with explicit posting confirmation
+PASS Accounting validation stays visible and commits nothing
+PASS Invoice VAT draft creation and explicit ledger posting
+PASS Second invoice VAT draft creation and posting
+PASS Supplier bill VAT draft creation and explicit posting
+PASS Source credit copies original account and VAT line
+PASS Two-document partial receipt allocations
+PASS Two-document final receipt allocations exhaust balances
+PASS Supplier bill settlement through payment direction
+PASS Foreign invoice preserves original functional-currency rate
+PASS Cross-currency receipt uses distinct document and payment allocations
+PASS Manual journal reversal preserves original lines and rejects repeat
+{"passed":15,"failed":0,"page_errors":0}

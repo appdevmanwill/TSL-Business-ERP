@@ -1,0 +1,6 @@
+{
+  "command": "python scripts/verify_management_fixture.py",
+  "meaning": "Authentic original workbook absent; synthetic acceptance does not certify FY2023",
+  "status": "BLOCKED",
+  "exit_code": 2
+}

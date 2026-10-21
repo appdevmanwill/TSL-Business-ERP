@@ -1,28 +1,25 @@
-# Blockers and remaining acceptance
+# Remaining gates and supported limits
 
-## Required before whole-project completion
+## External acceptance gates
 
-| Gate | Status | Required evidence/action |
+| Gate | Status | Required evidence |
 |---|---|---|
-| Antigravity committed UI batch | OUTSTANDING | Deliver committed work from the Git-verified `TSL_antigravity_ui` / `antigravity/ui` checkout. Preserve its in-progress changes. Lead must review/integrate and rerun the complete stack and browser suites. |
-| Authentic FY2023 workbook | BLOCKED - MISSING INPUT | Place authenticated source in `files/` or the documented fixture location and preserve provenance/hash. Independently establish sheet structure, references and numerical acceptance. Synthetic trial balances cannot replace it. |
-| Actual Hostinger readiness | NOT VERIFIED | Identify the actual application/plan and staging target, then verify PHP/extensions, `/public` root, least-privilege DB, HTTPS/session configuration, SMTP, cron/queue support, disk quotas and restore. Local MySQL is not hosted proof. |
-| Production deployment/live acceptance | NOT AUTHORIZED / NOT DONE | Requires explicit owner authorization and a verified staging/rollback gate. |
+| Authentic `MANAGEMENT ACCT 2023.xlsx` | **BLOCKED: original input absent** | Original authenticated workbook, SHA-256 and provenance; independent mapping and numerical reconciliation. Synthetic migration fixtures prove controls only. |
+| Live NTK AI provider | **NOT VERIFIED** | Approved real endpoint/configuration and actual provider-envelope, failure and cost behavior. Local AI-off accounting and fake-transport tests do not certify it. |
+| Nigerian 2026 tax/legal acceptance | **NOT VERIFIED** | Qualified review of actual tax obligations, rates, effective dates and reporting rules. Configurable VAT and local tests are not professional signoff. |
+| Hostinger/staging operations | **NOT VERIFIED** | Actual target access/authorization; PHP/extensions, MariaDB behavior, public root, HTTPS/session controls, SMTP delivery, queue/cron, quotas, private storage and hosted restore. Local MySQL proof does not establish hosting acceptance. |
+| Production deployment/live acceptance | **NOT AUTHORIZED / NOT DONE** | Explicit owner authorization after staging and rollback gates. |
 
-## Frontend acceptance requirements still outstanding
+Antigravity delivery and Git integration are complete. They are no longer blockers. Final local test evidence is listed in TEST_RESULTS.md; release status remains candidate until the external gates are satisfied.
 
-All supported P0 forms need real contracts, field-level server errors, disabled/pending state, explicit financial confirmation, permissions and stable UUIDs retained until success. Verify partial/full allocations, manual journals/reversals, close/reopen/fiscal close, source credits/attachments, provenance drilldown, bank create/import/reconciliation and migration review/import/rejection. Finish approved navigation, responsive and keyboard behavior, themes and PWA states. Baseline page GETs and a few successful forms do not prove this batch complete.
+## Explicitly deferred product scope
 
-The backend accepts legacy financial submissions without a UUID for compatibility; these clients do not receive retry-deduplication guarantees. The new UI must supply a stable UUID. Source document posting and migration imports have their own deterministic duplicate controls.
+- Refunds, paid-document credits, credit-on-account and later allocation of an unapplied payment have no supported workflow. Source credits are bounded by outstanding original balances/account/VAT provenance. Direct reversal is restricted to manual journals.
+- Bank matching/live feeds and foreign-bank native-currency reconciliation remain deferred. CSV/QIF inputs require ISO dates. Identical occurrences are retained within a statement; ambiguous statements without bank IDs still require human review.
+- Payroll, inventory, role CRUD, advanced approvals, autonomous AI Agent, external APIs/webhooks, scanned OCR, mature Report Studio/DOCX and full 185-design parity remain deferred. Existing foundation pages do not simulate these features.
+- Asset registration is separate from acquisition posting. Browser acceptance explicitly discloses ledger-assisted acquisition setup. Depreciation uses the documented full-acquisition-month and elapsed-month catch-up convention; tax depreciation policy is not certified.
+- Fiscal close produces a reproducible local JSON snapshot, not a digitally signed professional certificate or automatic retained-earnings transfer. A closed FY has no reopen endpoint.
+- Money supports the listed two-decimal currencies and explicit bounded integer-minor-unit range. Over-range report aggregates must fail visibly rather than silently round. JPY/KWD precision and market-rate feeds are not claimed.
+- High-volume production load, physical-device/Safari behavior and comprehensive accessibility certification remain NOT VERIFIED. The named Chrome keyboard, contrast and responsive checks cover the measured local scope.
 
-## Explicitly unfinished foundations
-
-- Refunds, credit-on-account, allocation of earlier unapplied payments and automatic source-transaction reversal are unavailable. Source credits reduce only outstanding source balances; paid-document refunds are refused.
-- Bank transaction matching/live feeds and native-currency foreign-bank reconciliation are unfinished. CSV/QIF dates require ISO `YYYY-MM-DD`; OFX dates are normalized. Identical CSV occurrences are retained within a statement, but missing bank transaction identifiers still require human reconciliation across ambiguous statements.
-- Advanced approvals/tool registry, autonomous AI Agent, payroll/inventory workflows, external financial APIs/webhook delivery, scanned-document OCR, mature DOCX/report builder, role CRUD and full 185-workflow parity remain unfinished.
-- Asset registration does not itself post an acquisition. Acquisition must be recorded through the appropriate verified ledger/document workflow. Depreciation uses the documented full-acquisition-month, elapsed-month catch-up convention; jurisdiction-specific tax acceptance is not certified.
-- Close reports are reproducible local audit snapshots, not digitally signed professional certificates. No automatic closing transfer to retained earnings is claimed.
-- Money currently supports the listed two-decimal currencies; no JPY/KWD-style precision or market-rate feed is claimed.
-- Large-ledger/load testing, comprehensive accessibility/PWA/offline acceptance, real SMTP delivery, MariaDB/Hostinger concurrency and live AI provider-envelope compatibility remain NOT VERIFIED. AI-off use does not depend on those provider tests.
-
-No additional production privileges, billing, infrastructure recreation or credential disclosure is needed to review this local handoff.
+Already displayed information cannot be remotely erased from a disconnected device. The PWA never stores private pages/payloads or queues financial writes; cooperating tabs and later navigation enforce authentication/company boundaries.

@@ -1,0 +1,15 @@
+{
+  "merge_commit": "3bff9381c60a6bea7eb5c1be721e7986e11156c6",
+  "parents": "b3382dc1725db2f2f410cc24f262e797a0990dd2 a019a9444fc01ee497249fa67f6191df3205294a",
+  "conflicts": [
+    {
+      "path": "resources/css/app.css",
+      "resolution": "Approved Antigravity design retained; backend minmax containment translated to new tsl classes and breakpoints."
+    },
+    {
+      "path": "resources/views/app.blade.php",
+      "resolution": "Approved accessible viewport/PWA shell retained together with existing backend favicon.svg link."
+    }
+  ],
+  "integration": "Git merge of antigravity/ui, no patch force-apply; duplicate canonical UI files preserved before merging."
+}

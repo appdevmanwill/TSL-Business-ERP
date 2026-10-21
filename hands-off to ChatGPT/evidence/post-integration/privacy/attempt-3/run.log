@@ -1,0 +1,11 @@
+{"flow":"legacy private cache removal, unrelated cache retention and activated controller","status":"STARTED"}
+{"flow":"legacy private cache removal, unrelated cache retention and activated controller","status":"PASS"}
+{"flow":"private history encryption and no-store page/JSON/export/attachment policy","status":"STARTED"}
+{"flow":"private history encryption and no-store page/JSON/export/attachment policy","status":"PASS"}
+{"flow":"logout invalidates private history before offline Back/Forward and reload","status":"STARTED"}
+{"flow":"logout invalidates private history before offline Back/Forward and reload","status":"PASS"}
+{"flow":"logout invalidates another open tab and its offline history","status":"STARTED"}
+{"flow":"logout invalidates another open tab and its offline history","status":"PASS"}
+{"flow":"company switch invalidates previous company history and offline financial page","status":"STARTED"}
+{"flow":"company switch invalidates previous company history and offline financial page","status":"FAIL"}
+{"status":"FAIL","checks":[{"flow":"legacy private cache removal, unrelated cache retention and activated controller","status":"PASS"},{"flow":"private history encryption and no-store page/JSON/export/attachment policy","status":"PASS"},{"flow":"logout invalidates private history before offline Back/Forward and reload","status":"PASS"},{"flow":"logout invalidates another open tab and its offline history","status":"PASS"},{"flow":"company switch invalidates previous company history and offline financial page","status":"FAIL"}],"pageErrorCount":1}

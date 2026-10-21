@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "command": "php -l <each app/bootstrap/config/database/routes/scripts/tests PHP source>",
+  "files_checked": 143,
+  "source_revision": "a542a233d5186ffa507724044686e674cb559045",
+  "failures": []
+}

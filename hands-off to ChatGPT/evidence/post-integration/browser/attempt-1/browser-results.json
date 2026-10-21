@@ -1,0 +1,251 @@
+{
+  "environment": "POST-MERGE real local Laravel13/MySQL8.4; isolated Chrome; disposable synthetic data",
+  "source_revision": "de2b7e42f65310f3a854a4c5a2bea76ec141ec57",
+  "script_sha256": "a6ff05ee47ba9656892b28da49fdb7355e5c1e85d7df54644dce6a3e2b057e12",
+  "checks": [
+    {
+      "flow": "Registration creates a real owner and bootstrapped company through UI",
+      "status": "FAIL",
+      "error": "Unexpected end of JSON input"
+    },
+    {
+      "flow": "Real owner login and explicit membership-scoped company switch",
+      "status": "PASS"
+    },
+    {
+      "flow": "Bank CSV import, duplicate suppression and real saved reconciliation",
+      "status": "PASS",
+      "importedRows": 1,
+      "duplicateRows": 1,
+      "difference_minor": 0
+    },
+    {
+      "flow": "Historical reconciliation loads authoritative selected-date balance before submit",
+      "status": "PASS",
+      "balanceDate": "2026-01-01"
+    },
+    {
+      "flow": "Synthetic historical migration upload, explicit mapping review and confirmed import",
+      "status": "PASS",
+      "fixture": "synthetic only; not authentic FY2023",
+      "source_sha256": "e2fde4806517cb52559e00bf170bcb942b2223e6badc64e594e700d2380e185e",
+      "duplicateStatus": 422
+    },
+    {
+      "flow": "Second migration job with same SHA cannot double-import",
+      "status": 422,
+      "scope": "real HTTP request from authenticated clean Chrome context"
+    },
+    {
+      "flow": "Stored synthetic source tampering is rejected before import and original bytes restored",
+      "status": 422,
+      "original_sha256": "e2fde4806517cb52559e00bf170bcb942b2223e6badc64e594e700d2380e185e",
+      "tampered_sha256": "45ea7bbb80e350d2693ed8f31ead9f5811ad754a35d6ce34d367a853a518e197"
+    },
+    {
+      "flow": "Private evidence uploads use CSRF, reload attachment list and permit a second upload",
+      "status": "FAIL",
+      "error": "page.waitForLoadState: Timeout 60000ms exceeded."
+    },
+    {
+      "flow": "Reports use applied filters; explanations and PDF/XLSX/CSV contain server ledger data",
+      "status": "PASS",
+      "downloads": [
+        "pdf",
+        "xlsx",
+        "csv"
+      ],
+      "unsavedFilterDoesNotChangeExport": true
+    },
+    {
+      "flow": "Explain-number pagination traverses real ledger rows beyond first50",
+      "status": "PASS",
+      "seeded": "only enough synthetic one-cent server postings for pagination; pagination itself exercised in UI"
+    },
+    {
+      "flow": "AI off is explicit and manual report/accounting remains available",
+      "status": "PASS",
+      "mode": "off",
+      "providerConfigured": false
+    },
+    {
+      "flow": "Contacts and project registration persist real company-scoped values",
+      "status": "PASS",
+      "budget_minor": 500000,
+      "contract_value_minor": 750000
+    },
+    {
+      "flow": "Asset UI registration and confirmed depreciation use verified ledger accounts",
+      "status": "PASS",
+      "depreciation_minor": 10000,
+      "acquisition": "disclosed server-assisted balanced journal; registration itself posts nothing"
+    },
+    {
+      "flow": "Rendered text contrast meets4.5:1 in light and dark financial forms",
+      "status": "PASS",
+      "measured": [
+        {
+          "theme": "light",
+          "values": [
+            {
+              "selector": ".tsl-page-title p",
+              "foreground": "rgb(91, 109, 133)",
+              "background": "rgb(238, 244, 251)",
+              "ratio": 4.777
+            },
+            {
+              "selector": "label",
+              "foreground": "rgb(91, 109, 133)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 5.288
+            },
+            {
+              "selector": ".text-muted",
+              "foreground": "rgb(91, 109, 133)",
+              "background": "rgb(247, 250, 254)",
+              "ratio": 5.052
+            },
+            {
+              "selector": ".btn-primary:not(:disabled)",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(23, 105, 255)",
+              "ratio": 4.666
+            },
+            {
+              "selector": ".tsl-nav-link.active",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(23, 105, 255)",
+              "ratio": 4.666
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "values": [
+            {
+              "selector": ".tsl-page-title p",
+              "foreground": "rgb(156, 176, 200)",
+              "background": "rgb(8, 21, 35)",
+              "ratio": 8.283
+            },
+            {
+              "selector": "label",
+              "foreground": "rgb(156, 176, 200)",
+              "background": "rgb(16, 34, 54)",
+              "ratio": 7.252
+            },
+            {
+              "selector": ".text-muted",
+              "foreground": "rgb(156, 176, 200)",
+              "background": "rgb(13, 29, 46)",
+              "ratio": 7.675
+            },
+            {
+              "selector": ".btn-primary:not(:disabled)",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(23, 105, 255)",
+              "ratio": 4.666
+            },
+            {
+              "selector": ".tsl-nav-link.active",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(23, 105, 255)",
+              "ratio": 4.666
+            }
+          ]
+        }
+      ],
+      "scope": "sampled rendered financial text and controls; full assistive-technology certification remains separate"
+    },
+    {
+      "flow": "1440/768/390 navigation and financial tables stay contained",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Open.*(menu|navigation)|menu/i }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"tsl-btn-icon\" aria-label=\"Toggle navigation menu\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button type=\"button\" class=\"tsl-exp-toggle pro\">…</button> from <div class=\"tsl-header-right\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button type=\"button\" class=\"tsl-exp-toggle pro\">…</button> from <div class=\"tsl-header-right\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    83 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <button type=\"button\" class=\"tsl-exp-toggle pro\">…</button> from <div class=\"tsl-header-right\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "flow": "Final synthetic company ledger remains balanced after interactions",
+      "status": "PASS",
+      "entries": 80,
+      "balanced": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "mutations": [
+    {
+      "path": "/login",
+      "method": "POST",
+      "status": 302
+    },
+    {
+      "path": "/companies/50/switch",
+      "method": "POST",
+      "status": 302
+    },
+    {
+      "path": "/banking/4/import",
+      "method": "POST",
+      "status": 302
+    },
+    {
+      "path": "/banking/4/import",
+      "method": "POST",
+      "status": 302
+    },
+    {
+      "path": "/banking/4/reconcile",
+      "method": "POST",
+      "status": 302
+    },
+    {
+      "path": "/migration",
+      "method": "POST",
+      "status": 302
+    },
+    {
+      "path": "/migration/items/33",
+      "method": "PUT",
+      "status": 303
+    },
+    {
+      "path": "/migration/items/34",
+      "method": "PUT",
+      "status": 303
+    },
+    {
+      "path": "/migration/608105b4-875d-4bff-9f5f-f1818f576915/import",
+      "method": "POST",
+      "status": 302
+    },
+    {
+      "path": "/migration",
+      "method": "POST",
+      "status": 302
+    },
+    {
+      "path": "/attachments/documents/14",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "path": "/contacts",
+      "method": "POST",
+      "status": 302
+    },
+    {
+      "path": "/projects",
+      "method": "POST",
+      "status": 302
+    },
+    {
+      "path": "/assets",
+      "method": "POST",
+      "status": 302
+    },
+    {
+      "path": "/assets/2/depreciate",
+      "method": "POST",
+      "status": 302
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+
+   PASS  Tests\Unit\LedgerInvariantTest
+  ✓ exact balancing in minor units                                                                               0.04s  
+  ✓ unbalanced journal is rejected                                                                               0.02s  
+  ✓ double sided line is rejected                                                                                0.02s  
+
+   PASS  Tests\Feature\AccountingEdgesTest
+  ✓ idempotency key replays once and rejects changed financial payload                                          12.01s  
+  ✓ failed validation and domain rejections do not consume request keys                                          2.70s  
+  ✓ tiny source credit splits finish even when final carrying value is zero                                      2.28s  
+  ✓ tiny asset depreciation uses elapsed months and exhausts cost                                                1.18s  
+  ✓ fiscal close produces reproducible report after all period attestations                                      9.04s  
+  ✓ explain number is deterministic and tenant scoped                                                            1.59s  
+  ✓ multiple trial balance sheets are blocked before import                                                      2.47s  
+  ✓ nonzero unlabelled trial balance row is never silently omitted                                               1.09s  
+
+   PASS  Tests\Feature\AccountingRegressionTest
+  ✓ decimal amounts reject scientific notation and do not silently strip text                                    0.27s  
+  ✓ missing accounting period is rejected                                                                        1.05s  
+  ✓ closed fiscal year blocks posting even when month is open                                                    1.00s  
+  ✓ overlapping accounting periods are rejected                                                                  1.02s  
+  ✓ quick income and expense vat rounding produces exactly balanced fx journals                                  1.14s  
+  ✓ functional currency rate cannot create artificial fx                                                         0.95s  
+  ✓ same currency allocation cannot disguise writeoff as fx                                                      1.13s  
+  ✓ partial payments exhaust original carrying value without minor unit residual                                 2.12s  
+  ✓ payment requires a cash or bank account                                                                      1.27s  
+  ✓ direct reversal of document journal is rejected without touching subledger                                   1.39s  
+  ✓ manual reversal preserves both entries and rejects repeat                                                    1.41s  
+  ✓ balance sheet subtracts accumulated depreciation                                                             1.45s  
+  ✓ balance sheet includes unclosed prior year earnings                                                          1.50s  
+  ✓ cashflow uses account classification and reconciles to cash ledger                                           1.69s  
+  ✓ close requires review evidence then locks and reopen invalidates attestation                                 2.49s  
+
+   PASS  Tests\Feature\FinancialControlsTest
+  ✓ company owner gets explicit permissions without demo seeding                                                 2.02s  
+  ✓ disabled registration is enforced on post                                                                    1.13s  
+  ✓ balanced journal posts and period lock refuses new post                                                      1.32s  
+  ✓ invoice vat payment and reposting protection                                                                 1.41s  
+  ✓ reversal is balanced and duplicate reversal rejected                                                         0.97s  
+  ✓ company bank selection never leaks other company transactions                                                2.57s  
+  ✓ migration cannot be posted twice                                                                             1.00s  
+
+   PASS  Tests\Feature\FinancialFrontendContractTest
+  ✓ credit form receives original accounts tax and remaining buckets without other tenants                       2.63s  
+  ✓ historical reconciliation uses requested date and returns saved server result                                1.93s  
+  ✓ historical bank date cannot reveal another company reconciliation                                            3.38s  
+  ✓ credit context requires document view permission in addition to create                                       1.74s  
+
+   PASS  Tests\Feature\HistoryPrivacyTest
+  ✓ all inertia history is encrypted and guest page invalidates previous history                                 1.70s  
+  ✓ successful login and registration invalidate prior account history                                           2.49s  
+  ✓ logout invalidates session before queueing history invalidation                                              1.42s  
+  ✓ switching authorized company invalidates history and denied switch preserves context                         2.88s  
+  ✓ profile identity and password changes invalidate history                                                     1.04s  
+  ✓ password reset invalidates prior history                                                                     0.52s  
+  ✓ exports json and denied tenant requests are not browser cacheable                                            3.65s  
+  ✓ suspended membership is denied without private company props                                                 0.88s  
+
+   PASS  Tests\Feature\IntegratedWorkflowsTest
+  ✓ registration bootstraps an owner and financial pages without ai                                              5.29s  
+  ✓ quick income and expense vat post exact balanced journals                                                    1.08s  
+  ✓ invoice and bill partial then complete payments exhaust carrying values                                      1.54s  
+  ✓ multiple source credits reverse exact vat and source balances                                                0.86s  
+  ✓ source credit cannot refund a paid document                                                                  0.56s  
+  ✓ historical fiscal year close and immutable ledger                                                            1.47s  
+  ✓ reviewed migration checks original hash and repeat source identity                                           0.70s  
+  ✓ migration tamper and invalid bank rows are atomic                                                            0.55s  
+  ✓ identical bank occurrences survive and repeat file is rejected as duplicates                                 0.62s  
+  ✓ reports export real pdf xlsx and csv                                                                         2.38s  
+  ✓ depreciation exhausts useful life with exact rounding                                                        0.54s  
+
+   PASS  Tests\Feature\SecurityControlsTest
+  ✓ tenant owner cannot mutate platform registration                                                             0.52s  
+  ✓ platform email allowlist does not grant unverified registrations access                                      0.59s  
+  ✓ explicit platform administrator can change registration                                                      0.44s  
+  ✓ generic settings reject ai and global policy keys                                                            0.42s  
+  ✓ settings response excludes secrets and global configuration                                                  0.41s  
+  ✓ membership suspension blocks existing session only in that company                                           0.83s  
+  ✓ owner cannot suspend self                                                                                    0.46s  
+  ✓ foreign and global roles cannot be assigned during user creation                                             0.61s  
+  ✓ profile response does not expose session ids or payloads                                                     0.41s  
+  ✓ password change rotates remember token and revokes other database sessions                                   0.40s  
+  ✓ ai hard off never calls provider and accounting remains available                                            0.51s  
+  ✓ ai timeout fails safely without ledger changes or secret logging                                             0.53s  
+  ✓ ai response discards tool calls and private upstream metadata                                                0.31s  
+  ✓ private attachments are tenant scoped and executable uploads rejected                                        0.87s  
+  ✓ exports preserve untrusted labels without formula execution                                                  0.56s  
+
+  Tests:    71 passed (473 assertions)
+  Duration: 114.78s
+

@@ -1,0 +1,1 @@
+{"status":"FAIL","checks":[{"flow":"legacy private cache removal, unrelated cache retention and activated controller","status":"PASS"},{"flow":"private history encryption and no-store page/JSON/export/attachment policy","status":"FAIL"}],"pageErrorCount":0}

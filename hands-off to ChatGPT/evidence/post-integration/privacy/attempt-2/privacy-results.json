@@ -1,0 +1,33 @@
+{
+  "status": "FAIL",
+  "source_revision": "48e1aac97bf832d95c6829ca174b0ff6cbab2945",
+  "script": "scripts/pwa_privacy_acceptance.mjs",
+  "script_sha256": "4fffd44b7bfb7cb443866f350b1e3da646e2ab1d8abce9db707632abc7b6efc1",
+  "worker_sha256": "1fdb9715186de1026bfa54794549f360f6483e0ec0bd6712044b08d0c0e76a77",
+  "build_manifest_sha256": "7185ebc365414dc78cb2f6c29c957953fb193603e19c74047c99868688569a2f",
+  "end_identity": {
+    "source_revision": "48e1aac97bf832d95c6829ca174b0ff6cbab2945",
+    "script": "scripts/pwa_privacy_acceptance.mjs",
+    "script_sha256": "4fffd44b7bfb7cb443866f350b1e3da646e2ab1d8abce9db707632abc7b6efc1",
+    "worker_sha256": "1fdb9715186de1026bfa54794549f360f6483e0ec0bd6712044b08d0c0e76a77",
+    "build_manifest_sha256": "7185ebc365414dc78cb2f6c29c957953fb193603e19c74047c99868688569a2f"
+  },
+  "environment": "isolated clean Chrome; real localhost Laravel at 127.0.0.1:8017; synthetic data only",
+  "checks": [
+    {
+      "flow": "legacy private cache removal, unrelated cache retention and activated controller",
+      "status": "PASS"
+    },
+    {
+      "flow": "private history encryption and no-store page/JSON/export/attachment policy",
+      "status": "FAIL",
+      "detail": "App caches contain private or disallowed content.\n+ actual - expected\n\n+ [\n+   {\n+     path: '/build/assets/app-BaOc00Ch.js',\n+     reason: 'private_body'\n+   }\n+ ]\n- []\n"
+    }
+  ],
+  "pageErrors": [],
+  "error": "App caches contain private or disallowed content.\n+ actual - expected\n\n+ [\n+   {\n+     path: '/build/assets/app-BaOc00Ch.js',\n+     reason: 'private_body'\n+   }\n+ ]\n- []\n",
+  "limitations": [
+    "Offline POST absence is verified in the displayed latest transaction page and worker sync tags; this script does not certify arbitrary offline ledger replay.",
+    "Already visible information cannot be remotely revoked while a device remains disconnected; boundary events protect cooperating open tabs and later navigation."
+  ]
+}

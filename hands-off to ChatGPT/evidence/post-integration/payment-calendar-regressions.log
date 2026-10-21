@@ -1,0 +1,14 @@
+
+   PASS  Tests\Feature\CalendarDateContractTest
+  ✓ calendar dates serialize without utc or browser timezone day shifts                                          1.35s  
+
+   PASS  Tests\Feature\FinancialFrontendContractTest
+  ✓ credit form receives original accounts tax and remaining buckets without other tenants                       2.30s  
+  ✓ historical reconciliation uses requested date and returns saved server result                                0.52s  
+  ✓ historical bank date cannot reveal another company reconciliation                                            0.60s  
+  ✓ credit context requires document view permission in addition to create                                       0.51s  
+  ✓ ui string ids support two document partial final and cross currency settlements                              1.07s  
+
+  Tests:    6 passed (232 assertions)
+  Duration: 8.56s
+
