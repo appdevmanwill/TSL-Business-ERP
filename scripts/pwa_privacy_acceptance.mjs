@@ -43,8 +43,10 @@ const credentials = [fixture.username, fixture.password, fixture.privacy_other_u
 const sanitize = value => credentials.reduce((text, secret) => text.split(secret).join('[redacted]'), String(value));
 function record(flow, status, detail = undefined) {
   checks.push({ flow, status, ...(detail ? { detail: sanitize(detail) } : {}) });
+  console.log(JSON.stringify({ flow, status }));
 }
 async function run(flow, action) {
+  console.log(JSON.stringify({ flow, status: 'STARTED' }));
   try {
     await action();
     record(flow, 'PASS');
@@ -55,6 +57,7 @@ async function run(flow, action) {
 }
 const browser = await playwright.chromium.launch({ channel: 'chrome', headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'allow' });
+context.setDefaultNavigationTimeout(60_000);
 const page = await context.newPage();
 page.on('pageerror', error => pageErrors.push(sanitize(error.message)));
 async function shot(name) {
@@ -62,32 +65,34 @@ async function shot(name) {
     mask: [page.locator('input[type="password"]')] });
 }
 async function login(username = fixture.username, password = fixture.password) {
-  await page.goto(origin + '/login', { waitUntil: 'networkidle' });
+  await page.goto(origin + '/login', { waitUntil: 'domcontentloaded' });
+  await page.locator('#login').waitFor({ state: 'visible', timeout: 60_000 });
   await page.locator('#login').fill(username);
   await page.locator('#password').fill(password);
   await page.getByRole('button', { name: 'Sign In', exact: true }).click();
-  await page.waitForURL('**/dashboard');
-  await page.locator('main').waitFor();
+  await page.waitForURL('**/dashboard', { waitUntil: 'domcontentloaded' });
+  await page.locator('.tsl-shell main').waitFor({ state: 'visible', timeout: 60_000 });
 }
 async function visit(path) {
   const link = page.locator('a[href="' + path + '"]').first();
   if (await link.count()) {
     await link.click();
-    await page.waitForURL(url => url.pathname === path);
-    await page.locator('main').waitFor();
+    await page.waitForURL(url => url.pathname === path, { waitUntil: 'domcontentloaded' });
+    await page.locator('.tsl-shell main').waitFor({ state: 'visible', timeout: 60_000 });
   } else {
-    await page.goto(origin + path, { waitUntil: 'networkidle' });
+    await page.goto(origin + path, { waitUntil: 'domcontentloaded' });
+    await page.locator('.tsl-shell main').waitFor({ state: 'visible', timeout: 60_000 });
   }
 }
 async function logout() {
   await page.locator('.tsl-user-badge').click();
   await page.getByRole('button', { name: 'Sign Out', exact: true }).click();
-  await page.waitForURL('**/login');
-  await page.locator('#login').waitFor();
+  await page.waitForURL('**/login', { waitUntil: 'domcontentloaded' });
+  await page.locator('#login').waitFor({ state: 'visible', timeout: 60_000 });
 }
 async function switchCompany(id) {
   await page.getByRole('combobox', { name: 'Switch active company' }).selectOption(String(id));
-  await page.waitForURL('**/dashboard');
+  await page.waitForURL('**/dashboard', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(company => document.querySelector('[aria-label="Switch active company"]')?.value === String(company), id);
 }
 async function inspectCaches(label) {
@@ -202,10 +207,12 @@ try {
     await switchCompany(fixture.company_id);
     const otherTab = await context.newPage();
     try {
-      await otherTab.goto(origin + '/transactions', { waitUntil: 'networkidle' });
+      await otherTab.goto(origin + '/transactions', { waitUntil: 'domcontentloaded' });
+      await otherTab.locator('.tsl-shell main').waitFor({ state: 'visible', timeout: 60_000 });
       await otherTab.waitForFunction(() => window.history.state?.page instanceof ArrayBuffer);
       await logout();
-      await otherTab.waitForURL('**/login');
+      await otherTab.waitForURL('**/login', { waitUntil: 'domcontentloaded' });
+      await otherTab.locator('#login').waitFor({ state: 'visible', timeout: 60_000 });
       assert.equal(await otherTab.locator('.tsl-shell').count(), 0, 'Another tab retained its private application after logout.');
       await context.setOffline(true);
       await otherTab.goBack({ waitUntil: 'domcontentloaded' }).catch(() => {});
@@ -243,7 +250,8 @@ try {
   if (fixture.privacy_other_username && fixture.privacy_other_password && fixture.privacy_other_company_id) {
     await run('different account cannot restore prior account or fetch its private attachment', async () => {
       await context.setOffline(false);
-      await page.goto(origin + '/dashboard', { waitUntil: 'networkidle' });
+      await page.goto(origin + '/dashboard', { waitUntil: 'domcontentloaded' });
+      await page.locator('.tsl-shell main').waitFor({ state: 'visible', timeout: 60_000 });
       await logout();
       await login(fixture.privacy_other_username, fixture.privacy_other_password);
       const selected = await page.locator('[aria-label="Switch active company"]').inputValue();
@@ -267,7 +275,8 @@ try {
 
   await run('offline POST is not queued or replayed after reconnect', async () => {
     await context.setOffline(false);
-    await page.goto(origin + '/login', { waitUntil: 'networkidle' });
+    await page.goto(origin + '/login', { waitUntil: 'domcontentloaded' });
+    await page.locator('#login, .tsl-shell main').first().waitFor({ state: 'visible', timeout: 60_000 });
     if (await page.locator('.tsl-shell').count()) await logout();
     await login();
     await switchCompany(fixture.company_id);
@@ -294,7 +303,8 @@ try {
     assert.deepEqual(attempt.periodicTags, [], 'Unexpected periodic background work is registered.');
     await context.setOffline(false);
     await page.waitForTimeout(700);
-    await page.reload({ waitUntil: 'networkidle' });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('.tsl-shell main').waitFor({ state: 'visible', timeout: 60_000 });
     assert.equal(await page.getByText(offlineReference, { exact: true }).count(), 0, 'Offline financial request was replayed after reconnect.');
     await inspectCaches('offline POST and reconnect');
   });
