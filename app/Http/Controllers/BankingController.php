@@ -19,7 +19,7 @@ class BankingController extends Controller
     {
         $c = $ctx->current($r);
         $filters = $r->validate(['period_end' => 'nullable|date_format:Y-m-d']);
-        $balanceDate = $filters['period_end'] ?? now()->toDateString();
+        $balanceDate = $filters['period_end'] ?? $c->localNow()->toDateString();
         $banks = BankAccount::where('company_id', $c->id)->get()->map(fn ($b) => $b->setAttribute('ledger_balance_minor', $rec->ledgerBalance($b, $balanceDate)));
         $requested = $r->integer('bank_account');
         $selected = $banks->contains('id', $requested) ? $requested : $banks->first()?->id;

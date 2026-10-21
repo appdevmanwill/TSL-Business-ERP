@@ -15,8 +15,8 @@ class ReportController extends Controller
     {
         $c = $ctx->current($r);
         $r->validate(['from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
-        $from = $r->input('from', now()->startOfYear()->toDateString());
-        $to = $r->input('to', now()->toDateString());
+        $from = $r->input('from', $c->localNow()->startOfYear()->toDateString());
+        $to = $r->input('to', $c->localNow()->toDateString());
 
         return Inertia::render('Reports/Index', ['from' => $from, 'to' => $to, 'income' => $fs->incomeStatement($c->id, $from, $to), 'balance' => $fs->balanceSheet($c->id, $to), 'cashflow' => $fs->cashFlow($c->id, $from, $to), 'trialBalance' => $fs->trialBalance($c->id, $to), 'health' => $h->check($c->id, $from, $to)]);
     }
@@ -25,8 +25,8 @@ class ReportController extends Controller
     {
         $c = $ctx->current($r);
         $r->validate(['from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
-        $f = $r->input('from', now()->startOfYear()->toDateString());
-        $t = $r->input('to', now()->toDateString());
+        $f = $r->input('from', $c->localNow()->startOfYear()->toDateString());
+        $t = $r->input('to', $c->localNow()->toDateString());
 
         return $s->pdf($c, $f, $t)->download('TSL-Management-Accounts-'.$t.'.pdf');
     }
@@ -35,8 +35,8 @@ class ReportController extends Controller
     {
         $c = $ctx->current($r);
         $r->validate(['from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
-        $f = $r->input('from', now()->startOfYear()->toDateString());
-        $t = $r->input('to', now()->toDateString());
+        $f = $r->input('from', $c->localNow()->startOfYear()->toDateString());
+        $t = $r->input('to', $c->localNow()->toDateString());
         $p = storage_path('app/private/report-'.uniqid().'.xlsx');
         $s->xlsx($c, $f, $t, $p);
 
@@ -47,11 +47,11 @@ class ReportController extends Controller
     {
         $c = $ctx->current($r);
         $r->validate(['from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
-        $f = $r->input('from', now()->startOfYear()->toDateString());
-        $t = $r->input('to', now()->toDateString());
+        $f = $r->input('from', $c->localNow()->startOfYear()->toDateString());
+        $t = $r->input('to', $c->localNow()->toDateString());
         $p = storage_path('app/private/report-'.uniqid().'.csv');
         $s->csv($c, $f, $t, $p);
 
-        return response()->download($p,'TSL-Trial-Balance-'.$t.'.csv')->deleteFileAfterSend(true);
+        return response()->download($p, 'TSL-Trial-Balance-'.$t.'.csv')->deleteFileAfterSend(true);
     }
 }

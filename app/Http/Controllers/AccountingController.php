@@ -21,7 +21,7 @@ class AccountingController extends Controller
     {
         $company = $context->current($request);
         $data = $request->validate(['to' => 'nullable|date_format:Y-m-d']);
-        $to = $data['to'] ?? now()->toDateString();
+        $to = $data['to'] ?? $company->localNow()->toDateString();
 
         return Inertia::render('Accounting/Index', [
             'accounts' => Account::where('company_id', $company->id)->orderBy('code')->get(),

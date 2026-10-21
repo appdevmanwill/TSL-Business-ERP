@@ -17,9 +17,9 @@ class DashboardController extends Controller
     {
         $c = $ctx->current($r);
         $r->validate(['from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
-        $from = $r->input('from', now()->startOfYear()->toDateString());
-        $to = $r->input('to', now()->toDateString());
+        $from = $r->input('from', $c->localNow()->startOfYear()->toDateString());
+        $to = $r->input('to', $c->localNow()->toDateString());
 
-        return Inertia::render('Dashboard', ['from' => $from, 'to' => $to, 'income' => $fs->incomeStatement($c->id, $from, $to), 'balance' => $fs->balanceSheet($c->id, $to), 'health' => $h->check($c->id, $from, $to), 'overdue' => BusinessDocument::with('contact')->where('company_id', $c->id)->where('type', 'invoice')->where('balance_minor', '>', 0)->whereDate('due_date', '<', now())->limit(6)->get(), 'recentTransactions' => QuickTransaction::where('company_id', $c->id)->latest('transaction_date')->limit(8)->get(), 'projects' => Project::where('company_id', $c->id)->latest()->limit(5)->get()]);
+        return Inertia::render('Dashboard', ['from' => $from, 'to' => $to, 'income' => $fs->incomeStatement($c->id, $from, $to), 'balance' => $fs->balanceSheet($c->id, $to), 'health' => $h->check($c->id, $from, $to), 'overdue' => BusinessDocument::with('contact')->where('company_id', $c->id)->where('type', 'invoice')->where('balance_minor', '>', 0)->whereDate('due_date', '<', $c->localNow()->toDateString())->limit(6)->get(), 'recentTransactions' => QuickTransaction::where('company_id', $c->id)->latest('transaction_date')->limit(8)->get(), 'projects' => Project::where('company_id', $c->id)->latest()->limit(5)->get()]);
     }
 }

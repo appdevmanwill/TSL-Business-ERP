@@ -13,8 +13,8 @@ class LedgerEvidenceController extends Controller
     {
         $company = $context->current($request);
         $data = $request->validate(['metric' => 'required|in:revenue,expenses,profit,assets,cash', 'from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
-        $from = $data['from'] ?? now()->startOfYear()->toDateString();
-        $to = $data['to'] ?? now()->toDateString();
+        $from = $data['from'] ?? $company->localNow()->startOfYear()->toDateString();
+        $to = $data['to'] ?? $company->localNow()->toDateString();
         $query = JournalLine::join('journal_entries', 'journal_entries.id', '=', 'journal_lines.journal_entry_id')->join('accounts', 'accounts.id', '=', 'journal_lines.account_id')
             ->where('journal_entries.company_id', $company->id)->where('accounts.company_id', $company->id)->where('journal_entries.status', 'posted')->whereDate('journal_entries.entry_date', '<=', $to);
         $metric = $data['metric'];
