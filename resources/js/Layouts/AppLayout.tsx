@@ -164,7 +164,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <aside id="tsl-navigation" className={`tsl-sidebar ${drawerOpen ? 'drawer-open' : ''}`}>
         <div className="tsl-brand">
           <div className="tsl-brand-title">
-            <span style={{ fontSize: 20 }}>â–¥</span>
+            <span style={{ fontSize: 20 }}>▥</span>
             <span>TSL Business</span>
           </div>
           <span className="tsl-brand-badge">
@@ -225,7 +225,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </button>
 
             <div className="tsl-search-bar">
-              <span className="text-muted">âŒ•</span>
+              <span className="text-muted">⌕</span>
               <input
                 type="text"
                 placeholder="Global search is not available yet"

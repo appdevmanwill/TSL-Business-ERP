@@ -7,7 +7,7 @@ import '../css/app.css';
 const pages = import.meta.glob('./Pages/**/*.tsx');
 
 createInertiaApp({
-    title: (title) => (title ? `${title} Â· TSL Business` : 'TSL Business'),
+    title: (title) => (title ? `${title} · TSL Business` : 'TSL Business'),
     resolve: async (name) => {
         const page = (await (pages[`./Pages/${name}.tsx`] as any)()).default;
         return page;
