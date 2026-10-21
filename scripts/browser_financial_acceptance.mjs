@@ -20,7 +20,9 @@ const origin = new URL(process.env.TSL_TEST_URL || 'http://127.0.0.1:8017');
 if (!['127.0.0.1', 'localhost'].includes(origin.hostname)) throw new Error('Financial acceptance is restricted to localhost.');
 const fixture = JSON.parse(await readFile(new URL('../storage/framework/testing/browser-fixture.json', import.meta.url), 'utf8'));
 if (!fixture.username?.startsWith('synthetic-qa-') || !fixture.company_id) throw new Error('Only the generated synthetic fixture is allowed.');
-const output = new URL('../hands-off to ChatGPT/evidence/post-integration/financial-browser/', import.meta.url);
+const output = new URL(process.env.TSL_PREVIEW_ACCEPTANCE === '1'
+  ? '../hands-off to ChatGPT/evidence/preview-2026-10-21/financial-browser/'
+  : '../hands-off to ChatGPT/evidence/post-integration/financial-browser/', import.meta.url);
 await mkdir(output, { recursive: true });
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const tracked = execFileSync('git', ['ls-files', '-z', 'app', 'routes', 'resources', 'public', 'scripts', 'composer.lock', 'package-lock.json'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean).sort();

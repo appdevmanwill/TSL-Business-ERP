@@ -55,7 +55,7 @@ class HandleInertiaRequests extends Middleware
 
         return parent::share($request) + [
             'auth' => ['user' => $user?->only(['id', 'name', 'display_name', 'username', 'email', 'phone', 'job_title', 'avatar_path', 'status', 'preferences']), 'roles' => $roles, 'permissions' => $permissions],
-            'company' => $company?->only(['id', 'name', 'slug', 'base_currency', 'country_code', 'timezone', 'logo_path']),
+            'company' => $company ? $company->only(['id', 'name', 'slug', 'base_currency', 'country_code', 'timezone']) + ['logo_url' => $company->logoUrl()] : null,
             'companies' => $user && $user->status === 'active' ? $user->companies()->wherePivot('status', 'active')->where('companies.active', true)->get(['companies.id', 'companies.name', 'companies.slug']) : [],
             'menuConfig' => $menu,
             'flash' => ['success' => fn () => $request->session()->get('success'), 'error' => fn () => $request->session()->get('error'), 'ai_response' => fn () => $request->session()->get('ai_response')],

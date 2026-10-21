@@ -1160,28 +1160,6 @@ tfoot td {
 
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
-  .tsl-shell {
-    grid-template-columns: 76px 1fr;
-  }
-  .tsl-brand-badge,
-  .tsl-brand-title span,
-  .tsl-nav-heading,
-  .tsl-nav-link span,
-  .tsl-sidebar-footer span {
-    display: none;
-  }
-  .tsl-sidebar {
-    width: 76px;
-    align-items: center;
-  }
-  .tsl-brand {
-    padding: 16px 8px;
-    align-items: center;
-  }
-  .tsl-nav-link {
-    justify-content: center;
-    padding: 10px;
-  }
   .grid-cols-4 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1254,7 +1232,7 @@ tfoot td {
 .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .table-container { max-width: 100%; }
-@media (max-width: 1024px) { .tsl-shell { grid-template-columns: 76px minmax(0, 1fr); } .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1024px) { .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .grid-cols-4, .grid-cols-3, .grid-cols-2 { grid-template-columns: minmax(0, 1fr); } .tsl-page-title h1 { overflow-wrap: anywhere; } }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -1293,3 +1271,38 @@ label:focus-within:has(input[type="file"].sr-only) { outline: 3px solid var(--ts
   .tsl-user-dropdown a, .tsl-user-dropdown button { min-height: 44px !important; }
   .pagination a, .pagination span { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }
+
+/* Full desktop navigation; readable tablet/phone drawer with one account control. */
+.tsl-brand { text-decoration: none; flex-shrink: 0; }
+.tsl-brand:hover { background: rgba(255, 255, 255, .05); }
+.tsl-brand-title { min-width: 0; }
+.tsl-brand-name { overflow-wrap: anywhere; line-height: 1.3; }
+.tsl-brand-name small { display: block; color: #B8CCE0; font-size: 11px; font-weight: 500; margin-top: 4px; }
+.tsl-brand-mark, .tsl-company-logo { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 8px; }
+.tsl-brand-mark { display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; color: #123456; font-size: 22px; }
+.tsl-company-logo { object-fit: contain; background: #FFFFFF; }
+.tsl-navigation-toggle, .tsl-drawer-close { display: none; }
+.tsl-drawer-backdrop { position: fixed; inset: 0; z-index: 35; background: rgba(0, 0, 0, .5); border: 0; }
+.tsl-sidebar .tsl-brand:focus-visible, .tsl-sidebar .tsl-nav-link:focus-visible { outline-color: #FFFFFF; outline-offset: -3px; }
+.tsl-user-dropdown { width: min(250px, calc(100vw - 24px)); }
+.tsl-user-dropdown a, .tsl-user-dropdown button { min-height: 44px; }
+.tsl-company-select { min-width: 0; max-width: 240px; text-overflow: ellipsis; }
+.tsl-user-badge > span { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1024px) {
+  .tsl-shell { display: block; }
+  .tsl-sidebar { position: fixed; top: 0; bottom: 0; left: -320px; width: min(300px, calc(100vw - 40px)); align-items: stretch; visibility: hidden; transition: left var(--tsl-transition); }
+  .tsl-sidebar.drawer-open { left: 0; visibility: visible; }
+  .tsl-brand { padding: 20px 48px 20px 16px; align-items: flex-start; }
+  .tsl-drawer-close { display: inline-flex; position: absolute; right: 8px; top: 12px; color: #FFFFFF; background: transparent; border-color: rgba(255, 255, 255, .4); }
+  .tsl-nav-link { justify-content: flex-start; padding: 10px 12px; min-height: 44px; }
+  .tsl-navigation-toggle { display: inline-flex; }
+  .tsl-header-left { flex: 0 0 44px; }
+  .tsl-search-bar { display: none; }
+  .tsl-header { gap: 8px; padding: 0 12px; }
+  .tsl-header-right { flex: 1 1 auto; justify-content: flex-end; gap: 8px; }
+  .tsl-header .tsl-btn-icon { width: 44px; height: 44px; flex-shrink: 0; }
+  .tsl-user-badge > span, .tsl-user-badge > svg { display: none; }
+  .tsl-user-badge { min-width: 44px; min-height: 44px; justify-content: center; padding: 6px; }
+  .tsl-company-select { width: 100%; max-width: 300px; min-height: 44px; }
+}
+@media (max-width: 640px) { .tsl-company-select { max-width: 140px; } }

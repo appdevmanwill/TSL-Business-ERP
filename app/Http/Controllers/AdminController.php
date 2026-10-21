@@ -98,7 +98,7 @@ class AdminController extends Controller
             'settings' => $values,
             'global' => $request->user()->isPlatformAdministrator()
                 ? ['registration_enabled' => (bool) $settings->get(null, 'registration_enabled', config('tsl.registration_enabled'))] : [],
-            'companyRecord' => $company,
+            'companyRecord' => $company->toArray() + ['logo_url' => $company->logoUrl()],
             'canManagePlatformRegistration' => $request->user()->isPlatformAdministrator(),
             'aiAvailableModes' => ['off', 'chat', 'assist'],
         ]);

@@ -7,6 +7,7 @@ use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BankingController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\CompanyLogoController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentController;
@@ -36,6 +37,7 @@ Route::middleware(['auth', 'auth.session', 'company'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/dashboard', DashboardController::class)->middleware('permission:dashboard.view');
     Route::post('/companies/{company}/switch', [CompanyController::class, 'switch']);
+    Route::get('/companies/{company}/logo', [CompanyLogoController::class, 'show'])->whereNumber('company');
     Route::get('/profile', [ProfileController::class, 'edit']);
     Route::put('/profile', [ProfileController::class, 'update']);
     Route::put('/profile/password', [ProfileController::class, 'password']);
@@ -83,6 +85,8 @@ Route::middleware(['auth', 'auth.session', 'company'])->group(function () {
     Route::put('/admin/users/{u}/status', [AdminController::class, 'status'])->middleware('permission:users.manage');
     Route::get('/admin/settings', [AdminController::class, 'settings'])->middleware('permission:settings.manage');
     Route::put('/admin/settings', [AdminController::class, 'save'])->middleware('permission:settings.manage');
+    Route::post('/admin/settings/company-logo', [CompanyLogoController::class, 'store'])->middleware('permission:settings.manage');
+    Route::delete('/admin/settings/company-logo', [CompanyLogoController::class, 'destroy'])->middleware('permission:settings.manage');
     Route::put('/admin/settings/ai', [AdminController::class, 'ai'])->middleware('permission:ai.manage');
     Route::put('/admin/settings/registration', [AdminController::class, 'registration'])->middleware('permission:auth.manage');
 });

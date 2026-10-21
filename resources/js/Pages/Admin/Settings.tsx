@@ -30,6 +30,7 @@ interface Props {
         country_code: string;
         base_currency: string;
         timezone: string;
+        logo_url?: string | null;
     };
     canManagePlatformRegistration?: boolean;
     aiAvailableModes?: ('off' | 'chat' | 'assist')[];
@@ -46,6 +47,7 @@ export default function Settings({
     const canManageAI = auth.permissions.includes('ai.manage');
     const canManageRegistration = canManagePlatformRegistration && auth.permissions.includes('auth.manage');
     const [activeTab, setActiveTab] = useState<'general' | 'localization' | 'mail' | 'pwa' | 'ai' | 'registration'>('general');
+    const logoForm = useForm<{ logo: File | null }>({ logo: null });
 
     // General Settings Form
     const generalForm = useForm({
@@ -188,6 +190,25 @@ export default function Settings({
 
                 {/* General Tab */}
                 {activeTab === 'general' && (
+                    <>
+                    <Card title="Company logo" subtitle="Branding for the selected company">
+                        <form className="form stack" onSubmit={event => {
+                            event.preventDefault();
+                            logoForm.post('/admin/settings/company-logo', { forceFormData: true, preserveScroll: true,
+                                onSuccess: () => { logoForm.reset(); } });
+                        }}>
+                            <p className="text-muted">Choose a PNG, JPEG or WebP image up to 2 MiB and 2048 × 2048 pixels. Without a logo, navigation shows the company name.</p>
+                            <label htmlFor="company-logo">Company logo image</label>
+                            <input id="company-logo" type="file" accept="image/png,image/jpeg,image/webp" onChange={event => logoForm.setData('logo', event.target.files?.[0] || null)} />
+                            <FieldError message={logoForm.errors.logo} />
+                            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                                <button type="submit" className="btn primary" disabled={!logoForm.data.logo || logoForm.processing}>Save company logo</button>
+                                {companyRecord?.logo_url && <button type="button" className="btn secondary" disabled={logoForm.processing} onClick={() => {
+                                    if (window.confirm('Remove this company logo? The company name will remain visible.')) router.delete('/admin/settings/company-logo', { preserveScroll: true });
+                                }}>Remove company logo</button>}
+                            </div>
+                        </form>
+                    </Card>
                     <Card title="General & Theme Defaults">
                         <ErrorSummary errors={generalForm.errors} />
                         <form className="form stack" onSubmit={submitGeneral}>
@@ -219,6 +240,7 @@ export default function Settings({
                             </div>
                         </form>
                     </Card>
+                    </>
                 )}
 
                 {/* Localization Tab */}

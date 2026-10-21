@@ -74,6 +74,8 @@ await test('Online navigation is network-only; offline navigation is generic503 
     const body = await result.response.text(); assert(body.includes('You are offline')); assert(!body.includes('PRIVATE_ACCOUNT_A'));
 });
 const result = { status: 'PASS', checks, worker_sha256: createHash('sha256').update(source).digest('hex'), scope: 'Executable worker policy tests; real browser/session acceptance recorded separately.' };
-const folder = new URL('../hands-off to ChatGPT/evidence/post-integration/', import.meta.url);
+const folder = new URL(process.env.TSL_PREVIEW_ACCEPTANCE === '1'
+    ? '../hands-off to ChatGPT/evidence/preview-2026-10-21/'
+    : '../hands-off to ChatGPT/evidence/post-integration/', import.meta.url);
 await mkdir(folder, { recursive: true }); await writeFile(new URL('service-worker-policy.json', folder), JSON.stringify(result, null, 2));
 console.log(JSON.stringify(result, null, 2));

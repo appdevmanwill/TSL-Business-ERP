@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, router, usePage } from '@inertiajs/react';
 import {
   LayoutDashboard,
@@ -66,6 +66,76 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
+  const [failedLogo, setFailedLogo] = useState<string | null>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+  const userButtonRef = useRef<HTMLButtonElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const navigationRef = useRef<HTMLElement>(null);
+  const navigationButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeUserMenu = (restoreFocus = false) => {
+    setUserDropdownOpen(false);
+    if (restoreFocus) userButtonRef.current?.focus();
+  };
+  const closeDrawer = () => {
+    setDrawerOpen(false);
+    navigationButtonRef.current?.focus();
+  };
+
+  useEffect(() => router.on('navigate', () => {
+    setUserDropdownOpen(false);
+    setDrawerOpen(false);
+  }), []);
+
+  useEffect(() => {
+    if (!userDropdownOpen) return;
+    dropdownRef.current?.querySelector<HTMLElement>('a, button')?.focus();
+    const outside = (event: PointerEvent) => {
+      if (!userMenuRef.current?.contains(event.target as Node)) setUserDropdownOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setUserDropdownOpen(false);
+        userButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [userDropdownOpen]);
+
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1025px)');
+    const resized = () => { if (query.matches) setDrawerOpen(false); };
+    query.addEventListener('change', resized);
+    return () => query.removeEventListener('change', resized);
+  }, []);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    navigationRef.current?.querySelector<HTMLElement>('a, button')?.focus();
+    const keys = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setDrawerOpen(false);
+        navigationButtonRef.current?.focus();
+      }
+      if (event.key === 'Tab') {
+        const items = Array.from(navigationRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') || []);
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    document.addEventListener('keydown', keys);
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', keys); };
+  }, [drawerOpen]);
 
   // Theme management: light / dark / system
   const preferenceTheme = auth.user?.preferences?.theme || 'system';
@@ -131,6 +201,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   // Filter allowed navigation links
   const userPermissions = auth.permissions || [];
   const cfg = menuConfig || [];
+  const logoUrl = company?.logo_url && company.logo_url.split('?')[0] === `/companies/${company.id}/logo`
+    ? company.logo_url : null;
+  const showLogo = logoUrl && failedLogo !== logoUrl;
+  const goHome = (event: React.MouseEvent<Element>) => {
+    setDrawerOpen(false);
+    if (currentPath === '/dashboard' && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      router.get('/dashboard', {}, { preserveState: false, preserveScroll: false });
+    }
+  };
 
   const visibleNavItems = ALL_NAV_ITEMS.map((item, index) => {
     const customConfig = cfg.find(c => c.href === item.href);
@@ -161,16 +241,19 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Desktop / Drawer Sidebar */}
-      <aside id="tsl-navigation" className={`tsl-sidebar ${drawerOpen ? 'drawer-open' : ''}`}>
-        <div className="tsl-brand">
+      {drawerOpen && <button type="button" className="tsl-drawer-backdrop" aria-label="Close navigation" onClick={closeDrawer} tabIndex={-1} />}
+      <aside ref={navigationRef} id="tsl-navigation" className={`tsl-sidebar ${drawerOpen ? 'drawer-open' : ''}`} aria-label="Company navigation">
+        <Link href="/dashboard" className="tsl-brand" onClick={goHome} aria-label={`${company?.name || 'TSL Business'} — Dashboard`}>
           <div className="tsl-brand-title">
-            <span style={{ fontSize: 20 }}>▥</span>
-            <span>TSL Business</span>
+            {showLogo ? <img src={logoUrl} alt="" className="tsl-company-logo" onError={() => setFailedLogo(logoUrl)} />
+              : <span className="tsl-brand-mark" aria-hidden="true">{company?.name?.trim().charAt(0).toUpperCase() || 'T'}</span>}
+            <span className="tsl-brand-name">{company?.name || 'TSL Business'}<small>TSL Business</small></span>
           </div>
           <span className="tsl-brand-badge">
             {experienceMode === 'simple' ? 'Simple View' : 'Professional Accounting'}
           </span>
-        </div>
+        </Link>
+        <button type="button" className="tsl-drawer-close tsl-btn-icon" onClick={closeDrawer} aria-label="Close navigation menu"><X size={20} /></button>
 
         <nav className="tsl-nav-group" aria-label="Main Navigation">
           <div className="tsl-nav-heading">Main Modules</div>
@@ -186,6 +269,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 href={item.href}
                 className={`tsl-nav-link ${isActive ? 'active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => setDrawerOpen(false)}
               >
                 <Icon size={18} />
@@ -195,27 +279,17 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="tsl-sidebar-footer">
-          <button
-            type="button"
-            onClick={toggleExperienceMode}
-            className={`tsl-exp-toggle ${experienceMode === 'simple' ? 'simple' : 'pro'}`}
-            title="Switch between Simple Mode and Professional Double-Entry Mode"
-          >
-            <Sparkles size={12} />
-            <span>Mode: {experienceMode === 'simple' ? 'Simple' : 'Professional'}</span>
-          </button>
-        </div>
       </aside>
 
       {/* Main Content Area */}
-      <div className="tsl-main">
+      <div className="tsl-main" inert={drawerOpen ? true : undefined}>
         {/* Sticky Top Header */}
         <header className="tsl-header">
           <div className="tsl-header-left">
             <button
               type="button"
-              className="tsl-btn-icon"
+              ref={navigationButtonRef}
+              className="tsl-btn-icon tsl-navigation-toggle"
               onClick={() => setDrawerOpen(!drawerOpen)}
               aria-label="Toggle navigation menu"
               aria-expanded={drawerOpen}
@@ -236,16 +310,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="tsl-header-right">
-            {/* Experience Mode Toggle */}
-            <button
-              type="button"
-              onClick={toggleExperienceMode}
-              className={`tsl-exp-toggle ${experienceMode === 'simple' ? 'simple' : 'pro'}`}
-            >
-              <Sparkles size={12} />
-              <span>{experienceMode === 'simple' ? 'Simple' : 'Pro Mode'}</span>
-            </button>
-
             {/* Company Switcher */}
             {companies && companies.length > 0 && (
               <select
@@ -274,13 +338,17 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </button>
 
             {/* User Dropdown */}
-            <div className="tsl-user-menu">
+            <div className="tsl-user-menu" ref={userMenuRef} onBlur={event => {
+              if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setUserDropdownOpen(false);
+            }}>
               <button
                 type="button"
+                ref={userButtonRef}
                 className="tsl-user-badge"
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                 aria-label="Open user menu"
                 aria-expanded={userDropdownOpen}
+                aria-controls="tsl-account-actions"
               >
                 <div className="tsl-avatar-circle">
                   {(auth.user?.display_name || auth.user?.name || 'U').charAt(0).toUpperCase()}
@@ -291,8 +359,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
               {userDropdownOpen && (
                 <div
+                  ref={dropdownRef}
+                  id="tsl-account-actions"
                   className="tsl-user-dropdown"
-                  onMouseLeave={() => setUserDropdownOpen(false)}
+                  role="group"
+                  aria-label="Account actions"
                 >
                   <Link
                     href="/profile"
@@ -301,6 +372,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     <User size={15} />
                     Profile & Preferences
                   </Link>
+                  {userPermissions.includes('settings.manage') && <Link href="/admin/settings" onClick={() => closeUserMenu()}><Settings size={15} />Settings</Link>}
                   <button
                     type="button"
                     onClick={() => {
@@ -314,7 +386,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   <hr style={{ border: 'none', borderTop: '1px solid var(--tsl-border)', margin: '4px 0' }} />
                   <button
                     type="button"
-                    onClick={() => router.post('/logout')}
+                    onClick={() => { closeUserMenu(); router.post('/logout'); }}
                     className="text-danger"
                   >
                     <LogOut size={15} />
@@ -348,7 +420,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Mobile Bottom Navigation (< 640px) */}
-      <nav className="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <nav className="mobile-bottom-nav" aria-label="Mobile Navigation" inert={drawerOpen ? true : undefined}>
         {visibleNavItems.filter(item => ['/dashboard','/transactions','/documents/invoice','/reports'].includes(item.href)).map(item => <Link key={item.href} href={item.href} className={`mobile-nav-item ${currentPath === item.href ? 'active' : ''}`}><item.icon size={18}/><span>{item.href === '/dashboard' ? 'Home' : item.href === '/transactions' ? 'Income' : item.href === '/documents/invoice' ? 'Sales' : 'Reports'}</span></Link>)}
         <button
           type="button"

@@ -43,7 +43,7 @@ export type Company = {
   base_currency: string;
   country_code: string;
   timezone: string;
-  logo_path: string | null;
+  logo_url: string | null;
 };
 
 export type MenuItemConfig = {
