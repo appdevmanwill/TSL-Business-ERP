@@ -16,10 +16,11 @@ set_exception_handler(static function (Throwable $failure): void {
     fwrite(STDERR, 'Synthetic preview acceptance preparation failed; private diagnostics withheld.'.PHP_EOL);
     exit(1);
 });
-if (! app()->environment('local') || config('database.connections.mysql.host') !== '127.0.0.1'
+if (! app()->environment('local') || config('database.default') !== 'mysql'
+    || config('database.connections.mysql.host') !== '127.0.0.1'
     || (int) config('database.connections.mysql.port') !== 33316
     || config('database.connections.mysql.database') !== 'tsl_business_candidate'
-    || config('services.ntk_ai.mode') !== 'off') {
+    || config('services.ntk_ai.mode') !== 'off' || config('services.ntk_ai.allow_paid_fallback')) {
     throw new RuntimeException('Isolated AI-off candidate required.');
 }
 $access = json_decode(file_get_contents(storage_path('framework/testing/preview-demo-access.json')), true, flags: JSON_THROW_ON_ERROR);
