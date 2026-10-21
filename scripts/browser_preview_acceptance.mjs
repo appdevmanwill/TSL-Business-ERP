@@ -69,7 +69,8 @@ try {
     await page.locator('#company-logo').setInputFiles(root + 'storage/framework/testing/preview-company-logo.png');
     await action(() => page.getByRole('button', { name: 'Save company logo', exact: true }).click());
     await page.getByText('Company logo updated.', { exact: true }).waitFor();
-    const image = page.locator('.tsl-company-logo'); await image.waitFor(); assert(await image.evaluate(el => el.complete && el.naturalWidth === 96));
+    const image = page.locator('.tsl-company-logo'); await image.waitFor();
+    await page.waitForFunction(() => { const image = document.querySelector('.tsl-company-logo'); return image?.complete && image.naturalWidth === 96; });
     const response = await page.request.get('http://127.0.0.1:8017/companies/' + owner.company_id + '/logo');
     assert.equal(response.status(), 200); assert.match(response.headers()['cache-control'], /private/); assert.match(response.headers()['cache-control'], /no-store/);
     const firstUrl = await image.getAttribute('src');
@@ -110,6 +111,7 @@ try {
       await page.getByRole('button', { name: 'Toggle navigation menu', exact: true }).click();
       await page.locator('.tsl-sidebar.drawer-open').waitFor(); assert(await page.locator('.tsl-nav-link[href="/reports"] span').isVisible());
       await shot('drawer-' + width); await page.keyboard.press('Escape');
+      await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Toggle navigation menu');
       assert(await page.getByRole('button', { name: 'Toggle navigation menu', exact: true }).evaluate(el => el === document.activeElement));
       await page.getByRole('button', { name: 'Toggle navigation menu', exact: true }).click(); await page.locator('.tsl-brand').click();
       await page.waitForFunction(() => !document.querySelector('.drawer-open'));
