@@ -1,0 +1,29 @@
+[
+  {
+    "command": "python \"hands-off to ChatGPT\\evidence\\external-gates-2026-10-21\\verify_baseline.py\"",
+    "started_utc": "2026-10-21T07:04:46.365104+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "status": "PASS",
+    "log": "baseline.log",
+    "log_sha256": "aad83393cf125d9653e97358b2831bd291293486103c241647d601fe3bf63c1b"
+  },
+  {
+    "command": "php scripts/pure_accounting_self_test.php",
+    "started_utc": "2026-10-21T07:04:50.522540+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "status": "PASS",
+    "log": "pure-accounting.log",
+    "log_sha256": "7fe2e6d354c03cab06da45d85fa3b6dfbcfe4765470aada6b4f364be851867a8"
+  },
+  {
+    "command": "python scripts/verify_management_fixture.py",
+    "started_utc": "2026-10-21T07:04:50.929736+00:00",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "status": "BLOCKED OWNER INPUT",
+    "log": "authentic-workbook.log",
+    "log_sha256": "0d1963d6c45c62447a6ad34e425da43df6642511871e649fda37da4f9cfb7a21"
+  }
+]

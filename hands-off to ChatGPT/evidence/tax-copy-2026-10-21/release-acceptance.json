@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "tested_application_revision": "3799fc4847a26f4173c98856434c6a4a13dab151",
+  "packaging_head": "3799fc4847a26f4173c98856434c6a4a13dab151",
+  "application_diff_from_tested_source": [],
+  "source_changes": [
+    "resources/js/Layouts/AppLayout.tsx",
+    "resources/js/Pages/Tax/Index.tsx"
+  ],
+  "build_manifest_sha256": "bccc0a01f0acd8f510466ad4c54f5c268d5c55f145ed1841ecc2613283505b89",
+  "source_build_files": 277,
+  "sqlite": {
+    "tests": 99,
+    "assertions": 947
+  },
+  "mysql": {
+    "tests": 99,
+    "assertions": 947
+  },
+  "targeted_real_browser_checks": 11,
+  "final_screenshots": 7,
+  "previous_full_browser_and_concurrency_restore": "Retained with original source identity; not rerun",
+  "tax_scope_presentation": "TAX-SCOPE-01 resolved; qualified legal acceptance still blocked",
+  "production": "NO-GO / NOT AUTHORIZED",
+  "previous_zip_sha256": "811a5f5a80e7f336865b23083b5319ecc729343e9bf5166e0204999d103d3b96"
+}

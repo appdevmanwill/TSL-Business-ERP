@@ -1,0 +1,46 @@
+{
+  "accessed_date": "2026-10-21",
+  "method": "Read-only official primary-source browsing; no accounts, credentials or external mutations",
+  "purpose": "Identify qualified Nigerian tax acceptance topics; not a legal opinion or certification",
+  "sources": [
+    {
+      "id": "S1",
+      "publisher": "National Assembly of the Federal Republic of Nigeria",
+      "title": "Nigeria Tax Act, 2025",
+      "url": "https://nass.gov.ng/documents/download/11249",
+      "retrieval": "PASS: official PDF, 215 pages",
+      "locations_reviewed": "PDF page 11 commencement; page 91 section 147; pages 93-94 sections 154-157; arrangement of sections",
+      "limited_relevance": "Commencement date, standard VAT rate and statutory topic references. Qualified reviewer must verify applicable authoritative text, current amendments and business-specific interpretation."
+    },
+    {
+      "id": "S2",
+      "publisher": "Federal Ministry of Information and National Orientation",
+      "title": "Federal Government Issues Transition Guidelines For Tax Acts 2025",
+      "publication_date": "2026-06-18",
+      "url": "https://fmino.gov.ng/federal-government-issues-transition-guidelines-for-tax-acts-2025/",
+      "retrieval": "PASS: official government press release",
+      "limited_relevance": "The transition notice differentiates prior-period liabilities/returns and new framework. It is not a substitute for the full guidelines or professional period-specific determination."
+    },
+    {
+      "id": "S3",
+      "publisher": "Nigeria Revenue Service",
+      "title": "Nigeria Tax Administration Act, 2025",
+      "url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ADMINISTRATION_ACT_2025_8c945071a7.pdf",
+      "retrieval": "PARTIAL: official indexed PDF commencement/administration scope inspected; direct PDF opening exceeded browser content limit (27,677,259 bytes), so the full administration Act was not read",
+      "limited_relevance": "Separate administrative rules and commencement must be reviewed with substantive tax law. No filing deadline certified in this draft."
+    },
+    {
+      "id": "S4",
+      "publisher": "Nigeria Revenue Service",
+      "title": "E-Invoicing / Merchant Buyer Solution",
+      "url": "https://einvoice.nrs.gov.ng/",
+      "retrieval": "PARTIAL: official indexed platform and rollout information located; direct text extraction returned no body",
+      "limited_relevance": "Reviewer must determine the business-specific rollout, Tax ID, fiscalisation and integration requirements. No credentials requested; no enablement or submission performed."
+    }
+  ],
+  "retrieval_limitations": [
+    "NRS generic tax-information/withholding-tax and tax-laws HTML routes returned navigation without substantive body to the text browser; no WHT rates inferred from these routes.",
+    "This bounded review did not certify completeness of regulations, later notices, state/sector rules, tax authority rollout obligations or legal validity of any business-specific tax position.",
+    "No private owner data or authentic FY2023 workbook was accessed by this subreview."
+  ]
+}

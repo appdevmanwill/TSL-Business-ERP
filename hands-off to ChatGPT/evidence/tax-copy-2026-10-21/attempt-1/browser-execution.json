@@ -1,0 +1,7 @@
+{
+  "command": "node \"hands-off to ChatGPT/evidence/tax-copy-2026-10-21/browser_check.mjs\"",
+  "started_utc": "2026-10-21T08:11:04.813302+00:00",
+  "finished_utc": "2026-10-21T08:12:56.921109+00:00",
+  "exit_code": 1,
+  "log_sha256": "d8078c4e4ef030f64e57e699bf63758a42d3b22e569035533e2e850147f786cb"
+}

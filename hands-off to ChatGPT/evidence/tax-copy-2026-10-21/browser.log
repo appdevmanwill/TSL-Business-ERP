@@ -1,0 +1,5 @@
+PASS unauthenticated Tax page requires login
+PASS real company switch and empty server props
+PASS populated metadata and saved record come from real MySQL
+PASS keyboard navigation label and unaffected reports route
+PASS no financial journal created and logout protects Tax page

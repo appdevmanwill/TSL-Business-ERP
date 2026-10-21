@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "archive": "TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip",
+  "sha256": "f6b1e5f2232711b9bc12a0ab95f17ea88a707766a72c512d3b2ab18a1770ba82",
+  "bytes": 89136951,
+  "zip_entries": 803,
+  "manifest_entries": {
+    "SOURCE_HASHES.sha256": 277,
+    "TAX_COPY_EVIDENCE_HASHES.sha256": 524
+  },
+  "all_crc_and_manifest_bytes": "PASS",
+  "tested_application_revision": "3799fc4847a26f4173c98856434c6a4a13dab151",
+  "final_screenshots": 7,
+  "known_secret_scan_embedded": "PASS",
+  "previous_zip_preserved": true,
+  "scope": "Independent read-only artifact verification; no production or legal approval"
+}

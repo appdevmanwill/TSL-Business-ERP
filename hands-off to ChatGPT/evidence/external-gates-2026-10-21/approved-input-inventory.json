@@ -1,0 +1,43 @@
+{
+  "scope": [
+    "files/",
+    "tests/Fixtures/"
+  ],
+  "inventory": [
+    {
+      "path": "files/README.md",
+      "bytes": 409
+    },
+    {
+      "path": "files/TSL_Business_CODEX_External_Gates_One_Pass_2026-10-21.txt",
+      "bytes": 4188
+    },
+    {
+      "path": "files/TSL_Business_CODEX_INSTRUCTIONS_Place_in_Project_Root_2026-10-20.zip",
+      "bytes": 6933
+    },
+    {
+      "path": "files/TSL_Business_CODEX_INTEGRATE_VERIFY_2026-10-20.txt",
+      "bytes": 9096
+    },
+    {
+      "path": "files/TSL_Business_INDEPENDENT_HANDOFF_REVIEW_2026-10-20.md",
+      "bytes": 3782
+    },
+    {
+      "path": "files/TSL_Business_Independent_Release_Review_2026-10-21.md",
+      "bytes": 5423
+    },
+    {
+      "path": "files/TSL_Business_NEXT_GATE_INSTRUCTIONS_2026-10-21.zip",
+      "bytes": 5428
+    },
+    {
+      "path": "tests/Fixtures/README.md",
+      "bytes": 615
+    }
+  ],
+  "authentic_filename_matches": [],
+  "status": "BLOCKED OWNER INPUT",
+  "limitation": "Filename and approved ZIP entry search only; no unrelated directories, financial workbook bytes, or personal credentials inspected."
+}

@@ -1,0 +1,27 @@
+{
+  "zip": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\files\\TSL_Business_NEXT_GATE_INSTRUCTIONS_2026-10-21.zip",
+  "sha256": "e33a112625e56e03ef132d8789a9d321efe1d8005a88b5d2d75b88dbc6caa23c",
+  "entries": [
+    {
+      "name": "files/TSL_Business_Independent_Release_Review_2026-10-21.md",
+      "size": 5423
+    },
+    {
+      "name": "files/TSL_Business_CODEX_External_Gates_One_Pass_2026-10-21.txt",
+      "size": 4188
+    }
+  ],
+  "documents": [
+    {
+      "path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\files\\TSL_Business_CODEX_External_Gates_One_Pass_2026-10-21.txt",
+      "sha256": "408f6ba85a825bf09b4f229f816dc2547fbd3c923dd8fdb96342554c44b10b61",
+      "action": "reused"
+    },
+    {
+      "path": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\files\\TSL_Business_Independent_Release_Review_2026-10-21.md",
+      "sha256": "09295bf50897f6c78db6db7d42cf70aea0b4038156604a178c2443b1b48df6f6",
+      "action": "extracted"
+    }
+  ],
+  "integrity": "PASS"
+}

@@ -1,0 +1,70 @@
+{
+  "reviewed_source": [
+    {
+      "path": "docs/AI_RULES_FIRST_CONTRACT.md",
+      "sha256": "22774894385e1e548846f9de51bbd58c14f99390fff2ca31324d010d572354f9"
+    },
+    {
+      "path": "config/services.php",
+      "sha256": "2c3b52597563a078e745dbfe787c36c008d663ae99f033145b8bf5fc5ca5173e"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "fb9a0f4ee1c7d9d2e20f5fcaf493498b66013410e64abd909a987b4a62eb9969"
+    },
+    {
+      "path": "app/Services/AIEngineClient.php",
+      "sha256": "6d34daa5ba86454a03cbc32f76fe9044daa0794e6d716af8a51e4fd29176d2c4"
+    },
+    {
+      "path": "app/Http/Controllers/AIController.php",
+      "sha256": "d7b907c55fd1f7cf894ae48df306af29b87ae9b49622fdfcea7f992831201d7e"
+    },
+    {
+      "path": "app/Http/Controllers/AdminController.php",
+      "sha256": "641a9ed809e51abb7d59272835757c1f9a991b4d9025d4faac60474aaadf4c0f"
+    },
+    {
+      "path": "resources/js/Pages/AI/Index.tsx",
+      "sha256": "d197ce8ab2fcf18dc174e099aa8ef38e2950fb270974fe01103bccf720ca2ca2"
+    },
+    {
+      "path": "routes/web.php",
+      "sha256": "7520e797d89b5ad611f9260251585e733b22981220eca3b3bf6d68b7cbc02ae2"
+    },
+    {
+      "path": "tests/Feature/SecurityControlsTest.php",
+      "sha256": "1a79f0c3a12eb497f20e53f98f1f9d17c7637d67f4ec437f429aac67cb39deb0"
+    },
+    {
+      "path": "tests/TestCase.php",
+      "sha256": "3b2380ffa6153515a88dc77ae03d836fb2db31d6341a4eea1ef840a197afe4ad"
+    },
+    {
+      "path": "phpunit.xml",
+      "sha256": "3d8f69432f4458d89eb22071e3a887a29f4890ec2d8e1bd87ca6d490c24ef33a"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "AI_GATE_REVIEW.md",
+      "sha256": "f5e600e1ca3b3688c74239fb40c66f7c419b096df499654047d6dba988fedb0a"
+    },
+    {
+      "path": "configuration-probe.json",
+      "sha256": "4501012386006e0181e55255c110fa1f9c587b9b584f00ebcec4dd4386964db8"
+    },
+    {
+      "path": "configuration-probe.php",
+      "sha256": "c225829caa97bf133cba87cc3f202762d93398a631b4acd4478012aa8be51e59"
+    },
+    {
+      "path": "execution.json",
+      "sha256": "e3a8f7fa3f41ab83d9ab1e637e67c562ab7041f727c82e7b599c750148d86c28"
+    },
+    {
+      "path": "targeted-ai-tests.log",
+      "sha256": "84751d147ed52857743b3f7ca09a942a13d510b32e696663c52c108a31ff8f4e"
+    }
+  ]
+}

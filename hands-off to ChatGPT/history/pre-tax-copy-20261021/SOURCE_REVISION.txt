@@ -1,0 +1,19 @@
+TSL Business canonical local release candidate
+Tested source revision: a542a233d5186ffa507724044686e674cb559045
+Branch: codex/master-integration
+Canonical checkout: C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel
+Source/build freeze: evidence/post-integration/frozen-source.json
+Supplied source checkpoint: 8fba6ed
+Backend premerge checkpoint: b3382dc1725db2f2f410cc24f262e797a0990dd2
+Recovery reference: codex/premerge-backend-20261020
+Preserved original security patch: 456fca2; integrated fe2e6ab
+UI checkout: C:/Users/NTK/Projects/TSL-Nsikan/TSL_antigravity_ui
+UI branch: antigravity/ui
+UI base: 4bb5bf89cbbe59730e79067a901f399975a90257
+UI head: a019a9444fc01ee497249fa67f6191df3205294a
+Reviewed UI merge: 3bff9381c60a6bea7eb5c1be721e7986e11156c6
+Reviewed financial follow-up merge: 31e24c8b4c2f552934e535105fc9849fb82811e2
+Source and compiled asset byte hashes: SOURCE_HASHES.sha256
+Packaging HEAD and archive checksum: evidence/post-integration/archive-verification.json
+Documentation-only handoff commits may follow the tested revision; the release check index records source equivalence. No application/build mutation is permitted after the final acceptance freeze.
+No remote push, release tag or production deployment was performed.

@@ -1,14 +1,12 @@
-# TSL Business canonical review handoff — 21 October 2026
+# TSL Business current handoff — 21 October 2026
 
-Start with STATUS.md for the release verdict. The canonical deliverable is `TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip` with its matching `.zip.sha256`; SOURCE_REVISION.txt and SOURCE_HASHES.sha256 identify the reviewed source and compiled assets.
+Start with `STATUS.md` and `TAX_COPY_HANDOFF.md`. The current canonical artifact is `TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip` with its matching `.zip.sha256`. Tested application revision is `3799fc4847a26f4173c98856434c6a4a13dab151`. `SOURCE_REVISION.txt`, `SOURCE_HASHES.sha256` and `evidence/tax-copy-2026-10-21/archive-verification.json` identify the accepted source/build/archive.
 
-- TEST_RESULTS.md and `evidence/post-integration/release-evidence-verification.json`: final commands, execution scope, named real interactions and machine-checked results.
-- CHANGES.md: preservation, reviewed Git merge, conflict resolutions and bounded repairs.
-- SECURITY_REVIEW.md: local security controls, actual PWA cache/history/logout verification and limits.
-- FEATURE_PARITY.md / FRONTEND_CONTRACT.md: supported behavior, real contracts and explicit deferrals.
-- BLOCKERS.md: authentic FY2023, live AI, legal tax and hosted operational acceptance gates; production is not authorized.
-- `evidence/post-integration/`: final browser JSON/logs/screenshots and exports, framework/standalone/concurrency/restore proof, failed-attempt history and independent verification helpers.
+- `TAX_COPY_TEST_RESULTS.md`, `CHANGES_TAX_COPY.md` and `evidence/tax-copy-2026-10-21/`: exact correction scope, new framework/build/browser execution, independent review, screenshots, preserved failed harness attempt and package verification.
+- `OWNER_INPUTS_REQUIRED.md`: single current list of remaining owner inputs. Tax wording defect TAX-SCOPE-01 is resolved; authentic migration, professional tax and hosted staging acceptance remain blocked. Optional live AI remains deferred/off.
+- `STAGING_READINESS_STATUS.md`, `EXTERNAL_GATES.md`, `*_EXTERNAL.md` and `evidence/external-gates-2026-10-21/`: dated review of the prior candidate, exact staging requirements and tax matrix. Read with the current correction; their former presentation blocker is superseded.
+- `TEST_RESULTS.md`, `CHANGES.md`, `SECURITY_REVIEW.md`, `FEATURE_PARITY.md`, `FRONTEND_CONTRACT.md` and `evidence/post-integration/`: preserved prior integration scope, original broad execution evidence and supported/deferred contracts. Their source identities are historical and are not relabelled as new tests.
 
-The final ZIP supersedes the premerge REVIEW_CANDIDATE archive retained under `history/premerge/`. ANTIGRAVITY_UI_HANDOFF.md is preserved original delivery evidence, not current acceptance certification. The original UI bundle/UTF-16 patch remain outside the sanitized ZIP with hashes in `preserved-inputs.json`; the existing local repository contains their actual ancestry. ANTIGRAVITY_HANDOFF.md is historical dispatch material, not an instruction to request another UI batch.
+The original `TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip` is preserved unchanged, alongside its checksum. `history/pre-tax-copy-20261021/` preserves previous top-level status/source manifests; `history/premerge/` preserves the earlier premerge review artifact. The original Antigravity handoff, bundle/patch and actual Git ancestry remain local; no new UI batch is required. A portable ZIP is not Git ancestry.
 
-No runtime credentials, real financial workbook, database dump, private attachment store, dependency tree or personal browser profile belongs in this portable source handoff. This folder contains outputs; user assignment inputs are in `files/`. No production deployment is authorized by these files.
+No `.env`, actual credentials, workbook bytes, private database/dump/attachment store, dependency directories or personal browser data belongs in the portable artifact. Source/application files are included once with safe reports and evidence. Source-only packages require locked dependencies and separately authorized runtime setup. **Production remains NO-GO; no deployment is authorized by this handoff.**

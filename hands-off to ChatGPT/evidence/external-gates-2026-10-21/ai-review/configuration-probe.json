@@ -1,0 +1,17 @@
+{
+    "app_environment": "local",
+    "configuration_cached": false,
+    "ai_mode": "off",
+    "endpoint_configured": false,
+    "token_configured": false,
+    "free_first": true,
+    "allow_paid_fallback": false,
+    "effective_modes": {
+        "off": "off",
+        "chat": "off",
+        "assist": "off",
+        "agent": "off"
+    },
+    "outbound_requests_performed": 0,
+    "source_changes_performed": false
+}

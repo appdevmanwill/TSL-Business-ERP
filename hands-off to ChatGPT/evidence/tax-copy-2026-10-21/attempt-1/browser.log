@@ -1,0 +1,9 @@
+PASS unauthenticated Tax page requires login
+file:///C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel/hands-off%20to%20ChatGPT/evidence/tax-copy-2026-10-21/browser_check.mjs:124
+if (status !== 'PASS') throw new Error(failure || 'Browser acceptance failed');
+                             ^
+
+Error: page.waitForResponse: Timeout 45000ms exceeded while waiting for event "response"
+    at file:///C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel/hands-off%20to%20ChatGPT/evidence/tax-copy-2026-10-21/browser_check.mjs:124:30
+
+Node.js v26.7.0

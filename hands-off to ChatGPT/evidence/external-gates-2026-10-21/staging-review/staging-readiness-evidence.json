@@ -1,0 +1,401 @@
+{
+  "generated_at_utc": "2026-10-21T07:06:01.070172+00:00",
+  "scope": "Read-only local Hostinger staging readiness; no hosted request, connection, deployment or service mutation",
+  "source_head": "582419f17277ed47d4bada34d42ac6f8de2715a9",
+  "source_changes_made": false,
+  "credentials_read_or_exported": false,
+  "approved_input_metadata_only": [
+    {
+      "name": "README.md",
+      "bytes": 409,
+      "sha256": "bfad57718485f7220b7c46d4a9ec6a76b94349624df74ef253221f4a59a79215"
+    },
+    {
+      "name": "TSL_Business_CODEX_External_Gates_One_Pass_2026-10-21.txt",
+      "bytes": 4188,
+      "sha256": "408f6ba85a825bf09b4f229f816dc2547fbd3c923dd8fdb96342554c44b10b61"
+    },
+    {
+      "name": "TSL_Business_CODEX_INSTRUCTIONS_Place_in_Project_Root_2026-10-20.zip",
+      "bytes": 6933,
+      "sha256": "f867589726d2df60df2890820df2aba18d51c6ff486e4ba0ac30530a68281a94"
+    },
+    {
+      "name": "TSL_Business_CODEX_INTEGRATE_VERIFY_2026-10-20.txt",
+      "bytes": 9096,
+      "sha256": "f348b001cd66177be221ba042e7a60c046050dcf1dc4131e305ce30a2b17b7c4"
+    },
+    {
+      "name": "TSL_Business_INDEPENDENT_HANDOFF_REVIEW_2026-10-20.md",
+      "bytes": 3782,
+      "sha256": "ebab16f72c076b856d32a7ac3b7c5406dbb4d8e0e0358fd88d0590591ecee98e"
+    },
+    {
+      "name": "TSL_Business_Independent_Release_Review_2026-10-21.md",
+      "bytes": 5423,
+      "sha256": "09295bf50897f6c78db6db7d42cf70aea0b4038156604a178c2443b1b48df6f6"
+    },
+    {
+      "name": "TSL_Business_NEXT_GATE_INSTRUCTIONS_2026-10-21.zip",
+      "bytes": 5428,
+      "sha256": "e33a112625e56e03ef132d8789a9d321efe1d8005a88b5d2d75b88dbc6caa23c"
+    }
+  ],
+  "staging_target_supplied": false,
+  "staging_deployment_authorized_for_named_target": false,
+  "hosted_gate": "BLOCKED OWNER INPUT",
+  "hosted_execution": "NOT VERIFIED",
+  "required_owner_input": [
+    "An explicitly identified non-production staging target and permission to deploy/test there",
+    "Actual Hostinger plan/runtime/quotas and safely supplied least-privilege staging access",
+    "Separate disposable database, private storage/backup destination and test SMTP recipient authorization"
+  ],
+  "local_commands": [
+    {
+      "command": "composer validate --strict",
+      "exit_code": 0,
+      "log": "composer-validate.log"
+    },
+    {
+      "command": "composer check-platform-reqs --no-dev",
+      "exit_code": 0,
+      "log": "composer-platform.log"
+    },
+    {
+      "command": "composer check-platform-reqs --lock --no-dev",
+      "exit_code": 0,
+      "log": "composer-platform-lock.log"
+    },
+    {
+      "command": "php -m",
+      "exit_code": 0,
+      "log": "php-modules.log"
+    }
+  ],
+  "local_warning": "Installed development Composer is older than 60 days; no self-update performed, no dependency mutation",
+  "critical_runtime_distinction": {
+    "root_php_constraint": "^8.3",
+    "locked_php_minimum": "8.4.1",
+    "architecture": "64-bit",
+    "reason": "Locked Symfony 8.1 packages require php >=8.4.1; generic Laravel PHP 8.3+ documentation is insufficient for this exact candidate",
+    "locally_verified_php": "8.4.24",
+    "lockfile_change_needed": false
+  },
+  "composer_locked_platform_requirements": {
+    "php": {
+      "^8.1": [
+        "barryvdh/laravel-dompdf",
+        "carbonphp/carbon-doctrine-types",
+        "doctrine/lexer",
+        "fruitcake/php-cors",
+        "laravel/prompts",
+        "laravel/serializable-closure",
+        "league/uri",
+        "league/uri-interfaces",
+        "nesbot/carbon",
+        "ramsey/collection"
+      ],
+      "^8.2": [
+        "brick/math",
+        "nunomaduro/termwind",
+        "phpoffice/phpspreadsheet"
+      ],
+      "^7.4 || ^8.0": [
+        "composer/pcre",
+        "guzzlehttp/guzzle",
+        "guzzlehttp/promises",
+        "guzzlehttp/psr7",
+        "guzzlehttp/uri-template",
+        "league/commonmark",
+        "league/config",
+        "league/mime-type-detection",
+        "tijsverkoyen/css-to-inline-styles"
+      ],
+      "^7.1 || ^8.0": [
+        "dflydev/dot-access-data",
+        "dompdf/dompdf",
+        "dompdf/php-font-lib",
+        "dompdf/php-svg-lib",
+        "markbaker/matrix"
+      ],
+      "^7.2 || ^8.0": [
+        "doctrine/inflector",
+        "markbaker/complex",
+        "psr/http-message"
+      ],
+      "^8.2|^8.3|^8.4|^8.5": [
+        "dragonmantank/cron-expression"
+      ],
+      ">=8.1": [
+        "egulias/email-validator",
+        "monolog/monolog",
+        "symfony/deprecation-contracts",
+        "symfony/event-dispatcher-contracts",
+        "symfony/polyfill-time",
+        "symfony/service-contracts",
+        "symfony/translation-contracts"
+      ],
+      "^7.2.5 || ^8.0": [
+        "graham-campbell/result-type",
+        "phpoption/phpoption",
+        "vlucas/phpdotenv"
+      ],
+      "^8.1.0": [
+        "inertiajs/inertia-laravel"
+      ],
+      "^8.3": [
+        "laravel/framework"
+      ],
+      "^8.0.2": [
+        "league/flysystem",
+        "league/flysystem-local"
+      ],
+      ">=7.4": [
+        "masterminds/html5"
+      ],
+      "8.1 - 8.5": [
+        "nette/schema"
+      ],
+      "8.2 - 8.5": [
+        "nette/utils"
+      ],
+      "^7.0 || ^8.0": [
+        "psr/clock",
+        "psr/http-client"
+      ],
+      ">=7.4.0": [
+        "psr/container"
+      ],
+      ">=7.2.0": [
+        "psr/event-dispatcher"
+      ],
+      ">=7.1": [
+        "psr/http-factory",
+        "smalot/pdfparser"
+      ],
+      ">=8.0.0": [
+        "psr/log",
+        "psr/simple-cache"
+      ],
+      "^8.0": [
+        "ramsey/uuid"
+      ],
+      "^7.2.0 || ~8.0.0 || ~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0": [
+        "sabberworm/php-css-parser"
+      ],
+      ">=8.4.1": [
+        "symfony/clock",
+        "symfony/console",
+        "symfony/css-selector",
+        "symfony/error-handler",
+        "symfony/event-dispatcher",
+        "symfony/finder",
+        "symfony/http-foundation",
+        "symfony/http-kernel",
+        "symfony/mailer",
+        "symfony/mime",
+        "symfony/process",
+        "symfony/routing",
+        "symfony/string",
+        "symfony/translation",
+        "symfony/uid",
+        "symfony/var-dumper"
+      ],
+      ">=7.2": [
+        "symfony/polyfill-ctype",
+        "symfony/polyfill-intl-grapheme",
+        "symfony/polyfill-intl-idn",
+        "symfony/polyfill-intl-normalizer",
+        "symfony/polyfill-mbstring",
+        "symfony/polyfill-php80",
+        "symfony/polyfill-php82",
+        "symfony/polyfill-php84",
+        "symfony/polyfill-php85",
+        "symfony/polyfill-php86",
+        "symfony/polyfill-uuid"
+      ],
+      ">=7.1.0": [
+        "voku/portable-ascii"
+      ]
+    },
+    "ext-dom": {
+      "*": [
+        "dompdf/dompdf",
+        "masterminds/html5",
+        "phpoffice/phpspreadsheet",
+        "tijsverkoyen/css-to-inline-styles"
+      ]
+    },
+    "ext-mbstring": {
+      "*": [
+        "dompdf/dompdf",
+        "dompdf/php-font-lib",
+        "dompdf/php-svg-lib",
+        "laravel/framework",
+        "laravel/prompts",
+        "league/commonmark",
+        "league/uri",
+        "maennchen/zipstream-php",
+        "nunomaduro/termwind",
+        "phpoffice/phpspreadsheet"
+      ]
+    },
+    "ext-json": {
+      "*": [
+        "guzzlehttp/guzzle",
+        "inertiajs/inertia-laravel",
+        "nesbot/carbon"
+      ]
+    },
+    "ext-ctype": {
+      "*": [
+        "laravel/framework",
+        "phpoffice/phpspreadsheet"
+      ]
+    },
+    "ext-filter": {
+      "*": [
+        "laravel/framework",
+        "league/uri-interfaces",
+        "phpoffice/phpspreadsheet"
+      ]
+    },
+    "ext-hash": {
+      "*": [
+        "laravel/framework"
+      ]
+    },
+    "ext-openssl": {
+      "*": [
+        "laravel/framework"
+      ]
+    },
+    "ext-session": {
+      "*": [
+        "laravel/framework"
+      ]
+    },
+    "ext-tokenizer": {
+      "*": [
+        "laravel/framework"
+      ]
+    },
+    "ext-fileinfo": {
+      "*": [
+        "league/flysystem-local",
+        "league/mime-type-detection",
+        "phpoffice/phpspreadsheet"
+      ]
+    },
+    "ext-zlib": {
+      "*": [
+        "maennchen/zipstream-php",
+        "phpoffice/phpspreadsheet",
+        "smalot/pdfparser"
+      ]
+    },
+    "php-64bit": {
+      "^8.3": [
+        "maennchen/zipstream-php"
+      ]
+    },
+    "ext-gd": {
+      "*": [
+        "phpoffice/phpspreadsheet"
+      ]
+    },
+    "ext-iconv": {
+      "*": [
+        "phpoffice/phpspreadsheet",
+        "sabberworm/php-css-parser",
+        "smalot/pdfparser",
+        "symfony/polyfill-mbstring"
+      ]
+    },
+    "ext-libxml": {
+      "*": [
+        "phpoffice/phpspreadsheet",
+        "tijsverkoyen/css-to-inline-styles"
+      ]
+    },
+    "ext-simplexml": {
+      "*": [
+        "phpoffice/phpspreadsheet"
+      ]
+    },
+    "ext-xml": {
+      "*": [
+        "phpoffice/phpspreadsheet"
+      ]
+    },
+    "ext-xmlreader": {
+      "*": [
+        "phpoffice/phpspreadsheet"
+      ]
+    },
+    "ext-xmlwriter": {
+      "*": [
+        "phpoffice/phpspreadsheet"
+      ]
+    },
+    "ext-zip": {
+      "*": [
+        "phpoffice/phpspreadsheet"
+      ]
+    },
+    "ext-pcre": {
+      "*": [
+        "vlucas/phpdotenv"
+      ]
+    }
+  },
+  "vite_build_only": {
+    "version": "7.3.7",
+    "node_engine": "^20.19.0 || >=22.12.0",
+    "hosted_node_runtime_required": false,
+    "note": "Existing verified Vite assets can be deployed; Node is a build dependency, not a PHP web runtime dependency"
+  },
+  "static_operational_observations": [
+    "MySQL PDO connection with utf8mb4_unicode_ci and strict mode; local acceptance used MySQL 8.4, not hosted MariaDB",
+    "Local filesystem root is storage/app/private with serve false; only public disk is storage:link target",
+    "Database sessions, cache and queue are configured; migrations create jobs/failed_jobs/cache/cache_locks/sessions",
+    "No application scheduled task or ShouldQueue/dispatch call found in inspected app/routes; queue/cron capability is not proof of a delivered business job",
+    "APP_ENV production defaults session secure true; explicit SESSION_SECURE_COOKIE=true should be verified over actual HTTPS staging",
+    "Attachments max 10 MiB, bank uploads max 20 MiB, historical migration uploads max 50 MiB; web/PHP request limits must be compatible or clearly constrained",
+    "No actual target URL, plan evidence, access grant or credential file was supplied among seven approved files inputs; deployment documents use placeholder paths"
+  ],
+  "reviewed_source_hashes": {
+    "composer.json": "6f79e21bbd7224c3d4eaafbc754e41a7d0e299791162f09f7b0cfa4901f39ae5",
+    "composer.lock": "1f197f10ee2ba9fd50a7a88c94edd617266c5631a3cfd3c8074619a94f423184",
+    "package.json": "deaa64b2534b3a1033e08f96c4d227d7a475560b901fcd8b87282361a0538f69",
+    "package-lock.json": "719665f00b47af5f0d2a9adfba14e3fb0c2b37b9061db0b872952456967df3ab",
+    ".env.example": "fb9a0f4ee1c7d9d2e20f5fcaf493498b66013410e64abd909a987b4a62eb9969",
+    "HOSTINGER_DEPLOYMENT.md": "cf9383044e1d1cbba94a06718290a05c448e89853657b9cc546863d437128b81",
+    "docs/HOSTINGER_DEPLOYMENT_CHECKLIST_2026-10-20.md": "6a6246f806065bbc0eb65f1885369408de66f096abb727af2964b45e7f826fc5",
+    "config/app.php": "bd9a66c5f58e87425e22ce93f3de736090cdfa1059ddb544e63db27fd0fb550d",
+    "config/database.php": "7a60dd8d73491d1762db253eae1fa0d15eebdf10f5ba82646a6c847e3d9d3913",
+    "config/filesystems.php": "530ce1f7521bbbd3bd81696443f59565c367b44de7a4c78a4df1c1f6953cf3a0",
+    "config/session.php": "8735affadb2e212b075d5255fbc82c65ff809455142e6e7c39a38ab631a23b41",
+    "config/queue.php": "522d3e59582ac2eb3f5ed0192072ea3a4f73e306f9f1375638ef510a8a3109b6",
+    "config/mail.php": "19cab670b83b6000c0de9c09f0e0ad4bd7becd3cfcee28b63f9000c445e23c29",
+    "bootstrap/app.php": "ba165258c0d6449563b6b1090a0324073e12799a98b57bccb822e998b887b126",
+    "routes/console.php": "f4acbc3fb4f20579c0104dd9b5b26357788d31f69e31040d8f046361a176f5e9",
+    "public/.htaccess": "86468ad2dea632874fe351aa0907580b706a36f9f67a4eff4e4fb4261e8d4bff",
+    "app/Http/Controllers/AttachmentController.php": "ad6d5220152b4f9ef0dac761b8b4532bd9820f3afbacb61fef266d17e4bd11c8",
+    "app/Http/Controllers/MigrationController.php": "739807367fc22b1f08dafc75b6630f3fb0bf9fcb45bd634c0516a453e7e27ccd",
+    "app/Http/Controllers/BankingController.php": "128b31170f8dbdc583be71d641bae26cc3e4627aac6d7502f6845bed22ccfa14",
+    "app/Http/Middleware/ApplyRuntimeSettings.php": "4b441d5b9ea9c128eac665474be152abfbea829ede8ae503f6508ca29ee4c5b0",
+    "database/seeders/DatabaseSeeder.php": "0d33329d83efce7232f074639d5a2d5c10d83bb7972ccf9cfda41d71dd7a7abc",
+    "hands-off to ChatGPT/ROLLBACK_AND_RUNTIME.md": "e77171ce03610dad7362fc7563082054e75b0eba3b3441201d52df73a5889c90",
+    "hands-off to ChatGPT/BLOCKERS.md": "5a7a2d1bd19e0f144a3134ae6ea8d7e1e866dca1fc06c4caecd41bfd2904296a",
+    "hands-off to ChatGPT/SECURITY_REVIEW.md": "ffbc1da5fc25cef7be462bdd593bd8756de9809ec47d97112bb5f70aec96bbb5",
+    "files/TSL_Business_CODEX_External_Gates_One_Pass_2026-10-21.txt": "408f6ba85a825bf09b4f229f816dc2547fbd3c923dd8fdb96342554c44b10b61",
+    "files/TSL_Business_Independent_Release_Review_2026-10-21.md": "09295bf50897f6c78db6db7d42cf70aea0b4038156604a178c2443b1b48df6f6"
+  },
+  "evidence_hashes": {
+    "composer-platform-lock.log": "83b3bc8d97052707a17e29f2c8e20a3e1bd6b6d4fc7c40f302f6ff0746e4b1ae",
+    "composer-platform.log": "9b0e3a9b2fd5586b139a31220d33ed3a799e9cbf5eb18c117e25ecccdd508c94",
+    "composer-validate.log": "1363a48c93d001fce4a173f2c9b8c2be7662b3964a3fec40811360c81d69c80d",
+    "php-modules.log": "c03430d1a03ed49aa163a55d86797babe88fea82f9ceb6927b821fd1b751c522"
+  }
+}

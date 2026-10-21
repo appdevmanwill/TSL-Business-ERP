@@ -1,0 +1,190 @@
+diff --git a/resources/js/Layouts/AppLayout.tsx b/resources/js/Layouts/AppLayout.tsx
+index f10421d..c666016 100644
+--- a/resources/js/Layouts/AppLayout.tsx
++++ b/resources/js/Layouts/AppLayout.tsx
+@@ -53,7 +53,7 @@ const ALL_NAV_ITEMS: NavItem[] = [
+   { href: '/migration', label: 'Migration Studio', icon: Upload, permission: 'migration.view', simpleAllowed: false },
+   { href: '/projects', label: 'Projects', icon: FolderKanban, permission: 'projects.view', simpleAllowed: true },
+   { href: '/assets', label: 'Fixed Assets', icon: Boxes, permission: 'assets.view', simpleAllowed: false },
+-  { href: '/tax', label: 'Tax & Compliance', icon: Calculator, permission: 'tax.view', simpleAllowed: false },
++  { href: '/tax', label: 'Tax overview', icon: Calculator, permission: 'tax.view', simpleAllowed: false },
+   { href: '/contacts', label: 'Contacts', icon: Users, permission: 'contacts.view', simpleAllowed: true },
+   { href: '/ai', label: 'AI Assistant', icon: Bot, permission: 'ai.chat', simpleAllowed: true },
+   { href: '/admin/users', label: 'Users & Roles', icon: ShieldCheck, permission: 'users.manage', simpleAllowed: false },
+diff --git a/resources/js/Pages/Tax/Index.tsx b/resources/js/Pages/Tax/Index.tsx
+index 9c8f3fd..6a60a0b 100644
+--- a/resources/js/Pages/Tax/Index.tsx
++++ b/resources/js/Pages/Tax/Index.tsx
+@@ -9,7 +9,7 @@ import {
+   EmptyState,
+ } from '@/Components/UI';
+ import { TaxReturn, TaxRegime, SharedProps } from '@/types';
+-import { Calculator, ShieldCheck, AlertCircle, FileText, CheckCircle2 } from 'lucide-react';
++import { Calculator, AlertCircle } from 'lucide-react';
+ 
+ interface TaxIndexProps {
+   returns?: TaxReturn[];
+@@ -27,14 +27,14 @@ export default function TaxIndex({
+ 
+   return (
+     <AppLayout>
+-      <Head title="Tax & Statutory Compliance — TSL Business" />
++      <Head title="Tax overview — TSL Business" />
+ 
+       <Title
+-        title="Tax & Statutory Compliance"
+-        sub="Versioned tax regimes and statutory return tracking with rule-based rates."
++        title="Tax overview"
++        sub="VAT accounting and saved tax records. Qualified tax review is required."
+       />
+ 
+-      {/* Compliance Advisory Banner */}
++      {/* Explain the supported scope without implying statutory certification. */}
+       <div
+         style={{
+           background: 'var(--tsl-surface-soft)',
+@@ -49,25 +49,39 @@ export default function TaxIndex({
+           color: 'var(--tsl-text-muted)',
+         }}
+       >
+-        <ShieldCheck size={20} className="text-primary" style={{ flexShrink: 0 }} />
++        <AlertCircle size={20} className="text-primary" style={{ flexShrink: 0 }} aria-hidden="true" />
+         <div>
+-          <strong>Jurisdiction Compliance Architecture:</strong> TSL Business tracks standard
+-          VAT (7.5%), WHT, and company tax regimes using deterministic general-ledger rules.
+-          Statutory tax filings remain subject to independent jurisdiction filing and licensed
+-          professional audit certification.
++          <p style={{ margin: '0 0 8px' }}>
++            <strong>Implemented:</strong> VAT accounting on supported documents and income/expense
++            entries uses deterministic, server-enforced accounting rules.
++          </p>
++          <p style={{ margin: '0 0 8px' }}>
++            <strong>Configurable data:</strong> VAT amounts use the selected company tax code&apos;s
++            rate. Server posting rules determine the VAT accounts. This page displays saved records; it cannot edit
++            tax codes. Saved jurisdiction regimes do not automatically set posting rules.
++          </p>
++          <p style={{ margin: '0 0 8px' }}>
++            <strong>Unavailable:</strong> Withholding tax (WHT), company income tax, PAYE and
++            automated statutory return calculation or filing are not implemented.
++          </p>
++          <p style={{ margin: 0 }}>
++            These records and configurable VAT are not legally certified tax calculations.
++            Obtain qualified, period-specific review. AI cannot approve tax treatment or override
++            accounting rules.
++          </p>
+         </div>
+       </div>
+ 
+       <div className="grid grid-cols-2" style={{ marginBottom: 20 }}>
+-        {/* Active Regime Card */}
++        {/* A selected record is informational metadata, not a posting-rule engine. */}
+         <Card
+-          title="Active Jurisdiction Tax Regime"
+-          subtitle="Currently active statutory rules for this company"
++          title="Saved regime for the current date"
++          subtitle="Informational metadata; not applied automatically to postings"
+           actions={
+             activeRegime ? (
+-              <span className="badge badge-success">Active Regime</span>
++              <span className="badge">Saved metadata</span>
+             ) : (
+-              <span className="badge badge-warning">Default Baseline</span>
++              <span className="badge">No saved regime</span>
+             )
+           }
+         >
+@@ -77,9 +91,9 @@ export default function TaxIndex({
+                 {activeRegime.name}
+               </div>
+               <div className="text-muted" style={{ fontSize: 13, marginTop: 4 }}>
+-                Country: <strong>{activeRegime.country_code}</strong> · Effective from{' '}
++                Country: <strong>{activeRegime.country_code}</strong> · Recorded effective from{' '}
+                 <strong>{activeRegime.effective_from}</strong>{' '}
+-                {activeRegime.effective_to ? `to ${activeRegime.effective_to}` : '(Indefinite)'}
++                {activeRegime.effective_to ? `to ${activeRegime.effective_to}` : '(No end date recorded)'}
+               </div>
+ 
+               {activeRegime.rules && (
+@@ -93,7 +107,7 @@ export default function TaxIndex({
+                   }}
+                 >
+                   <div className="font-semibold" style={{ marginBottom: 4 }}>
+-                    Statutory Rule Parameters:
++                    Saved parameters (display only):
+                   </div>
+                   <pre
+                     style={{
+@@ -110,23 +124,23 @@ export default function TaxIndex({
+             </div>
+           ) : (
+             <div>
+-              <div style={{ fontSize: 18, fontWeight: 700 }}>Nigeria Standard VAT (7.5%)</div>
++              <div style={{ fontSize: 18, fontWeight: 700 }}>No saved regime for this date</div>
+               <p className="text-muted" style={{ fontSize: 13, margin: '6px 0 0' }}>
+-                Default seeded regime utilizing standard input VAT (1150) and output VAT (2100)
+-                accounts.
++                No saved jurisdiction regime matches this company&apos;s current date. VAT posting
++                uses the tax code selected on each supported entry; no statutory regime is inferred here.
+               </p>
+             </div>
+           )}
+         </Card>
+ 
+-        {/* Available Historical Regimes */}
++        {/* Preserve existing records without implying historical tax computation. */}
+         <Card
+-          title="Jurisdiction Regimes Catalog"
+-          subtitle="Versioned rules for multi-period historical calculations"
++          title="Saved jurisdiction regimes"
++          subtitle="Stored dates and parameters for reference; not a posting-rule engine"
+         >
+           {regimes.length === 0 ? (
+             <p className="text-muted" style={{ fontSize: 13, margin: 0 }}>
+-              No alternative historical tax regimes registered.
++              No jurisdiction regime records saved for this country.
+             </p>
+           ) : (
+             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+@@ -161,25 +175,29 @@ export default function TaxIndex({
+ 
+       {/* Tax Returns Table */}
+       <Card
+-        title="Tax Returns & Filings Schedule"
+-        subtitle="Historical VAT and statutory return computations"
++        title="Saved tax return records"
++        subtitle="Read-only records; no automatic compilation or filing"
+       >
+         {returns.length === 0 ? (
+           <EmptyState
+-            title="No Statutory Tax Returns Filed"
+-            description="Tax computations are compiled periodically from posted general ledger transactions."
++            title="No saved tax return records"
++            description="Automated tax-return calculations and filing are unavailable. Obtain qualified review and use the relevant authority's filing process."
+             icon={Calculator}
+           />
+         ) : (
+           <div className="table-wrapper">
++            <p className="text-muted" style={{ fontSize: 13 }}>
++              Saved amounts and statuses are not confirmation of tax-authority acceptance,
++              payment or refund entitlement.
++            </p>
+             <table>
+               <thead>
+                 <tr>
+                   <th>Return Type</th>
+                   <th>Period Start</th>
+                   <th>Period End</th>
+-                  <th className="text-right">Tax Payable / (Refundable)</th>
+-                  <th>Status</th>
++                  <th className="text-right">Recorded amount</th>
++                  <th>Recorded status</th>
+                 </tr>
+               </thead>
+               <tbody>
+@@ -203,4 +221,4 @@ export default function TaxIndex({
+       </Card>
+     </AppLayout>
+   );
+-}
+\ No newline at end of file
++}

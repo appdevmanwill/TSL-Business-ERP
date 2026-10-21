@@ -1,0 +1,17 @@
+TSL Business external-gate readiness pass — 2026-10-21
+Canonical checkout: C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Laravel
+Branch: codex/master-integration
+Current Git HEAD: 582419f17277ed47d4bada34d42ac6f8de2715a9
+Tested application revision: a542a233d5186ffa507724044686e674cb559045
+Application/build/lockfile changes in this pass: NONE
+Application diff from tested revision: EMPTY (excluding handoff documentation/evidence)
+Original UI head preserved: a019a9444fc01ee497249fa67f6191df3205294a
+Original reviewed UI merge preserved: 3bff9381c60a6bea7eb5c1be721e7986e11156c6
+Retained canonical ZIP: TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip
+ZIP bytes: 87869831
+ZIP SHA256: 811a5f5a80e7f336865b23083b5319ecc729343e9bf5166e0204999d103d3b96
+Source/build manifest: SOURCE_HASHES.sha256 — 277 entries reverified in ZIP and checkout
+Frozen application hashes: evidence/post-integration/frozen-source.json — 202 entries reverified
+Supplementary reports/evidence: EXTERNAL_GATE_HASHES.sha256
+No replacement ZIP, source commit, push, tag or deployment was performed.
+Production NO-GO; external gates and prelaunch presentation condition remain documented.

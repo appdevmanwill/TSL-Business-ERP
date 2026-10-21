@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "tested_application_revision": "3799fc4847a26f4173c98856434c6a4a13dab151",
+  "packaging_head": "3799fc4847a26f4173c98856434c6a4a13dab151",
+  "application_diff_from_tested_source": [],
+  "source_changes": [
+    "resources/js/Layouts/AppLayout.tsx",
+    "resources/js/Pages/Tax/Index.tsx"
+  ],
+  "build_manifest_sha256": "bccc0a01f0acd8f510466ad4c54f5c268d5c55f145ed1841ecc2613283505b89",
+  "source_build_files": 277,
+  "sqlite": {
+    "tests": 99,
+    "assertions": 947
+  },
+  "mysql": {
+    "tests": 99,
+    "assertions": 947
+  },
+  "targeted_real_browser_checks": 11,
+  "final_screenshots": 7,
+  "previous_full_browser_and_concurrency_restore": "Retained with original source identity; not rerun",
+  "tax_scope_presentation": "TAX-SCOPE-01 resolved; qualified legal acceptance still blocked",
+  "production": "NO-GO / NOT AUTHORIZED",
+  "previous_zip_sha256": "811a5f5a80e7f336865b23083b5319ecc729343e9bf5166e0204999d103d3b96",
+  "created_utc": "2026-10-21T08:25:05.382902+00:00",
+  "archive": "TSL_Business_RELEASE_CANDIDATE_TAX_COPY_2026-10-21.zip",
+  "sha256": "f6b1e5f2232711b9bc12a0ab95f17ea88a707766a72c512d3b2ab18a1770ba82",
+  "bytes": 89136951,
+  "zip_entries": 803,
+  "evidence_manifest_entries": 524,
+  "crc_all_entries": "PASS",
+  "source_and_evidence_byte_hashes": "PASS",
+  "known_secret_scan": {
+    "status": "PASS",
+    "files_checked": 802,
+    "known_values_compared": 6,
+    "matching_files": [],
+    "scope": "Known generated local secrets/private-key markers only; not comprehensive secret or penetration certification"
+  },
+  "previous_zip_preserved": true,
+  "excluded": [
+    "runtime .env/credentials",
+    ".git",
+    "vendor/node_modules",
+    "private storage/databases/dumps",
+    "workbook bytes",
+    "other worktrees",
+    "previous ZIP/bundle/patch",
+    "self-referential final archive report"
+  ]
+}

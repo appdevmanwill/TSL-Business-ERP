@@ -1,0 +1,50 @@
+[
+  {
+    "command": "\"C:\\Program Files\\nodejs\\npm.cmd\" run build",
+    "started_utc": "2026-10-21T08:08:31.092833+00:00",
+    "finished_utc": "2026-10-21T08:09:09.315699+00:00",
+    "exit_code": 0,
+    "log": "build.log",
+    "log_sha256": "6165fcd5f41310820df791f5b83d0ab3f7843f90304c86dc7e095f95f7b96118"
+  },
+  {
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE artisan test --compact",
+    "started_utc": "2026-10-21T08:09:09.317698+00:00",
+    "finished_utc": "2026-10-21T08:10:20.803641+00:00",
+    "exit_code": 0,
+    "log": "sqlite.log",
+    "log_sha256": "a6e931f53c9d61eb40ae7c68efcd94ab7deba8afb4a17eba4538696abb90ddfd"
+  },
+  {
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE scripts/test_mysql.php",
+    "started_utc": "2026-10-21T08:10:20.804634+00:00",
+    "finished_utc": "2026-10-21T08:12:43.726563+00:00",
+    "exit_code": 0,
+    "log": "mysql.log",
+    "log_sha256": "2ddb283273bd22691088139880e2d9b6589b6c9302518b35fc2031c9209cdd99"
+  },
+  {
+    "command": "C:\\Users\\NTK\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.EXE scripts/pure_accounting_self_test.php",
+    "started_utc": "2026-10-21T08:12:43.727570+00:00",
+    "finished_utc": "2026-10-21T08:12:44.400624+00:00",
+    "exit_code": 0,
+    "log": "pure-ledger.log",
+    "log_sha256": "7fe2e6d354c03cab06da45d85fa3b6dfbcfe4765470aada6b4f364be851867a8"
+  },
+  {
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/service_worker_test.mjs",
+    "started_utc": "2026-10-21T08:12:44.401623+00:00",
+    "finished_utc": "2026-10-21T08:12:45.080978+00:00",
+    "exit_code": 0,
+    "log": "worker-policy.log",
+    "log_sha256": "383a65f634850de94ae23bef535e78423b9c88d3ec092e1fe8ad52a15e2a15b3"
+  },
+  {
+    "command": "\"C:\\Program Files\\nodejs\\node.EXE\" scripts/verify_ui_contracts.mjs",
+    "started_utc": "2026-10-21T08:12:45.082978+00:00",
+    "finished_utc": "2026-10-21T08:12:46.912402+00:00",
+    "exit_code": 0,
+    "log": "ui-contracts.log",
+    "log_sha256": "7416586419d472ce0bb9b099660a3f4adfaba22d475ae7338a75d72098a7eb0e"
+  }
+]

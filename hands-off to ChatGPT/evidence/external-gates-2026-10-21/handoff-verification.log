@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-10-21T07:13:21.202259+00:00",
+  "command": "python \"hands-off to ChatGPT/evidence/external-gates-2026-10-21/verify_handoff.py\"",
+  "exit_code": 0,
+  "source_head": "582419f17277ed47d4bada34d42ac6f8de2715a9",
+  "application_changes": [],
+  "retained_archive_sha256": "811a5f5a80e7f336865b23083b5319ecc729343e9bf5166e0204999d103d3b96",
+  "archive_crc": "PASS",
+  "new_command_executions_verified": 9,
+  "ai_targeted_tests": {
+    "tests": 3,
+    "assertions": 13,
+    "transport": "FAKE",
+    "database": "SQLite :memory:"
+  },
+  "reviewed_staging_source_hashes": 26,
+  "reviewed_ai_source_hashes": 11,
+  "reviewed_tax_source_hashes": 22,
+  "known_secret_scan": {
+    "status": "PASS",
+    "files_checked": 31,
+    "known_values_compared": 6,
+    "matching_files": [],
+    "scope": "Known generated local secrets/private-key markers only; no comprehensive secret or penetration certification"
+  },
+  "external_gates": {
+    "A": "BLOCKED OWNER INPUT",
+    "B": "BLOCKED OWNER INPUT",
+    "C": "BLOCKED OWNER INPUT",
+    "D": "BLOCKED OWNER INPUT"
+  },
+  "optional_ai_disposition": "DEFERRED; AI off",
+  "presentation_condition": "TAX-SCOPE-01; source preserved, no new arithmetic failure reproduced",
+  "replacement_zip_created": false,
+  "remote_actions": [],
+  "production_verdict": "NO-GO / NOT AUTHORIZED"
+}

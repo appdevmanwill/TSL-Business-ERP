@@ -1,0 +1,41 @@
+{
+  "status": "FAIL",
+  "failure": "page.waitForResponse: Timeout 45000ms exceeded while waiting for event \"response\"",
+  "source_revision": "3799fc4847a26f4173c98856434c6a4a13dab151",
+  "build_manifest_sha256": "bccc0a01f0acd8f510466ad4c54f5c268d5c55f145ed1841ecc2613283505b89",
+  "tax_page_sha256": "5f542b2ee5da10e573055c74f3e58195800fda168a67df6b832c1efa784c126c",
+  "layout_sha256": "17e12eace7272d36a847d21ed852a3e9046cedd44ac59c9a3935a679dd351c40",
+  "end_identity": {
+    "source_revision": "3799fc4847a26f4173c98856434c6a4a13dab151",
+    "build_manifest_sha256": "bccc0a01f0acd8f510466ad4c54f5c268d5c55f145ed1841ecc2613283505b89",
+    "tax_page_sha256": "5f542b2ee5da10e573055c74f3e58195800fda168a67df6b832c1efa784c126c",
+    "layout_sha256": "17e12eace7272d36a847d21ed852a3e9046cedd44ac59c9a3935a679dd351c40"
+  },
+  "browser": "155.0.8059.80",
+  "script_sha256": "863b2854d432e82dc6ba00daea1e5e1d8d4c79812219d9adbbbd71af1e200740",
+  "environment": "isolated Chrome / localhost Laravel / synthetic MySQL metadata / AI off",
+  "checks": [
+    {
+      "name": "unauthenticated Tax page requires login",
+      "status": "PASS",
+      "detail": {
+        "login_required": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "failure.png",
+      "sha256": "2b7724734a82704475f20c4c1403e7554ecb9187180fb1122297444b80198263"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "requestFailures": [],
+  "cleanup": {
+    "status": "PASS",
+    "disposable_company_removed": true,
+    "financial_journals_created": 0
+  },
+  "limitation": "Targeted copy/state/navigation/browser acceptance; previous full browser suites were not replayed. Synthetic saved tax records are not calculated/filed returns."
+}

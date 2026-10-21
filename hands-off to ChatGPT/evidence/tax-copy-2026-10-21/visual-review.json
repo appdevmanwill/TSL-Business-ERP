@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "reviewed_utc": "2026-10-21T08:18:10.994868+00:00",
+  "screenshots": [
+    "empty-390.png",
+    "saved-768.png",
+    "saved-1440.png"
+  ],
+  "scope": "Visual inspection of corrected scope copy, empty/saved states, recorded amount/status, metadata wrapping and tax-content/table readability at phone/tablet/desktop. No global accessibility or physical-device certification."
+}

@@ -1,0 +1,126 @@
+{
+  "recorded_at_utc": "2026-10-21T07:07:21.5007076Z",
+  "head": "582419f17277ed47d4bada34d42ac6f8de2715a9",
+  "tested_application_revision": "a542a233d5186ffa507724044686e674cb559045",
+  "method": "Read-only source and existing test inventory inspection; no app changes, test execution, private financial data or environment access",
+  "findings": [
+    "Optional deterministic VAT arithmetic exists; country/effective-date TaxRegime selector is display metadata rather than a posting-rule dependency",
+    "No dedicated implemented WHT/CIT/PAYE/return generation/submission workflow located",
+    "Tax UI scope/default-regime wording overstates implemented capability",
+    "No newly reproduced incorrect ledger or tax calculation in this bounded review",
+    "Qualified Nigerian tax acceptance remains external and unavailable"
+  ],
+  "tests_rerun_by_this_subreview": false,
+  "source_files": [
+    {
+      "path": "app/Services/CompanyBootstrapService.php",
+      "sha256": "9b6f65d20ed05730181487fc4f95c8261ae4df5236e68699bdf9221cb75c59bc",
+      "bytes": 3924
+    },
+    {
+      "path": "app/Services/TaxService.php",
+      "sha256": "c366a96ed6c9197f43cb41928a7287e09f90cb3d56ef01eab177bf2e936e488b",
+      "bytes": 566
+    },
+    {
+      "path": "app/Services/QuickTransactionService.php",
+      "sha256": "640712836b35cddc78401a59c92552ca57ce65bbbb089b4d3f03164ed33873a1",
+      "bytes": 5332
+    },
+    {
+      "path": "app/Services/DocumentService.php",
+      "sha256": "0127d250e4e0fdf0c13790f9e3e8aa098dc37f7a02773c1e14cfdd88fdca0a49",
+      "bytes": 16365
+    },
+    {
+      "path": "app/Services/Money.php",
+      "sha256": "02b86e0d2d77f64525be3c480ab0bfe22f2e5964bd4f8259552767f8e54de3ca",
+      "bytes": 6092
+    },
+    {
+      "path": "app/Services/FixedAssetService.php",
+      "sha256": "79d4b2e933f39325d28b16a3b4044dfc9514bc651fff79ef010955451ad2d852",
+      "bytes": 3160
+    },
+    {
+      "path": "app/Models/TaxCode.php",
+      "sha256": "1c3c1a8fc0f0bcd8a6c8e005621db558be1a4914f734ef8116e4732cb4de958e",
+      "bytes": 291
+    },
+    {
+      "path": "app/Models/TaxRegime.php",
+      "sha256": "866ca4e05549942b4269b6901a42e17f7de65c95936dfc63e58a038bfc2fbadc",
+      "bytes": 332
+    },
+    {
+      "path": "app/Http/Controllers/TaxController.php",
+      "sha256": "13801ecc48584bb4bede0a37b5e2930ee7fd7481ff739539979895531efa5aa5",
+      "bytes": 648
+    },
+    {
+      "path": "app/Http/Controllers/AuthController.php",
+      "sha256": "3967b20be8d42bfc73b1f10e83fe817c197afd7d72f65f1b5fed7031cb57ba2b",
+      "bytes": 5449
+    },
+    {
+      "path": "database/seeders/DatabaseSeeder.php",
+      "sha256": "0d33329d83efce7232f074639d5a2d5c10d83bb7972ccf9cfda41d71dd7a7abc",
+      "bytes": 550
+    },
+    {
+      "path": "database/migrations/2026_10_17_000100_create_tsl_core.php",
+      "sha256": "863daba6ddfb10d27649451f8b21231d9f7df15e2de35044de22180399f175d6",
+      "bytes": 6728
+    },
+    {
+      "path": "database/migrations/2026_10_17_000300_create_intelligence_reporting_governance.php",
+      "sha256": "35acaff46e695813c4b08583ff303a8f64dc9445ad50c3791526e3cf74af5ab8",
+      "bytes": 7966
+    },
+    {
+      "path": "resources/js/Pages/Tax/Index.tsx",
+      "sha256": "0509227c479e87d2fc753e34435ae8f23afaeac9bc5c9964f0e93eee9242c249",
+      "bytes": 7238
+    },
+    {
+      "path": "routes/web.php",
+      "sha256": "7520e797d89b5ad611f9260251585e733b22981220eca3b3bf6d68b7cbc02ae2",
+      "bytes": 8885
+    },
+    {
+      "path": "tests/Feature/FinancialControlsTest.php",
+      "sha256": "ac45b525bae03faadaedb58c7c4ee655e0c52d267028baa3cddc176121c6451c",
+      "bytes": 8260
+    },
+    {
+      "path": "tests/Feature/IntegratedWorkflowsTest.php",
+      "sha256": "09ce01eec324e31e3e3268606e5c247692bbd3b987eee1e88d0b5c1c11e1293c",
+      "bytes": 15015
+    },
+    {
+      "path": "tests/Feature/AccountingRegressionTest.php",
+      "sha256": "8ac1377b1ec4d1e066722eabeca2dcfe1766cc9b5473a8384f4580903999bd24",
+      "bytes": 12980
+    },
+    {
+      "path": "tests/Feature/CalendarDateContractTest.php",
+      "sha256": "89c9a8503c8985eee1d8fe99f997b8030bfca636d54775f6ca9a123ceb785fd9",
+      "bytes": 2444
+    },
+    {
+      "path": "hands-off to ChatGPT/FEATURE_PARITY.md",
+      "sha256": "b7c4ac6e775e1cb71c11aa63456bed4392704130fe0e5aa799def673e7d02299",
+      "bytes": 5176
+    },
+    {
+      "path": "hands-off to ChatGPT/FRONTEND_CONTRACT.md",
+      "sha256": "111cf436693f12812ccd079bf511c05aa0588d3e1655f05d85dbbd46476734e6",
+      "bytes": 45752
+    },
+    {
+      "path": "hands-off to ChatGPT/BLOCKERS.md",
+      "sha256": "5a7a2d1bd19e0f144a3134ae6ea8d7e1e866dca1fc06c4caecd41bfd2904296a",
+      "bytes": 3350
+    }
+  ]
+}

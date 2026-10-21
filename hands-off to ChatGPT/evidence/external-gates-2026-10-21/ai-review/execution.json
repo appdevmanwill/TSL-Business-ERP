@@ -1,0 +1,18 @@
+{
+  "started_at_utc": "2026-10-21T07:03:47.2647303Z",
+  "completed_at_utc": "2026-10-21T07:03:54.0217466Z",
+  "head": "582419f17277ed47d4bada34d42ac6f8de2715a9",
+  "commands": [
+    {
+      "network": "No provider request; local configuration only",
+      "exit_code": 0,
+      "command": "php hands-off to ChatGPT/evidence/external-gates-2026-10-21/ai-review/configuration-probe.php"
+    },
+    {
+      "network": "Laravel HTTP fakes/preventStrayRequests",
+      "exit_code": 0,
+      "database": "SQLite :memory:; Tests/TestCase fail-closed guard",
+      "command": "php vendor/bin/phpunit --filter 'SecurityControlsTest::test_ai_' --colors=never"
+    }
+  ]
+}

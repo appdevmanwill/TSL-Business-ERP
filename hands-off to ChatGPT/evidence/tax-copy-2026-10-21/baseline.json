@@ -1,0 +1,14 @@
+{
+  "checked_utc": "2026-10-21T08:07:38.349163+00:00",
+  "base_head": "582419f17277ed47d4bada34d42ac6f8de2715a9",
+  "prior_tested_source": "a542a233d5186ffa507724044686e674cb559045",
+  "intended_changes": [
+    "resources/js/Layouts/AppLayout.tsx",
+    "resources/js/Pages/Tax/Index.tsx"
+  ],
+  "prior_archive": "TSL_Business_RELEASE_CANDIDATE_2026-10-21.zip",
+  "prior_archive_sha256": "811a5f5a80e7f336865b23083b5319ecc729343e9bf5166e0204999d103d3b96",
+  "prior_archive_bytes": 87869831,
+  "prior_archive_crc": "PASS",
+  "financial_backend_changes": []
+}

@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "failure": null,
+  "source_revision": "3799fc4847a26f4173c98856434c6a4a13dab151",
+  "build_manifest_sha256": "bccc0a01f0acd8f510466ad4c54f5c268d5c55f145ed1841ecc2613283505b89",
+  "tax_page_sha256": "5f542b2ee5da10e573055c74f3e58195800fda168a67df6b832c1efa784c126c",
+  "layout_sha256": "17e12eace7272d36a847d21ed852a3e9046cedd44ac59c9a3935a679dd351c40",
+  "end_identity": {
+    "source_revision": "3799fc4847a26f4173c98856434c6a4a13dab151",
+    "build_manifest_sha256": "bccc0a01f0acd8f510466ad4c54f5c268d5c55f145ed1841ecc2613283505b89",
+    "tax_page_sha256": "5f542b2ee5da10e573055c74f3e58195800fda168a67df6b832c1efa784c126c",
+    "layout_sha256": "17e12eace7272d36a847d21ed852a3e9046cedd44ac59c9a3935a679dd351c40"
+  },
+  "browser": "155.0.8059.80",
+  "script_sha256": "802e81652bfca2e7b0201c0d01d35adc4374ca307528a995229fc815ea1bb743",
+  "environment": "isolated Chrome / localhost Laravel / synthetic MySQL metadata / AI off",
+  "checks": [
+    {
+      "name": "unauthenticated Tax page requires login",
+      "status": "PASS",
+      "detail": {
+        "login_required": true
+      }
+    },
+    {
+      "name": "real company switch and empty server props",
+      "status": "PASS",
+      "detail": {
+        "real_laravel_props": true,
+        "saved_regimes": 0,
+        "saved_returns": 0
+      }
+    },
+    {
+      "name": "empty copy and layout at 1440",
+      "status": "PASS",
+      "detail": {
+        "width": 1440,
+        "page_overflow": false
+      }
+    },
+    {
+      "name": "empty copy and layout at 768",
+      "status": "PASS",
+      "detail": {
+        "width": 768,
+        "page_overflow": false
+      }
+    },
+    {
+      "name": "empty copy and layout at 390",
+      "status": "PASS",
+      "detail": {
+        "width": 390,
+        "page_overflow": false
+      }
+    },
+    {
+      "name": "populated metadata and saved record come from real MySQL",
+      "status": "PASS",
+      "detail": {
+        "saved_metadata_only": true,
+        "saved_amount_minor": 12345,
+        "untrusted_parameters_plain_text": true
+      }
+    },
+    {
+      "name": "saved copy and layout at 1440",
+      "status": "PASS",
+      "detail": {
+        "width": 1440,
+        "page_overflow": false
+      }
+    },
+    {
+      "name": "saved copy and layout at 768",
+      "status": "PASS",
+      "detail": {
+        "width": 768,
+        "page_overflow": false
+      }
+    },
+    {
+      "name": "saved copy and layout at 390",
+      "status": "PASS",
+      "detail": {
+        "width": 390,
+        "page_overflow": false
+      }
+    },
+    {
+      "name": "keyboard navigation label and unaffected reports route",
+      "status": "PASS",
+      "detail": {
+        "actual_inertia_navigation": true,
+        "keyboard_focus": true
+      }
+    },
+    {
+      "name": "no financial journal created and logout protects Tax page",
+      "status": "PASS",
+      "detail": {
+        "financial_journals_created": 0,
+        "logout_access_denied": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "empty-1440.png",
+      "sha256": "e6fc52391f02d39238d556a42d41a937339c0da1dd43a3cbcb333a6e1b009411"
+    },
+    {
+      "path": "empty-768.png",
+      "sha256": "b58d8c8cb53cba15c16e7a6dde1950a6fa3d7c1c0529d310e49ea08d4c25e191"
+    },
+    {
+      "path": "empty-390.png",
+      "sha256": "2816fab35b12dbb61d5c603a2a1429f39dbef2e2e49b9eb78922201b43b01275"
+    },
+    {
+      "path": "saved-1440.png",
+      "sha256": "1b7a1cedf15a6f0e0c155d8cc190bdabb690aaa41ce14ddc95c54a9b99839533"
+    },
+    {
+      "path": "saved-768.png",
+      "sha256": "80a58bff61cbdcb3dc2e9bf4f65bc69b6d8f14466db62f3e6c680b1e7c9f0b44"
+    },
+    {
+      "path": "saved-390.png",
+      "sha256": "8332f3b1a01dac0e1a9153e60ffb274041f69b76d5a1d0b3ff7190a878ba8202"
+    },
+    {
+      "path": "keyboard-navigation.png",
+      "sha256": "b6690b758ec65ae89705d4769b6d661f1e913c76271786723b552726446fd001"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "requestFailures": [],
+  "cleanup": {
+    "status": "PASS",
+    "disposable_company_removed": true,
+    "financial_journals_created": 0
+  },
+  "limitation": "Targeted copy/state/navigation/browser acceptance; previous full browser suites were not replayed. Synthetic saved tax records are not calculated/filed returns."
+}
