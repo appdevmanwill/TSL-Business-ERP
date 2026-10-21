@@ -37,6 +37,7 @@ await mkdir(output, { recursive: true });
 const checks = [];
 const inventory = [];
 const pageErrors = [];
+let currentFlow = 'startup';
 const marker = 'SYNTHETIC-LEGACY-PRIVATE-CACHE-MARKER';
 const sentinel = 'synthetic-unrelated-privacy-sentinel';
 const credentials = [fixture.username, fixture.password, fixture.privacy_other_username, fixture.privacy_other_password].filter(Boolean);
@@ -46,6 +47,7 @@ function record(flow, status, detail = undefined) {
   console.log(JSON.stringify({ flow, status }));
 }
 async function run(flow, action) {
+  currentFlow = flow;
   console.log(JSON.stringify({ flow, status: 'STARTED' }));
   try {
     await action();
@@ -59,24 +61,34 @@ const browser = await playwright.chromium.launch({ channel: 'chrome', headless: 
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'allow' });
 context.setDefaultNavigationTimeout(60_000);
 const page = await context.newPage();
-page.on('pageerror', error => pageErrors.push(sanitize(error.message)));
+page.on('pageerror', error => pageErrors.push({ message: sanitize(error.message),
+  flow: currentFlow, path: new URL(page.url()).pathname, stack: sanitize(error.stack || '') }));
 async function shot(name) {
   await page.screenshot({ path: fileURLToPath(new URL(name, output)), fullPage: true,
     mask: [page.locator('input[type="password"]')] });
+}
+async function inertiaAction(action) {
+  const token = crypto.randomUUID();
+  await page.evaluate(token => {
+    window.__privacyQaFinished = null;
+    document.addEventListener('inertia:finish', () => { window.__privacyQaFinished = token; }, { once: true });
+  }, token);
+  await action();
+  await page.waitForFunction(token => window.__privacyQaFinished === token, token, { timeout: 60_000 });
 }
 async function login(username = fixture.username, password = fixture.password) {
   await page.goto(origin + '/login', { waitUntil: 'domcontentloaded' });
   await page.locator('#login').waitFor({ state: 'visible', timeout: 60_000 });
   await page.locator('#login').fill(username);
   await page.locator('#password').fill(password);
-  await page.getByRole('button', { name: 'Sign In', exact: true }).click();
-  await page.waitForURL('**/dashboard', { waitUntil: 'domcontentloaded' });
+  await inertiaAction(() => page.getByRole('button', { name: 'Sign In', exact: true }).click());
+  // Laravel may legitimately restore an intended protected route after logout.
   await page.locator('.tsl-shell main').waitFor({ state: 'visible', timeout: 60_000 });
 }
 async function visit(path) {
   const link = page.locator('a[href="' + path + '"]').first();
   if (await link.count()) {
-    await link.click();
+    await inertiaAction(() => link.click());
     await page.waitForURL(url => url.pathname === path, { waitUntil: 'domcontentloaded' });
     await page.locator('.tsl-shell main').waitFor({ state: 'visible', timeout: 60_000 });
   } else {
@@ -86,12 +98,12 @@ async function visit(path) {
 }
 async function logout() {
   await page.locator('.tsl-user-badge').click();
-  await page.getByRole('button', { name: 'Sign Out', exact: true }).click();
+  await inertiaAction(() => page.getByRole('button', { name: 'Sign Out', exact: true }).click());
   await page.waitForURL('**/login', { waitUntil: 'domcontentloaded' });
   await page.locator('#login').waitFor({ state: 'visible', timeout: 60_000 });
 }
 async function switchCompany(id) {
-  await page.getByRole('combobox', { name: 'Switch active company' }).selectOption(String(id));
+  await inertiaAction(() => page.getByRole('combobox', { name: 'Switch active company' }).selectOption(String(id)));
   await page.waitForURL('**/dashboard', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(company => document.querySelector('[aria-label="Switch active company"]')?.value === String(company), id);
 }
