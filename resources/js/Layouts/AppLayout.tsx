@@ -53,7 +53,7 @@ const ALL_NAV_ITEMS: NavItem[] = [
   { href: '/migration', label: 'Migration Studio', icon: Upload, permission: 'migration.view', simpleAllowed: false },
   { href: '/projects', label: 'Projects', icon: FolderKanban, permission: 'projects.view', simpleAllowed: true },
   { href: '/assets', label: 'Fixed Assets', icon: Boxes, permission: 'assets.view', simpleAllowed: false },
-  { href: '/tax', label: 'Tax & Compliance', icon: Calculator, permission: 'tax.view', simpleAllowed: false },
+  { href: '/tax', label: 'Tax overview', icon: Calculator, permission: 'tax.view', simpleAllowed: false },
   { href: '/contacts', label: 'Contacts', icon: Users, permission: 'contacts.view', simpleAllowed: true },
   { href: '/ai', label: 'AI Assistant', icon: Bot, permission: 'ai.chat', simpleAllowed: true },
   { href: '/admin/users', label: 'Users & Roles', icon: ShieldCheck, permission: 'users.manage', simpleAllowed: false },
