@@ -287,7 +287,7 @@ export default function AccountingIndex({
       {/* 1. Trial Balance Tab */}
       {activeTab === 'trial' && (
         <Card
-          title="Authoritative Trial Balance"
+          title="Trial Balance"
           subtitle={`As at ${to || 'Current Date'}`}
           actions={
             <span
@@ -295,7 +295,7 @@ export default function AccountingIndex({
                 tbSummary.isBalanced ? 'badge-success' : 'badge-danger'
               }`}
             >
-              {tbSummary.isBalanced ? '✓ Perfectly Balanced' : '⚠ Out of Balance'}
+              {tbSummary.isBalanced ? '✓ Balanced' : '⚠ Out of Balance'}
             </span>
           }
         >
@@ -787,6 +787,7 @@ export default function AccountingIndex({
                       <select
                         value={line.account_id}
                         onChange={e => updateJournalLine(idx, 'account_id', e.target.value)}
+                        aria-label={`Journal line ${idx + 1} account`}
                         required
                       >
                         <option value="">Select general ledger account</option>
@@ -806,6 +807,7 @@ export default function AccountingIndex({
                         onChange={e => updateJournalLine(idx, 'debit', e.target.value)}
                         placeholder="0.00"
                         className="money"
+                        aria-label={`Journal line ${idx + 1} debit amount`}
                       />
                     </td>
                     <td>
@@ -817,6 +819,7 @@ export default function AccountingIndex({
                         onChange={e => updateJournalLine(idx, 'credit', e.target.value)}
                         placeholder="0.00"
                         className="money"
+                        aria-label={`Journal line ${idx + 1} credit amount`}
                       />
                     </td>
                     <td>
@@ -825,6 +828,7 @@ export default function AccountingIndex({
                         value={line.memo}
                         onChange={e => updateJournalLine(idx, 'memo', e.target.value)}
                         placeholder="Memo..."
+                        aria-label={`Journal line ${idx + 1} memo`}
                       />
                     </td>
                     <td style={{ textAlign: 'center' }}>
@@ -833,6 +837,7 @@ export default function AccountingIndex({
                           type="button"
                           className="btn-ghost"
                           onClick={() => removeJournalLine(idx)}
+                          aria-label={`Remove journal line ${idx + 1}`}
                           style={{ color: 'var(--tsl-danger)', padding: 4 }}
                         >
                           <Trash2 size={15} />

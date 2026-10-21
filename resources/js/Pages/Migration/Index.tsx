@@ -53,8 +53,8 @@ export default function MigrationIndex({ jobs = [] }: MigrationIndexProps) {
       <Head title="Financial Migration Studio — TSL Business" />
 
       <Title
-        title="Universal Financial Migration Studio"
-        sub="Bring your complete multi-year historical accounting books without restarting from zero."
+        title="Financial Migration Studio"
+        sub="Import spreadsheet workbooks and trial balance CSVs with verified account mapping and duplicate prevention."
       />
 
       <ErrorSummary errors={form.errors} />

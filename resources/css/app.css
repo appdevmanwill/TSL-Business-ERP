@@ -1307,3 +1307,70 @@ label:focus-within:has(input[type="file"].sr-only) { outline: 3px solid var(--ts
   .tsl-company-select { width: 100%; max-width: 300px; min-height: 44px; }
 }
 @media (max-width: 640px) { .tsl-company-select { max-width: 140px; } }
+
+/* Responsive tables & Touch targets */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper table {
+  min-width: 580px;
+}
+
+.stat-card-explain-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--tsl-radius-input);
+  background: var(--tsl-surface-soft);
+  color: var(--tsl-blue-dark);
+  border: 1px solid var(--tsl-border);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all var(--tsl-transition);
+}
+
+.stat-card-explain-btn:hover {
+  background: var(--tsl-blue-fill);
+  color: #fff;
+  border-color: var(--tsl-blue-fill);
+}
+
+/* Mobile session card list view (V02) */
+.session-cards-mobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .session-table-desktop {
+    display: none;
+  }
+  .session-cards-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .session-mobile-card {
+    padding: 12px 14px;
+    background: var(--tsl-surface-soft);
+    border: 1px solid var(--tsl-border);
+    border-radius: var(--tsl-radius-card);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .session-mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

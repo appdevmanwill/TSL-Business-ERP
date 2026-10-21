@@ -1,7 +1,14 @@
 /* Public assets only. Accounting pages and writes always require the server. */
 const CACHE_PREFIX = 'tsl-business-';
-const CACHE_NAME = `${CACHE_PREFIX}public-v2`;
-const PUBLIC_ASSETS = ['/offline.html', '/favicon.svg'];
+const CACHE_NAME = `${CACHE_PREFIX}public-v3`;
+const PUBLIC_ASSETS = [
+    '/offline.html',
+    '/favicon.svg',
+    '/icon-192.png',
+    '/icon-512.png',
+    '/icon-192-maskable.png',
+    '/icon-512-maskable.png'
+];
 const BUILD_ASSET = /^\/build\/assets\/[A-Za-z0-9_-]+-[A-Za-z0-9_-]{8,}\.(js|css)$/;
 
 function publicAsset(url) {
@@ -18,6 +25,7 @@ function safeResponse(url, response) {
     const type = (response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
     if (url.pathname === '/offline.html') return type === 'text/html';
     if (url.pathname === '/favicon.svg') return type === 'image/svg+xml';
+    if (url.pathname.endsWith('.png')) return type === 'image/png';
     return url.pathname.endsWith('.css') ? type === 'text/css' : ['text/javascript', 'application/javascript'].includes(type);
 }
 
@@ -45,7 +53,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
     event.waitUntil((async () => {
-        // Remove unsafe v1 root cache and superseded TSL caches, only.
+        // Remove unsafe root cache and superseded TSL caches, only.
         await Promise.all((await caches.keys()).filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME).map(name => caches.delete(name)));
         const cache = await caches.open(CACHE_NAME);
         for (const request of await cache.keys()) {
@@ -54,6 +62,12 @@ self.addEventListener('activate', (event) => {
         }
         await self.clients.claim();
     })());
+});
+
+self.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'SKIP_WAITING') {
+        self.skipWaiting();
+    }
 });
 
 self.addEventListener('fetch', (event) => {

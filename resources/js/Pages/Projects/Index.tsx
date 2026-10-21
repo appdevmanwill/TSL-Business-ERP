@@ -65,7 +65,7 @@ export default function ProjectsIndex({
 
       <Title
         title="Projects & Contracts"
-        sub="Track revenue, direct expenses, and profitability across client engagements."
+        sub="Track revenue, project budgets, and contract values across client engagements."
         actions={canManage &&
           <button
             type="button"

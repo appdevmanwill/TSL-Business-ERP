@@ -8,6 +8,7 @@ interface SessionItem {
     ip_address: string;
     user_agent: string;
     last_activity: number;
+    is_current?: boolean;
 }
 
 interface Props {
@@ -238,7 +239,7 @@ export default function ProfileEdit({ sessions = [] }: Props) {
                     </Card>
                 </div>
 
-                {/* Active Sessions Card */}
+                {/* Active Sessions Card (V02 & V03) */}
                 <Card title="Active Browser Sessions">
                     <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: '1rem' }}>
                         Devices currently or recently authenticated with your account.
@@ -246,36 +247,65 @@ export default function ProfileEdit({ sessions = [] }: Props) {
                     {sessions.length === 0 ? (
                         <p style={{ color: 'var(--text-muted)' }}>No additional session data recorded.</p>
                     ) : (
-                        <div className="table-responsive">
-                            <table className="table">
-                                <thead>
-                                    <tr>
-                                        <th>IP Address</th>
-                                        <th>User Agent / Device</th>
-                                        <th>Last Active</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {sessions.map((sess, idx) => (
-                                        <tr key={idx}>
-                                            <td style={{ fontFamily: 'monospace' }}>{sess.ip_address}</td>
-                                            <td style={{ maxWidth: '350px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={sess.user_agent}>
-                                                {sess.user_agent}
-                                            </td>
-                                            <td>{formatActivity(sess.last_activity)}</td>
-                                            <td>
-                                                {idx === 0 ? (
-                                                    <StatusBadge status="active" label="Current Session" />
-                                                ) : (
-                                                    <StatusBadge status="info" label="Other Device" />
-                                                )}
-                                            </td>
+                        <>
+                            {/* Mobile card view (V02) */}
+                            <div className="session-cards-mobile">
+                                {sessions.map((sess, idx) => (
+                                    <div key={idx} className="session-mobile-card">
+                                        <div className="session-mobile-header">
+                                            <span style={{ fontFamily: 'monospace', fontWeight: 600 }}>{sess.ip_address}</span>
+                                            {sess.is_current === true ? (
+                                                <StatusBadge status="active" label="Current Session" />
+                                            ) : sess.is_current === false ? (
+                                                <StatusBadge status="info" label="Other Device" />
+                                            ) : (
+                                                <StatusBadge status="active" label="Active Session" />
+                                            )}
+                                        </div>
+                                        <div style={{ color: 'var(--tsl-text-muted)', fontSize: 12, wordBreak: 'break-all' }}>
+                                            {sess.user_agent}
+                                        </div>
+                                        <div style={{ fontSize: 12, color: 'var(--tsl-text)' }}>
+                                            Last active: {formatActivity(sess.last_activity)}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Desktop table view */}
+                            <div className="session-table-desktop table-responsive">
+                                <table className="table">
+                                    <thead>
+                                        <tr>
+                                            <th>IP Address</th>
+                                            <th>User Agent / Device</th>
+                                            <th>Last Active</th>
+                                            <th>Status</th>
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
+                                    </thead>
+                                    <tbody>
+                                        {sessions.map((sess, idx) => (
+                                            <tr key={idx}>
+                                                <td style={{ fontFamily: 'monospace' }}>{sess.ip_address}</td>
+                                                <td style={{ maxWidth: '350px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={sess.user_agent}>
+                                                    {sess.user_agent}
+                                                </td>
+                                                <td>{formatActivity(sess.last_activity)}</td>
+                                                <td>
+                                                    {sess.is_current === true ? (
+                                                        <StatusBadge status="active" label="Current Session" />
+                                                    ) : sess.is_current === false ? (
+                                                        <StatusBadge status="info" label="Other Device" />
+                                                    ) : (
+                                                        <StatusBadge status="active" label="Active Session" />
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </>
                     )}
                 </Card>
             </div>

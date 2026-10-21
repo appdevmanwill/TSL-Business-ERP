@@ -255,7 +255,7 @@ export default function Dashboard({
         {/* Financial Health / Integrity Card */}
         <Card
           title="Financial Health & Integrity"
-          subtitle="Deterministic ledger rules and validation check"
+          subtitle="General ledger balance check and financial indicators"
           actions={
             <span className={`badge ${health.balanced ? 'badge-success' : 'badge-danger'}`}>
               {health.balanced ? 'Trial Balance: Balanced' : 'Out of Balance'}
@@ -283,8 +283,8 @@ export default function Dashboard({
             <div style={{ flex: 1 }}>
               <h4 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>
                 {health.score >= 80
-                  ? 'Strong Integrity & Compliance'
-                  : 'Actionable Alerts Detected'}
+                  ? 'General Ledger Balanced & Healthy'
+                  : 'Ledger Attention Required'}
               </h4>
               <p className="text-muted" style={{ margin: '4px 0 0', fontSize: 13 }}>
                 Profit margin: <strong>{(health.profit_margin * 100).toFixed(1)}%</strong>

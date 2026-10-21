@@ -25,7 +25,7 @@ export default function Register() {
       <Head title="Create Account — TSL Business" />
 
       <h2>Create Your Account</h2>
-      <p>Bootstrap your new company ledger, owner role, and chart of accounts.</p>
+      <p>Set up your business workspace, owner account, and default chart of accounts.</p>
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div className="form-group">
