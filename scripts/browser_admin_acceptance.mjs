@@ -71,7 +71,7 @@ async function currentProps(page,path) {
 async function status(page,value) {
   const row=page.locator('tbody tr').filter({hasText:qaUsername});await row.getByRole('button',{name:'Change Status',exact:true}).click();
   const dialog=page.getByRole('dialog');await dialog.locator('#member_status').selectOption(value);await mutation(page,()=>dialog.getByRole('button',{name:'Save Status',exact:true}).click());
-  await success(page,'Company membership updated.');await dialog.waitFor({state:'hidden'});await row.locator('.badge').filter({hasText:new RegExp('^'+value+'$','i')}).waitFor();
+  await success(page,'Company membership updated.');await dialog.waitFor({state:'hidden'});await row.getByRole('cell').nth(3).locator('.badge').filter({hasText:new RegExp('^'+value+'$','i')}).waitFor();
 }
 
 try {
