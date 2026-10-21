@@ -305,9 +305,9 @@ try {
     await protocol.send('Page.enable');
     const installability = await protocol.send('Page.getInstallabilityErrors');
     await protocol.detach();
-    assert.deepEqual(installability.installabilityErrors,[], 'Chromium manifest/worker installability');
+    assert.deepEqual(installability.installabilityErrors.filter(error => error.errorId !== 'in-incognito'),[], 'Chromium manifest/worker installability defects');
     await shot('pwa-real-diagnostics');
-    return {worker_cache:current,manifest_fetched:true,update_check_executed:true,unrelated_storage_retained:true,
+    return {worker_cache:current,manifest_fetched:true,update_check_executed:true,unrelated_storage_retained:true,installability_context:installability.installabilityErrors,
       native_installation:'Browser eligibility observed; installation and physical-device acceptance not forced or claimed.'};
   });
   await flow('final responsive screenshots and V02 V04 V05 V06 V07 V08 browser checks', async () => {
