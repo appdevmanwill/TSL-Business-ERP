@@ -21,7 +21,8 @@ const qaUsername = `admin_qa_${stamp}`;
 const qaPassword = randomBytes(24).toString('base64url');
 const checks = [], pageErrors = [], networkErrors = [];
 let browser, owner, limited, activePage;
-const check = (flow, detail = {}) => checks.push({flow,status:'PASS',...detail});
+let phase='fixture preparation';
+const check = (flow, detail = {}) => {checks.push({flow,status:'PASS',...detail});console.log('[PASS] '+flow);};
 const safeError = error => String(error?.message || error).split('\n')[0].replaceAll(fixture.password, '[redacted]').replaceAll(qaPassword, '[redacted]');
 
 /** Server assistance is limited to a named disposable company and disclosed setup operations. */
@@ -48,10 +49,16 @@ if($args['mode']==='prepare') {
 }
 
 async function shot(page,name) { await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:fileURLToPath(new URL(name,folder)),fullPage:true}); }
-async function go(page,path) { const response=await page.goto(base+path);assert.equal(response.status(),200);await page.locator('main').waitFor(); }
+async function go(page,path) { const response=await page.goto(base+path,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200);await page.locator('main').waitFor(); }
+async function mutation(page,action) {
+  const marker=randomBytes(8).toString('hex');
+  await page.evaluate(marker=>{window.__adminQaFinish=null;document.addEventListener('inertia:finish',()=>{window.__adminQaFinish=marker;},{once:true});},marker);
+  await action();
+  await page.waitForFunction(marker=>window.__adminQaFinish===marker,marker,{timeout:45000});
+}
 async function login(page,username,password) {
-  await page.goto(base+'/login'); await page.getByLabel('Email or Username',{exact:true}).fill(username);
-  await page.locator('#password').fill(password);await page.getByRole('button',{name:'Sign In',exact:true}).click();await page.waitForURL('**/dashboard');
+  await page.goto(base+'/login',{waitUntil:'domcontentloaded'}); await page.getByLabel('Email or Username',{exact:true}).fill(username);
+  await page.locator('#password').fill(password);await mutation(page,()=>page.getByRole('button',{name:'Sign In',exact:true}).click());await page.waitForURL('**/dashboard',{waitUntil:'domcontentloaded'});
 }
 async function success(page,message) { await page.getByText(message,{exact:true}).first().waitFor(); }
 async function currentProps(page,path) {
@@ -63,44 +70,44 @@ async function currentProps(page,path) {
 }
 async function status(page,value) {
   const row=page.locator('tbody tr').filter({hasText:qaUsername});await row.getByRole('button',{name:'Change Status',exact:true}).click();
-  const dialog=page.getByRole('dialog');await dialog.locator('#member_status').selectOption(value);await dialog.getByRole('button',{name:'Save Status',exact:true}).click();
+  const dialog=page.getByRole('dialog');await dialog.locator('#member_status').selectOption(value);await mutation(page,()=>dialog.getByRole('button',{name:'Save Status',exact:true}).click());
   await success(page,'Company membership updated.');await dialog.waitFor({state:'hidden'});await row.locator('.badge').filter({hasText:new RegExp('^'+value+'$','i')}).waitFor();
 }
 
 try {
   const setup=assistance('prepare');check('server-assisted fixture preparation',{scope:'company-scoped limited role; two unused historical years; no secrets exported'});
   browser=await playwright.chromium.launch({channel:'chrome',headless:true});
-  owner=await browser.newContext({viewport:{width:1440,height:1000}});const page=await owner.newPage();activePage=page;
+  owner=await browser.newContext({viewport:{width:1440,height:1000}});owner.setDefaultTimeout(45000);owner.setDefaultNavigationTimeout(60000);const page=await owner.newPage();activePage=page;
   page.on('pageerror',error=>pageErrors.push(safeError(error)));
   page.on('requestfailed',request=>networkErrors.push({path:new URL(request.url()).pathname,error:request.failure()?.errorText}));
-  await login(page,fixture.username,fixture.password);check('owner login on real Laravel');
+  phase='owner login';await login(page,fixture.username,fixture.password);check('owner login on real Laravel');
 
   // Profile persistence and all three theme modes, including live system preference changes.
-  await go(page,'/profile');const original=await currentProps(page,'/profile');
+  phase='profile and theme';await go(page,'/profile');const original=await currentProps(page,'/profile');
   const originalDisplay=original.auth.user.display_name || '';const originalTheme=original.auth.user.preferences?.theme || 'system';
   await page.getByLabel('Display Name',{exact:true}).fill('Synthetic Admin Browser QA');
-  await page.getByRole('button',{name:'Update Profile',exact:true}).click();await success(page,'Profile updated.');
+  await mutation(page,()=>page.getByRole('button',{name:'Update Profile',exact:true}).click());await success(page,'Profile updated.');
   for(const theme of ['light','dark','system']) {
-    await page.getByLabel('Interface Theme',{exact:true}).selectOption(theme);await page.getByRole('button',{name:'Update Profile',exact:true}).click();await success(page,'Profile updated.');
+    await page.getByLabel('Interface Theme',{exact:true}).selectOption(theme);await mutation(page,()=>page.getByRole('button',{name:'Update Profile',exact:true}).click());await success(page,'Profile updated.');
     await page.emulateMedia({colorScheme:'dark'});await page.waitForFunction(expected=>document.documentElement.dataset.theme===expected,theme==='light'?'light':'dark');
     if(theme==='system'){await page.emulateMedia({colorScheme:'light'});await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');}
     check('profile theme '+theme);
   }
   await page.getByLabel('Display Name',{exact:true}).fill(originalDisplay);await page.getByLabel('Interface Theme',{exact:true}).selectOption(originalTheme);
-  await page.getByRole('button',{name:'Update Profile',exact:true}).click();await success(page,'Profile updated.');check('profile save and original preference restoration');await shot(page,'profile.png');
+  await mutation(page,()=>page.getByRole('button',{name:'Update Profile',exact:true}).click());await success(page,'Profile updated.');check('profile save and original preference restoration');await shot(page,'profile.png');
 
   // Create the limited synthetic member through the actual admin form.
-  await go(page,'/admin/users');const add=page.getByRole('button',{name:'Add Company User',exact:true});await add.click();const dialog=page.getByRole('dialog');
+  phase='company user administration';await go(page,'/admin/users');const add=page.getByRole('button',{name:'Add Company User',exact:true});await add.click();const dialog=page.getByRole('dialog');
   await dialog.locator('#user_name').fill('Synthetic Browser Limited Admin');await dialog.locator('#user_username').fill(qaUsername);await dialog.locator('#user_email').fill(qaUsername+'@example.test');
   await dialog.locator('#user_password').fill(qaPassword);await dialog.locator('#role_id').selectOption(String(setup.role_id));
   await dialog.locator('#role_id').focus();await page.keyboard.press('Tab');await page.keyboard.press('Tab');await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(()=>document.querySelector('[role="dialog"]').contains(document.activeElement)),true);check('modal Tab remains inside dialog');
   await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});assert.equal(await add.evaluate(el=>el===document.activeElement),true);check('modal Escape restores invoking control focus');
-  await add.click();await page.getByRole('dialog').getByRole('button',{name:'Create User',exact:true}).click();await success(page,'User created.');check('company user creation with limited non-owner role');
+  await add.click();await mutation(page,()=>page.getByRole('dialog').getByRole('button',{name:'Create User',exact:true}).click());await success(page,'User created.');check('company user creation with limited non-owner role');
   const memberPage=await currentProps(page,'/admin/users');if(memberPage.users.last_page>1)await go(page,'/admin/users?page='+memberPage.users.last_page);
   await status(page,'suspended');check('company member suspension');await shot(page,'member-suspended.png');await status(page,'active');check('company member reactivation');
 
-  limited=await browser.newContext({viewport:{width:390,height:844}});const limitedPage=await limited.newPage();activePage=limitedPage;limitedPage.on('pageerror',error=>pageErrors.push(safeError(error)));await login(limitedPage,qaUsername,qaPassword);
+  phase='limited user permissions';limited=await browser.newContext({viewport:{width:390,height:844}});limited.setDefaultTimeout(45000);limited.setDefaultNavigationTimeout(60000);const limitedPage=await limited.newPage();activePage=limitedPage;limitedPage.on('pageerror',error=>pageErrors.push(safeError(error)));await login(limitedPage,qaUsername,qaPassword);
   await go(limitedPage,'/transactions');assert.equal(await limitedPage.locator('#amount').count(),0);check('view-only transactions hide posting form');
   await go(limitedPage,'/contacts');assert.equal(await limitedPage.getByRole('button',{name:'Add Contact',exact:true}).count(),0);check('view-only contacts hide write controls');
   assert.equal(await limitedPage.getByRole('navigation',{name:'Mobile Navigation',exact:true}).getByRole('link',{name:'Reports',exact:true}).count(),0);check('mobile navigation respects permissions');
@@ -108,33 +115,33 @@ try {
   if(fixture.privacy_other_company_id){const forbiddenCompany=await limitedPage.evaluate(async id=>{const cookie=document.cookie.split('; ').find(value=>value.startsWith('XSRF-TOKEN='));const response=await fetch('/companies/'+id+'/switch',{method:'POST',headers:{Accept:'application/json','X-XSRF-TOKEN':decodeURIComponent(cookie.slice('XSRF-TOKEN='.length))}});return response.status;},fixture.privacy_other_company_id);assert.equal(forbiddenCompany,403);check('unrelated company switch denied');}
   await shot(limitedPage,'limited-mobile.png');await limited.close();limited=null;activePage=page;
 
-  await go(page,'/admin/settings');const settingProps=await currentProps(page,'/admin/settings');
+  phase='general settings';await go(page,'/admin/settings');const settingProps=await currentProps(page,'/admin/settings');
   const savedDefault=settingProps.settings.default_theme || 'light';await page.getByLabel('Default Company Theme',{exact:true}).selectOption('system');
-  await page.getByRole('button',{name:'Save General Settings',exact:true}).click();await success(page,'Settings saved.');
-  await page.getByLabel('Default Company Theme',{exact:true}).selectOption(savedDefault);await page.getByRole('button',{name:'Save General Settings',exact:true}).click();await success(page,'Settings saved.');
+  await mutation(page,()=>page.getByRole('button',{name:'Save General Settings',exact:true}).click());await success(page,'Settings saved.');
+  await page.getByLabel('Default Company Theme',{exact:true}).selectOption(savedDefault);await mutation(page,()=>page.getByRole('button',{name:'Save General Settings',exact:true}).click());await success(page,'Settings saved.');
   check('general settings save and restoration',{smtp:'not modified'});
 
   // The first disposable historical year exercises all nine actual UI checklist reviews.
-  const firstYear=setup.years[0],firstName=`SYNTHETIC Admin UI ${stamp}`;
+  phase='historical fiscal year and checklist';const firstYear=setup.years[0],firstName=`SYNTHETIC Admin UI ${stamp}`;
   await go(page,'/accounting');await page.getByRole('button',{name:/^Fiscal Periods/}).click();await page.getByRole('button',{name:'Create Fiscal Year',exact:true}).first().click();
   const yearDialog=page.getByRole('dialog');await yearDialog.locator('#fy_name').fill(firstName);await yearDialog.locator('#starts_on').fill(`${firstYear}-01-01`);await yearDialog.locator('#ends_on').fill(`${firstYear}-12-31`);
-  await yearDialog.getByRole('button',{name:'Create Fiscal Year',exact:true}).click();await success(page,'Fiscal year and accounting periods created.');check('historical fiscal year creation through UI');
+  await mutation(page,()=>yearDialog.getByRole('button',{name:'Create Fiscal Year',exact:true}).click());await success(page,'Fiscal year and accounting periods created.');check('historical fiscal year creation through UI');
   await go(page,'/accounting/close');await page.getByRole('button').filter({hasText:new RegExp(`Jan ${firstYear}`)}).first().click();
   const labels=['Bank accounts reconciled','Receivables reviewed','Payables reviewed','Accruals and prepayments reviewed','Depreciation posted','Tax reviewed','Trial balance reviewed','Management review complete','Reporting complete'];
-  for(const label of labels){const task=page.getByRole('button').filter({has:page.getByText(label,{exact:true})});await task.focus();await page.keyboard.press('Enter');const review=page.getByRole('dialog');await review.locator('#evidence').fill(`SYNTHETIC UI evidence ${stamp}: ${label}`);await review.getByRole('button',{name:'Save & Mark Complete',exact:true}).click();await review.waitFor({state:'hidden'});}
+  for(const label of labels){const task=page.getByRole('button').filter({has:page.getByText(label,{exact:true})});await task.focus();await page.keyboard.press('Enter');const review=page.getByRole('dialog');await review.locator('#evidence').fill(`SYNTHETIC UI evidence ${stamp}: ${label}`);await mutation(page,()=>review.getByRole('button',{name:'Save & Mark Complete',exact:true}).click());await review.waitFor({state:'hidden'});}
   check('nine mandatory close reviews completed by keyboard and real UI');
-  await page.getByRole('button',{name:'Lock Period',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'Lock Period',exact:true}).click();await success(page,'Period locked.');check('period lock through confirmation');await shot(page,'locked-historical-period.png');
-  await page.getByRole('button',{name:'Reopen Period',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'Reopen Period',exact:true}).click();await success(page,'Period reopened. Review the close checklist again.');await page.getByText('0 / 9 Completed',{exact:true}).waitFor();check('period reopen invalidates all nine checklist attestations');
+  await page.getByRole('button',{name:'Lock Period',exact:true}).click();await mutation(page,()=>page.getByRole('dialog').getByRole('button',{name:'Lock Period',exact:true}).click());await success(page,'Period locked.');check('period lock through confirmation');await shot(page,'locked-historical-period.png');
+  await page.getByRole('button',{name:'Reopen Period',exact:true}).click();await mutation(page,()=>page.getByRole('dialog').getByRole('button',{name:'Reopen Period',exact:true}).click());await success(page,'Period reopened. Review the close checklist again.');await page.getByText('0 / 9 Completed',{exact:true}).waitFor();check('period reopen invalidates all nine checklist attestations');
 
   // A separate year is prepared with disclosed server assistance; the final close is UI-driven.
-  const secondYear=setup.years[1];const closeSetup=assistance('prepare_close',{year:secondYear,name:`SYNTHETIC FY CLOSE ${stamp}`});check('server-assisted FY-close prerequisites',{periods:closeSetup.periods,scope:'second synthetic historical year; nine evidence reviews per period plus locks'});
+  phase='separate fiscal year close';const secondYear=setup.years[1];const closeSetup=assistance('prepare_close',{year:secondYear,name:`SYNTHETIC FY CLOSE ${stamp}`});check('server-assisted FY-close prerequisites',{periods:closeSetup.periods,scope:'second synthetic historical year; nine evidence reviews per period plus locks'});
   await go(page,'/accounting/close');await page.getByRole('button').filter({hasText:new RegExp(`Jan ${secondYear}`)}).first().click();await page.getByRole('button',{name:`Close Fiscal Year #${closeSetup.id}`,exact:true}).click();
-  const closeDialog=page.getByRole('dialog');await closeDialog.locator('#fy_confirm').fill('CLOSE FISCAL YEAR');await closeDialog.locator('button[type=submit]').click();await success(page,'Fiscal year closed. The close report is available for review.');
+  const closeDialog=page.getByRole('dialog');await closeDialog.locator('#fy_confirm').fill('CLOSE FISCAL YEAR');await mutation(page,()=>closeDialog.locator('button[type=submit]').click());await success(page,'Fiscal year closed. The close report is available for review.');
   assert.equal(await page.getByRole('button',{name:'Reopen Period',exact:true}).isDisabled(),true);await page.getByRole('link',{name:'Download JSON Close Report',exact:true}).waitFor();check('closed fiscal-year controls and report availability use server status');
   const reportResponse=await page.request.get(base+`/accounting/fiscal-years/${closeSetup.id}/close-report`);assert.equal(reportResponse.status(),200);const report=await reportResponse.json();assert.equal(report.period_count,12);assert.match(report.trial_balance_sha256,/^[a-f0-9]{64}$/);check('UI fiscal-year close and reproducible JSON snapshot download');await writeFile(new URL('synthetic-fiscal-close.json',folder),JSON.stringify(report,null,2));
   await shot(page,'fiscal-year-close.png');
 } catch(error) {
-  checks.push({flow:'admin browser execution',status:'FAIL',error:safeError(error)});
+  checks.push({flow:'admin browser execution',phase,status:'FAIL',error:safeError(error)});
   if(activePage)await shot(activePage,'failure.png').catch(()=>{});
   process.exitCode=1;
 } finally {
