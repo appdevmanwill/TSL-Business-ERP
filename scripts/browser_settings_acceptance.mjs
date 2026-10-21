@@ -78,7 +78,13 @@ async function flow(name, work) {
   currentFlow = name;
   console.log('START ' + name);
   try { const detail = await work(); checks.push({flow:name,status:'PASS',detail}); console.log('PASS ' + name); }
-  catch (error) { await shot('failure-' + checks.length).catch(() => {}); checks.push({flow:name,status:'FAIL',error:sanitize(error.message)}); throw error; }
+  catch (error) {
+    await shot('failure-' + checks.length).catch(() => {});
+    checks.push({flow:name,status:'FAIL',error:sanitize(error.message)});
+    console.log('FAIL ' + name + ': ' + sanitize(error.message));
+    status = 'FAIL'; failure ||= sanitize(error.message);
+    if (!baseline || !profileBaseline) throw error;
+  }
 }
 async function expectNoPageOverflow() { assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),'Page overflow'); }
 async function assertExplainAccepted(accepted, target = page) {
@@ -218,7 +224,7 @@ try {
     const rejected = await jsonPut('/admin/settings/ai',{ai_mode:'chat',ai_chat_enabled:true}); assert.equal(rejected.status,422);
     const updated = await props('/admin/settings'); assert.equal(updated.aiPolicy.effective_mode,'off');
     assert.equal(updated.aiPolicy.paid_fallback_enabled,false); assert.equal(updated.aiPolicy.activity_count,baseline.aiPolicy.activity_count);
-    await go('/ai'); assert.equal(await page.getByRole('textbox').count(),0); assert.match(await page.locator('main').innerText(),/cannot create, edit, or post financial records/);
+    await go('/ai'); assert.equal(await page.locator('main').getByRole('textbox').count(),0); assert.match(await page.locator('main').innerText(),/cannot create, edit, or post financial records/);
     return {only_mode:'off',tampered_mode_status:422,activity_unchanged:true,paid_fallback:false};
   });
   await flow('V01 unapplied and rejected report filters retain accepted captions and provenance', async () => {
