@@ -55,6 +55,29 @@ final class FinancialAggregateContractTest extends TestCase
         ], 'manual_journal');
     }
 
+    public function test_executive_summary_preserves_maximum_supported_decimal_through_xlsx_round_trip(): void
+    {
+        [$company, $account] = $this->fixture();
+        $this->postJournal($company, $account('1000'), $account('4000'), Money::MAX_MINOR);
+        $path = tempnam(sys_get_temp_dir(), 'tsl-summary-export-');
+        try {
+            app(ReportService::class)->xlsx($company, '2026-01-01', '2026-10-21', $path);
+            $book = IOFactory::load($path);
+            $summary = $book->getSheetByName('Executive Summary');
+            foreach (['B5' => '90071992547409.91', 'B6' => '0.00', 'B7' => '90071992547409.91', 'B8' => '90071992547409.91'] as $cell => $expected) {
+                self::assertSame('s', $summary->getCell($cell)->getDataType());
+                self::assertSame($expected, $summary->getCell($cell)->getValue());
+            }
+            foreach (['Trial Balance' => 'D2', 'Income Statement' => 'B2', 'Balance Sheet' => 'B2', 'Cash Flow' => 'B8'] as $sheet => $cell) {
+                self::assertSame('s', $book->getSheetByName($sheet)->getCell($cell)->getDataType());
+                self::assertSame('90071992547409.91', $book->getSheetByName($sheet)->getCell($cell)->getValue());
+            }
+            $book->disconnectWorksheets();
+        } finally {
+            @unlink($path);
+        }
+    }
+
     public function test_contra_income_and_expense_rows_agree_with_category_totals_and_exports(): void
     {
         [$company, $account] = $this->fixture();

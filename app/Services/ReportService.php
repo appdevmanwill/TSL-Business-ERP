@@ -39,10 +39,14 @@ class ReportService
             $summary->setCellValueExplicit('A2', $company->name, DataType::TYPE_STRING);
             $summary->setCellValueExplicit('A3', 'Period', DataType::TYPE_STRING);
             $summary->setCellValueExplicit('B3', $from.' to '.$to, DataType::TYPE_STRING);
-            $summary->fromArray([['Revenue', Money::toDecimal($data['income']['revenue'])],
-                ['Expenses', Money::toDecimal($data['income']['expenses'])],
-                ['Profit', Money::toDecimal($data['income']['profit_minor'])],
-                ['Assets', Money::toDecimal($data['balance']['assets_minor'])]], null, 'A5');
+            $summaryRow = 5;
+            foreach (['Revenue' => $data['income']['revenue'], 'Expenses' => $data['income']['expenses'],
+                'Profit' => $data['income']['profit_minor'], 'Assets' => $data['balance']['assets_minor']] as $label => $minor) {
+                $summary->setCellValueExplicit('A'.$summaryRow, $label, DataType::TYPE_STRING);
+                // The generic binder would turn exact decimal text back into a float.
+                $summary->setCellValueExplicit('B'.$summaryRow, Money::toDecimal($minor), DataType::TYPE_STRING);
+                $summaryRow++;
+            }
             $trial = $book->createSheet();
             $trial->setTitle('Trial Balance');
             $trial->fromArray([['Code', 'Account', 'Type', 'Debit', 'Credit', 'Balance']]);
