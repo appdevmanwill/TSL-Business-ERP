@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\FinancialRangeException;
 use App\Http\Middleware\ApiKeyAuth;
 use App\Http\Middleware\ApplyRuntimeSettings;
 use App\Http\Middleware\EnsureCompanyContext;
@@ -10,11 +11,28 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 return Application::configure(basePath: dirname(__DIR__))->withRouting(web: __DIR__.'/../routes/web.php', api: __DIR__.'/../routes/api.php', commands: __DIR__.'/../routes/console.php', health: '/up')->withMiddleware(function (Middleware $m): void {
     $m->web(append: [ApplyRuntimeSettings::class, HandleInertiaRequests::class]);
     $m->alias(['permission' => EnsurePermission::class, 'company' => EnsureCompanyContext::class, 'api.key' => ApiKeyAuth::class, 'posting.idempotent' => IdempotentPosting::class]);
 })->withExceptions(function (Exceptions $e): void {
+    $e->render(function (FinancialRangeException $exception, Request $request) {
+        if ($request->expectsJson() && ! $request->header('X-Inertia')) {
+            $response = response()->json(['message' => $exception->getMessage()], 422);
+        } elseif ($request->isMethod('GET') || $request->isMethod('HEAD')) {
+            // A back redirect for an unavailable report would repeatedly load the same GET.
+            $response = Inertia::render('Errors/FinancialRange', ['message' => $exception->getMessage()])->toResponse($request);
+            $response->setStatusCode(422);
+        } else {
+            $response = back()->withErrors(['accounting' => $exception->getMessage()]);
+        }
+        $response->headers->set('Cache-Control', 'private, no-store, no-cache, must-revalidate, max-age=0');
+        $response->headers->set('Pragma', 'no-cache');
+        $response->headers->set('Expires', '0');
+
+        return $response;
+    });
     $e->render(function (DomainException $exception, Request $request) {
         if ($request->expectsJson()) {
             return response()->json(['message' => $exception->getMessage()], 422);

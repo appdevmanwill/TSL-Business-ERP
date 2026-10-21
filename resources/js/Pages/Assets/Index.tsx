@@ -20,6 +20,20 @@ interface AssetsIndexProps {
   accounts: Account[];
 }
 
+/** Keep register totals exact even when many individually supported assets exceed Number's range. */
+export const summarizeAssetTotals = (assets: FixedAsset[]) => {
+  let totalCost = 0n;
+  let totalDepr = 0n;
+  for (const asset of assets) {
+    if (!Number.isSafeInteger(asset.cost_minor) || !Number.isSafeInteger(asset.accumulated_depreciation_minor)) {
+      throw new Error('Asset amounts exceed the supported monetary range.');
+    }
+    totalCost += BigInt(asset.cost_minor);
+    totalDepr += BigInt(asset.accumulated_depreciation_minor);
+  }
+  return { totalCost: totalCost.toString(), totalDepr: totalDepr.toString(), netBookValue: (totalCost - totalDepr).toString() };
+};
+
 export default function AssetsIndex({
   assets = [],
   accounts = [],
@@ -78,13 +92,7 @@ export default function AssetsIndex({
   };
 
   // Aggregates
-  let totalCost = 0;
-  let totalDepr = 0;
-  assets.forEach(a => {
-    totalCost += a.cost_minor;
-    totalDepr += a.accumulated_depreciation_minor;
-  });
-  const netBookValue = totalCost - totalDepr;
+  const { totalCost, totalDepr, netBookValue } = summarizeAssetTotals(assets);
 
   return (
     <AppLayout>

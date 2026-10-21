@@ -1,0 +1,22 @@
+{
+  "base_commit": "f1892b16d2b0461b8effa438bc051b53a1a75d40",
+  "validated_at": "2026-10-21T04:46:45.6930214Z",
+  "source_hashes": {
+    "app/Domain/Accounting/SupportedMinor.php": "08f1fd64359aa61ab00b080506cfc1f6a4c71c986d988c3c9806def15f23662f",
+    "app/Exceptions/FinancialRangeException.php": "13ff0f74c31b1d779b863771f154075ce4d665d291bf8ed7bf4f295effcf8bfd",
+    "app/Services/FinancialStatementService.php": "b336a90616ba88bb1e1fc65ec3ad07f58f62496b85299a8f9cba440b3328c22c",
+    "app/Services/MigrationStudioService.php": "82b01f8f79b4df8870c18f00ce5f5fde380507513eedd23b7fa3d863366ed75b",
+    "app/Services/ReconciliationService.php": "8fd941281b0a5ac6994339a1de1076ed139a9242a8e847fcd52871589af96a27",
+    "app/Http/Controllers/LedgerEvidenceController.php": "c2ed919ffd5593b2e295f70e272bfe61bd18f43b1bb30d46e90038d81531af6d",
+    "app/Http/Controllers/ProjectAssetController.php": "0b0fbb8f5d3c66a37e67b1bc819b8c00917e31a2f82dd0485153e7ccb223db45",
+    "bootstrap/app.php": "ba165258c0d6449563b6b1090a0324073e12799a98b57bccb822e998b887b126",
+    "resources/js/Pages/Assets/Index.tsx": "4ff7e0806b1b23d7d4cc95fa1c4e3f7a9d8e1194965508d9714fc2d8a3fe148c",
+    "resources/js/Pages/Errors/FinancialRange.tsx": "02c313ff8511ac8bf6d9589fc56142de58b62e911aafdc81c8571b6e2fa0fbec",
+    "scripts/verify_financial_aggregates.mjs": "86f3efd73c1ea7e5aaddabe2fd7280ecb1d3697815263b982a219eb9cebe6ca5",
+    "tests/Unit/SupportedMinorTest.php": "1112769e9f54a2111a817b6659ac164ebfc14779cb4e94ba7c3b85b6c57e9e2e",
+    "tests/Feature/FinancialAggregateContractTest.php": "1816b12efe6801c60aca7e9917c2cf2fceeff09cd5993eea68217f2a085ab24a",
+    "docs/FINANCIAL_RANGE_POLICY.md": "0558e9b924d0f14f8e5f0aaa0d2dcfd184981dbee14728649db7617a88ee7ce9"
+  },
+  "validation": "51 SQLite tests / 414 assertions; asset arithmetic/formatter probe PASS; TypeScript PASS; Pint PASS",
+  "browser_and_mysql": "Lead developer final integration gate pending"
+}

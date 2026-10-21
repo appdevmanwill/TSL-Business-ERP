@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Accounting\SupportedMinor;
 use App\Models\Account;
 use App\Models\Contact;
 use App\Models\FixedAsset;
@@ -39,8 +40,15 @@ class ProjectAssetController extends Controller
     public function assets(Request $r, CompanyContext $ctx)
     {
         $c = $ctx->current($r);
+        $assets = FixedAsset::where('company_id', $c->id)->get();
+        foreach ($assets as $asset) {
+            // Register totals use BigInt in the UI; every numeric JSON operand must be exact first.
+            foreach (['cost_minor', 'residual_value_minor', 'accumulated_depreciation_minor'] as $field) {
+                SupportedMinor::amount($asset->$field);
+            }
+        }
 
-        return Inertia::render('Assets/Index', ['assets' => FixedAsset::where('company_id', $c->id)->get(), 'accounts' => Account::where('company_id', $c->id)->get()]);
+        return Inertia::render('Assets/Index', ['assets' => $assets, 'accounts' => Account::where('company_id', $c->id)->get()]);
     }
 
     public function asset(Request $r, CompanyContext $ctx)
