@@ -12,6 +12,7 @@ use App\Services\FinanceReviewSettings;
 use App\Services\Money;
 use App\Services\ProjectPurchaseBudget;
 use App\Services\ProjectService;
+use App\Support\SqlLike;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -25,7 +26,8 @@ class ProjectController extends Controller
         $data = $request->validate(['search' => 'nullable|string|max:100', 'status' => 'nullable|in:'.implode(',', ProjectService::STATUSES)]);
         $query = Project::where('company_id', $company->id)->with(['contact:id,name', 'manager:id,name']);
         if (! empty($data['search'])) {
-            $query->where(fn ($q) => $q->where('name', 'like', '%'.$data['search'].'%')->orWhere('code', 'like', '%'.$data['search'].'%'));
+            $term = SqlLike::pattern($data['search']);
+            $query->where(fn ($q) => $q->whereRaw("name LIKE ? ESCAPE '!'", [$term])->orWhereRaw("code LIKE ? ESCAPE '!'", [$term]));
         }
         if (! empty($data['status'])) {
             $query->where('status', $data['status']);

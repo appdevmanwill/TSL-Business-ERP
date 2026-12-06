@@ -51,6 +51,18 @@ class JournalService
                 if ($account->subtype === 'staff_advance' && $sourceType !== 'staff_expense') {
                     throw new DomainException('Post to the staff advance ledger through the staff expense workflow.');
                 }
+                if ($sourceType === 'manual_journal' && ($meta['enforce_control_accounts'] ?? false) === true) {
+                    $blockedControl = match ($account->subtype) {
+                        'receivable' => 'Post to Accounts Receivable through customer invoices, credit notes, or receipts instead of a manual journal.',
+                        'payable' => 'Post to Accounts Payable through supplier bills, credit notes, or vendor payments instead of a manual journal.',
+                        'tax' => 'Post VAT movements through taxable documents, quick transactions, or tax filings instead of a manual journal.',
+                        'withholding_payable', 'withholding_receivable' => 'Post withholding tax movements through the Withholding Tax workflow instead of a manual journal.',
+                        default => null,
+                    };
+                    if ($blockedControl !== null) {
+                        throw new DomainException($blockedControl);
+                    }
+                }
                 $values = [
                     'account_id' => $account->id,
                     'debit_minor' => $line['debit_minor'],

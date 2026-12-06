@@ -13,6 +13,7 @@ use App\Services\IntegrationKeys;
 use App\Services\PortalBranding;
 use App\Services\SettingService;
 use App\Services\TwoFactorService;
+use App\Support\SafeSmtpHost;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -82,6 +83,8 @@ class AdminController extends Controller
     public function status(Request $request, CompanyContext $context, User $u)
     {
         $company = $context->current($request);
+        $exists = DB::table('company_user')->where('company_id', $company->id)->where('user_id', $u->id)->exists();
+        abort_unless($exists, 404);
         $data = $request->validate(['status' => 'required|in:active,suspended,banned,inactive']);
         abort_if($u->id === $request->user()->id, 422, 'You cannot change your own membership status.');
         DB::transaction(function () use ($company, $u, $data, $request) {
@@ -182,6 +185,9 @@ class AdminController extends Controller
         ]);
         if (array_diff(array_keys($data['settings']), self::GROUP_KEYS[$data['group']])) {
             throw ValidationException::withMessages(['settings' => 'These settings do not belong to the selected group.']);
+        }
+        if (array_key_exists('smtp_host', $data['settings']) && ! SafeSmtpHost::isSafe($data['settings']['smtp_host'])) {
+            throw ValidationException::withMessages(['settings.smtp_host' => 'Enter a public SMTP hostname or IP address. Local, private, and internal addresses are not permitted.']);
         }
         DB::transaction(function () use ($company, $settings, $data, $request, $audit) {
             $keys = [];

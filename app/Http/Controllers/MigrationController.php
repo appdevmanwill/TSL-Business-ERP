@@ -41,6 +41,7 @@ class MigrationController extends Controller
     public function map(Request $r, CompanyContext $ctx, MigrationItem $item)
     {
         $c = $ctx->current($r);
+        abort_unless(MigrationJob::where('company_id', $c->id)->whereKey($item->migration_job_id)->exists(), 404);
         $accountId = $r->validate(['mapped_account_id' => 'required|integer'])['mapped_account_id'];
         DB::transaction(function () use ($c, $item, $accountId) {
             $job = MigrationJob::where('company_id', $c->id)->lockForUpdate()->findOrFail($item->migration_job_id);

@@ -8,6 +8,7 @@ use App\Models\Payment;
 use App\Models\ServiceContract;
 use App\Services\CompanyContext;
 use App\Services\ContractAdvances;
+use App\Support\SqlLike;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -25,19 +26,19 @@ final class ContractAdvanceController extends Controller
         $rows = $advances->reviews($contract);
         $receipts = $canPrepare ? Payment::where('company_id', $company->id)->where('contact_id', $contract->customer_id)->where('direction', 'receipt')
             ->where('status', 'posted')->where('currency', $company->base_currency)->where('unallocated_minor', '>', 0)
-            ->when($filters['receipt'] ?? null, fn ($query, $term) => $query->where('payment_no', 'like', '%'.$term.'%'))
+            ->when($filters['receipt'] ?? null, fn ($query, $term) => $query->whereRaw("payment_no LIKE ? ESCAPE '!'", [SqlLike::pattern($term)]))
             ->latest('payment_date')->latest('id')->limit(30)->get()->map(fn (Payment $row) => [
                 'id' => $row->id, 'number' => $row->payment_no, 'date' => $row->payment_date->toDateString(), 'remaining_minor' => $advances->unused($row),
             ])->where('remaining_minor', '>', 0)->values() : [];
         $parents = $canPrepare ? (clone $rows)->where('status', 'posted')->whereIn('kind', ['assign', 'apply', 'settle'])
-            ->when($filters['evidence'] ?? null, fn ($query, $term) => $query->where('reference', 'like', '%'.$term.'%'))->latest('id')->limit(30)->get()
+            ->when($filters['evidence'] ?? null, fn ($query, $term) => $query->whereRaw("reference LIKE ? ESCAPE '!'", [SqlLike::pattern($term)]))->latest('id')->limit(30)->get()
             ->map(fn (ContractAdvanceReview $row) => $row->only(['id', 'reference', 'kind']) + ['remaining_minor' => $advances->remaining($row)])
             ->where('remaining_minor', '>', 0)->values() : [];
         $invoices = $canPrepare ? BusinessDocument::where('company_id', $company->id)->where('contact_id', $contract->customer_id)
             ->where('currency', $company->base_currency)->where('type', 'invoice')->whereIn('status', ['draft', 'approved', 'posted', 'paid'])
             ->where(fn ($query) => $query->where('service_contract_id', $contract->id)->orWhereIn('id', $contract->movements()->where('kind', 'invoice')
                 ->where('status', 'posted')->select('business_document_id')))
-            ->when($filters['invoice'] ?? null, fn ($query, $term) => $query->where('number', 'like', '%'.$term.'%'))->latest('id')->limit(30)
+            ->when($filters['invoice'] ?? null, fn ($query, $term) => $query->whereRaw("number LIKE ? ESCAPE '!'", [SqlLike::pattern($term)]))->latest('id')->limit(30)
             ->get(['id', 'number', 'issue_date', 'subtotal_minor', 'balance_minor', 'status']) : [];
 
         return Inertia::render('Contracts/Advances', ['contract' => $contract->only(['id', 'reference', 'agreed_on', 'advance_minor']),

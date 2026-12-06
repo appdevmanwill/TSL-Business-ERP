@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Services\CompanyContext;
 use App\Services\SettingService;
+use App\Support\SafeSmtpHost;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -39,7 +40,8 @@ class ApplyRuntimeSettings
         $settings = app(SettingService::class);
         $original = [];
         $overrides = [];
-        $hasTenantSmtp = $settings->get($company->id, 'smtp_host') !== null;
+        $tenantSmtpHost = $settings->get($company->id, 'smtp_host');
+        $hasTenantSmtp = $tenantSmtpHost !== null && SafeSmtpHost::isSafe((string) $tenantSmtpHost);
         if ($hasTenantSmtp) {
             // A tenant-chosen SMTP host must never receive platform credentials
             // or be silently replaced by a platform DSN URL.

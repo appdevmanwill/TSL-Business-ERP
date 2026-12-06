@@ -22,6 +22,8 @@ use Inertia\Inertia;
 
 class AuthController extends Controller
 {
+    private const DUMMY_HASH = '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi';
+
     private function registrationEnabled(): bool
     {
         return (bool) app(SettingService::class)->get(null, 'registration_enabled', config('tsl.registration_enabled'));
@@ -39,7 +41,8 @@ class AuthController extends Controller
     {
         $data = $request->validate(['login' => 'required|string|max:255', 'password' => 'required|string|max:255', 'remember' => 'sometimes|boolean']);
         $key = Str::lower($data['login']).'|'.$request->ip();
-        if (RateLimiter::tooManyAttempts($key, 5)) {
+        $ipKey = 'login-ip|'.$request->ip();
+        if (RateLimiter::tooManyAttempts($key, 5) || RateLimiter::tooManyAttempts($ipKey, 20)) {
             RateLimiter::attempt('audit:login:'.hash('sha256', $key), 1,
                 fn () => $audit->record('auth.login.failed', meta: ['outcome' => 'rate_limited'], r: $request), 60);
 
@@ -47,8 +50,10 @@ class AuthController extends Controller
         }
         $field = filter_var($data['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
         $user = User::where($field, $data['login'])->first();
-        if (! $user || $user->status !== 'active' || ! Hash::check($data['password'], $user->password)) {
+        $passwordMatches = Hash::check($data['password'], $user ? $user->password : self::DUMMY_HASH);
+        if (! $user || $user->status !== 'active' || ! $passwordMatches) {
             RateLimiter::hit($key, 60);
+            RateLimiter::hit($ipKey, 60);
             $audit->record('auth.login.failed', meta: ['outcome' => 'invalid_credentials'], userId: $user?->id, r: $request);
 
             return back()->withErrors(['login' => 'Invalid credentials or unavailable account.']);

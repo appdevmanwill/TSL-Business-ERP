@@ -76,7 +76,7 @@ class AccountingController extends Controller
             'credit_minor' => Money::fromDecimal($line['credit'] ?? 0),
             'memo' => $line['memo'] ?? null,
         ] + app(FinancialDimensions::class)->attributes($company->id, $line))->all();
-        $service->post($company->id, $data['date'], $data['description'], $lines, 'manual_journal', null, $request->user()->id);
+        $service->post($company->id, $data['date'], $data['description'], $lines, 'manual_journal', null, $request->user()->id, ['enforce_control_accounts' => true]);
 
         return back()->with('success', 'Journal posted.');
     }

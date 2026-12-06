@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Models\Project;
 use App\Services\CompanyContext;
 use App\Services\OemLicenseRegister;
+use App\Support\SqlLike;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -34,9 +35,14 @@ final class OemLicenseController extends Controller
         $today = $company->localNow()->toDateString();
         $canRecord = $register->canRecord($company, $request->user());
         $licenses = OemLicense::where('company_id', $company->id)->with('supplier:id,name')->withRegisterTerms($today)->withRegisterState($state, $today)
-            ->when($search !== '', fn ($query) => $query->where(fn ($matches) => $matches
-                ->whereLike('name', '%'.$search.'%')->orWhereLike('entitlement_reference', '%'.$search.'%')
-                ->orWhereHas('supplier', fn ($supplier) => $supplier->whereLike('name', '%'.$search.'%'))))
+            ->when($search !== '', function ($query) use ($search) {
+                $term = SqlLike::pattern($search);
+
+                return $query->where(fn ($matches) => $matches
+                    ->whereRaw("name LIKE ? ESCAPE '!'", [$term])
+                    ->orWhereRaw("entitlement_reference LIKE ? ESCAPE '!'", [$term])
+                    ->orWhereHas('supplier', fn ($supplier) => $supplier->whereRaw("name LIKE ? ESCAPE '!'", [$term])));
+            })
             ->orderBy('name')->orderBy('id')->paginate(25)->withQueryString()->through(fn (OemLicense $license) => $this->summary($license, $today));
 
         return Inertia::render('Procurement/OemLicenses', [
