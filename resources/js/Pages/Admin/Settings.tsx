@@ -920,8 +920,8 @@ export default function Settings({
                           )
                         }
                       >
-                        <option value="centered">Centered Card (Clean &amp; Executive)</option>
-                        <option value="split">Refined Split Screen (50/50)</option>
+                        <option value="split">Executive Split Screen (Default)</option>
+                        <option value="centered">Centered Card</option>
                       </select>
                       <FieldError error={portalForm.errors.login_layout} />
                     </div>

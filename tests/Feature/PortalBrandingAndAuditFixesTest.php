@@ -46,13 +46,13 @@ final class PortalBrandingAndAuditFixesTest extends TestCase
         return [$owner, $company];
     }
 
-    public function test_login_defaults_to_centered_layout_and_admin_owner_can_manage_logo_and_login_screen(): void
+    public function test_login_defaults_to_split_layout_and_admin_owner_can_manage_logo_and_login_screen(): void
     {
         Storage::fake('local');
         [$owner, $company] = $this->fixture();
 
         $this->get('/login')->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->where('portalBranding.login_layout', 'centered')
+            ->where('portalBranding.login_layout', 'split')
             ->where('portalBranding.login_theme', 'slate')
             ->where('portalBranding.logo_url', '/brand/tsl-logo.png')
             ->where('portalBranding.has_custom_logo', false));

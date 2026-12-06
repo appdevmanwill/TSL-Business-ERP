@@ -1,5 +1,10 @@
 import React, { useState } from "react";
-import { CheckCircle2, Lock, ShieldCheck } from "lucide-react";
+import {
+  BarChart3,
+  FileScan,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
 export interface PortalBrandingProps {
   brand_name: string;
@@ -18,7 +23,7 @@ export interface PortalBrandingProps {
 
 export const DEFAULT_PORTAL_BRANDING: PortalBrandingProps = {
   brand_name: "Technovative Solutions Ltd",
-  login_layout: "centered",
+  login_layout: "split",
   login_theme: "slate",
   login_heading: "Welcome back",
   login_subtitle:
@@ -70,19 +75,11 @@ export default function AuthLayout({ children, branding }: AuthLayoutProps) {
 
           <main className="auth-elevated-card">{children}</main>
 
-          <footer className="auth-centered-footer">
-            <div className="auth-trust-row">
-              <span>
-                <ShieldCheck size={14} /> Double-entry ledger
-              </span>
-              <span>
-                <Lock size={14} /> Role-based controls
-              </span>
-            </div>
-            {b.footer_note && (
+          {b.footer_note && (
+            <footer className="auth-centered-footer">
               <div className="auth-copyright">{b.footer_note}</div>
-            )}
-          </footer>
+            </footer>
+          )}
         </div>
       </div>
     );
@@ -91,8 +88,76 @@ export default function AuthLayout({ children, branding }: AuthLayoutProps) {
   return (
     <div className={`auth-layout auth-split-refined theme-${b.login_theme}`}>
       <section className="auth-hero" aria-label="Brand Overview">
+        <div className="auth-hero-orb auth-hero-orb-1" aria-hidden="true" />
+        <div className="auth-hero-orb auth-hero-orb-2" aria-hidden="true" />
+
         <div className="auth-hero-top">
-          <div className="auth-logo-frame on-dark">
+          <div className="auth-logo-frame on-dark auth-split-logo-pill">
+            {!logoFailed ? (
+              <img
+                src={b.logo_url}
+                alt={b.brand_name}
+                className="auth-brand-logo"
+                onError={() => setLogoFailed(true)}
+              />
+            ) : (
+              <span className="auth-brand-fallback">{b.brand_name}</span>
+            )}
+          </div>
+          <span className="auth-hero-status-chip">
+            <Sparkles size={13} aria-hidden="true" />
+            <span>Enterprise ERP Suite</span>
+          </span>
+        </div>
+
+        <div className="auth-hero-content">
+          <span className="auth-hero-eyebrow">
+            BUILT FOR PRECISION &amp; CONTROL
+          </span>
+          <h1>{b.hero_headline}</h1>
+          <p>{b.hero_description}</p>
+
+          <div className="auth-hero-bento">
+            <div className="auth-bento-card">
+              <div className="auth-bento-icon">
+                <BarChart3 size={18} aria-hidden="true" />
+              </div>
+              <div>
+                <strong>Double-Entry Accounting</strong>
+                <span>Balanced journals, IFRS statements &amp; live aging</span>
+              </div>
+            </div>
+
+            <div className="auth-bento-card">
+              <div className="auth-bento-icon">
+                <FileScan size={18} aria-hidden="true" />
+              </div>
+              <div>
+                <strong>Smart Document &amp; Receipt OCR</strong>
+                <span>Instant local PDF &amp; receipt scanning for review</span>
+              </div>
+            </div>
+
+            <div className="auth-bento-card">
+              <div className="auth-bento-icon">
+                <ShieldCheck size={18} aria-hidden="true" />
+              </div>
+              <div>
+                <strong>Governance &amp; Audit Trail</strong>
+                <span>Maker-checker approvals, period locks &amp; RBAC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer className="auth-hero-footer">
+          <span>{b.footer_note || `© 2026 ${b.brand_name}`}</span>
+        </footer>
+      </section>
+
+      <main className="auth-form-wrapper">
+        <div className="auth-split-mobile-logo">
+          <div className="auth-logo-frame on-light">
             {!logoFailed ? (
               <img
                 src={b.logo_url}
@@ -106,47 +171,10 @@ export default function AuthLayout({ children, branding }: AuthLayoutProps) {
           </div>
         </div>
 
-        <div className="auth-hero-content">
-          <span className="auth-hero-eyebrow">ENTERPRISE FINANCIAL SUITE</span>
-          <h1>{b.hero_headline}</h1>
-          <p>{b.hero_description}</p>
-
-          <div className="auth-hero-pillars">
-            <div className="auth-hero-pillar">
-              <CheckCircle2 size={17} className="auth-pillar-icon" />
-              <span>Double-entry balances &amp; IFRS management reports</span>
-            </div>
-            <div className="auth-hero-pillar">
-              <CheckCircle2 size={17} className="auth-pillar-icon" />
-              <span>Procurement, inventory, payroll &amp; tax compliance</span>
-            </div>
-            <div className="auth-hero-pillar">
-              <CheckCircle2 size={17} className="auth-pillar-icon" />
-              <span>Maker-checker approvals &amp; immutable audit trail</span>
-            </div>
-          </div>
+        <div className="auth-form-card auth-elevated-card auth-split-card">
+          <div className="auth-card-accent-bar" aria-hidden="true" />
+          {children}
         </div>
-
-        <footer className="auth-hero-footer">
-          <span>{b.footer_note || `© 2026 ${b.brand_name}`}</span>
-          <span>Audit-ready accounting</span>
-        </footer>
-      </section>
-
-      <main className="auth-form-wrapper">
-        <div className="auth-split-mobile-logo">
-          {!logoFailed ? (
-            <img
-              src={b.logo_url}
-              alt={b.brand_name}
-              className="auth-brand-logo"
-              onError={() => setLogoFailed(true)}
-            />
-          ) : (
-            <span className="auth-brand-fallback">{b.brand_name}</span>
-          )}
-        </div>
-        <div className="auth-form-card auth-elevated-card">{children}</div>
       </main>
     </div>
   );

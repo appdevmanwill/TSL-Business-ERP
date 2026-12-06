@@ -16,7 +16,7 @@ final class PortalBranding
 
     public const DEFAULTS = [
         'brand_name' => 'Technovative Solutions Ltd',
-        'login_layout' => 'centered',
+        'login_layout' => 'split',
         'login_theme' => 'slate',
         'login_heading' => 'Welcome back',
         'login_subtitle' => 'Sign in to access your company ledger, invoices, and financial reports.',
