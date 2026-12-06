@@ -26,7 +26,7 @@ $app = Application::configure(basePath: dirname(__DIR__))->withRouting(web: __DI
     $m->alias(['permission' => EnsurePermission::class, 'company' => EnsureCompanyContext::class, 'api.key' => ApiKeyAuth::class,
         'posting.idempotent' => IdempotentPosting::class, 'audit.export' => AuditExport::class]);
 })->withExceptions(function (Exceptions $e): void {
-    $e->dontFlash(['settings.smtp_password', 'beneficiary']);
+    $e->dontFlash(['settings.smtp_password', 'beneficiary', 'ai_api_key']);
     $e->render(function (FinancialRangeException $exception, Request $request) {
         if ($request->expectsJson() && ! $request->header('X-Inertia')) {
             $response = response()->json(['message' => $exception->getMessage()], 422);

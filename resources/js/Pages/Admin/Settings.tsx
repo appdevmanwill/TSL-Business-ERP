@@ -57,6 +57,10 @@ interface Props {
     provider_configured: boolean;
     paid_fallback_enabled: boolean;
     activity_count: number;
+    providers?: Record<
+      string,
+      { label: string; models: Record<string, string> }
+    >;
   };
   settings: {
     default_theme?: "light" | "dark" | "system";
@@ -77,6 +81,9 @@ interface Props {
     from_name?: string;
     ai_mode?: "off" | "chat" | "assist";
     ai_chat_enabled?: boolean;
+    ai_provider?: string;
+    ai_model?: string;
+    ai_api_key_configured?: boolean;
   };
   global?: {
     registration_enabled?: boolean;
@@ -320,6 +327,10 @@ export default function Settings({
   const aiForm = useForm({
     ai_mode: settings.ai_mode || "off",
     ai_chat_enabled: settings.ai_chat_enabled !== false,
+    ai_provider: settings.ai_provider || "custom_proxy",
+    ai_model: settings.ai_model || "",
+    ai_api_key: "",
+    clear_ai_api_key: false,
   });
 
   const regForm = useForm({
@@ -359,7 +370,16 @@ export default function Settings({
 
   const submitAI = (e: React.FormEvent) => {
     e.preventDefault();
-    aiForm.put("/admin/settings/ai");
+    aiForm.put("/admin/settings/ai", {
+      preserveScroll: true,
+      onSuccess: () => {
+        aiForm.setData((prev) => ({
+          ...prev,
+          ai_api_key: "",
+          clear_ai_api_key: false,
+        }));
+      },
+    });
   };
 
   const submitRegistration = (e: React.FormEvent) => {
@@ -2137,6 +2157,137 @@ export default function Settings({
                   Enable AI assistant chat bar for authorized staff members
                 </label>
               </div>
+
+              <hr style={{ border: 0, borderTop: "1px solid var(--tsl-border)", margin: "4px 0" }} />
+
+              <div>
+                <h4 style={{ margin: "0 0 4px", fontSize: 15 }}>
+                  $0 Free-Tier AI Provider (Optional · Encrypted Key)
+                </h4>
+                <p style={{ margin: 0, fontSize: 13, color: "var(--tsl-text-muted)" }}>
+                  Connect a free API key from Google AI Studio (Gemini), Groq, or OpenRouter (<code>:free</code> models only). Keys are stored encrypted and never displayed back. Paid fallback remains disabled.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2" style={{ gap: 14, maxWidth: 760 }}>
+                <div className="form-group">
+                  <label htmlFor="ai_provider">Free AI Provider</label>
+                  <select
+                    id="ai_provider"
+                    value={aiForm.data.ai_provider}
+                    disabled={!canManageAI}
+                    onChange={(e) => {
+                      const nextProvider = e.target.value;
+                      const nextModels = aiPolicy.providers?.[nextProvider]?.models || {};
+                      const firstModel = Object.keys(nextModels)[0] || "";
+                      aiForm.setData((prev) => ({
+                        ...prev,
+                        ai_provider: nextProvider,
+                        ai_model: firstModel,
+                      }));
+                    }}
+                  >
+                    {Object.entries(
+                      aiPolicy.providers || {
+                        custom_proxy: { label: "Server Default / Custom Proxy", models: {} },
+                      },
+                    ).map(([key, info]) => (
+                      <option key={key} value={key}>
+                        {info.label}
+                      </option>
+                    ))}
+                  </select>
+                  <FieldError error={aiForm.errors.ai_provider} />
+                </div>
+
+                {aiForm.data.ai_provider !== "custom_proxy" && (
+                  <div className="form-group">
+                    <label htmlFor="ai_model">Approved $0 Free Model</label>
+                    <select
+                      id="ai_model"
+                      value={aiForm.data.ai_model}
+                      disabled={!canManageAI}
+                      onChange={(e) => aiForm.setData("ai_model", e.target.value)}
+                    >
+                      {Object.entries(
+                        aiPolicy.providers?.[aiForm.data.ai_provider]?.models || {},
+                      ).map(([modelKey, modelLabel]) => (
+                        <option key={modelKey} value={modelKey}>
+                          {modelLabel}
+                        </option>
+                      ))}
+                    </select>
+                    <FieldError error={aiForm.errors.ai_model} />
+                  </div>
+                )}
+              </div>
+
+              {aiForm.data.ai_provider !== "custom_proxy" && (
+                <div className="form-group" style={{ maxWidth: 520 }}>
+                  <label htmlFor="ai_api_key">
+                    Provider API Key{" "}
+                    {settings.ai_api_key_configured ? "(Saved encrypted · leave blank to keep)" : "(Stored encrypted)"}
+                  </label>
+                  <input
+                    id="ai_api_key"
+                    type="password"
+                    autoComplete="off"
+                    disabled={!canManageAI || aiForm.data.clear_ai_api_key}
+                    placeholder={
+                      settings.ai_api_key_configured
+                        ? "•••••••••••••••• (enter new key to replace)"
+                        : "Paste your free-tier API key here"
+                    }
+                    value={aiForm.data.ai_api_key}
+                    onChange={(e) => aiForm.setData("ai_api_key", e.target.value)}
+                  />
+                  <div className="field-hint">
+                    {aiForm.data.ai_provider === "gemini" &&
+                      "Free key: aistudio.google.com → Get API Key (free tier, no card needed)."}
+                    {aiForm.data.ai_provider === "groq" &&
+                      "Free key: console.groq.com → API Keys (fast free Llama models)."}
+                    {aiForm.data.ai_provider === "openrouter_free" &&
+                      "Free key: openrouter.ai → Keys. Only :free zero-cost models are allowed."}
+                  </div>
+                  <FieldError error={aiForm.errors.ai_api_key} />
+                  {settings.ai_api_key_configured && (
+                    <label
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 8,
+                        marginTop: 8,
+                        fontSize: 13,
+                        cursor: "pointer",
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={aiForm.data.clear_ai_api_key}
+                        onChange={(e) =>
+                          aiForm.setData("clear_ai_api_key", e.target.checked)
+                        }
+                      />
+                      Clear saved API key
+                    </label>
+                  )}
+                </div>
+              )}
+
+              {aiPolicy.server_mode === "off" && (
+                <div
+                  style={{
+                    padding: "10px 12px",
+                    borderRadius: "var(--tsl-radius-input)",
+                    background: "var(--tsl-surface-soft)",
+                    border: "1px solid var(--tsl-border)",
+                    fontSize: 12.5,
+                    color: "var(--tsl-text-muted)",
+                  }}
+                >
+                  <strong>Server ceiling is OFF:</strong> You can save your free provider &amp; key now safely. Outbound AI stays completely inactive until <code>AI_MODE=assist</code> is enabled in the server <code>.env</code> file.
+                </div>
+              )}
 
               <div>
                 <button

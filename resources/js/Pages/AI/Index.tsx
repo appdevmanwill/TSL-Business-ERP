@@ -1,5 +1,5 @@
-import React from 'react';
-import { Head, useForm, usePage } from '@inertiajs/react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
 import {
   Title,
@@ -24,11 +24,43 @@ import {
 
 interface AIPageProps {
   mode: 'off' | 'chat' | 'assist';
+  providerInfo?: {
+    provider: string;
+    provider_label: string;
+    model: string;
+    configured: boolean;
+  };
+  contextScopes?: string[];
   activity: AIActivity[];
 }
 
-export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
-  const { flash, errors } = usePage<SharedProps>().props;
+const STARTER_PROMPTS = [
+  'Summarize our revenue, expenses, and net profit this month.',
+  'Which customer invoices are currently overdue and what is the total owed?',
+  'Draft a polite payment reminder message for an overdue customer invoice.',
+  'Explain our current cash balance and open supplier bills.',
+  'Explain our Input VAT vs Output VAT position in plain English.',
+  'What should I check before closing this accounting period?',
+];
+
+interface ChatTurn {
+  question: string;
+  answer: string;
+  model?: string;
+  provider?: string;
+  notice?: string;
+}
+
+export default function AIIndex({
+  mode = 'off',
+  providerInfo,
+  contextScopes = [],
+  activity = [],
+}: AIPageProps) {
+  const { auth, flash, errors } = usePage<SharedProps>().props;
+  const [history, setHistory] = useState<ChatTurn[]>([]);
+  const lastQuestionRef = useRef<string>('');
+  const lastAnswerRef = useRef<string>('');
 
   const form = useForm({
     message: '',
@@ -37,7 +69,9 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.data.message.trim() || mode === 'off') return;
+    lastQuestionRef.current = form.data.message.trim();
     form.post('/ai', {
+      preserveScroll: true,
       onSuccess: () => {
         form.reset('message');
       },
@@ -55,6 +89,22 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
       }
     | null
     | undefined;
+
+  useEffect(() => {
+    if (aiResponse?.answer && aiResponse.answer !== lastAnswerRef.current) {
+      lastAnswerRef.current = aiResponse.answer;
+      setHistory((prev) => [
+        ...prev,
+        {
+          question: lastQuestionRef.current || 'Question',
+          answer: aiResponse.answer || '',
+          model: aiResponse.model,
+          provider: aiResponse.provider,
+          notice: aiResponse.notice,
+        },
+      ]);
+    }
+  }, [aiResponse]);
 
   const isOff = mode === 'off';
 
@@ -150,13 +200,47 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
                 All core accounting features—including invoicing, payments, bank reconciliation,
                 migration, and financial reports—remain available without AI.
               </p>
+              {auth.permissions.includes('ai.manage') && (
+                <Link href="/admin/settings" className="btn btn-secondary btn-sm">
+                  Configure $0 Free-Tier AI in Settings
+                </Link>
+              )}
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {providerInfo && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', fontSize: 12 }}>
+                  <span className="badge badge-info">
+                    {providerInfo.provider_label}
+                    {providerInfo.model ? ` · ${providerInfo.model}` : ''}
+                  </span>
+                  {contextScopes.map((scope) => (
+                    <span key={scope} className="badge badge-neutral">
+                      Read-only: {scope}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {STARTER_PROMPTS.map((prompt) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    style={{ fontSize: 12, textAlign: 'left' }}
+                    disabled={form.processing}
+                    onClick={() => form.setData('message', prompt)}
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+
               <div
                 style={{
                   minHeight: 240,
-                  maxHeight: 380,
+                  maxHeight: 420,
                   overflowY: 'auto',
                   display: 'flex',
                   flexDirection: 'column',
@@ -175,66 +259,82 @@ export default function AIIndex({ mode = 'off', activity = [] }: AIPageProps) {
                     background: 'var(--tsl-surface)',
                     border: '1px solid var(--tsl-border)',
                     fontSize: 13,
-                    maxWidth: '85%',
+                    maxWidth: '90%',
                   }}
                 >
-                  Hello! I am your TSL Business financial assistant. You can ask me to explain
-                  ledger balances, find overdue invoices, or summarize expense trends.
+                  Hello! I am your TSL Business advisory assistant. Pick one of the starter
+                  questions above or ask your own question about your posted numbers.
                 </div>
 
-                {/* Response from flash */}
-                {aiResponse && (
-                  <div
-                    style={{
-                      padding: '12px 16px',
-                      borderRadius: 'var(--tsl-radius-card)',
-                      background: 'var(--tsl-surface)',
-                      border: '1px solid var(--tsl-info)',
-                      fontSize: 13,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 8,
-                    }}
-                  >
+                {history.map((turn, idx) => (
+                  <React.Fragment key={idx}>
                     <div
                       style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        fontSize: 11,
-                        color: 'var(--tsl-info-dark)',
-                        fontWeight: 600,
+                        alignSelf: 'flex-end',
+                        padding: '8px 12px',
+                        borderRadius: 'var(--tsl-radius-card)',
+                        background: 'var(--tsl-primary, #1d4ed8)',
+                        color: '#fff',
+                        fontSize: 13,
+                        maxWidth: '85%',
                       }}
                     >
-                      <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                        <Sparkles size={12} /> Untrusted Advisory Explanation
-                      </span>
-                      {aiResponse.model && (
-                        <span>
-                          Model: {aiResponse.model} ({aiResponse.provider || 'Provider not reported'})
-                        </span>
-                      )}
+                      {turn.question}
                     </div>
-
-                    <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--tsl-text)' }}>
-                      {aiResponse.answer}
-                    </div>
-
-                    {aiResponse.notice && (
+                    <div
+                      style={{
+                        padding: '12px 16px',
+                        borderRadius: 'var(--tsl-radius-card)',
+                        background: 'var(--tsl-surface)',
+                        border: '1px solid var(--tsl-info)',
+                        fontSize: 13,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 8,
+                      }}
+                    >
                       <div
                         style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          flexWrap: 'wrap',
+                          gap: 6,
                           fontSize: 11,
-                          color: 'var(--tsl-text-muted)',
-                          borderTop: '1px dashed var(--tsl-border)',
-                          paddingTop: 6,
-                          fontStyle: 'italic',
+                          color: 'var(--tsl-info-dark)',
+                          fontWeight: 600,
                         }}
                       >
-                        {aiResponse.notice}
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                          <Sparkles size={12} /> Untrusted Advisory Explanation
+                        </span>
+                        {turn.model && (
+                          <span>
+                            Model: {turn.model} ({turn.provider || 'Free Tier'})
+                          </span>
+                        )}
                       </div>
-                    )}
-                  </div>
-                )}
+
+                      <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--tsl-text)' }}>
+                        {turn.answer}
+                      </div>
+
+                      {turn.notice && (
+                        <div
+                          style={{
+                            fontSize: 11,
+                            color: 'var(--tsl-text-muted)',
+                            borderTop: '1px dashed var(--tsl-border)',
+                            paddingTop: 6,
+                            fontStyle: 'italic',
+                          }}
+                        >
+                          {turn.notice}
+                        </div>
+                      )}
+                    </div>
+                  </React.Fragment>
+                ))}
               </div>
 
               {/* Chat Input Form */}

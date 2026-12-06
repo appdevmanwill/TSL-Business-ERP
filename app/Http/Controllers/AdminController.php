@@ -128,6 +128,10 @@ class AdminController extends Controller
         $ai = app(AIEngineClient::class);
         $values['ai_mode'] = $ai->effectiveMode($settings->get($company->id, 'ai_mode', 'off'));
         $values['ai_chat_enabled'] = (bool) $settings->get($company->id, 'ai_chat_enabled', true);
+        $aiProviderCfg = $ai->companyProviderConfig($company->id);
+        $values['ai_provider'] = $aiProviderCfg['provider'];
+        $values['ai_model'] = $aiProviderCfg['model'];
+        $values['ai_api_key_configured'] = $aiProviderCfg['api_key_configured'];
 
         $twoFactor = app(TwoFactorService::class);
         $twoFactorPolicy = $twoFactor->companyPolicy($company->id);
@@ -157,9 +161,10 @@ class AdminController extends Controller
             'aiPolicy' => [
                 'server_mode' => in_array(config('services.ntk_ai.mode'), ['off', 'chat', 'assist'], true) ? config('services.ntk_ai.mode') : 'off',
                 'effective_mode' => $values['ai_chat_enabled'] ? $values['ai_mode'] : 'off',
-                'provider_configured' => filled(config('services.ntk_ai.url')) && filled(config('services.ntk_ai.token')),
+                'provider_configured' => $ai->isProviderConfigured($company->id),
                 'paid_fallback_enabled' => (bool) config('services.ntk_ai.allow_paid_fallback', false),
                 'activity_count' => AIActivity::where('company_id', $company->id)->count(),
+                'providers' => AIEngineClient::FREE_PROVIDERS,
             ],
         ]);
     }
@@ -210,16 +215,52 @@ class AdminController extends Controller
         return back()->with('success', 'Settings saved.');
     }
 
-    public function ai(Request $request, CompanyContext $context, SettingService $settings)
+    public function ai(Request $request, CompanyContext $context, SettingService $settings, AuditService $audit)
     {
         $company = $context->current($request);
-        $data = $request->validate(['ai_mode' => 'required|in:off,chat,assist', 'ai_chat_enabled' => 'sometimes|boolean']);
+        $providerKeys = array_keys(AIEngineClient::FREE_PROVIDERS);
+        $data = $request->validate([
+            'ai_mode' => 'required|in:off,chat,assist',
+            'ai_chat_enabled' => 'sometimes|boolean',
+            'ai_provider' => 'sometimes|in:'.implode(',', $providerKeys),
+            'ai_model' => 'sometimes|nullable|string|max:120',
+            'ai_api_key' => 'sometimes|nullable|string|max:500',
+            'clear_ai_api_key' => 'sometimes|boolean',
+        ]);
         if (app(AIEngineClient::class)->effectiveMode($data['ai_mode']) !== $data['ai_mode']) {
             throw ValidationException::withMessages(['ai_mode' => 'This mode is disabled by the server AI policy.']);
         }
-        foreach ($data as $key => $value) {
-            $settings->set($company->id, 'ai', $key, $value);
+        $provider = $data['ai_provider'] ?? (string) $settings->get($company->id, 'ai_provider', 'custom_proxy');
+        if ($provider !== 'custom_proxy' && ! empty($data['ai_model'])) {
+            $allowedModels = AIEngineClient::FREE_PROVIDERS[$provider]['models'] ?? [];
+            if (! array_key_exists($data['ai_model'], $allowedModels)) {
+                throw ValidationException::withMessages(['ai_model' => 'Select one of the approved $0 free-tier models for this provider.']);
+            }
         }
+        DB::transaction(function () use ($company, $settings, $data, $provider, $request, $audit) {
+            $settings->set($company->id, 'ai', 'ai_mode', $data['ai_mode']);
+            if (array_key_exists('ai_chat_enabled', $data)) {
+                $settings->set($company->id, 'ai', 'ai_chat_enabled', (bool) $data['ai_chat_enabled']);
+            }
+            if (array_key_exists('ai_provider', $data)) {
+                $settings->set($company->id, 'ai', 'ai_provider', $provider);
+            }
+            if (array_key_exists('ai_model', $data)) {
+                $model = $provider === 'custom_proxy'
+                    ? ''
+                    : ((string) ($data['ai_model'] ?: app(AIEngineClient::class)->defaultModelFor($provider)));
+                $settings->set($company->id, 'ai', 'ai_model', $model);
+            }
+            if (! empty($data['clear_ai_api_key'])) {
+                $settings->set($company->id, 'ai', 'ai_api_key', '', true);
+            } elseif (isset($data['ai_api_key']) && trim((string) $data['ai_api_key']) !== '') {
+                $settings->set($company->id, 'ai', 'ai_api_key', trim((string) $data['ai_api_key']), true);
+            }
+            $audit->record('company.ai_policy.updated', $company, after: [
+                'ai_mode' => $data['ai_mode'],
+                'ai_provider' => $provider,
+            ], companyId: $company->id, userId: $request->user()->id, r: $request);
+        });
 
         return back()->with('success', 'AI policy saved.');
     }
