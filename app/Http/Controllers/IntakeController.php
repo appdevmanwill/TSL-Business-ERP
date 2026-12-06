@@ -13,6 +13,7 @@ use App\Services\DocumentSettingsService;
 use App\Services\IntakeService;
 use App\Services\LocalOcr;
 use App\Services\LocalPdfOcr;
+use App\Services\SettingService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -30,13 +31,18 @@ class IntakeController extends Controller
             $query->whereHas('source', fn ($q) => $q->where('batch_uuid', $data['batch']));
         }
 
+        $settings = app(SettingService::class);
+        $browserOcrEnabled = (bool) $settings->get($company->id, 'browser_ocr_enabled', true);
+        $pageLimit = max(1, min(30, (int) $settings->get($company->id, 'browser_ocr_page_limit', LocalPdfOcr::MAX_PAGES)));
+
         return Inertia::render('Intake/Index', ['items' => $query->latest('id')->paginate(15)->withQueryString(), 'filters' => $data, 'currencyConfiguration' => app(DocumentSettingsService::class)->currencyConfiguration($company->id),
             'accounts' => Account::where('company_id', $company->id)->where('active', true)->whereIn('type', ['expense', 'cost_of_sales', 'income', 'other_income'])->get(['id', 'code', 'name', 'type']),
             'cashAccounts' => Account::where('company_id', $company->id)->where('active', true)->whereIn('subtype', ['cash', 'bank'])->get(['id', 'name']),
             'suppliers' => Contact::where('company_id', $company->id)->whereIn('type', ['customer', 'supplier', 'both'])->get(['id', 'name', 'type']), 'projects' => Project::where('company_id', $company->id)->whereNotIn('status', ['archived', 'cancelled'])->get(['id', 'name']),
             'taxCodes' => TaxCode::where('company_id', $company->id)->where('active', true)->get(['id', 'name', 'rate']),
             'ocrAvailable' => app(LocalOcr::class)->available(), 'pdfOcrAvailable' => app(LocalPdfOcr::class)->available(),
-            'pdfOcrPageLimit' => LocalPdfOcr::MAX_PAGES]);
+            'browserOcrEnabled' => $browserOcrEnabled,
+            'pdfOcrPageLimit' => $pageLimit]);
     }
 
     public function capture(Request $request, CompanyContext $context, IntakeService $service)

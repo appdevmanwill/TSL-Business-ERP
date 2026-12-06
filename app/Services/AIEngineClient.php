@@ -67,10 +67,12 @@ class AIEngineClient
         if (! array_key_exists($provider, self::FREE_PROVIDERS)) {
             $provider = 'custom_proxy';
         }
-        $model = (string) $settings->get($companyId, 'ai_model', '');
+        $model = trim((string) $settings->get($companyId, 'ai_model', ''));
         $apiKey = (string) $settings->get($companyId, 'ai_api_key', '');
         $defaultModel = $this->defaultModelFor($provider);
-        if ($model === '' || ($provider !== 'custom_proxy' && ! array_key_exists($model, self::FREE_PROVIDERS[$provider]['models']))) {
+        if ($model === '') {
+            $model = $defaultModel;
+        } elseif ($provider === 'openrouter_free' && ! str_ends_with($model, ':free')) {
             $model = $defaultModel;
         }
 
@@ -130,9 +132,8 @@ class AIEngineClient
         SettingService $settings
     ): array {
         $apiKey = trim((string) $settings->get($company, 'ai_api_key', ''));
-        $model = (string) $settings->get($company, 'ai_model', '');
-        $allowedModels = self::FREE_PROVIDERS[$provider]['models'] ?? [];
-        if ($model === '' || ! array_key_exists($model, $allowedModels)) {
+        $model = trim((string) $settings->get($company, 'ai_model', ''));
+        if ($model === '') {
             $model = $this->defaultModelFor($provider);
         }
         if ($provider === 'openrouter_free' && ! str_ends_with($model, ':free')) {

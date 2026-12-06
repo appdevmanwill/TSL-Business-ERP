@@ -67,11 +67,28 @@ final class PortalBrandingAndAuditFixesTest extends TestCase
             'login_theme' => 'navy',
             'login_heading' => 'Executive Sign In',
             'login_subtitle' => 'Authorized personnel only.',
+            'hero_badge' => 'Custom Portal Chip',
+            'hero_eyebrow' => 'CUSTOM EYEBROW',
             'hero_headline' => 'Built for finance leaders.',
             'hero_description' => 'Full double-entry control.',
+            'show_hero_cards' => true,
+            'hero_cards' => [
+                ['title' => 'Card One', 'subtitle' => 'Managed from admin'],
+                ['title' => 'Card Two', 'subtitle' => 'Zero hardcoded copy'],
+                ['title' => '', 'subtitle' => ''],
+            ],
             'footer_note' => '© 2026 Technovative Solutions Ltd',
             'show_forgot_password' => false,
         ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $this->put('/admin/settings/ocr', [
+            'browser_ocr_enabled' => false,
+            'browser_ocr_page_limit' => 20,
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $this->get('/intake')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('browserOcrEnabled', false)
+            ->where('pdfOcrPageLimit', 20));
 
         $png = UploadedFile::fake()->image('brand.png', 160, 60);
         $this->post('/admin/settings/portal-logo', ['logo' => $png])

@@ -6,14 +6,23 @@ import {
   Sparkles,
 } from "lucide-react";
 
+export interface PortalHeroCard {
+  title: string;
+  subtitle: string;
+}
+
 export interface PortalBrandingProps {
   brand_name: string;
   login_layout: "centered" | "split";
   login_theme: "slate" | "navy" | "ocean";
   login_heading: string;
   login_subtitle: string;
+  hero_badge: string;
+  hero_eyebrow: string;
   hero_headline: string;
   hero_description: string;
+  show_hero_cards: boolean;
+  hero_cards: PortalHeroCard[];
   footer_note: string;
   show_forgot_password: boolean;
   logo_url: string;
@@ -28,9 +37,26 @@ export const DEFAULT_PORTAL_BRANDING: PortalBrandingProps = {
   login_heading: "Welcome back",
   login_subtitle:
     "Sign in to access your company ledger, invoices, and financial reports.",
+  hero_badge: "Enterprise ERP Suite",
+  hero_eyebrow: "BUILT FOR PRECISION & CONTROL",
   hero_headline: "Financial clarity for modern business.",
   hero_description:
     "Double-entry accounting, tax compliance, procurement, inventory, payroll, and audit-ready reporting in one secure workspace.",
+  show_hero_cards: true,
+  hero_cards: [
+    {
+      title: "Double-Entry Accounting",
+      subtitle: "Balanced journals, IFRS statements & live aging",
+    },
+    {
+      title: "Smart Document & Receipt OCR",
+      subtitle: "Instant local PDF & receipt scanning for review",
+    },
+    {
+      title: "Governance & Audit Trail",
+      subtitle: "Maker-checker approvals, period locks & RBAC",
+    },
+  ],
   footer_note: "© 2026 Technovative Solutions Ltd",
   show_forgot_password: true,
   logo_url: "/brand/tsl-logo.png",
@@ -47,10 +73,26 @@ export default function AuthLayout({ children, branding }: AuthLayoutProps) {
   const b: PortalBrandingProps = {
     ...DEFAULT_PORTAL_BRANDING,
     ...(branding || {}),
+    hero_cards:
+      Array.isArray(branding?.hero_cards) && branding.hero_cards.length > 0
+        ? branding.hero_cards
+        : DEFAULT_PORTAL_BRANDING.hero_cards,
   };
   const [logoFailed, setLogoFailed] = useState(false);
   const isSplit = b.login_layout === "split";
   const isDarkCanvas = b.login_theme === "navy" || b.login_theme === "ocean";
+
+  const visibleCards = b.show_hero_cards
+    ? b.hero_cards.filter(
+        (c) => (c.title || "").trim() !== "" || (c.subtitle || "").trim() !== "",
+      )
+    : [];
+
+  const cardIcon = (idx: number) => {
+    if (idx === 0) return <BarChart3 size={18} aria-hidden="true" />;
+    if (idx === 1) return <FileScan size={18} aria-hidden="true" />;
+    return <ShieldCheck size={18} aria-hidden="true" />;
+  };
 
   if (!isSplit) {
     return (
@@ -104,55 +146,41 @@ export default function AuthLayout({ children, branding }: AuthLayoutProps) {
               <span className="auth-brand-fallback">{b.brand_name}</span>
             )}
           </div>
-          <span className="auth-hero-status-chip">
-            <Sparkles size={13} aria-hidden="true" />
-            <span>Enterprise ERP Suite</span>
-          </span>
+          {b.hero_badge.trim() !== "" && (
+            <span className="auth-hero-status-chip">
+              <Sparkles size={13} aria-hidden="true" />
+              <span>{b.hero_badge}</span>
+            </span>
+          )}
         </div>
 
         <div className="auth-hero-content">
-          <span className="auth-hero-eyebrow">
-            BUILT FOR PRECISION &amp; CONTROL
-          </span>
+          {b.hero_eyebrow.trim() !== "" && (
+            <span className="auth-hero-eyebrow">{b.hero_eyebrow}</span>
+          )}
           <h1>{b.hero_headline}</h1>
           <p>{b.hero_description}</p>
 
-          <div className="auth-hero-bento">
-            <div className="auth-bento-card">
-              <div className="auth-bento-icon">
-                <BarChart3 size={18} aria-hidden="true" />
-              </div>
-              <div>
-                <strong>Double-Entry Accounting</strong>
-                <span>Balanced journals, IFRS statements &amp; live aging</span>
-              </div>
+          {visibleCards.length > 0 && (
+            <div className="auth-hero-bento">
+              {visibleCards.map((card, idx) => (
+                <div key={idx} className="auth-bento-card">
+                  <div className="auth-bento-icon">{cardIcon(idx)}</div>
+                  <div>
+                    {card.title && <strong>{card.title}</strong>}
+                    {card.subtitle && <span>{card.subtitle}</span>}
+                  </div>
+                </div>
+              ))}
             </div>
-
-            <div className="auth-bento-card">
-              <div className="auth-bento-icon">
-                <FileScan size={18} aria-hidden="true" />
-              </div>
-              <div>
-                <strong>Smart Document &amp; Receipt OCR</strong>
-                <span>Instant local PDF &amp; receipt scanning for review</span>
-              </div>
-            </div>
-
-            <div className="auth-bento-card">
-              <div className="auth-bento-icon">
-                <ShieldCheck size={18} aria-hidden="true" />
-              </div>
-              <div>
-                <strong>Governance &amp; Audit Trail</strong>
-                <span>Maker-checker approvals, period locks &amp; RBAC</span>
-              </div>
-            </div>
-          </div>
+          )}
         </div>
 
-        <footer className="auth-hero-footer">
-          <span>{b.footer_note || `© 2026 ${b.brand_name}`}</span>
-        </footer>
+        {b.footer_note && (
+          <footer className="auth-hero-footer">
+            <span>{b.footer_note}</span>
+          </footer>
+        )}
       </section>
 
       <main className="auth-form-wrapper">

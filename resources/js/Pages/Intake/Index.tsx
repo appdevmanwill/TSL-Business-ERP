@@ -68,6 +68,7 @@ type Props = {
   currencyConfiguration: CurrencyConfiguration;
   ocrAvailable: boolean;
   pdfOcrAvailable: boolean;
+  browserOcrEnabled?: boolean;
   pdfOcrPageLimit: number;
 };
 function Candidate({ item: i, p }: { item: Item; p: Props }) {
@@ -511,11 +512,14 @@ function Candidate({ item: i, p }: { item: Item; p: Props }) {
 export default function IntakeInbox(p: Props) {
   const { auth, errors } = usePage<SharedProps>().props;
   const hostOcrMissing = !p.ocrAvailable || !p.pdfOcrAvailable;
+  const browserOcrAllowed = p.browserOcrEnabled !== false;
   const upload = useForm<{ mode: string; files: File[] }>({
     mode: "expense",
     files: [],
   });
-  const [useBrowserOcr, setUseBrowserOcr] = useState<boolean>(hostOcrMissing);
+  const [useBrowserOcr, setUseBrowserOcr] = useState<boolean>(
+    browserOcrAllowed && hostOcrMissing,
+  );
   const [ocrStatus, setOcrStatus] = useState<string | null>(null);
   const [ocrWarnings, setOcrWarnings] = useState<string[]>([]);
   const [uploadErrors, setUploadErrors] = useState<Record<string, string>>({});
@@ -532,7 +536,7 @@ export default function IntakeInbox(p: Props) {
     setUploadErrors({});
     setOcrWarnings([]);
 
-    if (!useBrowserOcr || !hasOcrCandidate) {
+    if (!browserOcrAllowed || !useBrowserOcr || !hasOcrCandidate) {
       upload.post("/intake", {
         forceFormData: true,
         onSuccess: () => upload.reset("files"),
@@ -680,30 +684,39 @@ export default function IntakeInbox(p: Props) {
                 total, description, quantity and unit_price headers. Formula
                 cells are not executed.
               </p>
-              <label
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  cursor: "pointer",
-                  fontWeight: 500,
-                }}
-              >
-                <input
-                  type="checkbox"
-                  checked={useBrowserOcr}
-                  onChange={(e) => setUseBrowserOcr(e.target.checked)}
-                  style={{ width: "auto", margin: 0 }}
-                />
-                <span>
-                  Read scanned PDFs &amp; receipt photos in your browser (free
-                  local pdf.js + Tesseract.js OCR)
-                </span>
-              </label>
+              {browserOcrAllowed ? (
+                <label
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    cursor: "pointer",
+                    fontWeight: 500,
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={useBrowserOcr}
+                    onChange={(e) => setUseBrowserOcr(e.target.checked)}
+                    style={{ width: "auto", margin: 0 }}
+                  />
+                  <span>
+                    Read scanned PDFs &amp; receipt photos in your browser (free
+                    local pdf.js + Tesseract.js OCR)
+                  </span>
+                </label>
+              ) : (
+                <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--tsl-text-muted)" }}>
+                  Browser OCR is currently disabled by your administrator (manageable in{" "}
+                  <Link href="/admin/settings">Admin Settings → Account &amp; Security</Link>).
+                </p>
+              )}
               <p>
-                {hostOcrMissing
-                  ? `Browser OCR (pdf.js + Tesseract.js) is active for scanned PDFs (up to ${p.pdfOcrPageLimit} pages per file) and receipt photos — runs free inside your browser with no server OCR required. First scan downloads ~4 MB of English OCR data once and caches it locally.`
-                  : `Host OCR is available (up to ${p.pdfOcrPageLimit} pages per PDF). You can also enable browser OCR above to extract scanned PDFs and receipt photos locally before uploading.`}{" "}
+                {!browserOcrAllowed
+                  ? "Uploaded files will be retained for server extraction or manual review."
+                  : hostOcrMissing
+                    ? `Browser OCR (pdf.js + Tesseract.js) is active for scanned PDFs (up to ${p.pdfOcrPageLimit} pages per file) and receipt photos — runs free inside your browser with no server OCR required. First scan downloads ~4 MB of English OCR data once and caches it locally.`
+                    : `Host OCR is available (up to ${p.pdfOcrPageLimit} pages per PDF). You can also enable browser OCR above to extract scanned PDFs and receipt photos locally before uploading.`}{" "}
                 Use one PDF per receipt or invoice and verify every extracted
                 amount against the retained source before approval.
               </p>

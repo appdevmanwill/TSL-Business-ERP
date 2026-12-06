@@ -147,6 +147,10 @@ class AdminController extends Controller
             'portalBranding' => app(PortalBranding::class)->publicProps(),
             'canManagePortalBranding' => app(PortalBranding::class)->canManage($company, $request->user()),
             'twoFactorPolicy' => $twoFactorPolicy,
+            'ocrSettings' => [
+                'browser_ocr_enabled' => (bool) $settings->get($company->id, 'browser_ocr_enabled', true),
+                'browser_ocr_page_limit' => max(1, min(30, (int) $settings->get($company->id, 'browser_ocr_page_limit', \App\Services\LocalPdfOcr::MAX_PAGES))),
+            ],
             'canManagePlatformRegistration' => $request->user()->isPlatformAdministrator(),
             'canManageIntegrationKeys' => IntegrationKeys::canManage($company, $request->user()),
             'aiAvailableModes' => array_values(array_filter(['off', 'chat', 'assist'], fn ($mode) => $ai->effectiveMode($mode) === $mode)),
@@ -223,7 +227,7 @@ class AdminController extends Controller
             'ai_mode' => 'required|in:off,chat,assist',
             'ai_chat_enabled' => 'sometimes|boolean',
             'ai_provider' => 'sometimes|in:'.implode(',', $providerKeys),
-            'ai_model' => 'sometimes|nullable|string|max:120',
+            'ai_model' => ['sometimes', 'nullable', 'string', 'max:120', 'regex:/^[A-Za-z0-9._:\/-]*$/'],
             'ai_api_key' => 'sometimes|nullable|string|max:500',
             'clear_ai_api_key' => 'sometimes|boolean',
         ]);
@@ -231,11 +235,8 @@ class AdminController extends Controller
             throw ValidationException::withMessages(['ai_mode' => 'This mode is disabled by the server AI policy.']);
         }
         $provider = $data['ai_provider'] ?? (string) $settings->get($company->id, 'ai_provider', 'custom_proxy');
-        if ($provider !== 'custom_proxy' && ! empty($data['ai_model'])) {
-            $allowedModels = AIEngineClient::FREE_PROVIDERS[$provider]['models'] ?? [];
-            if (! array_key_exists($data['ai_model'], $allowedModels)) {
-                throw ValidationException::withMessages(['ai_model' => 'Select one of the approved $0 free-tier models for this provider.']);
-            }
+        if ($provider === 'openrouter_free' && ! empty($data['ai_model']) && ! str_ends_with((string) $data['ai_model'], ':free')) {
+            throw ValidationException::withMessages(['ai_model' => 'OpenRouter models must end with :free to guarantee $0 usage.']);
         }
         DB::transaction(function () use ($company, $settings, $data, $provider, $request, $audit) {
             $settings->set($company->id, 'ai', 'ai_mode', $data['ai_mode']);
@@ -263,6 +264,22 @@ class AdminController extends Controller
         });
 
         return back()->with('success', 'AI policy saved.');
+    }
+
+    public function ocr(Request $request, CompanyContext $context, SettingService $settings, AuditService $audit)
+    {
+        $company = $context->current($request);
+        $data = $request->validate([
+            'browser_ocr_enabled' => 'required|boolean',
+            'browser_ocr_page_limit' => 'required|integer|min:1|max:30',
+        ]);
+        DB::transaction(function () use ($company, $settings, $data, $request, $audit) {
+            $settings->set($company->id, 'intake', 'browser_ocr_enabled', (bool) $data['browser_ocr_enabled']);
+            $settings->set($company->id, 'intake', 'browser_ocr_page_limit', (int) $data['browser_ocr_page_limit']);
+            $audit->record('company.ocr_settings.updated', $company, after: $data, companyId: $company->id, userId: $request->user()->id, r: $request);
+        });
+
+        return back()->with('success', 'Document & receipt OCR settings saved.');
     }
 
     public function registration(Request $request, SettingService $settings, AuditService $audit)

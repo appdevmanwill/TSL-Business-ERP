@@ -108,6 +108,10 @@ interface Props {
     enrolled_users_count: number;
     total_users_count: number;
   };
+  ocrSettings?: {
+    browser_ocr_enabled: boolean;
+    browser_ocr_page_limit: number;
+  };
 }
 
 type SettingsTab =
@@ -140,6 +144,10 @@ export default function Settings({
     enrolled_users_count: 0,
     total_users_count: 0,
   },
+  ocrSettings = {
+    browser_ocr_enabled: true,
+    browser_ocr_page_limit: 12,
+  },
 }: Props) {
   const { auth } = usePage<SharedProps>().props;
   const canManageAI = auth.permissions.includes("ai.manage");
@@ -163,6 +171,14 @@ export default function Settings({
   const resolvedPortal: PortalBrandingProps = {
     ...DEFAULT_PORTAL_BRANDING,
     ...(portalBranding || {}),
+    hero_cards:
+      Array.isArray(portalBranding?.hero_cards) &&
+      portalBranding.hero_cards.length > 0
+        ? [0, 1, 2].map((i) => ({
+            title: portalBranding.hero_cards?.[i]?.title ?? "",
+            subtitle: portalBranding.hero_cards?.[i]?.subtitle ?? "",
+          }))
+        : DEFAULT_PORTAL_BRANDING.hero_cards,
   };
   const portalForm = useForm({
     brand_name: resolvedPortal.brand_name,
@@ -170,8 +186,12 @@ export default function Settings({
     login_theme: resolvedPortal.login_theme,
     login_heading: resolvedPortal.login_heading,
     login_subtitle: resolvedPortal.login_subtitle,
+    hero_badge: resolvedPortal.hero_badge,
+    hero_eyebrow: resolvedPortal.hero_eyebrow,
     hero_headline: resolvedPortal.hero_headline,
     hero_description: resolvedPortal.hero_description,
+    show_hero_cards: resolvedPortal.show_hero_cards,
+    hero_cards: resolvedPortal.hero_cards,
     footer_note: resolvedPortal.footer_note,
     show_forgot_password: resolvedPortal.show_forgot_password,
   });
@@ -345,6 +365,16 @@ export default function Settings({
   const submitTwoFactorPolicy = (e: React.FormEvent) => {
     e.preventDefault();
     twoFactorForm.put("/admin/settings/two-factor", { preserveScroll: true });
+  };
+
+  const ocrForm = useForm({
+    browser_ocr_enabled: ocrSettings.browser_ocr_enabled !== false,
+    browser_ocr_page_limit: ocrSettings.browser_ocr_page_limit || 12,
+  });
+
+  const submitOcrSettings = (e: React.FormEvent) => {
+    e.preventDefault();
+    ocrForm.put("/admin/settings/ocr", { preserveScroll: true });
   };
 
   // Actions
@@ -989,33 +1019,134 @@ export default function Settings({
                   </div>
 
                   {portalForm.data.login_layout === "split" && (
-                    <div className="grid grid-cols-2" style={{ gap: 16 }}>
-                      <div className="form-group">
-                        <label htmlFor="portal_hero_headline">Split-Panel Headline</label>
-                        <input
-                          id="portal_hero_headline"
-                          type="text"
-                          value={portalForm.data.hero_headline}
-                          onChange={(e) =>
-                            portalForm.setData("hero_headline", e.target.value)
-                          }
-                          required
-                        />
-                        <FieldError error={portalForm.errors.hero_headline} />
+                    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                      <div className="grid grid-cols-2" style={{ gap: 16 }}>
+                        <div className="form-group">
+                          <label htmlFor="portal_hero_badge">Top-Right Showcase Chip (leave blank to hide)</label>
+                          <input
+                            id="portal_hero_badge"
+                            type="text"
+                            maxLength={60}
+                            value={portalForm.data.hero_badge}
+                            onChange={(e) =>
+                              portalForm.setData("hero_badge", e.target.value)
+                            }
+                          />
+                          <FieldError error={portalForm.errors.hero_badge} />
+                        </div>
+                        <div className="form-group">
+                          <label htmlFor="portal_hero_eyebrow">Eyebrow Label (leave blank to hide)</label>
+                          <input
+                            id="portal_hero_eyebrow"
+                            type="text"
+                            maxLength={80}
+                            value={portalForm.data.hero_eyebrow}
+                            onChange={(e) =>
+                              portalForm.setData("hero_eyebrow", e.target.value)
+                            }
+                          />
+                          <FieldError error={portalForm.errors.hero_eyebrow} />
+                        </div>
+                        <div className="form-group">
+                          <label htmlFor="portal_hero_headline">Split-Panel Headline</label>
+                          <input
+                            id="portal_hero_headline"
+                            type="text"
+                            value={portalForm.data.hero_headline}
+                            onChange={(e) =>
+                              portalForm.setData("hero_headline", e.target.value)
+                            }
+                            required
+                          />
+                          <FieldError error={portalForm.errors.hero_headline} />
+                        </div>
+                        <div className="form-group">
+                          <label htmlFor="portal_hero_description">Split-Panel Description</label>
+                          <input
+                            id="portal_hero_description"
+                            type="text"
+                            value={portalForm.data.hero_description}
+                            onChange={(e) =>
+                              portalForm.setData("hero_description", e.target.value)
+                            }
+                            required
+                          />
+                          <FieldError error={portalForm.errors.hero_description} />
+                        </div>
                       </div>
-                      <div className="form-group">
-                        <label htmlFor="portal_hero_description">Split-Panel Description</label>
+
+                      <label
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 8,
+                          cursor: "pointer",
+                          fontSize: 13,
+                          fontWeight: 600,
+                        }}
+                      >
                         <input
-                          id="portal_hero_description"
-                          type="text"
-                          value={portalForm.data.hero_description}
+                          type="checkbox"
+                          checked={portalForm.data.show_hero_cards}
                           onChange={(e) =>
-                            portalForm.setData("hero_description", e.target.value)
+                            portalForm.setData("show_hero_cards", e.target.checked)
                           }
-                          required
+                          style={{ width: "auto", minHeight: "auto" }}
                         />
-                        <FieldError error={portalForm.errors.hero_description} />
-                      </div>
+                        Show highlight cards on the left split panel
+                      </label>
+
+                      {portalForm.data.show_hero_cards && (
+                        <div
+                          style={{
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: 10,
+                            padding: 14,
+                            borderRadius: 10,
+                            background: "var(--tsl-surface-soft)",
+                            border: "1px solid var(--tsl-border)",
+                          }}
+                        >
+                          <div style={{ fontSize: 12.5, fontWeight: 600, color: "var(--tsl-text-muted)" }}>
+                            Split-Panel Highlight Cards (edit any card or clear both fields to hide it)
+                          </div>
+                          {portalForm.data.hero_cards.map((card, idx) => (
+                            <div key={idx} className="grid grid-cols-2" style={{ gap: 12 }}>
+                              <div className="form-group" style={{ margin: 0 }}>
+                                <label htmlFor={`hero_card_title_${idx}`}>Card {idx + 1} Title</label>
+                                <input
+                                  id={`hero_card_title_${idx}`}
+                                  type="text"
+                                  maxLength={80}
+                                  value={card.title}
+                                  onChange={(e) => {
+                                    const next = portalForm.data.hero_cards.map((c, i) =>
+                                      i === idx ? { ...c, title: e.target.value } : c,
+                                    );
+                                    portalForm.setData("hero_cards", next);
+                                  }}
+                                />
+                              </div>
+                              <div className="form-group" style={{ margin: 0 }}>
+                                <label htmlFor={`hero_card_sub_${idx}`}>Card {idx + 1} Subtitle</label>
+                                <input
+                                  id={`hero_card_sub_${idx}`}
+                                  type="text"
+                                  maxLength={160}
+                                  value={card.subtitle}
+                                  onChange={(e) => {
+                                    const next = portalForm.data.hero_cards.map((c, i) =>
+                                      i === idx ? { ...c, subtitle: e.target.value } : c,
+                                    );
+                                    portalForm.setData("hero_cards", next);
+                                  }}
+                                />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -2202,13 +2333,17 @@ export default function Settings({
 
                 {aiForm.data.ai_provider !== "custom_proxy" && (
                   <div className="form-group">
-                    <label htmlFor="ai_model">Approved $0 Free Model</label>
-                    <select
+                    <label htmlFor="ai_model">Free Model ID (pick preset or type any free model)</label>
+                    <input
                       id="ai_model"
+                      list={`ai_models_${aiForm.data.ai_provider}`}
+                      type="text"
                       value={aiForm.data.ai_model}
                       disabled={!canManageAI}
+                      placeholder="Select or enter free model ID"
                       onChange={(e) => aiForm.setData("ai_model", e.target.value)}
-                    >
+                    />
+                    <datalist id={`ai_models_${aiForm.data.ai_provider}`}>
                       {Object.entries(
                         aiPolicy.providers?.[aiForm.data.ai_provider]?.models || {},
                       ).map(([modelKey, modelLabel]) => (
@@ -2216,7 +2351,12 @@ export default function Settings({
                           {modelLabel}
                         </option>
                       ))}
-                    </select>
+                    </datalist>
+                    <div className="field-hint">
+                      {aiForm.data.ai_provider === "openrouter_free"
+                        ? "Pick a preset or type any OpenRouter :free model ID (must end in :free)."
+                        : "Pick a recommended free model or type a newer free model ID anytime."}
+                    </div>
                     <FieldError error={aiForm.errors.ai_model} />
                   </div>
                 )}
@@ -2457,6 +2597,75 @@ export default function Settings({
                   disabled={twoFactorForm.processing}
                 >
                   {twoFactorForm.processing ? "Saving…" : "Save 2FA Policy"}
+                </button>
+              </div>
+            </form>
+          </Card>
+
+          <Card
+            title="Document & Receipt OCR Settings ($0 Browser OCR)"
+            subtitle="Control free browser-side PDF & receipt photo OCR (pdf.js + Tesseract.js) for Review Inbox."
+            actions={
+              <span
+                className={`badge ${
+                  ocrSettings.browser_ocr_enabled ? "badge-success" : "badge-neutral"
+                }`}
+              >
+                {ocrSettings.browser_ocr_enabled
+                  ? `Enabled · Up to ${ocrSettings.browser_ocr_page_limit} pages`
+                  : "Disabled"}
+              </span>
+            }
+          >
+            <ErrorSummary errors={ocrForm.errors} />
+            <form
+              onSubmit={submitOcrSettings}
+              style={{ display: "flex", flexDirection: "column", gap: 14 }}
+            >
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                <input
+                  id="browser_ocr_enabled"
+                  type="checkbox"
+                  checked={ocrForm.data.browser_ocr_enabled}
+                  onChange={(e) =>
+                    ocrForm.setData("browser_ocr_enabled", e.target.checked)
+                  }
+                  style={{ marginTop: 3 }}
+                />
+                <label htmlFor="browser_ocr_enabled" style={{ margin: 0, cursor: "pointer" }}>
+                  <strong>Enable free browser OCR for scanned PDFs and receipt photos</strong>
+                  <div className="field-hint">
+                    Runs locally inside the user&apos;s browser ($0 cost, AI OFF). Turn off to require manual entry on scanned uploads.
+                  </div>
+                </label>
+              </div>
+
+              <div className="form-group" style={{ maxWidth: 260 }}>
+                <label htmlFor="browser_ocr_page_limit">Max Scanned PDF Pages per File (1–30)</label>
+                <input
+                  id="browser_ocr_page_limit"
+                  type="number"
+                  min={1}
+                  max={30}
+                  disabled={!ocrForm.data.browser_ocr_enabled}
+                  value={ocrForm.data.browser_ocr_page_limit}
+                  onChange={(e) =>
+                    ocrForm.setData(
+                      "browser_ocr_page_limit",
+                      Math.max(1, Math.min(30, Number(e.target.value) || 12)),
+                    )
+                  }
+                />
+                <FieldError error={ocrForm.errors.browser_ocr_page_limit} />
+              </div>
+
+              <div>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={ocrForm.processing}
+                >
+                  {ocrForm.processing ? "Saving…" : "Save OCR Settings"}
                 </button>
               </div>
             </form>

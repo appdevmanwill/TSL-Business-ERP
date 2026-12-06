@@ -516,6 +516,7 @@ Route::middleware(['auth', 'auth.session', 'company'])->group(function () {
     Route::delete('/admin/settings/portal-logo', [PortalBrandingController::class, 'destroyLogo'])->middleware('permission:settings.manage');
     Route::put('/admin/settings/portal-branding', [PortalBrandingController::class, 'update'])->middleware('permission:settings.manage');
     Route::put('/admin/settings/two-factor', [TwoFactorController::class, 'updatePolicy'])->middleware('permission:settings.manage');
+    Route::put('/admin/settings/ocr', [AdminController::class, 'ocr'])->middleware('permission:settings.manage');
     Route::put('/admin/settings/ai', [AdminController::class, 'ai'])->middleware('permission:ai.manage');
     Route::put('/admin/settings/registration', [AdminController::class, 'registration'])->middleware('permission:auth.manage');
 });

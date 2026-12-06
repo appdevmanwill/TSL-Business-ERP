@@ -130,11 +130,23 @@ class PortalBrandingController extends Controller
             'login_theme' => 'required|in:slate,navy,ocean',
             'login_heading' => 'required|string|max:120',
             'login_subtitle' => 'required|string|max:240',
+            'hero_badge' => 'sometimes|nullable|string|max:60',
+            'hero_eyebrow' => 'sometimes|nullable|string|max:80',
             'hero_headline' => 'required|string|max:140',
             'hero_description' => 'required|string|max:320',
+            'show_hero_cards' => 'sometimes|boolean',
+            'hero_cards' => 'sometimes|array|max:3',
+            'hero_cards.*.title' => 'nullable|string|max:80',
+            'hero_cards.*.subtitle' => 'nullable|string|max:160',
             'footer_note' => 'nullable|string|max:140',
             'show_forgot_password' => 'required|boolean',
         ]);
+        if (array_key_exists('hero_cards', $data)) {
+            $data['hero_cards'] = array_values(array_map(fn ($card) => [
+                'title' => trim((string) ($card['title'] ?? '')),
+                'subtitle' => trim((string) ($card['subtitle'] ?? '')),
+            ], $data['hero_cards']));
+        }
         DB::transaction(function () use ($settings, $data, $company, $request, $audit) {
             foreach ($data as $key => $value) {
                 $settings->set(null, PortalBranding::GROUP, $key, $value ?? '');
