@@ -5,6 +5,10 @@ import AppLayout from "@/Layouts/AppLayout";
 import { Card, ErrorSummary, Title, Pagination } from "@/Components/UI";
 import { SharedProps, PageList } from "@/types";
 import { CurrencyConfiguration, configuredRate } from "@/currency-rates";
+import {
+  extractFilesInBrowser,
+  isOcrCandidateFile,
+} from "@/lib/browserOcr";
 import "../../../css/business-workflows.css";
 type Option = {
   id: number;
@@ -506,10 +510,95 @@ function Candidate({ item: i, p }: { item: Item; p: Props }) {
 }
 export default function IntakeInbox(p: Props) {
   const { auth, errors } = usePage<SharedProps>().props;
+  const hostOcrMissing = !p.ocrAvailable || !p.pdfOcrAvailable;
   const upload = useForm<{ mode: string; files: File[] }>({
     mode: "expense",
     files: [],
   });
+  const [useBrowserOcr, setUseBrowserOcr] = useState<boolean>(hostOcrMissing);
+  const [ocrStatus, setOcrStatus] = useState<string | null>(null);
+  const [ocrWarnings, setOcrWarnings] = useState<string[]>([]);
+  const [uploadErrors, setUploadErrors] = useState<Record<string, string>>({});
+  const [submitting, setSubmitting] = useState<boolean>(false);
+
+  const hasOcrCandidate = upload.data.files.some(
+    (file) => isOcrCandidateFile(file) !== null,
+  );
+
+  const handleCaptureSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitting || upload.processing || !upload.data.files.length) return;
+
+    setUploadErrors({});
+    setOcrWarnings([]);
+
+    if (!useBrowserOcr || !hasOcrCandidate) {
+      upload.post("/intake", {
+        forceFormData: true,
+        onSuccess: () => upload.reset("files"),
+      });
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      setOcrStatus("Preparing browser OCR for scanned PDFs and images…");
+      const { results, warnings } = await extractFilesInBrowser(
+        upload.data.files,
+        p.pdfOcrPageLimit,
+        (progress) => {
+          const pct =
+            typeof progress.percent === "number"
+              ? ` (${progress.percent}%)`
+              : "";
+          setOcrStatus(
+            `File ${progress.fileIndex}/${progress.totalFiles} · ${progress.fileName}: ${progress.stage}${pct}`,
+          );
+        },
+      );
+      if (warnings.length) {
+        setOcrWarnings(warnings);
+      }
+
+      setOcrStatus("Uploading files and extracted text to Review Inbox…");
+      const formData = new FormData();
+      formData.append("mode", upload.data.mode);
+      upload.data.files.forEach((file) => {
+        formData.append("files[]", file);
+      });
+      if (Object.keys(results).length > 0) {
+        formData.append("client_ocr", JSON.stringify(results));
+      }
+
+      router.post("/intake", formData, {
+        preserveScroll: true,
+        onSuccess: () => {
+          upload.reset("files");
+          setOcrStatus(null);
+        },
+        onError: (errs) => {
+          setUploadErrors(errs as Record<string, string>);
+          setOcrStatus(null);
+        },
+        onFinish: () => {
+          setSubmitting(false);
+          setOcrStatus(null);
+        },
+      });
+    } catch (err) {
+      setOcrWarnings([
+        err instanceof Error
+          ? `Browser OCR stopped: ${err.message}. Try uploading again or disable browser OCR for manual review.`
+          : "Browser OCR stopped unexpectedly. Try uploading again or disable browser OCR for manual review.",
+      ]);
+      setSubmitting(false);
+      setOcrStatus(null);
+    }
+  };
+
+  const mergedUploadErrors = { ...upload.errors, ...uploadErrors };
+  const isBusy = submitting || upload.processing;
+
   return (
     <AppLayout>
       <Head title="Review Inbox" />
@@ -537,17 +626,8 @@ export default function IntakeInbox(p: Props) {
         <ErrorSummary errors={errors} />
         {auth.permissions.includes("intake.create") && (
           <Card title="Capture receipts or supplier bills">
-            <form
-              className="workflow-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                upload.post("/intake", {
-                  forceFormData: true,
-                  onSuccess: () => upload.reset("files"),
-                });
-              }}
-            >
-              <ErrorSummary errors={upload.errors} />
+            <form className="workflow-form" onSubmit={handleCaptureSubmit}>
+              <ErrorSummary errors={mergedUploadErrors} />
               <label>
                 Intake purpose
                 <select
@@ -600,19 +680,75 @@ export default function IntakeInbox(p: Props) {
                 total, description, quantity and unit_price headers. Formula
                 cells are not executed.
               </p>
+              <label
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                  cursor: "pointer",
+                  fontWeight: 500,
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={useBrowserOcr}
+                  onChange={(e) => setUseBrowserOcr(e.target.checked)}
+                  style={{ width: "auto", margin: 0 }}
+                />
+                <span>
+                  Read scanned PDFs &amp; receipt photos in your browser (free
+                  local pdf.js + Tesseract.js OCR)
+                </span>
+              </label>
               <p>
-                {p.ocrAvailable ? "Local image OCR is available." : "Image OCR is unavailable on this host."}{" "}
-                {p.pdfOcrAvailable
-                  ? `Scanned PDFs can use OCR on up to ${p.pdfOcrPageLimit} pages per file within the capture time limit. The review item lists pages that still need manual checking.`
-                  : "Scanned PDF OCR requires a local image OCR engine and PDF rasterizer. You can still review the retained file and enter amounts manually."}{" "}
-                Use one PDF per receipt or invoice and check the complete source before approval.
+                {hostOcrMissing
+                  ? `Browser OCR (pdf.js + Tesseract.js) is active for scanned PDFs (up to ${p.pdfOcrPageLimit} pages per file) and receipt photos — runs free inside your browser with no server OCR required. First scan downloads ~4 MB of English OCR data once and caches it locally.`
+                  : `Host OCR is available (up to ${p.pdfOcrPageLimit} pages per PDF). You can also enable browser OCR above to extract scanned PDFs and receipt photos locally before uploading.`}{" "}
+                Use one PDF per receipt or invoice and verify every extracted
+                amount against the retained source before approval.
               </p>
+              {ocrStatus && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  style={{
+                    padding: "0.75rem 1rem",
+                    borderRadius: "8px",
+                    background: "rgba(37, 99, 235, 0.08)",
+                    border: "1px solid rgba(37, 99, 235, 0.25)",
+                    color: "#1e3a8a",
+                    fontSize: "0.9rem",
+                    fontWeight: 500,
+                  }}
+                >
+                  {ocrStatus}
+                </div>
+              )}
+              {ocrWarnings.length > 0 && (
+                <div
+                  role="alert"
+                  style={{
+                    padding: "0.75rem 1rem",
+                    borderRadius: "8px",
+                    background: "rgba(217, 119, 6, 0.1)",
+                    border: "1px solid rgba(217, 119, 6, 0.3)",
+                    color: "#92400e",
+                    fontSize: "0.875rem",
+                  }}
+                >
+                  {ocrWarnings.map((warning, idx) => (
+                    <div key={idx}>{warning}</div>
+                  ))}
+                </div>
+              )}
               <button
                 className="btn btn-primary"
-                disabled={upload.processing || !upload.data.files.length}
+                disabled={isBusy || !upload.data.files.length}
               >
-                {upload.processing
-                  ? "Extracting private source candidates…"
+                {isBusy
+                  ? ocrStatus
+                    ? "Running browser OCR…"
+                    : "Extracting private source candidates…"
                   : "Capture & extract for review"}
               </button>
             </form>

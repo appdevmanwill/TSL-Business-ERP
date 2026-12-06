@@ -14,6 +14,7 @@ use App\Services\IntakeService;
 use App\Services\LocalOcr;
 use App\Services\LocalPdfOcr;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
 class IntakeController extends Controller
@@ -40,10 +41,63 @@ class IntakeController extends Controller
 
     public function capture(Request $request, CompanyContext $context, IntakeService $service)
     {
-        $request->validate(['files' => 'required|array|min:1|max:10', 'mode' => 'required|in:expense,income,bill']);
-        $batch = $service->capture($context->current($request), $request->user(), $request->file('files') ?? [], $request->string('mode')->toString());
+        $request->validate([
+            'files' => 'required|array|min:1|max:10',
+            'mode' => 'required|in:expense,income,bill',
+            'client_ocr' => 'nullable',
+        ]);
+        $clientOcr = $this->parseClientOcr($request);
+        $batch = $service->capture($context->current($request), $request->user(), $request->file('files') ?? [], $request->string('mode')->toString(), $clientOcr);
 
         return redirect('/intake?batch='.$batch)->with('success', 'Source candidates ready. Review and save each candidate before creating its draft.');
+    }
+
+    private function parseClientOcr(Request $request): array
+    {
+        $raw = $request->input('client_ocr');
+        if ($raw === null || $raw === '' || $raw === []) {
+            return [];
+        }
+        if (is_string($raw)) {
+            if (strlen($raw) > 650000) {
+                throw ValidationException::withMessages(['client_ocr' => 'Browser OCR payload exceeds the maximum allowed size.']);
+            }
+            $decoded = json_decode($raw, true);
+            if (! is_array($decoded) || json_last_error() !== JSON_ERROR_NONE) {
+                throw ValidationException::withMessages(['client_ocr' => 'Browser OCR payload is not valid JSON.']);
+            }
+        } elseif (is_array($raw)) {
+            $decoded = $raw;
+        } else {
+            throw ValidationException::withMessages(['client_ocr' => 'Browser OCR payload format is invalid.']);
+        }
+
+        $normalized = [];
+        foreach ($decoded as $key => $entry) {
+            if (! is_int($key) && ! (is_string($key) && ctype_digit($key))) {
+                throw ValidationException::withMessages(['client_ocr' => 'Browser OCR payload keys must be file indices.']);
+            }
+            $index = (int) $key;
+            if ($index < 0 || $index > 9 || ! is_array($entry)) {
+                throw ValidationException::withMessages(['client_ocr' => 'Browser OCR payload contains an invalid file entry.']);
+            }
+            $normalized[$index] = $entry;
+        }
+
+        validator(['client_ocr' => $normalized], [
+            'client_ocr' => 'array|max:10',
+            'client_ocr.*' => 'array',
+            'client_ocr.*.kind' => 'nullable|in:pdf,image',
+            'client_ocr.*.text' => 'nullable|string|max:60000',
+            'client_ocr.*.pages_read' => 'nullable|array|max:100',
+            'client_ocr.*.pages_read.*' => 'integer|min:1|max:5000',
+            'client_ocr.*.pages_total' => 'nullable|integer|min:1|max:5000',
+            'client_ocr.*.manual_pages' => 'nullable|array|max:500',
+            'client_ocr.*.manual_pages.*' => 'integer|min:1|max:5000',
+            'client_ocr.*.ocr_used' => 'nullable|boolean',
+        ])->validate();
+
+        return $normalized;
     }
 
     private function own(Request $request, CompanyContext $context, IntakeItem $item): void

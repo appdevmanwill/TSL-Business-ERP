@@ -19,7 +19,7 @@ use Illuminate\Support\Str;
 /** Review queue owns extraction state, never ledger authority. Existing domain services own drafts/posting. */
 class IntakeService
 {
-    public function capture(Company $company, User $actor, array $files, string $mode): string
+    public function capture(Company $company, User $actor, array $files, string $mode, array $clientOcr = []): string
     {
         abort_unless($actor->hasPermission($company->id, 'intake.create'), 403);
         validator(['files' => $files, 'mode' => $mode], ['files' => 'required|array|min:1|max:10', 'files.*' => 'required|file|max:10240|mimes:pdf,png,jpg,jpeg,webp,txt,csv,xlsx,xls,docx', 'mode' => 'required|in:expense,income,bill'])->validate();
@@ -34,7 +34,7 @@ class IntakeService
         $extractor = app(IntakeExtractor::class);
         $suggestion = app(ClassificationDefaults::class)->values($company->id)[$mode === 'income' ? 'income' : 'expense'];
         try {
-            foreach ($files as $file) {
+            foreach (array_values($files) as $index => $file) {
                 $extension = strtolower($file->getClientOriginalExtension());
                 $path = $file->storeAs("companies/{$company->id}/intake", Str::uuid().'.'.$extension, 'local');
                 if (! $path) {
@@ -42,7 +42,10 @@ class IntakeService
                 }
                 $paths[] = $path;
                 $retained = Storage::disk('local')->path($path);
-                $result = $extractor->extract($retained, $extension, $deadline);
+                $ocrPayload = isset($clientOcr[$index]) && is_array($clientOcr[$index]) ? $clientOcr[$index] : null;
+                $result = $ocrPayload !== null
+                    ? $extractor->extract($retained, $extension, $deadline, $ocrPayload)
+                    : $extractor->extract($retained, $extension, $deadline);
                 $candidateCount += count($result['items']);
                 if ($candidateCount > 500) {
                     throw new DomainException('Split this capture into batches of at most 500 review candidates across all files.');

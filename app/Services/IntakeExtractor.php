@@ -12,7 +12,7 @@ class IntakeExtractor
 {
     public const NATIVE_SECONDS_PER_BATCH = 24;
 
-    public function extract(string $path, string $extension, ?float $deadline = null): array
+    public function extract(string $path, string $extension, ?float $deadline = null, ?array $clientOcr = null): array
     {
         $deadline ??= hrtime(true) / 1e9 + self::NATIVE_SECONDS_PER_BATCH;
         $warnings = ['Extraction is a suggestion. Check every amount, date, supplier, currency and line against the source.'];
@@ -46,7 +46,7 @@ class IntakeExtractor
                 }
             }
         } elseif ($extension === 'pdf') {
-            [$text, $method, $pdfWarnings] = $this->pdf($path, $deadline);
+            [$text, $method, $pdfWarnings] = $this->pdf($path, $deadline, $clientOcr);
             $warnings = [...$warnings, ...$pdfWarnings];
         } elseif (in_array($extension, ['png', 'jpg', 'jpeg', 'webp'], true)) {
             $dimensions = @getimagesize($path);
@@ -58,8 +58,15 @@ class IntakeExtractor
                 $text = $ocr['text'];
                 $method = $ocr['method'];
             } catch (DomainException $e) {
-                $warnings[] = $e->getMessage();
-                $method = 'Manual review required';
+                $clientText = $this->sanitizeClientOcrText($clientOcr);
+                if ($clientText !== '') {
+                    $text = $clientText;
+                    $method = 'Browser OCR (Tesseract.js)';
+                    $warnings[] = 'Browser OCR read this image in your browser. Verify every extracted value against the retained source.';
+                } else {
+                    $warnings[] = $e->getMessage();
+                    $method = 'Manual review required';
+                }
             }
         } elseif ($extension === 'txt') {
             $text = mb_substr(file_get_contents($path), 0, 30000);
@@ -74,7 +81,7 @@ class IntakeExtractor
         return ['method' => $method, 'text' => $text, 'warnings' => $warnings, 'items' => [$this->textCandidate($text)]];
     }
 
-    private function pdf(string $path, float $deadline): array
+    private function pdf(string $path, float $deadline, ?array $clientOcr = null): array
     {
         $warnings = [];
         $reader = app(LocalPdfOcr::class);
@@ -140,11 +147,66 @@ class IntakeExtractor
             }
         }
         $text = implode("\n\n", array_filter(array_map('trim', $pages), fn ($text) => $text !== ''));
+        $clientText = $this->sanitizeClientOcrText($clientOcr);
+        if ($clientText !== '' && ($text === '' || ($canOcr === false && (! empty($clientOcr['ocr_used']) || count($manual) > 0)))) {
+            $clientWarnings = [];
+            $pagesRead = $this->positivePageList($clientOcr['pages_read'] ?? []);
+            $manualPages = $this->positivePageList($clientOcr['manual_pages'] ?? []);
+            $pagesTotal = (int) ($clientOcr['pages_total'] ?? 0);
+            if ($pagesRead) {
+                $clientWarnings[] = 'Browser OCR read PDF page(s) '.implode(', ', $pagesRead).'. Verify every extracted value against the retained PDF.';
+            } else {
+                $clientWarnings[] = 'Browser PDF reader extracted text from this PDF. Verify every extracted value against the retained PDF.';
+            }
+            if ($manualPages) {
+                $clientWarnings[] = 'Check PDF page(s) '.implode(', ', $manualPages).' manually for missing or unreadable text.';
+            }
+            if ($pagesTotal > LocalPdfOcr::MAX_PAGES) {
+                $clientWarnings[] = 'Browser OCR reached the '.LocalPdfOcr::MAX_PAGES.'-page per-file limit. Check remaining pages manually or split long scans.';
+            }
+            $clientMethod = ! empty($clientOcr['ocr_used'])
+                ? 'Browser OCR (Tesseract.js) · PDF'
+                : 'Browser PDF text extraction';
+
+            return [$clientText, $clientMethod, $clientWarnings];
+        }
         if (mb_strlen($text) > 30000) {
             $warnings[] = 'The text preview reached its size limit. Verify every page of the retained PDF.';
         }
 
         return [mb_substr($text, 0, 30000), $text === '' ? 'Manual review required' : $method, $warnings];
+    }
+
+    private function sanitizeClientOcrText(?array $clientOcr): string
+    {
+        if (! is_array($clientOcr) || ! isset($clientOcr['text']) || ! is_string($clientOcr['text'])) {
+            return '';
+        }
+        $clean = str_replace("\0", '', $clientOcr['text']);
+        $clean = preg_replace('/\r\n?/', "\n", $clean) ?? $clean;
+        $clean = trim($clean);
+        if ($clean === '') {
+            return '';
+        }
+
+        return mb_substr($clean, 0, 30000);
+    }
+
+    private function positivePageList(mixed $raw): array
+    {
+        if (! is_array($raw)) {
+            return [];
+        }
+        $pages = [];
+        foreach ($raw as $value) {
+            $num = (int) $value;
+            if ($num >= 1 && $num <= 5000) {
+                $pages[$num] = $num;
+            }
+        }
+        ksort($pages);
+
+        return array_values($pages);
     }
 
     private function timeLeft(float $deadline): float
@@ -160,9 +222,10 @@ class IntakeExtractor
     private function textCandidate(string $text): array
     {
         $fields = ['vendor' => '', 'reference' => '', 'date' => '', 'due_date' => '', 'currency' => '', 'subtotal' => '', 'tax' => '', 'total' => '', 'description' => '', 'lines' => []];
-        $lines = preg_split('/[\r\n]+/u', $text);
-        $fields['vendor'] = mb_substr(trim($lines[0] ?? ''), 0, 255);
-        foreach (['subtotal' => 'sub\s*total', 'tax' => '(?:vat|tax)', 'total' => '(?:grand\s+total|total(?:\s+due)?)'] as $key => $label) {
+        $trimmed = trim($text);
+        $lines = $trimmed === '' ? [] : array_values(array_filter(array_map('trim', preg_split('/[\r\n]+/u', $trimmed) ?: []), fn ($line) => $line !== ''));
+        $fields['vendor'] = mb_substr($lines[0] ?? '', 0, 255);
+        foreach (['subtotal' => 'sub[\s-]*total', 'tax' => '(?:vat|tax)', 'total' => '(?:grand\s+total|total(?:\s+due)?)'] as $key => $label) {
             if (preg_match('/(?:^|\n)\s*'.$label.'\s*[:=-]?\s*(?:NGN|USD|GBP|EUR|₦|\$)?\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/imu', $text, $m)) {
                 $fields[$key] = str_replace(',', '', $m[1]);
             }
