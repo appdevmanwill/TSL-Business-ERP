@@ -12,6 +12,7 @@ import {
   EmptyState,
 } from '@/Components/UI';
 import { Period, CloseItem, SharedProps } from '@/types';
+import ForeignBankValuations, { type BankValuationPlan } from './ForeignBankValuations';
 import {
   FileCheck2,
   Lock,
@@ -27,19 +28,19 @@ import {
 interface ClosePageProps {
   periods: Period[];
   fiscalYears: {id:number;name:string;starts_on:string;ends_on:string;status:'open'|'closed'}[];
+  initialPeriod?: number | null;
+  actionReviewRequired?: boolean;
+  bankValuations?: BankValuationPlan | null;
+  canPostBankValuations?: boolean;
 }
 
-export default function AccountingClose({ periods = [], fiscalYears = [] }: ClosePageProps) {
+export default function AccountingClose({ periods = [], fiscalYears = [], initialPeriod, actionReviewRequired = false,
+  bankValuations, canPostBankValuations = false }: ClosePageProps) {
   const {auth, errors} = usePage<SharedProps>().props;
   const canReview = auth.permissions.includes('periods.manage');
   const canLock = auth.permissions.includes('periods.lock');
-  // Active period selection
-  const [selectedPeriodId, setSelectedPeriodId] = useState<number | null>(() => {
-    return periods.length > 0 ? periods[0].id : null;
-  });
-
   const selectedPeriod =
-    periods.find(p => p.id === selectedPeriodId) || periods[0] || null;
+    periods.find(p => p.id === initialPeriod) || periods[0] || null;
   const selectedYear = fiscalYears.find(year => year.id === selectedPeriod?.fiscal_year_id);
   const yearOpen = selectedYear?.status === 'open';
   const yearClosed = selectedYear?.status === 'closed';
@@ -55,6 +56,7 @@ export default function AccountingClose({ periods = [], fiscalYears = [] }: Clos
   // Lock / Reopen Modals
   const [showConfirmLock, setShowConfirmLock] = useState(false);
   const [showConfirmReopen, setShowConfirmReopen] = useState(false);
+  const [reopenReason, setReopenReason] = useState('');
   const [showCloseFYModal, setShowCloseFYModal] = useState(false);
   const [closeFYConfirmation, setCloseFYConfirmation] = useState('');
   const [processingAction, setProcessingAction] = useState(false);
@@ -111,13 +113,16 @@ export default function AccountingClose({ periods = [], fiscalYears = [] }: Clos
   };
 
   const handleReopenPeriod = () => {
-    if (!selectedPeriod || !yearOpen || !canLock) return;
+    if (!selectedPeriod || !yearOpen || !canLock || (actionReviewRequired && reopenReason.trim().length < 8)) return;
     setProcessingAction(true);
     router.post(
       `/accounting/close/${selectedPeriod.id}/reopen`,
-      {},
+      actionReviewRequired ? { request_review: true, confirmed: true, reason: reopenReason } : {},
       {
-        onSuccess: () => setShowConfirmReopen(false),
+        onSuccess: () => {
+          setShowConfirmReopen(false);
+          setReopenReason('');
+        },
         onFinish: () => setProcessingAction(false),
       }
     );
@@ -156,10 +161,11 @@ export default function AccountingClose({ periods = [], fiscalYears = [] }: Clos
         title="Financial Close Workspace"
         sub="Complete mandatory audit evidence tasks before locking periods and closing fiscal years."
         actions={
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <Link href="/accounting" className="btn btn-secondary">
               Back to Accounting Core
             </Link>
+            {canLock && <Link className="btn btn-secondary" href="/accounting/action-review">Accounting Action Review</Link>}
           </div>
         }
       />
@@ -190,7 +196,7 @@ export default function AccountingClose({ periods = [], fiscalYears = [] }: Clos
                   <button
                     key={p.id}
                     type="button"
-                    onClick={() => setSelectedPeriodId(p.id)}
+                    onClick={() => router.get('/accounting/close', { period: p.id }, { preserveScroll: true })}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -263,18 +269,20 @@ export default function AccountingClose({ periods = [], fiscalYears = [] }: Clos
                         onClick={() => setShowConfirmReopen(true)}
                         disabled={!canLock || processingAction || !yearOpen}
                       >
-                        <Unlock size={13} /> Reopen Period
+                        <Unlock size={13} /> {actionReviewRequired ? 'Request Period Reopening' : 'Reopen Period'}
                       </button>
                     ) : (
                       <button
                         type="button"
                         className="btn btn-primary btn-sm"
                         onClick={() => setShowConfirmLock(true)}
-                        disabled={!isAllComplete || !canLock || processingAction || !yearOpen}
+                        disabled={!isAllComplete || !canLock || processingAction || !yearOpen || Boolean(bankValuations?.unresolved)}
                         title={
                           !isAllComplete
                             ? 'All 9 checklist tasks must be completed with evidence first'
-                            : 'Lock period to prevent further transactions'
+                            : bankValuations?.unresolved
+                              ? 'Resolve the foreign bank closing valuations first'
+                              : 'Lock period to prevent further transactions'
                         }
                       >
                         <Lock size={13} /> Lock Period
@@ -396,6 +404,8 @@ export default function AccountingClose({ periods = [], fiscalYears = [] }: Clos
                   ))}
                 </div>
               </Card>
+              {yearOpen && !isPeriodLocked && bankValuations && <ForeignBankValuations
+                key={bankValuations.revision} period={selectedPeriod.id} plan={bankValuations} canPost={canPostBankValuations} />}
             </div>
           )}
         </div>
@@ -482,14 +492,23 @@ export default function AccountingClose({ periods = [], fiscalYears = [] }: Clos
       {/* Confirm Reopen Period Modal */}
       <ConfirmDialog
         isOpen={showConfirmReopen}
-        onClose={() => setShowConfirmReopen(false)}
+        onClose={() => {
+          setShowConfirmReopen(false);
+          setReopenReason('');
+        }}
         onConfirm={handleReopenPeriod}
-        title={`Reopen Period: ${selectedPeriod?.name}`}
+        title={actionReviewRequired ? `Request reopening of ${selectedPeriod?.name}` : `Reopen Period: ${selectedPeriod?.name}`}
         message={
           <div>
             <p>
-              Are you sure you want to reopen <strong>{selectedPeriod?.name}</strong>?
+              {actionReviewRequired
+                ? 'The period stays locked while an authorised colleague reviews the request.'
+                : <>Are you sure you want to reopen <strong>{selectedPeriod?.name}</strong>?</>}
             </p>
+            {actionReviewRequired && <label className="form-group">
+              Reason for reopening
+              <textarea value={reopenReason} onChange={event => setReopenReason(event.target.value)} minLength={8} maxLength={500} required />
+            </label>}
             <div
               style={{
                 background: 'var(--tsl-danger-soft)',
@@ -504,7 +523,8 @@ export default function AccountingClose({ periods = [], fiscalYears = [] }: Clos
             </div>
           </div>
         }
-        confirmLabel="Reopen Period"
+        confirmLabel={actionReviewRequired ? 'Send for Review' : 'Reopen Period'}
+        confirmDisabled={actionReviewRequired && reopenReason.trim().length < 8}
         isDestructive={true}
         isLoading={processingAction}
       />

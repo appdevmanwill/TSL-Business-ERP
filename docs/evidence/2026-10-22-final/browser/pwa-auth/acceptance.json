@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Profile password fields reveal independently by keyboard, reset on clearing and offer 44px touch targets",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual company switch changes active books and returns safely",
+      "status": "PASS"
+    },
+    {
+      "name": "Waiting worker activates only after explicit reload confirmation",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual worker version, manifest and cache contain only public assets",
+      "status": "PASS",
+      "version": "public-v5",
+      "cached": 18,
+      "waitingUpdateExercised": true
+    },
+    {
+      "name": "Offline navigation shows generic public shell and reconnect returns online",
+      "status": "PASS"
+    },
+    {
+      "name": "Logout and back navigation cannot retrieve protected pages",
+      "status": "PASS"
+    },
+    {
+      "name": "Second account in the same browser cannot read first-company document or offline financial content",
+      "status": "PASS"
+    },
+    {
+      "name": "Recovery interface gives a generic account-safe response using local mail configuration",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "started_at": "2026-10-22T18:48:14.472Z"
+}

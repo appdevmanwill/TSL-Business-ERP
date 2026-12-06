@@ -1,0 +1,13 @@
+{
+    "status": "PASS",
+    "synthetic_only": true,
+    "database": "in-memory SQLite",
+    "contacts": 5000,
+    "total_records": 5043,
+    "archive_bytes": 1881390,
+    "seconds": 17.39,
+    "peak_bytes": 48234496,
+    "memory_limit": "128M",
+    "journals_posted": 0,
+    "self_inspection": "PASS"
+}

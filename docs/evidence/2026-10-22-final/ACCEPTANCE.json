@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "verdict": "ENGINEERING_COMPLETE_OWNER_RELEASE_GATES_PENDING",
+  "version": "FINAL-ENGINEERING-2026-10-22",
+  "verified_at": "2026-10-22T19:46:12.104018+00:00",
+  "git_head": "22c2950de432a30e1d0857352e6566424dc6edda",
+  "branch": "codex/master-integration",
+  "features": {
+    "total": 115,
+    "implemented": 87,
+    "preserved_stronger_equivalents": 28,
+    "externally_blocked_engineering_ids": 0,
+    "remaining_engineering_ids": []
+  },
+  "suites": {
+    "sqlite": {
+      "status": "PASS",
+      "tests": 403,
+      "assertions": 5057,
+      "evidence": "checks/sqlite-final.log"
+    },
+    "mysql": {
+      "status": "PASS",
+      "tests": 403,
+      "assertions": 5057,
+      "evidence": "checks/mysql-final.log"
+    }
+  },
+  "browser": {
+    "recorded_checks": 95,
+    "responsive_route_viewports": 52,
+    "cohorts": 10,
+    "index": "BROWSER_ACCEPTANCE_INDEX.json"
+  },
+  "pdf": {
+    "status": "PASS",
+    "reference_pages": 1,
+    "long_item_rows": 60,
+    "long_pages": 5,
+    "branded_pages": 2,
+    "text_bounds": "PASS",
+    "branding_signature_upload": "PASS"
+  },
+  "build": {
+    "status": "PASS",
+    "typescript": "PASS via tsc --noEmit",
+    "manifest_sha256": "5327e35d567aa07350f618a0b85ba85132a33fac47e2153f0e4fde6adfaf103c"
+  },
+  "security": {
+    "privacy_executable_tests": 7,
+    "worker_executable_checks": 8,
+    "actual_same_browser_account_company_offline_privacy": "PASS",
+    "composer_production_advisories": 0,
+    "npm_production_vulnerabilities": 0,
+    "source_freeze_files": 400,
+    "documented_qa_only_overlay": {
+      "path": "scripts/service_worker_test.mjs",
+      "before": "5a3ae9c191754c53a211ebfb6be8ffbdf1b97f1170049418edd9660774023fc7",
+      "after": "8cf5cbfb8c60bb9d027ff93dbf5d70a8360078e5a4aa083276b9a38778e5c7ac",
+      "reason": "Default generated evidence now uses ignored testing storage instead of recreating a deliberately deleted legacy evidence file. Executable worker policy assertions unchanged; the helper was rerun PASS. PHP/frontend application/test source is unchanged."
+    },
+    "documented_qa_format_only_overlay": {
+      "path": "scripts/final_branding_regression.mjs",
+      "before": "2dcc1ec2442399390854ffafc2dd2bd1692e02d59cadc77a3deb3b0ea3cc99b0",
+      "after": "0ab337e38c8340f319a1bdad96b1381c66bb757d6228a8ed2bb5a22169cd6334",
+      "reason": "Final formatting check caught copied legacy QA script style; Prettier-only change. App/PHP/frontend source unchanged; its actual browser/PDF acceptance already passed."
+    }
+  },
+  "help_topics": 55,
+  "preservation": {
+    "intentional_tracked_deletions": 857,
+    "accepted_archives_unchanged": true,
+    "dependency_manifests_unchanged": true
+  },
+  "release_authorised": false,
+  "deployment_performed": false,
+  "ordinary_owner_database_migrated": false,
+  "archive_verification": "Performed after archive construction in adjacent ARCHIVE_VERIFICATION.json and INDEPENDENT_ARCHIVE_VERIFICATION.json; kept outside the ZIP to avoid a circular archive digest.",
+  "external_release_gates": [
+    "Owner-authorised deployment and hosted/live acceptance",
+    "Actual hosting configuration, private storage, SMTP/scheduler, PHP CLI/raster/OCR availability",
+    "Coordinated actual database/private-files/config recovery backup and upgrade authorisation",
+    "Actual-company qualified tax review and any later rules/orders",
+    "Authentic owner workbook reconciliation",
+    "Physical camera/OS installation/native share/device/network acceptance"
+  ]
+}

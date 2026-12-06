@@ -1,0 +1,188 @@
+{
+  "origin": "http://127.0.0.1:8023",
+  "started_at": "2026-10-22T15:40:22.863Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Synthetic owner signs in on the separate M3 runtime",
+      "status": "PASS"
+    },
+    {
+      "name": "own: archive prepared through authorised UI and downloaded as an actual ZIP",
+      "status": "PASS",
+      "bytes": 219452
+    },
+    {
+      "name": "user: archive prepared through authorised UI and downloaded as an actual ZIP",
+      "status": "PASS",
+      "bytes": 219452
+    },
+    {
+      "name": "company: archive prepared through authorised UI and downloaded as an actual ZIP",
+      "status": "PASS",
+      "bytes": 298728
+    },
+    {
+      "name": "Desktop export workspace has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 1440,
+      "document": 1425
+    },
+    {
+      "name": "Desktop export workspace visible controls meet 44px height",
+      "status": "PASS"
+    },
+    {
+      "name": "Downloaded company archive uploads and produces a real inventory and duplicate inspection",
+      "status": "PASS",
+      "candidate_count": 200,
+      "attachment_count": 2,
+      "counts": {
+        "accounting_periods": 12,
+        "accounts": 18,
+        "actors": 1,
+        "audit_events": 180,
+        "bank_accounts": 1,
+        "business_document_lines": 44,
+        "business_documents": 20,
+        "companies": 1,
+        "contacts": 16,
+        "currency_rates": 5,
+        "document_templates": 4,
+        "fiscal_years": 1,
+        "journal_entries": 40,
+        "journal_lines": 80,
+        "number_sequences": 10,
+        "payment_allocations": 19,
+        "payments": 19,
+        "quick_transactions": 9,
+        "settings": 1,
+        "signatories": 12,
+        "tax_codes": 1
+      }
+    },
+    {
+      "name": "Inspection visibly preserves zero ledger impact and disables executable import",
+      "status": "PASS"
+    },
+    {
+      "name": "All displayed candidates save explicit skip mappings with zero created records or journals",
+      "status": "PASS",
+      "skipped": 200
+    },
+    {
+      "name": "Dry-run plan fingerprint recheck succeeds against unchanged target state",
+      "status": "PASS"
+    },
+    {
+      "name": "Inspection report downloads as parseable JSON with explicit zero journal result",
+      "status": "PASS"
+    },
+    {
+      "name": "tablet inspection and export workspace has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 768,
+      "document": 753
+    },
+    {
+      "name": "tablet inspection and export workspace visible controls meet 44px height",
+      "status": "PASS"
+    },
+    {
+      "name": "tablet: export scopes and user selector remain usable",
+      "status": "PASS"
+    },
+    {
+      "name": "tablet: contextual help uses exact deep link and keyboard or tap dismissal",
+      "status": "PASS"
+    },
+    {
+      "name": "phone inspection and export workspace has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 390,
+      "document": 375
+    },
+    {
+      "name": "phone inspection and export workspace visible controls meet 44px height",
+      "status": "PASS"
+    },
+    {
+      "name": "phone: export scopes and user selector remain usable",
+      "status": "PASS"
+    },
+    {
+      "name": "phone: contextual help uses exact deep link and keyboard or tap dismissal",
+      "status": "PASS"
+    },
+    {
+      "name": "Unavailable native file sharing falls back to an actual browser ZIP download",
+      "status": "PASS"
+    },
+    {
+      "name": "touch320 inspection and export workspace has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "name": "touch320 inspection and export workspace visible controls meet 44px height",
+      "status": "PASS"
+    },
+    {
+      "name": "touch320: export scopes and user selector remain usable",
+      "status": "PASS"
+    },
+    {
+      "name": "touch320: contextual help uses exact deep link and keyboard or tap dismissal",
+      "status": "PASS"
+    },
+    {
+      "name": "320px malformed archive report has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "name": "Malformed archive receives blocking inspection report without an import action",
+      "status": "PASS"
+    },
+    {
+      "name": "All ten portability Help topics open their exact deep links",
+      "status": "PASS"
+    },
+    {
+      "name": "320px portability Help has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "name": "No uncaught browser runtime errors across all portability journeys",
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    "desktop-export-ready.png",
+    "desktop-inspection.png",
+    "tablet-overview.png",
+    "tablet-dry-run-plan.png",
+    "phone-overview.png",
+    "phone-dry-run-plan.png",
+    "touch320-overview.png",
+    "touch320-dry-run-plan.png",
+    "touch320-malformed-report.png",
+    "touch320-backup-help.png"
+  ],
+  "artifacts": [
+    "own-business-records.zip",
+    "user-business-records.zip",
+    "company-business-records.zip",
+    "inspection-report.json",
+    "share-fallback.zip"
+  ],
+  "console_errors": [],
+  "limitations": [
+    "Native operating-system file sharing is not verified. The download fallback is exercised with file sharing disabled."
+  ],
+  "finished_at": "2026-10-22T15:41:38.524Z"
+}

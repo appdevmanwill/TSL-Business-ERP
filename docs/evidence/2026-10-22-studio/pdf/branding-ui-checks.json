@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "syntheticOnly": true,
+  "letterheadUploadViaUI": true,
+  "signatureUploadViaUI": true,
+  "explicitFacsimileAcknowledgement": true,
+  "aspectRatios": [
+    {
+      "natural": 6.923076923076923,
+      "rendered": 6.923040228971219
+    },
+    {
+      "natural": 3.6,
+      "rendered": 3.5999223903764066
+    }
+  ],
+  "realPdfGenerated": true
+}

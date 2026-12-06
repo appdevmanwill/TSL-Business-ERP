@@ -1,0 +1,8 @@
+PASS Seven actual source formats retain exact private bytes, yield ten review candidates and scanned PDF uses local OCR
+PASS Reviewed expense candidate creates evidence-backed draft, then posts only through separate normal approval
+PASS Dated transaction correction retains original posted source and creates controlled reversal
+PASS Reviewed income candidate creates evidence-backed draft, then posts only through separate normal approval
+{
+  "status": "PASS",
+  "checks": 4
+}

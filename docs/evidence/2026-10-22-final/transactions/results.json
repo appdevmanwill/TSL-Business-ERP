@@ -1,0 +1,72 @@
+{
+  "label": "M2 Transaction QA 20261022192644",
+  "origin": "http://127.0.0.1:8024",
+  "status": "PASS",
+  "startedAt": "2026-10-22T19:26:44.380Z",
+  "checks": [
+    {
+      "name": "Three uniquely labelled synthetic transactions posted through the canonical service endpoint",
+      "status": "PASS"
+    },
+    {
+      "name": "Server search, date, type and currency filters narrow results and survive reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Downloaded XLSX contains exact matching rows, separate NGN/USD summaries and saved rate",
+      "status": "PASS"
+    },
+    {
+      "name": "Downloaded PDF contains the exact applied dates, matching synthetic rows and separate currencies",
+      "status": "PASS",
+      "pages": 2
+    },
+    {
+      "name": "desktop: no horizontal page overflow, comfortable controls and actual XLSX/PDF downloads",
+      "status": "PASS",
+      "viewport": 1440,
+      "document": 1425
+    },
+    {
+      "name": "tablet: no horizontal page overflow, comfortable controls and actual XLSX/PDF downloads",
+      "status": "PASS",
+      "viewport": 768,
+      "document": 753
+    },
+    {
+      "name": "phone: no horizontal page overflow, comfortable controls and actual XLSX/PDF downloads",
+      "status": "PASS",
+      "viewport": 390,
+      "document": 375
+    },
+    {
+      "name": "touch320: no horizontal page overflow, comfortable controls and actual XLSX/PDF downloads",
+      "status": "PASS",
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "name": "Touch help opens the exact transaction-export tutorial",
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    "desktop-filters.png",
+    "tablet-filters.png",
+    "phone-filters.png",
+    "touch320-filters.png",
+    "touch320-exact-help-topic.png"
+  ],
+  "downloads": [
+    "desktop-transactions.xlsx",
+    "desktop-transactions.pdf",
+    "tablet-transactions.xlsx",
+    "tablet-transactions.pdf",
+    "phone-transactions.xlsx",
+    "phone-transactions.pdf",
+    "touch320-transactions.xlsx",
+    "touch320-transactions.pdf"
+  ],
+  "consoleErrors": [],
+  "completedAt": "2026-10-22T19:29:05.647Z"
+}

@@ -1,0 +1,75 @@
+{
+  "product": {
+    "name": "TSL Business",
+    "positioning": "Accounting Intelligence & Financial Management Platform",
+    "principle": "Rule-first accounting. AI optional. Complex accounting underneath; simple experience for the user."
+  },
+  "colors": {
+    "brand.primary": "#1769FF",
+    "brand.primaryDark": "#0B4FD8",
+    "brand.navy": "#0B2038",
+    "brand.navyElevated": "#102B48",
+    "semantic.success": "#10B981",
+    "semantic.warning": "#F59E0B",
+    "semantic.danger": "#EF4C58",
+    "semantic.info": "#7C4DFF",
+    "surface.light": "#FFFFFF",
+    "surface.soft": "#F7FAFE",
+    "surface.canvas": "#EEF4FB",
+    "surface.dark": "#081523",
+    "surface.darkCard": "#102236",
+    "text.primary": "#10213D",
+    "text.secondary": "#667891",
+    "text.onDark": "#F4F8FD",
+    "border.light": "#DBE5F1"
+  },
+  "typography": {
+    "family.ui": "Inter, system-ui, Segoe UI, Arial, sans-serif",
+    "family.financial": "Inter, system-ui, Segoe UI, Arial, sans-serif",
+    "size.display": 32,
+    "size.h1": 28,
+    "size.h2": 22,
+    "size.h3": 18,
+    "size.body": 14,
+    "size.small": 12,
+    "weight.regular": 400,
+    "weight.medium": 500,
+    "weight.semibold": 600,
+    "weight.bold": 700
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius": {
+    "input": 8,
+    "button": 8,
+    "card": 12,
+    "panel": 16,
+    "pill": 999
+  },
+  "elevation": {
+    "card": "0 8px 24px rgba(14,45,79,.08)",
+    "dialog": "0 20px 60px rgba(3,21,42,.20)"
+  },
+  "layout": {
+    "sidebar.desktop": 240,
+    "sidebar.compact": 76,
+    "content.max": 1600,
+    "breakpoint.mobile": 640,
+    "breakpoint.tablet": 1024,
+    "breakpoint.desktop": 1280,
+    "breakpoint.wide": 1600
+  },
+  "motion": {
+    "fast": "120ms",
+    "normal": "180ms",
+    "slow": "260ms",
+    "easing": "cubic-bezier(.2,.8,.2,1)"
+  }
+}

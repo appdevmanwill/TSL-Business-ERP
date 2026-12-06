@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "accepted_review_archives": [
+    {
+      "path": "hands-off to ChatGPT/TSL_Business_DOCUMENT_STUDIO_REVIEW_2026-10-22.zip",
+      "sha256": "ac6970baf884794d17cae7e688a9f50624e910a962eacfec06df5bd110b2ed69",
+      "unchanged": true
+    },
+    {
+      "path": "hands-off to ChatGPT/M2/TSL_Business_M2_DAILY_SALES_REVIEW_2026-10-22.zip",
+      "sha256": "f4f9204ec83c3774a66d88421dc9fb0a445717e43f0b3857384aefa838f86a1f",
+      "unchanged": true
+    },
+    {
+      "path": "hands-off to ChatGPT/M3/TSL_Business_M3_PORTABILITY_REVIEW_2026-10-22.zip",
+      "sha256": "81c604cbb66bf70fd3c6569e70035abc3d933b6a2b974a88cc2da730b4419dbb",
+      "unchanged": true
+    }
+  ],
+  "dependency_manifests_unchanged_since_campaign": true,
+  "source_baseline_sha256": "2fb91dd9df41c9c39c1e7af72ace9244044cf003b658f18da521b0e1def6e641",
+  "git_head": "22c2950de432a30e1d0857352e6566424dc6edda"
+}

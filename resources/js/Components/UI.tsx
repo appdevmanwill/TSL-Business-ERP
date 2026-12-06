@@ -19,7 +19,7 @@ import {
   Building2,
   Trash2,
 } from 'lucide-react';
-import { Id, Minor, Decimal, Attachment, ExplainResponse, SharedProps } from '../types';
+import { Id, Minor, Decimal, Attachment, ExplainResponse, FinancialMetric, SharedProps } from '../types';
 
 /* -------------------------------------------------------------
  * Money Formatter
@@ -362,6 +362,7 @@ export const ConfirmDialog: React.FC<{
   title: string;
   message: string | React.ReactNode;
   confirmLabel?: string;
+  confirmDisabled?: boolean;
   isDestructive?: boolean;
   isLoading?: boolean;
 }> = ({
@@ -371,6 +372,7 @@ export const ConfirmDialog: React.FC<{
   title,
   message,
   confirmLabel = 'Confirm',
+  confirmDisabled = false,
   isDestructive = false,
   isLoading = false,
 }) => {
@@ -404,7 +406,7 @@ export const ConfirmDialog: React.FC<{
         type="button"
         className={`btn ${isDestructive ? 'btn-danger' : 'btn-primary'}`}
         onClick={onConfirm}
-        disabled={isLoading}
+        disabled={isLoading || confirmDisabled}
       >
         {isLoading ? 'Processing...' : confirmLabel}
       </button>
@@ -450,7 +452,7 @@ export const FieldError: React.FC<{ error?: string; message?: string }> = ({ err
  * Explain This Number Modal (Deterministic /reports/explain)
  * ----------------------------------------------------------- */
 export const ExplainModal: React.FC<{
-  metric: 'revenue' | 'expenses' | 'profit' | 'assets' | 'cash' | null;
+  metric: FinancialMetric | null;
   from?: string;
   to?: string;
   isOpen: boolean;
@@ -503,7 +505,7 @@ export const ExplainModal: React.FC<{
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={`Explain This Number: ${metric ? metric.toUpperCase() : ''}`}
+      title={`Explain This Number: ${metric ? metric.replaceAll('_', ' ').toUpperCase() : ''}`}
       size="large"
     >
       {loading && (
@@ -625,13 +627,16 @@ export const ExplainModal: React.FC<{
  * Attachment Panel (Upload & Private Download Links)
  * ----------------------------------------------------------- */
 export const AttachmentSection: React.FC<{
-  type: 'documents' | 'transactions';
+  type: 'documents' | 'transactions' | 'staff-expenses' | 'procurement-quotes';
   id: Id;
   attachments?: Attachment[];
   canUpload?: boolean;
-}> = ({ type, id, attachments = [], canUpload = true }) => {
+}> = ({ type, id, attachments = [], canUpload }) => {
   const {auth} = usePage<SharedProps>().props;
-  const uploadAllowed = canUpload && auth.permissions.includes(type === 'documents' ? 'documents.create' : 'transactions.post');
+  const uploadAllowed = type === 'documents'
+    ? canUpload !== false && auth.permissions.includes('documents.create')
+    : canUpload ?? auth.permissions.includes({ 'staff-expenses': 'staff_expenses.submit', transactions: 'transactions.post',
+      'procurement-quotes': 'procurement.request' }[type]);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
@@ -729,7 +734,7 @@ export const AttachmentSection: React.FC<{
                 aria-label="Upload evidence attachment"
                 onChange={handleUpload}
                 disabled={uploading}
-                accept=".pdf,.jpg,.jpeg,.png,.webp,.txt,.csv,.xlsx,.docx"
+                accept={type === 'staff-expenses' ? '.pdf,.jpg,.jpeg,.png,.webp' : '.pdf,.jpg,.jpeg,.png,.webp,.txt,.csv,.xlsx,.docx'}
               />
             </label>
             <span className="field-hint" style={{ marginLeft: 10 }}>

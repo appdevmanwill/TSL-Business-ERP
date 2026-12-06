@@ -1,0 +1,2 @@
+PASS exact sample totals, shared fonts, unsaved PDF proof and 60-line PDF generated.
+[{"file": "sample-reference-proof.pdf", "pages": 1, "all_text_within_printable_bounds": true, "content_checks": "PASS"}, {"file": "multi-page-proof.pdf", "pages": 5, "all_text_within_printable_bounds": true, "content_checks": "PASS"}]

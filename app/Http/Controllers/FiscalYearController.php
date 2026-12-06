@@ -26,7 +26,7 @@ class FiscalYearController extends Controller
     public function store(Request $request, CompanyContext $context, FiscalYearService $service)
     {
         $data = $request->validate(['name' => 'required|string|max:100', 'starts_on' => 'required|date_format:Y-m-d', 'ends_on' => 'required|date_format:Y-m-d|after_or_equal:starts_on']);
-        $service->create($context->current($request)->id, $data['name'], $data['starts_on'], $data['ends_on']);
+        $service->create($context->current($request)->id, $data['name'], $data['starts_on'], $data['ends_on'], $request->user()->id);
 
         return back()->with('success', 'Fiscal year and accounting periods created.');
     }

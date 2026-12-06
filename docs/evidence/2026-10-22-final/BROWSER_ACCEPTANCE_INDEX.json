@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "cohorts": {
+    "workflow": {
+      "status": "PASS",
+      "checks": 9,
+      "evidence": "browser/workflows/acceptance.json"
+    },
+    "governance": {
+      "status": "PASS",
+      "checks": 6,
+      "evidence": "browser/governance/acceptance.json"
+    },
+    "intake": {
+      "status": "PASS",
+      "checks": 4,
+      "evidence": "browser/intake/acceptance.json"
+    },
+    "receipt_bill": {
+      "status": "PASS",
+      "checks": 1,
+      "evidence": "browser/receipt-bill/acceptance.json"
+    },
+    "restore": {
+      "status": "PASS",
+      "checks": 3,
+      "evidence": "browser/restore/acceptance.json"
+    },
+    "pwa_auth": {
+      "status": "PASS",
+      "checks": 8,
+      "evidence": "browser/pwa-auth/acceptance.json"
+    },
+    "accessibility_performance": {
+      "status": "PASS",
+      "checks": 4,
+      "evidence": "browser/accessibility-performance/acceptance.json"
+    },
+    "responsive_smoke": {
+      "status": "PASS",
+      "checks": 13,
+      "evidence": "browser/smoke.json"
+    },
+    "daily_sales": {
+      "status": "PASS",
+      "checks": 38,
+      "evidence": "daily/acceptance.json"
+    },
+    "transaction_exports": {
+      "status": "PASS",
+      "checks": 9,
+      "evidence": "transactions/results.json"
+    }
+  },
+  "recorded_checks": 95,
+  "responsive_route_viewports": 52,
+  "notes": "Recorded checks include route-smoke entries and accessibility/performance checks; responsive captures are a separate count, not additional unique features. Synthetic loopback acceptance only."
+}

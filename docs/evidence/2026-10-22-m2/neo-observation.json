@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "browser": "BrowserOS Neo",
+  "scope": "Local synthetic company; actual document search and Show readback",
+  "search_query": "M2 Daily",
+  "query_preserved_in_url": true,
+  "derived_states_observed": [
+    "Paid",
+    "Partially Paid",
+    "Outstanding"
+  ],
+  "horizontal_page_overflow": false,
+  "native_os_share_print": "NOT VERIFIED",
+  "screenshots": "Isolated Chrome supplies rendered image evidence; Neo is actual interface observation."
+}

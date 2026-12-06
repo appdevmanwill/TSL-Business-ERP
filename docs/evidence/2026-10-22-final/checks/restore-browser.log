@@ -1,0 +1,7 @@
+PASS Unsaved mapping guard prevents losing reviewed choices
+PASS Complete paginated UI reviews and saves all 225 contacts beyond the old 200-record overview
+PASS Interrupted import resumes at durable checkpoints, completed retry adds nothing, and an actual import report is downloadable
+{
+  "status": "PASS",
+  "checks": 3
+}

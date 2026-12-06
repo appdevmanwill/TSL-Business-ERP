@@ -13,7 +13,10 @@ class EnsurePermission
         abort_unless($request->user(), 401);
         $company = app(CompanyContext::class)->current($request);
         // Tenant role slugs never bypass explicit permissions.
-        abort_unless($request->user()->hasPermission($company->id, $permission), 403);
+        if (! $request->user()->hasPermission($company->id, $permission)) {
+            $request->attributes->set('audit.required_permission', $permission);
+            abort(403);
+        }
 
         return $next($request);
     }

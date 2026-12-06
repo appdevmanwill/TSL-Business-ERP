@@ -1,0 +1,49 @@
+resources/css/business-workflows.css 231ms (unchanged)
+resources/js/Components/BusinessOverview.tsx 490ms (unchanged)
+resources/js/Components/ContextHelp.tsx 209ms (unchanged)
+resources/js/Components/PasswordField.tsx 40ms (unchanged)
+resources/js/Components/RecordCollaboration.tsx 79ms (unchanged)
+resources/js/Layouts/AppLayout.tsx 260ms (unchanged)
+resources/js/Pages/Dashboard.tsx 194ms (unchanged)
+resources/js/Pages/Admin/FinanceControls.tsx 105ms (unchanged)
+resources/js/Pages/Admin/Portability.tsx 333ms
+resources/js/Pages/Admin/RestoreExecutionPanel.tsx 118ms (unchanged)
+resources/js/Pages/Admin/Roles.tsx 96ms (unchanged)
+resources/js/Pages/Admin/Settings.tsx 482ms (unchanged)
+resources/js/Pages/Admin/Users.tsx 140ms (unchanged)
+resources/js/Pages/Assets/Register.tsx 203ms
+resources/js/Pages/Auth/Login.tsx 45ms (unchanged)
+resources/js/Pages/Auth/Register.tsx 44ms (unchanged)
+resources/js/Pages/Auth/ResetPassword.tsx 28ms (unchanged)
+resources/js/Pages/Documents/CancelAction.tsx 20ms (unchanged)
+resources/js/Pages/Documents/DailyActions.tsx 101ms (unchanged)
+resources/js/Pages/Documents/DocumentStudio.tsx 478ms (unchanged)
+resources/js/Pages/Documents/Show.tsx 115ms (unchanged)
+resources/js/Pages/Documents/studio-types.ts 30ms (unchanged)
+resources/js/Pages/Intake/Index.tsx 146ms (unchanged)
+resources/js/Pages/Profile/Edit.tsx 70ms (unchanged)
+resources/js/Pages/Projects/Form.tsx 57ms (unchanged)
+resources/js/Pages/Projects/Index.tsx 30ms (unchanged)
+resources/js/Pages/Projects/Show.tsx 66ms (unchanged)
+resources/js/Pages/Reports/AccountLedger.tsx 14ms (unchanged)
+resources/js/Pages/Reports/BusinessAnalysis.tsx 89ms
+resources/js/Pages/Reports/Index.tsx 215ms (unchanged)
+resources/js/Pages/Tax/Calculation.tsx 49ms (unchanged)
+resources/js/Pages/Tax/Workspace.tsx 193ms (unchanged)
+resources/js/Pages/Transactions/Index.tsx 203ms (unchanged)
+resources/js/Pages/Transactions/Show.tsx 26ms (unchanged)
+scripts/final_accessibility_performance.mjs 164ms
+scripts/final_branding_regression.mjs 51ms
+scripts/final_browser_smoke.mjs 39ms (unchanged)
+scripts/final_browser_support.mjs 45ms (unchanged)
+scripts/final_daily_regression.mjs 109ms
+scripts/final_governance_acceptance.mjs 49ms
+scripts/final_intake_acceptance.mjs 26ms
+scripts/final_intake_ocr_probe.mjs 7ms (unchanged)
+scripts/final_pwa_auth_acceptance.mjs 56ms (unchanged)
+scripts/final_receipt_bill_acceptance.mjs 30ms (unchanged)
+scripts/final_restore_acceptance.mjs 38ms (unchanged)
+scripts/final_tax_width_probe.mjs 37ms (unchanged)
+scripts/final_workflow_acceptance.mjs 89ms (unchanged)
+scripts/pwa_management_test.mjs 32ms
+scripts/service_worker_test.mjs 58ms

@@ -1,85 +1,45 @@
+> **24 October 2026 — current document-system correction candidate:** [Current review](HANDOFF_TO_CHATGPT/CURRENT/DEPLOYMENT_READINESS.md) and [deployment manifest](DEPLOY_MANUAL/DEPLOYMENT_MANIFEST.md). Candidate 2026.10.24-documents.2 corrects mandatory signature-section visibility. See current reports for its fresh verification and package hashes. Source is an uncommitted working tree; no new hosted deployment has been performed. Earlier handoffs below are dated history.
+
+> **22 October 2026 â€” M3 local candidate:** [M3 handoff](hands-off%20to%20ChatGPT/M3_HANDOFF.md) covers secure business portability and non-destructive inspection. E08 execution and full parity remain partial. Nothing committed or deployed. Earlier dated handoffs remain below.
+
+> **22 October 2026 â€” M2 local candidate:** [M2 handoff](hands-off%20to%20ChatGPT/M2_HANDOFF.md) covers verified daily sales, contacts and transaction exports. Full parity remains partial; nothing deployed. Prior M1 and owner hosting documentation remain below.
+
 # TSL Business
 
-**Accounting Intelligence & Financial Management Platform**
+Latest local review: [Document Studio milestone](hands-off%20to%20ChatGPT/DOCUMENT_STUDIO_HANDOFF.md). This candidate has not been deployed; hosted notes below describe the earlier application state.
 
-> Bring your books. Keep your history. Run your business. Understand your numbers.
+Laravel 13, React 19, TypeScript and Inertia accounting application. Financial
+posting and reporting use deterministic ledger rules. Optional AI is currently off.
 
-This repository is the production rebuild foundation for TSL Business. It replaces the legacy browser-only prototype with a server-authoritative Laravel architecture while preserving the useful product workflows.
+**Start with [START_HERE.md](START_HERE.md).** The current package and hosted status
+are in [the current handoff](hands-off%20to%20ChatGPT/HOSTINGER_FINAL_HANDOFF.md).
+Temporary website: https://playfutures.eu.org.
 
-## Core product rule
+## Existing local project
 
-TSL Business is a **complete rule-based accounting system first**. AI is optional support through the separate NTK AI Engine API. If AI is disabled or unavailable, accounting, posting, reporting, migration review, banking, users, tax, projects and assets must continue to operate.
+PHP 8.4.1 or later is required. Installed dependencies, the local environment,
+storage and database have been preserved. Do not reset or reseed existing data
+just to start the application.
 
-## Stack
+Start locally:
 
-- Laravel 13 target / PHP 8.3+
-- React 19 + TypeScript + Inertia + Vite
-- MySQL/MariaDB for Hostinger production
-- Database sessions/cache/queues
-- PWA shell
-- External NTK AI Engine adapter
-- PhpSpreadsheet, DomPDF, PDFParser
+    php artisan serve --host=127.0.0.1 --port=8000
 
-## Implemented foundation
+Compile browser changes and verify the application:
 
-- Split-screen authentication, registration control, forgot/reset password
-- User profile preferences, Simple vs Professional mode, light/dark UI
-- Multi-company context, roles/permissions, administration settings
-- Integer-minor-unit money model
-- One authoritative double-entry journal and balancing invariant
-- Fiscal years, accounting periods and financial-close controls
-- Chart of Accounts, manual journals, trial balance
-- Quick Income & Expenses for non-accountants
-- Invoices, bills, quotes, proformas and credit-note architecture
-- VAT control-account posting
-- Receivables/payables payments and allocations with FX settlement design
-- Banking, statement imports and reconciliation foundation
-- Contacts, projects and fixed assets/depreciation
-- Ledger-derived P&L, Balance Sheet, Cash Flow and Trial Balance
-- Management PDF / Excel / CSV export foundation
-- Historical Financial Migration Studio with staged mapping/provenance
-- FY2023 acceptance fixture **not included in original received ZIP**; obtain separately and validate before claiming migration acceptance
-- Tax-regime/versioning architecture
-- Optional external AI Chat/Assist/Agent adapter with Free-First routing metadata
-- Audit/governance data model, approvals and notifications schema
-- API keys/webhooks data model
-- Attachment/signatory schema
-- Local disposable MySQL backup/restore verification with private-file checksums; hosted/company backup administration remains unfinished
-- Optional inventory/payroll data-model scaffolding
-- Responsive PWA-oriented visual shell
+    npm run build
+    php artisan test --compact
 
-## Local install
+## Where to work
 
-This package intentionally does **not** include `vendor/` or `node_modules/`.
+- Backend: app, routes, config, database.
+- Interface: resources/js and resources/css; compiled assets: public/build.
+- Architecture and rules: docs/ARCHITECTURE.md, docs/FEATURE_MATRIX.md,
+  docs/AI_RULES_FIRST_CONTRACT.md and docs/FINANCIAL_RANGE_POLICY.md.
+- Hosting entrypoint/routing: deployment/hostinger.
+- Current package, checks and report: hands-off to ChatGPT.
+- Historical packages/instructions: external archive described in START_HERE.md.
 
-```bash
-cp .env.example .env
-composer install
-php artisan key:generate
-npm ci
-php artisan migrate --seed
-php artisan storage:link
-npm run build
-php artisan serve
-```
-
-**No demo login or production credentials are seeded.** Register an owner in a properly isolated development environment after seeding permissions. Disable public registration before production launch unless explicitly required.
-
-## Verification
-
-Before accepting changes:
-
-```bash
-php scripts/pure_accounting_self_test.php
-python3 scripts/verify_management_fixture.py
-php artisan test
-npm run typecheck
-npm run build
-```
-
-See `BUILD_STATUS.md` and `HANDOFF_TO_ANTIGRAVITY_CODEX.md` before continuing.
-
-
-## Current verified handoff
-
-See `hands-off to ChatGPT/STATUS.md`, `TEST_RESULTS.md` and `FEATURE_PARITY.md` for the integrated release candidate and named post-merge evidence. Antigravity commit `a019a94` was merged through reviewed Git ancestry. Authentic FY2023, live provider, legal tax and hosted acceptance remain external gates; earlier build notes are historical. No production deployment is authorized by this repository.
+Private hosting inputs and account PDFs must stay outside Git and release archives.
+The temporary site was updated under the owner's authorization. Production go-live
+remains a separate authorization.

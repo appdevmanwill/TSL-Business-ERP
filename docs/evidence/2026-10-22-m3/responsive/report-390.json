@@ -1,0 +1,3800 @@
+{
+    "format": "tsl-business-inspection-report/v1",
+    "id": "2b7f27b2-5802-4835-8a75-94a580a75a03",
+    "status": "reviewed",
+    "generated_at": "2026-10-22T16:45:48+01:00",
+    "company": {
+        "name": "Synthetic Studio Company",
+        "base_currency": "NGN"
+    },
+    "actor": "Studio QA Owner",
+    "report": {
+        "manifest": {
+            "format": "tsl-business-portability",
+            "schema_version": 1,
+            "export_version": 1,
+            "package_id": "b02e5ac8-fc0f-4d55-a543-d5c19137fc73",
+            "generated_at": "2026-10-22T16:45:03+01:00",
+            "application": {
+                "version": "M3",
+                "revision": "22c2950de432a30e1d0857352e6566424dc6edda + uncommitted M3"
+            },
+            "source_company": {
+                "ref": "companies:526b094505beaa2fec0e3b0c0205b651",
+                "name": "Synthetic Studio Company",
+                "base_currency": "NGN"
+            },
+            "scope": "own",
+            "subject_actor_ref": "actors:1",
+            "sections": [
+                "accounts",
+                "actors",
+                "bank_accounts",
+                "business_document_lines",
+                "business_documents",
+                "companies",
+                "contacts",
+                "currency_rates",
+                "journal_entries",
+                "journal_lines",
+                "payment_allocations",
+                "payments",
+                "quick_transactions",
+                "signatories",
+                "tax_codes"
+            ],
+            "counts": {
+                "accounts": 6,
+                "actors": 1,
+                "bank_accounts": 1,
+                "business_document_lines": 44,
+                "business_documents": 20,
+                "companies": 1,
+                "contacts": 4,
+                "currency_rates": 5,
+                "journal_entries": 40,
+                "journal_lines": 80,
+                "payment_allocations": 19,
+                "payments": 19,
+                "quick_transactions": 9,
+                "signatories": 10,
+                "tax_codes": 1
+            },
+            "files": [
+                {
+                    "path": "records/accounts.jsonl",
+                    "kind": "records",
+                    "entity": "accounts",
+                    "bytes": 1721,
+                    "sha256": "8a1cc056824f918b20400ed1b6644f3e9ec380f344513db7e7db598a05bf7516",
+                    "records": 6
+                },
+                {
+                    "path": "records/actors.jsonl",
+                    "kind": "records",
+                    "entity": "actors",
+                    "bytes": 123,
+                    "sha256": "4ff55e7cf3f29911984231d35b5a88b17a76ccffa63e0a32fa273e421b583505",
+                    "records": 1
+                },
+                {
+                    "path": "records/bank_accounts.jsonl",
+                    "kind": "records",
+                    "entity": "bank_accounts",
+                    "bytes": 310,
+                    "sha256": "f5a53222142b54d3faf5d85db740899cd3bd008851c8bc19423977d26b59c911",
+                    "records": 1
+                },
+                {
+                    "path": "records/business_document_lines.jsonl",
+                    "kind": "records",
+                    "entity": "business_document_lines",
+                    "bytes": 25324,
+                    "sha256": "f048533dd6ca4be62b420e97c461e11266b5481a8fa09633364a3b068e1ba232",
+                    "records": 44
+                },
+                {
+                    "path": "records/business_documents.jsonl",
+                    "kind": "records",
+                    "entity": "business_documents",
+                    "bytes": 110229,
+                    "sha256": "a89525db716659507de03b405555251d5dec7355f45ca9f3da7c5c8f530fe3a4",
+                    "records": 20
+                },
+                {
+                    "path": "records/companies.jsonl",
+                    "kind": "records",
+                    "entity": "companies",
+                    "bytes": 527,
+                    "sha256": "ea617dfd24d8dd3f630626b036f07ef6d145a63b8d992882f8994f38fecc2378",
+                    "records": 1
+                },
+                {
+                    "path": "records/contacts.jsonl",
+                    "kind": "records",
+                    "entity": "contacts",
+                    "bytes": 1780,
+                    "sha256": "c98fdd0469df98441c1a7c67f1ad84339cb5cfb01c0805f221fed1ccccd70b66",
+                    "records": 4
+                },
+                {
+                    "path": "records/currency_rates.jsonl",
+                    "kind": "records",
+                    "entity": "currency_rates",
+                    "bytes": 1657,
+                    "sha256": "3989070a5f7281c5496a8a908e6a0a7aa77ea773f8243509569c0b0cbd28ec4a",
+                    "records": 5
+                },
+                {
+                    "path": "records/journal_entries.jsonl",
+                    "kind": "records",
+                    "entity": "journal_entries",
+                    "bytes": 19135,
+                    "sha256": "bf3f30f38de7eec3fe75e6d78e46485ddc1d0fa3bd47ce37bef88ed20180154b",
+                    "records": 40
+                },
+                {
+                    "path": "records/journal_lines.jsonl",
+                    "kind": "records",
+                    "entity": "journal_lines",
+                    "bytes": 27073,
+                    "sha256": "ef0158e93aa6c7042ad949d63910d387421381facaba03d0ee8ff97636b8e402",
+                    "records": 80
+                },
+                {
+                    "path": "records/payment_allocations.jsonl",
+                    "kind": "records",
+                    "entity": "payment_allocations",
+                    "bytes": 6518,
+                    "sha256": "cb75077362e909c9c46d60e065ef56a444c9a44bd99514087ea781e0753a3443",
+                    "records": 19
+                },
+                {
+                    "path": "records/payments.jsonl",
+                    "kind": "records",
+                    "entity": "payments",
+                    "bytes": 9852,
+                    "sha256": "87da48d930abfd30b1345eaa645f38802e1b8c79a1656fae8593629fe11359c2",
+                    "records": 19
+                },
+                {
+                    "path": "records/quick_transactions.jsonl",
+                    "kind": "records",
+                    "entity": "quick_transactions",
+                    "bytes": 5811,
+                    "sha256": "71d75fc6d5fbbab2dd43fb8324dea042af7afa9c97522827b16b6445f8d4bb0b",
+                    "records": 9
+                },
+                {
+                    "path": "files/1e6094c4-3af7-42ac-8c73-14ba0d12633a.png",
+                    "kind": "branding",
+                    "bytes": 2097,
+                    "sha256": "60a28ce0e181516a1775b697f90cfaad1f9153992c5b3703d62dc2cbb0585cc3",
+                    "mime_type": "image/png",
+                    "record_ref": "signatories:1",
+                    "role": "signature"
+                },
+                {
+                    "path": "records/signatories.jsonl",
+                    "kind": "records",
+                    "entity": "signatories",
+                    "bytes": 2593,
+                    "sha256": "2d4321b7aa3f0ff23c3cd6b0526c813c8c44b709d810d8fd30d9bf7d89f5f462",
+                    "records": 10
+                },
+                {
+                    "path": "records/tax_codes.jsonl",
+                    "kind": "records",
+                    "entity": "tax_codes",
+                    "bytes": 292,
+                    "sha256": "39edfffc2f8cf1ec61db3ce67c1468f65c0752f18e7031077b9247374178268e",
+                    "records": 1
+                }
+            ],
+            "excluded_sections": [
+                "Only actor name/display_name descriptors are portable; passwords, tokens, sessions and user security/preferences are excluded.",
+                "Company memberships, roles and permission grants are not portable authority.",
+                "Sessions, password resets, cache, queues, failures, notifications, posting receipts and migration schema state are excluded.",
+                "API keys, webhooks/deliveries, SMTP, AI, encrypted settings, global/platform configuration and private storage paths are excluded.",
+                "Unknown metadata, audit before/after/metadata/IP/user-agent, migration summary/provenance, tax calculations/regime rules, payroll breakdown and report definitions are excluded; structured business fields remain available.",
+                "Dormant polymorphic approval execution is unsupported; issued signature confirmation is historical context only.",
+                "Attachment/branding/signature bytes require separately verified managed-file inventory; raw disk/path fields are excluded.",
+                "This format supports data export and non-destructive inspection. It does not grant import, posting, signing, privilege or overwrite authority."
+            ],
+            "accounting_policy": "history-only; no posting authority"
+        },
+        "errors": [],
+        "warnings": [
+            "Checksums verify package integrity; they do not authenticate its author.",
+            "Inspection does not import records, grant permissions or post accounting entries.",
+            "The review shows the first 200 mapping candidates. All record counts and reference checks cover the complete package; execution is unavailable.",
+            "Historical posted documents, journals, payments, tax/rate snapshots and signatures are read-only source history. No overwrite, repost, sequence reset or account creation is available."
+        ],
+        "counts": {
+            "accounts": 6,
+            "actors": 1,
+            "bank_accounts": 1,
+            "business_document_lines": 44,
+            "business_documents": 20,
+            "companies": 1,
+            "contacts": 4,
+            "currency_rates": 5,
+            "journal_entries": 40,
+            "journal_lines": 80,
+            "payment_allocations": 19,
+            "payments": 19,
+            "quick_transactions": 9,
+            "signatories": 10,
+            "tax_codes": 1
+        },
+        "attachments": [
+            {
+                "path": "files/1e6094c4-3af7-42ac-8c73-14ba0d12633a.png",
+                "kind": "branding",
+                "bytes": 2097,
+                "sha256": "60a28ce0e181516a1775b697f90cfaad1f9153992c5b3703d62dc2cbb0585cc3",
+                "mime_type": "image/png",
+                "record_ref": "signatories:1",
+                "role": "signature"
+            }
+        ],
+        "entities": [
+            {
+                "entity": "accounts",
+                "count": 6,
+                "new": 0,
+                "exact": 6,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "actors",
+                "count": 1,
+                "new": 1,
+                "exact": 0,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "bank_accounts",
+                "count": 1,
+                "new": 0,
+                "exact": 1,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "business_document_lines",
+                "count": 44,
+                "new": 0,
+                "exact": 44,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "business_documents",
+                "count": 20,
+                "new": 0,
+                "exact": 20,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "companies",
+                "count": 1,
+                "new": 0,
+                "exact": 1,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "contacts",
+                "count": 4,
+                "new": 0,
+                "exact": 4,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "currency_rates",
+                "count": 5,
+                "new": 0,
+                "exact": 5,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "journal_entries",
+                "count": 40,
+                "new": 0,
+                "exact": 40,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "journal_lines",
+                "count": 80,
+                "new": 0,
+                "exact": 80,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "payment_allocations",
+                "count": 19,
+                "new": 0,
+                "exact": 19,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "payments",
+                "count": 19,
+                "new": 0,
+                "exact": 19,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "quick_transactions",
+                "count": 9,
+                "new": 0,
+                "exact": 9,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "signatories",
+                "count": 10,
+                "new": 0,
+                "exact": 10,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "tax_codes",
+                "count": 1,
+                "new": 0,
+                "exact": 1,
+                "likely_duplicate": 0,
+                "conflict": 0
+            }
+        ],
+        "candidates": [
+            {
+                "source_ref": "accounts:1",
+                "entity": "accounts",
+                "label": "Cash & Bank",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:1",
+                        "label": "Cash & Bank"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "accounts:1"
+                ]
+            },
+            {
+                "source_ref": "accounts:2",
+                "entity": "accounts",
+                "label": "Accounts Receivable",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:2",
+                        "label": "Accounts Receivable"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "accounts:2"
+                ]
+            },
+            {
+                "source_ref": "accounts:3",
+                "entity": "accounts",
+                "label": "Input VAT",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:3",
+                        "label": "Input VAT"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "accounts:3"
+                ]
+            },
+            {
+                "source_ref": "accounts:9",
+                "entity": "accounts",
+                "label": "Output VAT",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:9",
+                        "label": "Output VAT"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "accounts:9"
+                ]
+            },
+            {
+                "source_ref": "accounts:13",
+                "entity": "accounts",
+                "label": "Sales Revenue",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:13",
+                        "label": "Sales Revenue"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "accounts:13"
+                ]
+            },
+            {
+                "source_ref": "accounts:16",
+                "entity": "accounts",
+                "label": "Operating Expenses",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:16",
+                        "label": "Operating Expenses"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "accounts:16"
+                ]
+            },
+            {
+                "source_ref": "actors:1",
+                "entity": "actors",
+                "label": "Studio QA Owner",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip"
+                ]
+            },
+            {
+                "source_ref": "bank_accounts:1",
+                "entity": "bank_accounts",
+                "label": "Synthetic company account",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "bank_accounts:1",
+                        "label": "Synthetic company account"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "bank_accounts:1"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:5",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:5",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:5",
+                        "label": "business_document_lines:5"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:5"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:6",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:6",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:6",
+                        "label": "business_document_lines:6"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:6"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:7",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:7",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:7",
+                        "label": "business_document_lines:7"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:7"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:8",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:8",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:8",
+                        "label": "business_document_lines:8"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:8"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:9",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:9",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:9",
+                        "label": "business_document_lines:9"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:9"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:10",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:10",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:10",
+                        "label": "business_document_lines:10"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:10"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:11",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:11",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:11",
+                        "label": "business_document_lines:11"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:11"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:12",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:12",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:12",
+                        "label": "business_document_lines:12"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:12"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:17",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:17",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:17",
+                        "label": "business_document_lines:17"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:17"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:18",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:18",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:18",
+                        "label": "business_document_lines:18"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:18"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:19",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:19",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:19",
+                        "label": "business_document_lines:19"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:19"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:20",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:20",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:20",
+                        "label": "business_document_lines:20"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:20"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:21",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:21",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:21",
+                        "label": "business_document_lines:21"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:21"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:22",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:22",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:22",
+                        "label": "business_document_lines:22"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:22"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:23",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:23",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:23",
+                        "label": "business_document_lines:23"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:23"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:24",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:24",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:24",
+                        "label": "business_document_lines:24"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:24"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:29",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:29",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:29",
+                        "label": "business_document_lines:29"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:29"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:30",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:30",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:30",
+                        "label": "business_document_lines:30"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:30"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:31",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:31",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:31",
+                        "label": "business_document_lines:31"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:31"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:32",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:32",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:32",
+                        "label": "business_document_lines:32"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:32"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:33",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:33",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:33",
+                        "label": "business_document_lines:33"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:33"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:34",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:34",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:34",
+                        "label": "business_document_lines:34"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:34"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:35",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:35",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:35",
+                        "label": "business_document_lines:35"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:35"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:36",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:36",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:36",
+                        "label": "business_document_lines:36"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:36"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:41",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:41",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:41",
+                        "label": "business_document_lines:41"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:41"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:42",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:42",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:42",
+                        "label": "business_document_lines:42"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:42"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:43",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:43",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:43",
+                        "label": "business_document_lines:43"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:43"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:44",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:44",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:44",
+                        "label": "business_document_lines:44"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:44"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:45",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:45",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:45",
+                        "label": "business_document_lines:45"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:45"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:46",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:46",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:46",
+                        "label": "business_document_lines:46"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:46"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:47",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:47",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:47",
+                        "label": "business_document_lines:47"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:47"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:48",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:48",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:48",
+                        "label": "business_document_lines:48"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:48"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:49",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:49",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:49",
+                        "label": "business_document_lines:49"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:49"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:50",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:50",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:50",
+                        "label": "business_document_lines:50"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:50"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:51",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:51",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:51",
+                        "label": "business_document_lines:51"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:51"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:52",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:52",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:52",
+                        "label": "business_document_lines:52"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:52"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:53",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:53",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:53",
+                        "label": "business_document_lines:53"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:53"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:54",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:54",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:54",
+                        "label": "business_document_lines:54"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:54"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:55",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:55",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:55",
+                        "label": "business_document_lines:55"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:55"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:56",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:56",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:56",
+                        "label": "business_document_lines:56"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:56"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:57",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:57",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:57",
+                        "label": "business_document_lines:57"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:57"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:58",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:58",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:58",
+                        "label": "business_document_lines:58"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:58"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:59",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:59",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:59",
+                        "label": "business_document_lines:59"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:59"
+                ]
+            },
+            {
+                "source_ref": "business_document_lines:60",
+                "entity": "business_document_lines",
+                "label": "business_document_lines:60",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_document_lines:60",
+                        "label": "business_document_lines:60"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_document_lines:60"
+                ]
+            },
+            {
+                "source_ref": "business_documents:1",
+                "entity": "business_documents",
+                "label": "QUO-000001",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:1",
+                        "label": "QUO-000001"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:1"
+                ]
+            },
+            {
+                "source_ref": "business_documents:2",
+                "entity": "business_documents",
+                "label": "INV-000001",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:2",
+                        "label": "INV-000001"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "business_documents:2"
+                ]
+            },
+            {
+                "source_ref": "business_documents:3",
+                "entity": "business_documents",
+                "label": "QUO-000002",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:3",
+                        "label": "QUO-000002"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:3"
+                ]
+            },
+            {
+                "source_ref": "business_documents:4",
+                "entity": "business_documents",
+                "label": "INV-000002",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:4",
+                        "label": "INV-000002"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "business_documents:4"
+                ]
+            },
+            {
+                "source_ref": "business_documents:5",
+                "entity": "business_documents",
+                "label": "QUO-000003",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:5",
+                        "label": "QUO-000003"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:5"
+                ]
+            },
+            {
+                "source_ref": "business_documents:6",
+                "entity": "business_documents",
+                "label": "INV-000003",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:6",
+                        "label": "INV-000003"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "business_documents:6"
+                ]
+            },
+            {
+                "source_ref": "business_documents:7",
+                "entity": "business_documents",
+                "label": "QUO-000004",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:7",
+                        "label": "QUO-000004"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:7"
+                ]
+            },
+            {
+                "source_ref": "business_documents:8",
+                "entity": "business_documents",
+                "label": "INV-000004",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:8",
+                        "label": "INV-000004"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "business_documents:8"
+                ]
+            },
+            {
+                "source_ref": "business_documents:9",
+                "entity": "business_documents",
+                "label": "INV-000005",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:9",
+                        "label": "INV-000005"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:9"
+                ]
+            },
+            {
+                "source_ref": "business_documents:10",
+                "entity": "business_documents",
+                "label": "INV-000006",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:10",
+                        "label": "INV-000006"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:10"
+                ]
+            },
+            {
+                "source_ref": "business_documents:11",
+                "entity": "business_documents",
+                "label": "INV-000007",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:11",
+                        "label": "INV-000007"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:11"
+                ]
+            },
+            {
+                "source_ref": "business_documents:12",
+                "entity": "business_documents",
+                "label": "INV-000008",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:12",
+                        "label": "INV-000008"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:12"
+                ]
+            },
+            {
+                "source_ref": "business_documents:13",
+                "entity": "business_documents",
+                "label": "INV-000009",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:13",
+                        "label": "INV-000009"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:13"
+                ]
+            },
+            {
+                "source_ref": "business_documents:14",
+                "entity": "business_documents",
+                "label": "INV-000010",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:14",
+                        "label": "INV-000010"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:14"
+                ]
+            },
+            {
+                "source_ref": "business_documents:15",
+                "entity": "business_documents",
+                "label": "INV-000011",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:15",
+                        "label": "INV-000011"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:15"
+                ]
+            },
+            {
+                "source_ref": "business_documents:16",
+                "entity": "business_documents",
+                "label": "INV-000012",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:16",
+                        "label": "INV-000012"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:16"
+                ]
+            },
+            {
+                "source_ref": "business_documents:17",
+                "entity": "business_documents",
+                "label": "INV-000013",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:17",
+                        "label": "INV-000013"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:17"
+                ]
+            },
+            {
+                "source_ref": "business_documents:18",
+                "entity": "business_documents",
+                "label": "INV-000014",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:18",
+                        "label": "INV-000014"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:18"
+                ]
+            },
+            {
+                "source_ref": "business_documents:19",
+                "entity": "business_documents",
+                "label": "INV-000015",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:19",
+                        "label": "INV-000015"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:19"
+                ]
+            },
+            {
+                "source_ref": "business_documents:20",
+                "entity": "business_documents",
+                "label": "INV-000016",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "business_documents:20",
+                        "label": "INV-000016"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "business_documents:20"
+                ]
+            },
+            {
+                "source_ref": "companies:526b094505beaa2fec0e3b0c0205b651",
+                "entity": "companies",
+                "label": "Synthetic Studio Company",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "companies:526b094505beaa2fec0e3b0c0205b651",
+                        "label": "Synthetic Studio Company"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "companies:526b094505beaa2fec0e3b0c0205b651"
+                ]
+            },
+            {
+                "source_ref": "contacts:1",
+                "entity": "contacts",
+                "label": "Automated QA 20261022121853 Customer",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "contacts:1",
+                        "label": "Automated QA 20261022121853 Customer"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "contacts:1"
+                ]
+            },
+            {
+                "source_ref": "contacts:2",
+                "entity": "contacts",
+                "label": "Automated QA 20261022122450 Customer",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "contacts:2",
+                        "label": "Automated QA 20261022122450 Customer"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "contacts:2"
+                ]
+            },
+            {
+                "source_ref": "contacts:3",
+                "entity": "contacts",
+                "label": "Automated QA 20261022123044 Customer",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "contacts:3",
+                        "label": "Automated QA 20261022123044 Customer"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "contacts:3"
+                ]
+            },
+            {
+                "source_ref": "contacts:4",
+                "entity": "contacts",
+                "label": "Automated QA 20261022124120 Customer",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "contacts:4",
+                        "label": "Automated QA 20261022124120 Customer"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "contacts:4"
+                ]
+            },
+            {
+                "source_ref": "currency_rates:1",
+                "entity": "currency_rates",
+                "label": "currency_rates:1",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "currency_rates:1",
+                        "label": "currency_rates:1"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "currency_rates:1"
+                ]
+            },
+            {
+                "source_ref": "currency_rates:2",
+                "entity": "currency_rates",
+                "label": "currency_rates:2",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "currency_rates:2",
+                        "label": "currency_rates:2"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "currency_rates:2"
+                ]
+            },
+            {
+                "source_ref": "currency_rates:3",
+                "entity": "currency_rates",
+                "label": "currency_rates:3",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "currency_rates:3",
+                        "label": "currency_rates:3"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "currency_rates:3"
+                ]
+            },
+            {
+                "source_ref": "currency_rates:4",
+                "entity": "currency_rates",
+                "label": "currency_rates:4",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "currency_rates:4",
+                        "label": "currency_rates:4"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "currency_rates:4"
+                ]
+            },
+            {
+                "source_ref": "currency_rates:5",
+                "entity": "currency_rates",
+                "label": "currency_rates:5",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "currency_rates:5",
+                        "label": "currency_rates:5"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "currency_rates:5"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:1",
+                "entity": "journal_entries",
+                "label": "JRN-000001",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:1",
+                        "label": "JRN-000001"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:1"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:2",
+                "entity": "journal_entries",
+                "label": "JRN-000002",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:2",
+                        "label": "JRN-000002"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:2"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:3",
+                "entity": "journal_entries",
+                "label": "JRN-000003",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:3",
+                        "label": "JRN-000003"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:3"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:4",
+                "entity": "journal_entries",
+                "label": "JRN-000004",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:4",
+                        "label": "JRN-000004"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:4"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:5",
+                "entity": "journal_entries",
+                "label": "JRN-000005",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:5",
+                        "label": "JRN-000005"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:5"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:6",
+                "entity": "journal_entries",
+                "label": "JRN-000006",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:6",
+                        "label": "JRN-000006"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:6"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:7",
+                "entity": "journal_entries",
+                "label": "JRN-000007",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:7",
+                        "label": "JRN-000007"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:7"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:8",
+                "entity": "journal_entries",
+                "label": "JRN-000008",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:8",
+                        "label": "JRN-000008"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:8"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:9",
+                "entity": "journal_entries",
+                "label": "JRN-000009",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:9",
+                        "label": "JRN-000009"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:9"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:10",
+                "entity": "journal_entries",
+                "label": "JRN-000010",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:10",
+                        "label": "JRN-000010"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:10"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:11",
+                "entity": "journal_entries",
+                "label": "JRN-000011",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:11",
+                        "label": "JRN-000011"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:11"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:12",
+                "entity": "journal_entries",
+                "label": "JRN-000012",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:12",
+                        "label": "JRN-000012"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:12"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:13",
+                "entity": "journal_entries",
+                "label": "JRN-000013",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:13",
+                        "label": "JRN-000013"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:13"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:14",
+                "entity": "journal_entries",
+                "label": "JRN-000014",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:14",
+                        "label": "JRN-000014"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:14"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:15",
+                "entity": "journal_entries",
+                "label": "JRN-000015",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:15",
+                        "label": "JRN-000015"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:15"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:16",
+                "entity": "journal_entries",
+                "label": "JRN-000016",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:16",
+                        "label": "JRN-000016"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:16"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:17",
+                "entity": "journal_entries",
+                "label": "JRN-000017",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:17",
+                        "label": "JRN-000017"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:17"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:18",
+                "entity": "journal_entries",
+                "label": "JRN-000018",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:18",
+                        "label": "JRN-000018"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:18"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:19",
+                "entity": "journal_entries",
+                "label": "JRN-000019",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:19",
+                        "label": "JRN-000019"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:19"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:20",
+                "entity": "journal_entries",
+                "label": "JRN-000020",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:20",
+                        "label": "JRN-000020"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:20"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:21",
+                "entity": "journal_entries",
+                "label": "JRN-000021",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:21",
+                        "label": "JRN-000021"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:21"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:22",
+                "entity": "journal_entries",
+                "label": "JRN-000022",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:22",
+                        "label": "JRN-000022"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:22"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:23",
+                "entity": "journal_entries",
+                "label": "JRN-000023",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:23",
+                        "label": "JRN-000023"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:23"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:24",
+                "entity": "journal_entries",
+                "label": "JRN-000024",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:24",
+                        "label": "JRN-000024"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:24"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:25",
+                "entity": "journal_entries",
+                "label": "JRN-000025",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:25",
+                        "label": "JRN-000025"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:25"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:26",
+                "entity": "journal_entries",
+                "label": "JRN-000026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:26",
+                        "label": "JRN-000026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:26"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:27",
+                "entity": "journal_entries",
+                "label": "JRN-000027",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:27",
+                        "label": "JRN-000027"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:27"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:28",
+                "entity": "journal_entries",
+                "label": "JRN-000028",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:28",
+                        "label": "JRN-000028"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:28"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:29",
+                "entity": "journal_entries",
+                "label": "JRN-000029",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:29",
+                        "label": "JRN-000029"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:29"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:30",
+                "entity": "journal_entries",
+                "label": "JRN-000030",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:30",
+                        "label": "JRN-000030"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:30"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:31",
+                "entity": "journal_entries",
+                "label": "JRN-000031",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:31",
+                        "label": "JRN-000031"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:31"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:32",
+                "entity": "journal_entries",
+                "label": "JRN-000032",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:32",
+                        "label": "JRN-000032"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:32"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:33",
+                "entity": "journal_entries",
+                "label": "JRN-000033",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:33",
+                        "label": "JRN-000033"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:33"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:34",
+                "entity": "journal_entries",
+                "label": "JRN-000034",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:34",
+                        "label": "JRN-000034"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:34"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:35",
+                "entity": "journal_entries",
+                "label": "JRN-000035",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:35",
+                        "label": "JRN-000035"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:35"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:36",
+                "entity": "journal_entries",
+                "label": "JRN-000036",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:36",
+                        "label": "JRN-000036"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:36"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:37",
+                "entity": "journal_entries",
+                "label": "JRN-000037",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:37",
+                        "label": "JRN-000037"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:37"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:38",
+                "entity": "journal_entries",
+                "label": "JRN-000038",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:38",
+                        "label": "JRN-000038"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:38"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:39",
+                "entity": "journal_entries",
+                "label": "JRN-000039",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:39",
+                        "label": "JRN-000039"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:39"
+                ]
+            },
+            {
+                "source_ref": "journal_entries:40",
+                "entity": "journal_entries",
+                "label": "JRN-000040",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_entries:40",
+                        "label": "JRN-000040"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_entries:40"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:1",
+                "entity": "journal_lines",
+                "label": "journal_lines:1",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:1",
+                        "label": "journal_lines:1"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:1"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:2",
+                "entity": "journal_lines",
+                "label": "journal_lines:2",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:2",
+                        "label": "journal_lines:2"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:2"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:3",
+                "entity": "journal_lines",
+                "label": "journal_lines:3",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:3",
+                        "label": "journal_lines:3"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:3"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:4",
+                "entity": "journal_lines",
+                "label": "journal_lines:4",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:4",
+                        "label": "journal_lines:4"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:4"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:5",
+                "entity": "journal_lines",
+                "label": "journal_lines:5",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:5",
+                        "label": "journal_lines:5"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:5"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:6",
+                "entity": "journal_lines",
+                "label": "journal_lines:6",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:6",
+                        "label": "journal_lines:6"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:6"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:7",
+                "entity": "journal_lines",
+                "label": "journal_lines:7",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:7",
+                        "label": "journal_lines:7"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:7"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:8",
+                "entity": "journal_lines",
+                "label": "journal_lines:8",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:8",
+                        "label": "journal_lines:8"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:8"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:9",
+                "entity": "journal_lines",
+                "label": "journal_lines:9",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:9",
+                        "label": "journal_lines:9"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:9"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:10",
+                "entity": "journal_lines",
+                "label": "journal_lines:10",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:10",
+                        "label": "journal_lines:10"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:10"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:11",
+                "entity": "journal_lines",
+                "label": "journal_lines:11",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:11",
+                        "label": "journal_lines:11"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:11"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:12",
+                "entity": "journal_lines",
+                "label": "journal_lines:12",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:12",
+                        "label": "journal_lines:12"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:12"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:13",
+                "entity": "journal_lines",
+                "label": "journal_lines:13",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:13",
+                        "label": "journal_lines:13"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:13"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:14",
+                "entity": "journal_lines",
+                "label": "journal_lines:14",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:14",
+                        "label": "journal_lines:14"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:14"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:15",
+                "entity": "journal_lines",
+                "label": "journal_lines:15",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:15",
+                        "label": "journal_lines:15"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:15"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:16",
+                "entity": "journal_lines",
+                "label": "journal_lines:16",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:16",
+                        "label": "journal_lines:16"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:16"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:17",
+                "entity": "journal_lines",
+                "label": "journal_lines:17",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:17",
+                        "label": "journal_lines:17"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:17"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:18",
+                "entity": "journal_lines",
+                "label": "journal_lines:18",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:18",
+                        "label": "journal_lines:18"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:18"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:19",
+                "entity": "journal_lines",
+                "label": "journal_lines:19",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:19",
+                        "label": "journal_lines:19"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:19"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:20",
+                "entity": "journal_lines",
+                "label": "journal_lines:20",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:20",
+                        "label": "journal_lines:20"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:20"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:21",
+                "entity": "journal_lines",
+                "label": "journal_lines:21",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:21",
+                        "label": "journal_lines:21"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:21"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:22",
+                "entity": "journal_lines",
+                "label": "journal_lines:22",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:22",
+                        "label": "journal_lines:22"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:22"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:23",
+                "entity": "journal_lines",
+                "label": "journal_lines:23",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:23",
+                        "label": "journal_lines:23"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:23"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:24",
+                "entity": "journal_lines",
+                "label": "journal_lines:24",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:24",
+                        "label": "journal_lines:24"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:24"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:25",
+                "entity": "journal_lines",
+                "label": "journal_lines:25",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:25",
+                        "label": "journal_lines:25"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:25"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:26",
+                "entity": "journal_lines",
+                "label": "journal_lines:26",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:26",
+                        "label": "journal_lines:26"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:26"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:27",
+                "entity": "journal_lines",
+                "label": "journal_lines:27",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:27",
+                        "label": "journal_lines:27"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:27"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:28",
+                "entity": "journal_lines",
+                "label": "journal_lines:28",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:28",
+                        "label": "journal_lines:28"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:28"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:29",
+                "entity": "journal_lines",
+                "label": "journal_lines:29",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:29",
+                        "label": "journal_lines:29"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:29"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:30",
+                "entity": "journal_lines",
+                "label": "journal_lines:30",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:30",
+                        "label": "journal_lines:30"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:30"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:31",
+                "entity": "journal_lines",
+                "label": "journal_lines:31",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:31",
+                        "label": "journal_lines:31"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:31"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:32",
+                "entity": "journal_lines",
+                "label": "journal_lines:32",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:32",
+                        "label": "journal_lines:32"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:32"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:33",
+                "entity": "journal_lines",
+                "label": "journal_lines:33",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:33",
+                        "label": "journal_lines:33"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:33"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:34",
+                "entity": "journal_lines",
+                "label": "journal_lines:34",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:34",
+                        "label": "journal_lines:34"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:34"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:35",
+                "entity": "journal_lines",
+                "label": "journal_lines:35",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:35",
+                        "label": "journal_lines:35"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:35"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:36",
+                "entity": "journal_lines",
+                "label": "journal_lines:36",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:36",
+                        "label": "journal_lines:36"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:36"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:37",
+                "entity": "journal_lines",
+                "label": "journal_lines:37",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:37",
+                        "label": "journal_lines:37"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:37"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:38",
+                "entity": "journal_lines",
+                "label": "journal_lines:38",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:38",
+                        "label": "journal_lines:38"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:38"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:39",
+                "entity": "journal_lines",
+                "label": "journal_lines:39",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:39",
+                        "label": "journal_lines:39"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:39"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:40",
+                "entity": "journal_lines",
+                "label": "journal_lines:40",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:40",
+                        "label": "journal_lines:40"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:40"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:41",
+                "entity": "journal_lines",
+                "label": "journal_lines:41",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:41",
+                        "label": "journal_lines:41"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:41"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:42",
+                "entity": "journal_lines",
+                "label": "journal_lines:42",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:42",
+                        "label": "journal_lines:42"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:42"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:43",
+                "entity": "journal_lines",
+                "label": "journal_lines:43",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:43",
+                        "label": "journal_lines:43"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:43"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:44",
+                "entity": "journal_lines",
+                "label": "journal_lines:44",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:44",
+                        "label": "journal_lines:44"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:44"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:45",
+                "entity": "journal_lines",
+                "label": "journal_lines:45",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:45",
+                        "label": "journal_lines:45"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:45"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:46",
+                "entity": "journal_lines",
+                "label": "journal_lines:46",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:46",
+                        "label": "journal_lines:46"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:46"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:47",
+                "entity": "journal_lines",
+                "label": "journal_lines:47",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:47",
+                        "label": "journal_lines:47"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:47"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:48",
+                "entity": "journal_lines",
+                "label": "journal_lines:48",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:48",
+                        "label": "journal_lines:48"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:48"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:49",
+                "entity": "journal_lines",
+                "label": "journal_lines:49",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:49",
+                        "label": "journal_lines:49"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:49"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:50",
+                "entity": "journal_lines",
+                "label": "journal_lines:50",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:50",
+                        "label": "journal_lines:50"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:50"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:51",
+                "entity": "journal_lines",
+                "label": "journal_lines:51",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:51",
+                        "label": "journal_lines:51"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:51"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:52",
+                "entity": "journal_lines",
+                "label": "journal_lines:52",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:52",
+                        "label": "journal_lines:52"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:52"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:53",
+                "entity": "journal_lines",
+                "label": "journal_lines:53",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:53",
+                        "label": "journal_lines:53"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:53"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:54",
+                "entity": "journal_lines",
+                "label": "journal_lines:54",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:54",
+                        "label": "journal_lines:54"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:54"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:55",
+                "entity": "journal_lines",
+                "label": "journal_lines:55",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:55",
+                        "label": "journal_lines:55"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:55"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:56",
+                "entity": "journal_lines",
+                "label": "journal_lines:56",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:56",
+                        "label": "journal_lines:56"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:56"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:57",
+                "entity": "journal_lines",
+                "label": "journal_lines:57",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:57",
+                        "label": "journal_lines:57"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:57"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:58",
+                "entity": "journal_lines",
+                "label": "journal_lines:58",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:58",
+                        "label": "journal_lines:58"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:58"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:59",
+                "entity": "journal_lines",
+                "label": "journal_lines:59",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:59",
+                        "label": "journal_lines:59"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:59"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:60",
+                "entity": "journal_lines",
+                "label": "journal_lines:60",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:60",
+                        "label": "journal_lines:60"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:60"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:61",
+                "entity": "journal_lines",
+                "label": "journal_lines:61",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:61",
+                        "label": "journal_lines:61"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:61"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:62",
+                "entity": "journal_lines",
+                "label": "journal_lines:62",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:62",
+                        "label": "journal_lines:62"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:62"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:63",
+                "entity": "journal_lines",
+                "label": "journal_lines:63",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:63",
+                        "label": "journal_lines:63"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:63"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:64",
+                "entity": "journal_lines",
+                "label": "journal_lines:64",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:64",
+                        "label": "journal_lines:64"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:64"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:65",
+                "entity": "journal_lines",
+                "label": "journal_lines:65",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:65",
+                        "label": "journal_lines:65"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:65"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:66",
+                "entity": "journal_lines",
+                "label": "journal_lines:66",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:66",
+                        "label": "journal_lines:66"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:66"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:67",
+                "entity": "journal_lines",
+                "label": "journal_lines:67",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:67",
+                        "label": "journal_lines:67"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:67"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:68",
+                "entity": "journal_lines",
+                "label": "journal_lines:68",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:68",
+                        "label": "journal_lines:68"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:68"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:69",
+                "entity": "journal_lines",
+                "label": "journal_lines:69",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:69",
+                        "label": "journal_lines:69"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:69"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:70",
+                "entity": "journal_lines",
+                "label": "journal_lines:70",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:70",
+                        "label": "journal_lines:70"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:70"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:71",
+                "entity": "journal_lines",
+                "label": "journal_lines:71",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:71",
+                        "label": "journal_lines:71"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:71"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:72",
+                "entity": "journal_lines",
+                "label": "journal_lines:72",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:72",
+                        "label": "journal_lines:72"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:72"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:73",
+                "entity": "journal_lines",
+                "label": "journal_lines:73",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:73",
+                        "label": "journal_lines:73"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:73"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:74",
+                "entity": "journal_lines",
+                "label": "journal_lines:74",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:74",
+                        "label": "journal_lines:74"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:74"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:75",
+                "entity": "journal_lines",
+                "label": "journal_lines:75",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:75",
+                        "label": "journal_lines:75"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:75"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:76",
+                "entity": "journal_lines",
+                "label": "journal_lines:76",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:76",
+                        "label": "journal_lines:76"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:76"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:77",
+                "entity": "journal_lines",
+                "label": "journal_lines:77",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:77",
+                        "label": "journal_lines:77"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:77"
+                ]
+            },
+            {
+                "source_ref": "journal_lines:78",
+                "entity": "journal_lines",
+                "label": "journal_lines:78",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "journal_lines:78",
+                        "label": "journal_lines:78"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "journal_lines:78"
+                ]
+            }
+        ],
+        "external_dependencies": [
+            "Only actor name/display_name descriptors are portable; passwords, tokens, sessions and user security/preferences are excluded.",
+            "Company memberships, roles and permission grants are not portable authority.",
+            "Sessions, password resets, cache, queues, failures, notifications, posting receipts and migration schema state are excluded.",
+            "API keys, webhooks/deliveries, SMTP, AI, encrypted settings, global/platform configuration and private storage paths are excluded.",
+            "Unknown metadata, audit before/after/metadata/IP/user-agent, migration summary/provenance, tax calculations/regime rules, payroll breakdown and report definitions are excluded; structured business fields remain available.",
+            "Dormant polymorphic approval execution is unsupported; issued signature confirmation is historical context only.",
+            "Attachment/branding/signature bytes require separately verified managed-file inventory; raw disk/path fields are excluded.",
+            "This format supports data export and non-destructive inspection. It does not grant import, posting, signing, privilege or overwrite authority."
+        ],
+        "plan": {
+            "fingerprint": "15070cfd5c18cce507400aa76ec3cd6ea65918996b7ff97f8f2b56dfef073784",
+            "expires_at": "2026-10-22T17:15:52+01:00",
+            "summary": {
+                "created": 0,
+                "mapped": 0,
+                "skipped": 200,
+                "proposed_new": 0,
+                "journals_posted": 0
+            },
+            "choices": {
+                "accounts:1": "skip",
+                "accounts:13": "skip",
+                "accounts:16": "skip",
+                "accounts:2": "skip",
+                "accounts:3": "skip",
+                "accounts:9": "skip",
+                "actors:1": "skip",
+                "bank_accounts:1": "skip",
+                "business_document_lines:10": "skip",
+                "business_document_lines:11": "skip",
+                "business_document_lines:12": "skip",
+                "business_document_lines:17": "skip",
+                "business_document_lines:18": "skip",
+                "business_document_lines:19": "skip",
+                "business_document_lines:20": "skip",
+                "business_document_lines:21": "skip",
+                "business_document_lines:22": "skip",
+                "business_document_lines:23": "skip",
+                "business_document_lines:24": "skip",
+                "business_document_lines:29": "skip",
+                "business_document_lines:30": "skip",
+                "business_document_lines:31": "skip",
+                "business_document_lines:32": "skip",
+                "business_document_lines:33": "skip",
+                "business_document_lines:34": "skip",
+                "business_document_lines:35": "skip",
+                "business_document_lines:36": "skip",
+                "business_document_lines:41": "skip",
+                "business_document_lines:42": "skip",
+                "business_document_lines:43": "skip",
+                "business_document_lines:44": "skip",
+                "business_document_lines:45": "skip",
+                "business_document_lines:46": "skip",
+                "business_document_lines:47": "skip",
+                "business_document_lines:48": "skip",
+                "business_document_lines:49": "skip",
+                "business_document_lines:5": "skip",
+                "business_document_lines:50": "skip",
+                "business_document_lines:51": "skip",
+                "business_document_lines:52": "skip",
+                "business_document_lines:53": "skip",
+                "business_document_lines:54": "skip",
+                "business_document_lines:55": "skip",
+                "business_document_lines:56": "skip",
+                "business_document_lines:57": "skip",
+                "business_document_lines:58": "skip",
+                "business_document_lines:59": "skip",
+                "business_document_lines:6": "skip",
+                "business_document_lines:60": "skip",
+                "business_document_lines:7": "skip",
+                "business_document_lines:8": "skip",
+                "business_document_lines:9": "skip",
+                "business_documents:1": "skip",
+                "business_documents:10": "skip",
+                "business_documents:11": "skip",
+                "business_documents:12": "skip",
+                "business_documents:13": "skip",
+                "business_documents:14": "skip",
+                "business_documents:15": "skip",
+                "business_documents:16": "skip",
+                "business_documents:17": "skip",
+                "business_documents:18": "skip",
+                "business_documents:19": "skip",
+                "business_documents:2": "skip",
+                "business_documents:20": "skip",
+                "business_documents:3": "skip",
+                "business_documents:4": "skip",
+                "business_documents:5": "skip",
+                "business_documents:6": "skip",
+                "business_documents:7": "skip",
+                "business_documents:8": "skip",
+                "business_documents:9": "skip",
+                "companies:526b094505beaa2fec0e3b0c0205b651": "skip",
+                "contacts:1": "skip",
+                "contacts:2": "skip",
+                "contacts:3": "skip",
+                "contacts:4": "skip",
+                "currency_rates:1": "skip",
+                "currency_rates:2": "skip",
+                "currency_rates:3": "skip",
+                "currency_rates:4": "skip",
+                "currency_rates:5": "skip",
+                "journal_entries:1": "skip",
+                "journal_entries:10": "skip",
+                "journal_entries:11": "skip",
+                "journal_entries:12": "skip",
+                "journal_entries:13": "skip",
+                "journal_entries:14": "skip",
+                "journal_entries:15": "skip",
+                "journal_entries:16": "skip",
+                "journal_entries:17": "skip",
+                "journal_entries:18": "skip",
+                "journal_entries:19": "skip",
+                "journal_entries:2": "skip",
+                "journal_entries:20": "skip",
+                "journal_entries:21": "skip",
+                "journal_entries:22": "skip",
+                "journal_entries:23": "skip",
+                "journal_entries:24": "skip",
+                "journal_entries:25": "skip",
+                "journal_entries:26": "skip",
+                "journal_entries:27": "skip",
+                "journal_entries:28": "skip",
+                "journal_entries:29": "skip",
+                "journal_entries:3": "skip",
+                "journal_entries:30": "skip",
+                "journal_entries:31": "skip",
+                "journal_entries:32": "skip",
+                "journal_entries:33": "skip",
+                "journal_entries:34": "skip",
+                "journal_entries:35": "skip",
+                "journal_entries:36": "skip",
+                "journal_entries:37": "skip",
+                "journal_entries:38": "skip",
+                "journal_entries:39": "skip",
+                "journal_entries:4": "skip",
+                "journal_entries:40": "skip",
+                "journal_entries:5": "skip",
+                "journal_entries:6": "skip",
+                "journal_entries:7": "skip",
+                "journal_entries:8": "skip",
+                "journal_entries:9": "skip",
+                "journal_lines:1": "skip",
+                "journal_lines:10": "skip",
+                "journal_lines:11": "skip",
+                "journal_lines:12": "skip",
+                "journal_lines:13": "skip",
+                "journal_lines:14": "skip",
+                "journal_lines:15": "skip",
+                "journal_lines:16": "skip",
+                "journal_lines:17": "skip",
+                "journal_lines:18": "skip",
+                "journal_lines:19": "skip",
+                "journal_lines:2": "skip",
+                "journal_lines:20": "skip",
+                "journal_lines:21": "skip",
+                "journal_lines:22": "skip",
+                "journal_lines:23": "skip",
+                "journal_lines:24": "skip",
+                "journal_lines:25": "skip",
+                "journal_lines:26": "skip",
+                "journal_lines:27": "skip",
+                "journal_lines:28": "skip",
+                "journal_lines:29": "skip",
+                "journal_lines:3": "skip",
+                "journal_lines:30": "skip",
+                "journal_lines:31": "skip",
+                "journal_lines:32": "skip",
+                "journal_lines:33": "skip",
+                "journal_lines:34": "skip",
+                "journal_lines:35": "skip",
+                "journal_lines:36": "skip",
+                "journal_lines:37": "skip",
+                "journal_lines:38": "skip",
+                "journal_lines:39": "skip",
+                "journal_lines:4": "skip",
+                "journal_lines:40": "skip",
+                "journal_lines:41": "skip",
+                "journal_lines:42": "skip",
+                "journal_lines:43": "skip",
+                "journal_lines:44": "skip",
+                "journal_lines:45": "skip",
+                "journal_lines:46": "skip",
+                "journal_lines:47": "skip",
+                "journal_lines:48": "skip",
+                "journal_lines:49": "skip",
+                "journal_lines:5": "skip",
+                "journal_lines:50": "skip",
+                "journal_lines:51": "skip",
+                "journal_lines:52": "skip",
+                "journal_lines:53": "skip",
+                "journal_lines:54": "skip",
+                "journal_lines:55": "skip",
+                "journal_lines:56": "skip",
+                "journal_lines:57": "skip",
+                "journal_lines:58": "skip",
+                "journal_lines:59": "skip",
+                "journal_lines:6": "skip",
+                "journal_lines:60": "skip",
+                "journal_lines:61": "skip",
+                "journal_lines:62": "skip",
+                "journal_lines:63": "skip",
+                "journal_lines:64": "skip",
+                "journal_lines:65": "skip",
+                "journal_lines:66": "skip",
+                "journal_lines:67": "skip",
+                "journal_lines:68": "skip",
+                "journal_lines:69": "skip",
+                "journal_lines:7": "skip",
+                "journal_lines:70": "skip",
+                "journal_lines:71": "skip",
+                "journal_lines:72": "skip",
+                "journal_lines:73": "skip",
+                "journal_lines:74": "skip",
+                "journal_lines:75": "skip",
+                "journal_lines:76": "skip",
+                "journal_lines:77": "skip",
+                "journal_lines:78": "skip",
+                "journal_lines:8": "skip",
+                "journal_lines:9": "skip"
+            },
+            "status": "current",
+            "actor_id": 1,
+            "company_id": 1,
+            "target_fingerprint": "8777afae4f616c494a56d91c7f358eeaf6a19bf178cf8a07bcc10e4393533c83",
+            "package_sha256": "d31a050688c1f335424e40d1c491a50c8f279899e38319e360263e59ae137f79",
+            "execution_available": false
+        },
+        "execution_available": false,
+        "accounting_impact": "0 journals, payments, allocations, contacts or documents created. Inspection only.",
+        "foreign_company": false
+    }
+}

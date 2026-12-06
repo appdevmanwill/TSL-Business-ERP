@@ -1,0 +1,38 @@
+PASS Administrator delegates signatory authority through Settings
+PASS 1440px search controls fit
+PASS 1440px hidden reference remains searchable and absent from client output
+PASS 1440px sign review fits
+PASS 1440px authorised signature finalises real invoice posting
+PASS 1440px payment controls fit
+PASS 1440px final actions fit
+PASS 1440px output action touch targets are at least44px
+PASS 1440px partial then full receipt uses fresh retry key and exact remaining kobo
+PASS 1440px paid invoice PDF downloads
+PASS 768px search controls fit
+PASS 768px hidden reference remains searchable and absent from client output
+PASS 768px sign review fits
+PASS 768px authorised signature finalises real invoice posting
+PASS 768px payment controls fit
+PASS 768px final actions fit
+PASS 768px output action touch targets are at least44px
+PASS 768px partial then full receipt uses fresh retry key and exact remaining kobo
+PASS 768px paid invoice PDF downloads
+PASS 390px search controls fit
+PASS 390px hidden reference remains searchable and absent from client output
+PASS 390px sign review fits
+PASS 390px authorised signature finalises real invoice posting
+PASS 390px payment controls fit
+PASS 390px final actions fit
+PASS 390px output action touch targets are at least44px
+PASS 390px partial then full receipt uses fresh retry key and exact remaining kobo
+PASS 390px paid invoice PDF downloads
+PASS 320px search controls fit
+PASS 320px hidden reference remains searchable and absent from client output
+PASS 320px sign review fits
+PASS 320px authorised signature finalises real invoice posting
+PASS 320px payment controls fit
+PASS 320px final actions fit
+PASS 320px output action touch targets are at least44px
+PASS 320px partial then full receipt uses fresh retry key and exact remaining kobo
+PASS 320px paid invoice PDF downloads
+PASS 320px touch actions and preview work

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "intentional_deleted_tracked_paths": 857,
+  "deletions_match_preservation": true,
+  "source_utf8_files_checked": 393,
+  "source_encoding_errors": [],
+  "frozen_files_checked": 400,
+  "frozen_application_source_unchanged": true,
+  "qa_helper_overlay": {
+    "path": "scripts/service_worker_test.mjs",
+    "before": "5a3ae9c191754c53a211ebfb6be8ffbdf1b97f1170049418edd9660774023fc7",
+    "after": "8cf5cbfb8c60bb9d027ff93dbf5d70a8360078e5a4aa083276b9a38778e5c7ac",
+    "reason": "Default generated evidence now uses ignored testing storage instead of recreating a deliberately deleted legacy evidence file. Executable worker policy assertions unchanged; the helper was rerun PASS. PHP/frontend application/test source is unchanged."
+  },
+  "git_head": "22c2950de432a30e1d0857352e6566424dc6edda",
+  "qa_format_only_overlay": {
+    "path": "scripts/final_branding_regression.mjs",
+    "before": "2dcc1ec2442399390854ffafc2dd2bd1692e02d59cadc77a3deb3b0ea3cc99b0",
+    "after": "0ab337e38c8340f319a1bdad96b1381c66bb757d6228a8ed2bb5a22169cd6334",
+    "reason": "Final formatting check caught copied legacy QA script style; Prettier-only change. App/PHP/frontend source unchanged; its actual browser/PDF acceptance already passed."
+  }
+}

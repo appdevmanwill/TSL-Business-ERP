@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { Head, Link, useForm } from '@inertiajs/react';
-import AuthLayout from '@/Layouts/AuthLayout';
-import { Eye, EyeOff } from 'lucide-react';
+import React, { useState } from "react";
+import { Head, Link, useForm } from "@inertiajs/react";
+import AuthLayout from "@/Layouts/AuthLayout";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function ResetPassword({
   token,
@@ -14,14 +14,14 @@ export default function ResetPassword({
 
   const form = useForm({
     token,
-    email: email || '',
-    password: '',
-    password_confirmation: '',
+    email: email || "",
+    password: "",
+    password_confirmation: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    form.post('/reset-password');
+    form.post("/reset-password");
   };
 
   return (
@@ -31,7 +31,10 @@ export default function ResetPassword({
       <h2>Choose a New Password</h2>
       <p>Set a strong password with at least 10 characters.</p>
 
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <form
+        onSubmit={handleSubmit}
+        style={{ display: "flex", flexDirection: "column", gap: 14 }}
+      >
         <div className="form-group">
           <label htmlFor="email">Account Email</label>
           <input
@@ -40,59 +43,68 @@ export default function ResetPassword({
             value={form.data.email}
             readOnly
             className="text-muted"
-            style={{ background: 'var(--tsl-surface-soft)' }}
+            style={{ background: "var(--tsl-surface-soft)" }}
           />
         </div>
 
         <div className="form-group">
           <label htmlFor="password">New Password (min 10 characters)</label>
-          <div style={{ position: 'relative' }}>
+          <div style={{ position: "relative" }}>
             <input
               id="password"
-              type={showPassword ? 'text' : 'password'}
+              type={showPassword ? "text" : "password"}
               value={form.data.password}
-              onChange={e => form.setData('password', e.target.value)}
-              className={form.errors.password ? 'is-invalid' : ''}
+              onChange={(e) => form.setData("password", e.target.value)}
+              className={form.errors.password ? "is-invalid" : ""}
               placeholder="••••••••••••"
               required
               autoFocus
-              style={{ paddingRight: 40 }}
+              style={{ paddingRight: 52 }}
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               style={{
-                position: 'absolute',
+                position: "absolute",
                 right: 8,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                background: 'none',
-                border: 'none',
-                color: 'var(--tsl-text-muted)',
-                cursor: 'pointer',
+                top: "50%",
+                transform: "translateY(-50%)",
+                background: "none",
+                border: "none",
+                color: "var(--tsl-text-muted)",
+                cursor: "pointer",
                 padding: 4,
+                minWidth: 44,
+                minHeight: 44,
               }}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-pressed={showPassword}
+              aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
-          {form.errors.password && <div className="field-error">{form.errors.password}</div>}
+          {form.errors.password && (
+            <div className="field-error">{form.errors.password}</div>
+          )}
         </div>
 
         <div className="form-group">
           <label htmlFor="password_confirmation">Confirm New Password</label>
           <input
             id="password_confirmation"
-            type={showPassword ? 'text' : 'password'}
+            type={showPassword ? "text" : "password"}
             value={form.data.password_confirmation}
-            onChange={e => form.setData('password_confirmation', e.target.value)}
-            className={form.errors.password_confirmation ? 'is-invalid' : ''}
+            onChange={(e) =>
+              form.setData("password_confirmation", e.target.value)
+            }
+            className={form.errors.password_confirmation ? "is-invalid" : ""}
             placeholder="••••••••••••"
             required
           />
           {form.errors.password_confirmation && (
-            <div className="field-error">{form.errors.password_confirmation}</div>
+            <div className="field-error">
+              {form.errors.password_confirmation}
+            </div>
           )}
         </div>
 
@@ -100,14 +112,17 @@ export default function ResetPassword({
           type="submit"
           className="btn btn-primary btn-lg"
           disabled={form.processing}
-          style={{ width: '100%', marginTop: 8 }}
+          style={{ width: "100%", marginTop: 8 }}
         >
-          {form.processing ? 'Resetting Password...' : 'Reset Password'}
+          {form.processing ? "Resetting Password..." : "Reset Password"}
         </button>
       </form>
 
-      <div style={{ marginTop: 20, textAlign: 'center' }}>
-        <Link href="/login" style={{ fontSize: 13, color: 'var(--tsl-blue)', fontWeight: 600 }}>
+      <div style={{ marginTop: 20, textAlign: "center" }}>
+        <Link
+          href="/login"
+          style={{ fontSize: 13, color: "var(--tsl-blue)", fontWeight: 600 }}
+        >
           Back to Sign In
         </Link>
       </div>

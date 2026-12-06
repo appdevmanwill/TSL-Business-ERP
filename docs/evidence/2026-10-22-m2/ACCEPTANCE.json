@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "milestone": "M2 Priorities A-C - daily sales, contacts, transaction exports",
+  "programme_complete": false,
+  "sqlite": {
+    "tests": 224,
+    "assertions": 2932,
+    "status": "PASS"
+  },
+  "mysql": {
+    "tests": 224,
+    "assertions": 2932,
+    "status": "PASS"
+  },
+  "build": "PASS - TypeScript and Vite",
+  "browser": {
+    "daily": {
+      "status": "PASS",
+      "checks": 38,
+      "evidence": "daily/acceptance.json"
+    },
+    "contacts": {
+      "status": "PASS",
+      "checks": 26,
+      "evidence": "contacts/contact-browser-acceptance.json"
+    },
+    "transactions": {
+      "status": "PASS",
+      "checks": 9,
+      "evidence": "transactions/results.json"
+    },
+    "vat": {
+      "status": "PASS",
+      "checks": 2,
+      "evidence": "vat/acceptance.json"
+    }
+  },
+  "browser_checks": 75,
+  "widths": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "touch": "PASS - isolated synthetic contexts",
+  "pdf": {
+    "status": "PASS",
+    "results": [
+      {
+        "file": "sample-reference-proof.pdf",
+        "pages": 1,
+        "all_text_within_printable_bounds": true,
+        "content_checks": "PASS"
+      },
+      {
+        "file": "multi-page-proof.pdf",
+        "pages": 5,
+        "all_text_within_printable_bounds": true,
+        "content_checks": "PASS"
+      }
+    ]
+  },
+  "newly_closed_deferred_rows": 6,
+  "remaining_rows": 47,
+  "deployment_performed": false
+}

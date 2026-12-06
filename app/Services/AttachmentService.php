@@ -16,9 +16,10 @@ class AttachmentService
         if ((int) $model->getAttribute('company_id') !== $company) {
             throw new DomainException('Attachment parent must belong to the active company.');
         }
-        validator(['file' => $file], ['file' => 'required|file|max:10240|mimes:pdf,jpg,jpeg,png,webp,txt,csv,xlsx,docx'])->validate();
+        validator(['file' => $file], ['file' => 'required|file|max:10240|mimes:pdf,jpg,jpeg,png,webp,txt,csv,xlsx,xls,docx'])->validate();
         $mime = $file->getMimeType();
         if (! in_array($mime, ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'text/plain', 'text/csv',
+            'application/vnd.ms-excel', 'application/x-ole-storage', 'application/CDFV2',
             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/zip'], true)) {
             throw ValidationException::withMessages(['file' => 'This attachment format is not supported.']);

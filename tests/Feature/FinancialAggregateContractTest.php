@@ -92,6 +92,7 @@ final class FinancialAggregateContractTest extends TestCase
         self::assertSame(-1000, $income['revenue']);
         self::assertSame(-500, $income['expenses']);
         self::assertSame(-500, $income['profit_minor']);
+        self::assertNull($income['gross_margin_percent']);
         $trial = collect($fs->trialBalance($company->id, '2026-10-21'))->keyBy('code');
         self::assertSame(1000, $trial['4200']['balance_minor'], 'Trial balance retains account normal-balance signs.');
         self::assertSame(500, $trial['6200']['balance_minor']);
@@ -101,8 +102,67 @@ final class FinancialAggregateContractTest extends TestCase
         try {
             app(ReportService::class)->xlsx($company, '2026-01-01', '2026-10-21', $path);
             $book = IOFactory::load($path);
-            self::assertSame('-10.00', $book->getSheetByName('Income Statement')->getCell('B2')->getValue());
-            self::assertSame('-5.00', $book->getSheetByName('Income Statement')->getCell('B4')->getValue());
+            $amounts = array_column($book->getSheetByName('Income Statement')->toArray(), 1, 0);
+            self::assertSame('-10.00', $amounts['Synthetic sales returns']);
+            self::assertSame('-5.00', $amounts['Synthetic expense recoveries']);
+            self::assertSame('Unavailable', $amounts['Gross margin']);
+            $book->disconnectWorksheets();
+        } finally {
+            @unlink($path);
+        }
+    }
+
+    public function test_gross_profit_reconciles_posted_sales_and_cost_of_sales_across_dashboard_reports_and_excel(): void
+    {
+        [$company, $account] = $this->fixture();
+        $owner = auth()->user();
+        $date = '2026-10-20';
+        $this->postJournal($company, $account('1000'), $account('4000'), 125000, $date);
+        $this->postJournal($company, $account('4000'), $account('1000'), 5000, $date);
+        $this->postJournal($company, $account('5000'), $account('1000'), 48000, $date);
+        $this->postJournal($company, $account('1000'), $account('5000'), 3000, $date);
+        $this->postJournal($company, $account('1000'), $account('4100'), 8000, $date);
+        $this->postJournal($company, $account('6000'), $account('1000'), 23000, $date);
+        $this->postJournal($company, $account('1000'), $account('4000'), 980000, '2026-10-21');
+        $this->postJournal($company, $account('5000'), $account('1000'), 920000, '2026-10-14');
+        [$other, $otherAccount] = $this->fixture();
+        $this->postJournal($other, $otherAccount('1000'), $otherAccount('4000'), 884000, $date);
+        $this->actingAs($owner)->withSession(['company_id' => $company->id, 'password_hash_web' => $owner->getAuthPassword()]);
+
+        $period = ['from' => '2026-10-15', 'to' => $date];
+        $query = http_build_query($period);
+        $expectedTotals = ['sales' => 120000, 'cost_of_sales' => 45000, 'gross_profit' => 75000,
+            'other_income' => 8000, 'operating_expenses' => 23000, 'net_profit' => 60000];
+        foreach (['/reports', '/dashboard'] as $route) {
+            $this->get($route.'?'.$query)->assertOk()->assertInertia(function (Assert $page) use ($expectedTotals) {
+                foreach ($expectedTotals as $key => $total) {
+                    $page->where('income.sections.'.$key.'.total_minor', $total);
+                }
+                $page->where('income.gross_margin_percent', 62.5)->where('income.profit_minor', 60000)
+                    ->where('income.revenue', 128000)->where('income.expenses', 68000);
+            });
+        }
+        foreach (['cost_of_sales' => 45000, 'gross_profit' => 75000, 'operating_expenses' => 23000] as $metric => $minor) {
+            $this->getJson('/reports/explain?'.http_build_query($period + ['metric' => $metric]))->assertOk()->assertJsonPath('total_minor', $minor);
+        }
+        $this->getJson('/reports/explain?'.http_build_query($period + ['metric' => 'gross_profit']))->assertJsonPath('lines.total', 4);
+        $service = app(ReportService::class);
+        $report = $service->data($company, $period['from'], $period['to']);
+        self::assertTrue($report['balance']['balanced']);
+        self::assertSame($expectedTotals, array_map(fn ($section) => $section['total_minor'], $report['income']['sections']));
+        $this->assertStringContainsString('62.5%', view('reports.management', $report)->render());
+
+        $path = tempnam(sys_get_temp_dir(), 'tsl-gross-report-');
+        try {
+            $service->xlsx($company, $period['from'], $period['to'], $path);
+            $book = IOFactory::load($path);
+            foreach (['Executive Summary', 'Income Statement'] as $sheet) {
+                $amounts = array_column($book->getSheetByName($sheet)->toArray(), 1, 0);
+                foreach (['Sales revenue' => '1200.00', 'Cost of sales' => '450.00', 'Gross profit' => '750.00',
+                    'Gross margin' => '62.5%', 'Other income' => '80.00', 'Operating and other expenses' => '230.00'] as $label => $value) {
+                    self::assertSame($value, $amounts[$label]);
+                }
+            }
             $book->disconnectWorksheets();
         } finally {
             @unlink($path);
@@ -216,7 +276,7 @@ final class FinancialAggregateContractTest extends TestCase
         $first = FixedAsset::create($attributes + ['name' => 'Synthetic maximum asset', 'cost_minor' => Money::MAX_MINOR, 'accumulated_depreciation_minor' => Money::MAX_MINOR]);
         FixedAsset::create($attributes + ['name' => 'Synthetic small asset', 'cost_minor' => 2, 'accumulated_depreciation_minor' => 0]);
         $this->get('/assets')->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->where('assets.0.cost_minor', Money::MAX_MINOR)->where('assets.1.cost_minor', 2));
+            ->where('assets.data.0.cost_minor', Money::MAX_MINOR)->where('assets.data.1.cost_minor', 2));
         // Historical/corrupt operands must not reach JavaScript rounded before BigInt sees them.
         $first->update(['cost_minor' => Money::MAX_MINOR + 1]);
         $this->getJson('/assets')->assertStatus(422)->assertExactJson(['message' => FinancialRangeException::MESSAGE]);

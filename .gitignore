@@ -8,3 +8,31 @@
 /.idea
 /.vscode
 /.phpunit.cache
+/files/hostinger details*
+/files/TSL_Business_CURRENT_TEST_CREDENTIALS.json
+/files/TSL_Business_CURRENT_TEST_LOGIN_GUIDE.md
+/files/TSL_Business_CLIENT_DEMO_LOGIN_GUIDE.pdf
+/files/TSL_Business_OWNER_DEMO_CREDENTIALS.pdf
+**/__pycache__/
+*.pyc
+/.playwright-mcp/
+/storage/app/studio-qa/
+/storage/app/portability-qa/
+/storage/app/final-qa/
+/%SystemDrive%/
+/public/%SystemDrive%/
+
+# Local packaging, release archives, evidence capsules, and synthetic runtime only.
+/ARCHIVE/
+/DEPLOY_MANUAL/
+/HANDOFF_TO_CHATGPT/
+/WORKING/TEMP/
+/WORKING/releases/
+/WORKING/EVIDENCE/
+/WORKING/document-revisions-2026-11-03/
+/scripts/hostinger_preview_release.py
+/scripts/create_hostinger_demo_pdfs.py
+/scripts/hostinger_demo_ops.py
+/scripts/hostinger_neo_acceptance.py
+/HOSTINGER_PREVIEW_UPDATE_2026-10-22.md
+/docs/evidence/2026-10-22-hostinger-preview/

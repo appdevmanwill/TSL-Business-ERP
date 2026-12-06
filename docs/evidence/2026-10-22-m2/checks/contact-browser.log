@@ -1,0 +1,27 @@
+PASS Synthetic owner signs in through actual local UI
+PASS desktop: add-contact modal has no horizontal page overflow
+PASS desktop: contact creation saves bounded details through the UI
+PASS desktop: edited contact cards and document actions have no horizontal page overflow
+PASS desktop: edit persists contact details and exposes quotation, proforma and invoice actions
+PASS desktop: quotation started from contact has no horizontal page overflow
+PASS desktop: Create quote preselects the exact customer and due-on-issue date
+PASS tablet: add-contact modal has no horizontal page overflow
+PASS tablet: contact creation saves bounded details through the UI
+PASS tablet: edited contact cards and document actions have no horizontal page overflow
+PASS tablet: edit persists contact details and exposes quotation, proforma and invoice actions
+PASS tablet: quotation started from contact has no horizontal page overflow
+PASS tablet: Create quote preselects the exact customer and due-on-issue date
+PASS phone: add-contact modal has no horizontal page overflow
+PASS phone: contact creation saves bounded details through the UI
+PASS phone: edited contact cards and document actions have no horizontal page overflow
+PASS phone: edit persists contact details and exposes quotation, proforma and invoice actions
+PASS phone: quotation started from contact has no horizontal page overflow
+PASS phone: Create quote preselects the exact customer and due-on-issue date
+PASS narrow-touch: add-contact modal has no horizontal page overflow
+PASS narrow-touch: contact creation saves bounded details through the UI
+PASS narrow-touch: edited contact cards and document actions have no horizontal page overflow
+PASS narrow-touch: edit persists contact details and exposes quotation, proforma and invoice actions
+PASS narrow-touch: quotation started from contact has no horizontal page overflow
+PASS narrow-touch: Create quote preselects the exact customer and due-on-issue date
+PASS All four viewports complete without uncaught browser errors
+PASS: 26 checks. Evidence: docs\evidence\2026-10-22-m2\contacts

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Head, useForm, router, usePage } from '@inertiajs/react';
-import AppLayout from '@/Layouts/AppLayout';
+import React, { useState } from "react";
+import { Head, Link, useForm, router, usePage } from "@inertiajs/react";
+import AppLayout from "@/Layouts/AppLayout";
 import {
   Title,
   Card,
@@ -11,9 +11,22 @@ import {
   ErrorSummary,
   FieldError,
   EmptyState,
-} from '@/Components/UI';
-import { AdminUser, Role, PermissionRecord, PageList, SharedProps } from '@/types';
-import { ShieldCheck, UserPlus, Lock, Shield, AlertTriangle, Users } from 'lucide-react';
+} from "@/Components/UI";
+import {
+  AdminUser,
+  Role,
+  PermissionRecord,
+  PageList,
+  SharedProps,
+} from "@/types";
+import {
+  ShieldCheck,
+  UserPlus,
+  Lock,
+  Shield,
+  AlertTriangle,
+  Users,
+} from "lucide-react";
 
 interface UsersPageProps {
   users: PageList<AdminUser>;
@@ -27,29 +40,33 @@ export default function AdminUsers({
   permissions = [],
 }: UsersPageProps) {
   const { auth, company, errors } = usePage<SharedProps>().props;
-  const assignableRoles = roles.filter(role => role.permissions.every(permission => auth.permissions.includes(permission.slug)));
+  const assignableRoles = roles.filter((role) =>
+    role.permissions.every((permission) =>
+      auth.permissions.includes(permission.slug),
+    ),
+  );
   const currentUserId = auth.user?.id;
 
   const [showAddModal, setShowAddModal] = useState(false);
-  const [activeTab, setActiveTab] = useState<'users' | 'roles'>('users');
+  const [activeTab, setActiveTab] = useState<"users" | "roles">("users");
 
   // Status change state
   const [statusUser, setStatusUser] = useState<AdminUser | null>(null);
-  const [newStatus, setNewStatus] = useState<string>('active');
+  const [newStatus, setNewStatus] = useState<string>("active");
   const [updatingStatus, setUpdatingStatus] = useState(false);
 
   // Create User Form
   const form = useForm({
-    name: '',
-    username: '',
-    email: '',
-    password: '',
-    role_id: '',
+    name: "",
+    username: "",
+    email: "",
+    password: "",
+    role_id: "",
   });
 
   const handleCreateUser = (e: React.FormEvent) => {
     e.preventDefault();
-    form.post('/admin/users', {
+    form.post("/admin/users", {
       onSuccess: () => {
         setShowAddModal(false);
         form.reset();
@@ -66,7 +83,7 @@ export default function AdminUsers({
       {
         onSuccess: () => setStatusUser(null),
         onFinish: () => setUpdatingStatus(false),
-      }
+      },
     );
   };
 
@@ -74,6 +91,11 @@ export default function AdminUsers({
     <AppLayout>
       <Head title="Users & Permissions — TSL Business" />
 
+      {auth.permissions.includes("roles.manage") && (
+        <Link className="btn btn-secondary" href="/admin/roles">
+          Manage delegated roles & member assignments
+        </Link>
+      )}
       <Title
         title="Users & Permissions Management"
         sub="Company user roles, permission policies, and account access controls."
@@ -94,25 +116,25 @@ export default function AdminUsers({
       <div className="tabs-header">
         <button
           type="button"
-          className={`tab-btn ${activeTab === 'users' ? 'active' : ''}`}
-          onClick={() => setActiveTab('users')}
+          className={`tab-btn ${activeTab === "users" ? "active" : ""}`}
+          onClick={() => setActiveTab("users")}
         >
           Company Members ({users.total || 0})
         </button>
         <button
           type="button"
-          className={`tab-btn ${activeTab === 'roles' ? 'active' : ''}`}
-          onClick={() => setActiveTab('roles')}
+          className={`tab-btn ${activeTab === "roles" ? "active" : ""}`}
+          onClick={() => setActiveTab("roles")}
         >
           Roles & Permissions Matrix ({roles.length})
         </button>
       </div>
 
       {/* 1. Users Tab */}
-      {activeTab === 'users' && (
+      {activeTab === "users" && (
         <Card
           title="Company Users"
-          subtitle={`Active members for ${company?.name || 'Company'}`}
+          subtitle={`Active members for ${company?.name || "Company"}`}
         >
           <div className="table-wrapper">
             <table>
@@ -127,7 +149,7 @@ export default function AdminUsers({
                 </tr>
               </thead>
               <tbody>
-                {users.data.map(u => {
+                {users.data.map((u) => {
                   const isSelf = u.id === currentUserId;
                   return (
                     <tr key={u.id}>
@@ -140,8 +162,12 @@ export default function AdminUsers({
                       <td>{u.username}</td>
                       <td>
                         {u.roles && u.roles.length > 0 ? (
-                          u.roles.map(r => (
-                            <span key={r.id} className="badge badge-info" style={{ marginRight: 4 }}>
+                          u.roles.map((r) => (
+                            <span
+                              key={r.id}
+                              className="badge badge-info"
+                              style={{ marginRight: 4 }}
+                            >
                               {r.name}
                             </span>
                           ))
@@ -154,12 +180,15 @@ export default function AdminUsers({
                       </td>
                       <td>
                         <span className="badge badge-neutral uppercase">
-                          {u.account_status || 'Active'}
+                          {u.account_status || "Active"}
                         </span>
                       </td>
                       <td>
                         {isSelf ? (
-                          <span className="text-muted" style={{ fontSize: 12, fontStyle: 'italic' }}>
+                          <span
+                            className="text-muted"
+                            style={{ fontSize: 12, fontStyle: "italic" }}
+                          >
                             Current User (Protected)
                           </span>
                         ) : (
@@ -168,7 +197,7 @@ export default function AdminUsers({
                             className="btn btn-outline btn-sm"
                             onClick={() => {
                               setStatusUser(u);
-                              setNewStatus(u.status || 'active');
+                              setNewStatus(u.status || "active");
                             }}
                           >
                             Change Status
@@ -186,7 +215,7 @@ export default function AdminUsers({
       )}
 
       {/* 2. Roles & Permissions Matrix Tab */}
-      {activeTab === 'roles' && (
+      {activeTab === "roles" && (
         <Card
           title="Company Roles & Permission Matrix"
           subtitle="Read-only view of permissions granted to each company role"
@@ -194,34 +223,48 @@ export default function AdminUsers({
           <div
             style={{
               padding: 12,
-              background: 'var(--tsl-surface-soft)',
-              borderRadius: 'var(--tsl-radius-input)',
+              background: "var(--tsl-surface-soft)",
+              borderRadius: "var(--tsl-radius-input)",
               fontSize: 12,
-              color: 'var(--tsl-text-muted)',
+              color: "var(--tsl-text-muted)",
               marginBottom: 16,
             }}
           >
-            Role permissions are bounded by server authorization policies. Delegated
-            administrators cannot grant permissions they lack themselves. Super Admin roles are
-            platform-managed.
+            Role permissions are bounded by server authorization policies.
+            Delegated administrators cannot grant permissions they lack
+            themselves. Super Admin roles are platform-managed.
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {roles.map(role => (
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {roles.map((role) => (
               <div
                 key={role.id}
                 style={{
-                  border: '1px solid var(--tsl-border)',
-                  borderRadius: 'var(--tsl-radius-card)',
+                  border: "1px solid var(--tsl-border)",
+                  borderRadius: "var(--tsl-radius-card)",
                   padding: 16,
-                  background: 'var(--tsl-surface)',
+                  background: "var(--tsl-surface)",
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 10,
+                  }}
+                >
+                  <div
+                    style={{ display: "flex", alignItems: "center", gap: 8 }}
+                  >
                     <Shield size={18} className="text-primary" />
-                    <span style={{ fontSize: 15, fontWeight: 700 }}>{role.name}</span>
-                    <span className="badge badge-neutral" style={{ fontSize: 10 }}>
+                    <span style={{ fontSize: 15, fontWeight: 700 }}>
+                      {role.name}
+                    </span>
+                    <span
+                      className="badge badge-neutral"
+                      style={{ fontSize: 10 }}
+                    >
                       Slug: {role.slug}
                     </span>
                   </div>
@@ -230,9 +273,9 @@ export default function AdminUsers({
                   </span>
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {role.permissions && role.permissions.length > 0 ? (
-                    role.permissions.map(perm => (
+                    role.permissions.map((perm) => (
                       <span
                         key={perm.id}
                         className="badge badge-neutral"
@@ -260,14 +303,17 @@ export default function AdminUsers({
         title="Add Company User"
       >
         <ErrorSummary errors={form.errors} />
-        <form onSubmit={handleCreateUser} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <form
+          onSubmit={handleCreateUser}
+          style={{ display: "flex", flexDirection: "column", gap: 14 }}
+        >
           <div className="form-group">
             <label htmlFor="user_name">Full Name</label>
             <input
               id="user_name"
               type="text"
               value={form.data.name}
-              onChange={e => form.setData('name', e.target.value)}
+              onChange={(e) => form.setData("name", e.target.value)}
               placeholder="e.g. Chinelo Okonkwo"
               required
             />
@@ -276,12 +322,14 @@ export default function AdminUsers({
 
           <div className="grid grid-cols-2">
             <div className="form-group">
-              <label htmlFor="user_username">Username (Letters & numbers)</label>
+              <label htmlFor="user_username">
+                Username (Letters & numbers)
+              </label>
               <input
                 id="user_username"
                 type="text"
                 value={form.data.username}
-                onChange={e => form.setData('username', e.target.value)}
+                onChange={(e) => form.setData("username", e.target.value)}
                 placeholder="e.g. chinelo_finance"
                 required
               />
@@ -294,7 +342,7 @@ export default function AdminUsers({
                 id="user_email"
                 type="email"
                 value={form.data.email}
-                onChange={e => form.setData('email', e.target.value)}
+                onChange={(e) => form.setData("email", e.target.value)}
                 placeholder="chinelo@company.com"
                 required
               />
@@ -304,12 +352,14 @@ export default function AdminUsers({
 
           <div className="grid grid-cols-2">
             <div className="form-group">
-              <label htmlFor="user_password">Initial Password (min 10 chars)</label>
+              <label htmlFor="user_password">
+                Initial Password (min 10 chars)
+              </label>
               <input
                 id="user_password"
                 type="password"
                 value={form.data.password}
-                onChange={e => form.setData('password', e.target.value)}
+                onChange={(e) => form.setData("password", e.target.value)}
                 placeholder="••••••••••••"
                 required
               />
@@ -321,11 +371,11 @@ export default function AdminUsers({
               <select
                 id="role_id"
                 value={form.data.role_id}
-                onChange={e => form.setData('role_id', e.target.value)}
+                onChange={(e) => form.setData("role_id", e.target.value)}
                 required
               >
                 <option value="">Select company role</option>
-                {assignableRoles.map(r => (
+                {assignableRoles.map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.name}
                   </option>
@@ -348,7 +398,7 @@ export default function AdminUsers({
               className="btn btn-primary"
               disabled={form.processing}
             >
-              {form.processing ? 'Creating User...' : 'Create User'}
+              {form.processing ? "Creating User..." : "Create User"}
             </button>
           </div>
         </form>
@@ -358,14 +408,14 @@ export default function AdminUsers({
       <Modal
         isOpen={statusUser !== null}
         onClose={() => setStatusUser(null)}
-        title={`Change Membership Status: ${statusUser?.name || ''}`}
+        title={`Change Membership Status: ${statusUser?.name || ""}`}
       >
-        <ErrorSummary errors={errors}/>
+        <ErrorSummary errors={errors} />
         {statusUser && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div className="text-muted" style={{ fontSize: 13 }}>
-              Update company membership access for <strong>{statusUser.name}</strong> (
-              {statusUser.email}).
+              Update company membership access for{" "}
+              <strong>{statusUser.name}</strong> ({statusUser.email}).
             </div>
 
             <div className="form-group">
@@ -373,10 +423,12 @@ export default function AdminUsers({
               <select
                 id="member_status"
                 value={newStatus}
-                onChange={e => setNewStatus(e.target.value)}
+                onChange={(e) => setNewStatus(e.target.value)}
               >
                 <option value="active">Active (Full permitted access)</option>
-                <option value="suspended">Suspended (Temporarily blocked)</option>
+                <option value="suspended">
+                  Suspended (Temporarily blocked)
+                </option>
                 <option value="inactive">Inactive (Dormant)</option>
                 <option value="banned">Banned (Access revoked)</option>
               </select>
@@ -396,7 +448,7 @@ export default function AdminUsers({
                 onClick={handleStatusChange}
                 disabled={updatingStatus}
               >
-                {updatingStatus ? 'Updating...' : 'Save Status'}
+                {updatingStatus ? "Updating..." : "Save Status"}
               </button>
             </div>
           </div>

@@ -1,0 +1,27 @@
+
+  [90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\SourceIntakeTest[22m [90m>[39m text extraction and review create bill draft with actual private evidenc…   
+[39;1m  Header [Cache-Control] was found, but value [max-age=0, must-revalidate, no-cache, no-store, private] does not match [private, no-store].
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'private, no-store'
++'max-age=0, must-revalidate, no-cache, no-store, private'[39;22m
+
+  at [32mtests\Feature\SourceIntakeTest.php[39m:[32m24[39m
+     20▕   [$c,$a,$i,$s]=$this->capture();$this->assertSame('100.00',$i->fields['subtotal']);$this->assertSame(0,JournalEntry::count());
+     21▕   $result=$s->approve($i,$a,['revision'=>$i->revision,'confirmed'=>true]);$bill=BusinessDocument::findOrFail($result->target_id);
+     22▕   $this->assertSame('draft',$bill->status);$this->assertSame('bill',$bill->type);$this->assertSame(10000,$bill->total_minor);$this->assertSame(1,$bill->attachments()->count());$this->assertSame(0,JournalEntry::count());
+     23▕   $source=IntakeSource::first();$this->assertSame($source->sha256,$bill->attachments()->first()->sha256);Storage::disk('local')->assertExists($bill->attachments()->first()->path);
+  ➜  24▕   $this->get('/intake')->assertOk()->assertInertia(fn ($page) => $page->component('Intake/Index'));$this->get('/intake/sources/'.$source->id)->assertOk()->assertHeader('Cache-Control','private, no-store');
+     25▕   $s->approve($i,$a,['revision'=>$i->revision,'confirmed'=>true]);$this->assertSame(1,BusinessDocument::count());
+     26▕  }
+     27▕  public function test_expense_draft_posts_only_after_separate_explicit_normal_approval_and_cannot_post_twice():void {
+     28▕   [,$a,$i,$s]=$this->capture('expense');$result=$s->approve($i,$a,['revision'=>$i->revision,'confirmed'=>true]);$draft=QuickTransaction::findOrFail($result->target_id);
+
+
+  [90mTests:[39m    [31;1m1 failed[39;22m[90m,[39m[39m [39m[32;1m23 passed[39;22m[90m (166 assertions)[39m
+  [90mDuration:[39m [39m21.71s[39m
+

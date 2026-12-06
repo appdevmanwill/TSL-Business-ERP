@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Account;
+use App\Models\Contact;
+use App\Models\IntakeItem;
+use App\Models\IntakeSource;
+use App\Models\Project;
+use App\Models\TaxCode;
+use App\Services\CompanyContext;
+use App\Services\DocumentSettingsService;
+use App\Services\IntakeService;
+use App\Services\LocalOcr;
+use App\Services\LocalPdfOcr;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+
+class IntakeController extends Controller
+{
+    public function index(Request $request, CompanyContext $context)
+    {
+        $company = $context->current($request);
+        $data = $request->validate(['status' => 'nullable|in:review,draft_created,rejected', 'batch' => 'nullable|uuid']);
+        $query = IntakeItem::where('company_id', $company->id)->with(['source' => fn ($q) => $q->select('id', 'original_name', 'mime', 'sha256', 'method', 'text_preview', 'warnings')]);
+        if (! empty($data['status'])) {
+            $query->where('status', $data['status']);
+        }if (! empty($data['batch'])) {
+            $query->whereHas('source', fn ($q) => $q->where('batch_uuid', $data['batch']));
+        }
+
+        return Inertia::render('Intake/Index', ['items' => $query->latest('id')->paginate(15)->withQueryString(), 'filters' => $data, 'currencyConfiguration' => app(DocumentSettingsService::class)->currencyConfiguration($company->id),
+            'accounts' => Account::where('company_id', $company->id)->where('active', true)->whereIn('type', ['expense', 'cost_of_sales', 'income', 'other_income'])->get(['id', 'code', 'name', 'type']),
+            'cashAccounts' => Account::where('company_id', $company->id)->where('active', true)->whereIn('subtype', ['cash', 'bank'])->get(['id', 'name']),
+            'suppliers' => Contact::where('company_id', $company->id)->whereIn('type', ['customer', 'supplier', 'both'])->get(['id', 'name', 'type']), 'projects' => Project::where('company_id', $company->id)->whereNotIn('status', ['archived', 'cancelled'])->get(['id', 'name']),
+            'taxCodes' => TaxCode::where('company_id', $company->id)->where('active', true)->get(['id', 'name', 'rate']),
+            'ocrAvailable' => app(LocalOcr::class)->available(), 'pdfOcrAvailable' => app(LocalPdfOcr::class)->available(),
+            'pdfOcrPageLimit' => LocalPdfOcr::MAX_PAGES]);
+    }
+
+    public function capture(Request $request, CompanyContext $context, IntakeService $service)
+    {
+        $request->validate(['files' => 'required|array|min:1|max:10', 'mode' => 'required|in:expense,income,bill']);
+        $batch = $service->capture($context->current($request), $request->user(), $request->file('files') ?? [], $request->string('mode')->toString());
+
+        return redirect('/intake?batch='.$batch)->with('success', 'Source candidates ready. Review and save each candidate before creating its draft.');
+    }
+
+    private function own(Request $request, CompanyContext $context, IntakeItem $item): void
+    {
+        abort_unless($item->company_id === $context->current($request)->id, 404);
+    }
+
+    public function save(Request $request, CompanyContext $context, IntakeItem $item, IntakeService $service)
+    {
+        $this->own($request, $context, $item);
+        $service->save($item, $request->user(), $request->all());
+
+        return back()->with('success', 'Review saved. No ledger entries were created.');
+    }
+
+    public function approve(Request $request, CompanyContext $context, IntakeItem $item, IntakeService $service)
+    {
+        $this->own($request, $context, $item);
+        $service->approve($item, $request->user(), $request->all());
+
+        return back()->with('success', 'Reviewed draft created. Open it to complete normal approval and posting.');
+    }
+
+    public function reject(Request $request, CompanyContext $context, IntakeItem $item, IntakeService $service)
+    {
+        $this->own($request, $context, $item);
+        $data = $request->validate(['reason' => 'required|string|min:5|max:500']);
+        $service->reject($item, $request->user(), $data['reason']);
+
+        return back()->with('success', 'Candidate rejected. Source evidence retained.');
+    }
+
+    public function source(Request $request, CompanyContext $context, IntakeSource $source, IntakeService $service)
+    {
+        abort_unless($source->company_id === $context->current($request)->id, 404);
+        $path = $service->sourcePath($source);
+        if (str_starts_with($source->mime, 'image/')) {
+            return response()->file($path, ['Content-Type' => $source->mime, 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+        }
+
+        return response()->download($path, $source->original_name, ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+    }
+}

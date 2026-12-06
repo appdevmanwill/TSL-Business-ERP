@@ -1,0 +1,16 @@
+PASS 1440px actual own-record export and ZIP download
+PASS 1440px actual upload, inspected duplicate review, explicit dry-run mapping, freshness check and report download
+PASS 1440px no horizontal page overflow and no executable import
+PASS 1440px private exports and inspection records stay outside service-worker caches
+PASS 768px actual own-record export and ZIP download
+PASS 768px actual upload, inspected duplicate review, explicit dry-run mapping, freshness check and report download
+PASS 768px no horizontal page overflow and no executable import
+PASS 768px private exports and inspection records stay outside service-worker caches
+PASS 390px actual own-record export and ZIP download
+PASS 390px actual upload, inspected duplicate review, explicit dry-run mapping, freshness check and report download
+PASS 390px no horizontal page overflow and no executable import
+PASS 390px private exports and inspection records stay outside service-worker caches
+PASS 320px actual own-record export and ZIP download
+PASS 320px actual upload, inspected duplicate review, explicit dry-run mapping, freshness check and report download
+PASS 320px no horizontal page overflow and no executable import
+PASS 320px private exports and inspection records stay outside service-worker caches

@@ -1,0 +1,17 @@
+{
+    "format": "tsl-controlled-import-report\/v1",
+    "company": "Final Restore Synthetic Target",
+    "report": {
+        "id": "3b4f2dc9-5059-47d4-ab9c-76d2d2652ce2",
+        "status": "completed",
+        "mode": "master",
+        "completed_units": 3,
+        "total_units": 3,
+        "created": 225,
+        "reused": 0,
+        "journals": 0,
+        "files": 0,
+        "warnings": [],
+        "skipped": 43
+    }
+}

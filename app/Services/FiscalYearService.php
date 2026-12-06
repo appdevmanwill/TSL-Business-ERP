@@ -48,9 +48,9 @@ class FiscalYearService
         });
     }
 
-    public function create(int $companyId, string $name, string $start, string $end): FiscalYear
+    public function create(int $companyId, string $name, string $start, string $end, ?int $userId = null): FiscalYear
     {
-        return DB::transaction(function () use ($companyId, $name, $start, $end) {
+        return DB::transaction(function () use ($companyId, $name, $start, $end, $userId) {
             Company::lockForUpdate()->findOrFail($companyId);
             $from = CarbonImmutable::parse($start)->startOfDay();
             $to = CarbonImmutable::parse($end)->startOfDay();
@@ -65,6 +65,8 @@ class FiscalYearService
                 $periodEnd = $cursor->endOfMonth()->startOfDay()->min($to);
                 AccountingPeriod::create(['company_id' => $companyId, 'fiscal_year_id' => $year->id, 'name' => $cursor->format('M Y'), 'starts_on' => $cursor->toDateString(), 'ends_on' => $periodEnd->toDateString(), 'status' => 'open']);
             }
+            app(AuditService::class)->record('fiscal_year.created', $year, after: $year->only(['name', 'starts_on', 'ends_on', 'status']),
+                companyId: $companyId, userId: $userId);
 
             return $year;
         });

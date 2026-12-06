@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Head, useForm, router, usePage } from '@inertiajs/react';
+import { Head, Link, useForm, router, usePage } from '@inertiajs/react';
 import AppLayout from '@/Layouts/AppLayout';
 import {
   Title,
@@ -31,14 +31,20 @@ import {
   CheckCircle2,
   Calendar,
 } from 'lucide-react';
+import { BankTransfer, BankValuation, ClosingValuation } from './BankOperations';
+import { StatementMatch, StatementMatchData } from './StatementMatch';
 
 interface BankingIndexProps {
   bankAccounts: BankAccount[];
   selected: number | null;
   transactions: PageList<BankTransaction> | null;
   ledgerAccounts: Account[];
+  bankCurrencies: string[];
+  closingValuation: ClosingValuation | null;
+  today: string;
+  statementMatch: StatementMatchData | null;
   balanceDate: string;
-  selectedReconciliation: null | { period_end: string; statement_balance_minor: number; ledger_balance_minor: number; difference_minor: number; status: string };
+  selectedReconciliation: null | { period_end: string; statement_balance_minor: number; ledger_balance_minor: number; difference_minor: number; status: string; currency: string | null };
 }
 
 export default function BankingIndex({
@@ -46,19 +52,31 @@ export default function BankingIndex({
   selected,
   transactions,
   ledgerAccounts = [],
+  bankCurrencies,
+  closingValuation,
+  today,
+  statementMatch,
   balanceDate,
   selectedReconciliation,
 }: BankingIndexProps) {
   const { company, auth } = usePage<SharedProps>().props;
   const can = (permission: string) => auth.permissions.includes(permission);
   const baseCurrency = company?.base_currency || 'NGN';
+  const reconciliationCurrency = selectedReconciliation?.currency || baseCurrency;
 
   const selectedBank = bankAccounts.find(b => String(b.id) === String(selected)) || bankAccounts[0] || null;
+  const selectedBalance = selectedBank?.ledger_balance_minor ?? null;
+  const historicalReconciliation = selectedBank?.shared_ledger || (selectedBank?.ledger_opened_on && balanceDate < selectedBank.ledger_opened_on);
+  const canReconcile = selectedBalance !== null && can('banking.reconcile');
+  const canPostBank = can('banking.reconcile') && can('journals.post');
+  const transferProfiles = bankAccounts.filter(bank => bank.active && !bank.reconciliation_blocker);
 
   // Modals state
   const [showCreateAccount, setShowCreateAccount] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
   const [showReconcileModal, setShowReconcileModal] = useState(false);
+  const [showTransfer, setShowTransfer] = useState(false);
+  const [showValuation, setShowValuation] = useState(false);
 
   // Create Bank Account Form
   const createForm = useForm({
@@ -105,7 +123,7 @@ export default function BankingIndex({
 
   const handleReconcile = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedBank || !can('banking.reconcile')) return;
+    if (!selectedBank || !canReconcile) return;
     reconcileForm.post(`/banking/${selectedBank.id}/reconcile`, {
       onSuccess: () => {
         setShowReconcileModal(false);
@@ -116,8 +134,8 @@ export default function BankingIndex({
   // Live reconciliation difference calculation
   const statementAmount = decimalToMinor(reconcileForm.data.statement_balance);
   const balanceLoaded = balanceDate === reconcileForm.data.period_end;
-  const reconcileDiff = statementAmount !== null && selectedBank && balanceLoaded
-    ? statementAmount - BigInt(selectedBank.ledger_balance_minor) : null;
+  const reconcileDiff = statementAmount !== null && selectedBalance !== null && balanceLoaded
+    ? statementAmount - BigInt(selectedBalance) : null;
   const loadPeriodBalance = () => {
     if (!selectedBank || !reconcileForm.data.period_end) return;
     router.get('/banking', { bank_account: selectedBank.id, period_end: reconcileForm.data.period_end },
@@ -130,9 +148,10 @@ export default function BankingIndex({
 
       <Title
         title="Banking & Cash Management"
-        sub="Monitor bank balances, import statements, and perform functional-currency reconciliation."
+        sub="Monitor bank balances, import statements, and reconcile in the bank account currency."
         actions={
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <Link href="/banking/ledger-cutovers" className="btn btn-secondary">Ledger cutovers</Link>
             <button
               type="button"
               className="btn btn-primary"
@@ -140,6 +159,12 @@ export default function BankingIndex({
             >
               <Plus size={14} /> New Bank Account
             </button>
+            {canPostBank && transferProfiles.length >= 2 && <button type="button" className="btn btn-secondary" onClick={() => setShowTransfer(true)}>
+              Record transfer
+            </button>}
+            {closingValuation && <button type="button" className="btn btn-outline" onClick={() => setShowValuation(true)}>
+              Revalue foreign balance
+            </button>}
             {selectedBank && (
               <>
                 <button
@@ -152,7 +177,7 @@ export default function BankingIndex({
                 <button
                   type="button"
                   className="btn btn-outline"
-                  disabled={!can('banking.reconcile')} onClick={() => setShowReconcileModal(true)}
+                  disabled={!canReconcile} onClick={() => setShowReconcileModal(true)}
                 >
                   <Scale size={14} /> Reconcile Account
                 </button>
@@ -161,11 +186,20 @@ export default function BankingIndex({
           </div>
         }
       />
+      {canPostBank && <BankTransfer profiles={transferProfiles} baseCurrency={baseCurrency} today={today}
+        open={showTransfer} close={() => setShowTransfer(false)} />}
+      {selectedBank && closingValuation && showValuation && <BankValuation key={selectedBank.id} bank={selectedBank}
+        date={balanceDate} today={today} baseCurrency={baseCurrency} valuation={closingValuation}
+        open={showValuation} close={() => setShowValuation(false)} />}
+      {selectedBank && statementMatch && <StatementMatch key={`${statementMatch.row.id}-${statementMatch.grouped}-${statementMatch.from}-${statementMatch.date}`}
+        bank={selectedBank} periodEnd={balanceDate} match={statementMatch} />}
 
-      {selectedReconciliation && <Card title={`Saved Reconciliation · ${selectedBank?.name || ''} · ${balanceDate}`}>
+      {selectedReconciliation && <Card title={`${historicalReconciliation ? 'Historical Reconciliation' : 'Saved Reconciliation'} · ${selectedBank?.name || ''} · ${balanceDate}`}>
         <StatusBadge value={selectedReconciliation.status} />
-        <p>Statement: <Money amount={selectedReconciliation.statement_balance_minor} currency={baseCurrency} /> · Ledger at period end: <Money amount={selectedReconciliation.ledger_balance_minor} currency={baseCurrency} /> · Difference: <Money amount={selectedReconciliation.difference_minor} currency={baseCurrency} />.</p>
-        <p className="field-hint">This is the server-calculated saved result. Imported statement rows remain unmatched unless a separate matching workflow is completed.</p>
+        <p>Statement: <Money amount={selectedReconciliation.statement_balance_minor} currency={reconciliationCurrency} /> · Ledger at period end: <Money amount={selectedReconciliation.ledger_balance_minor} currency={reconciliationCurrency} /> · Difference: <Money amount={selectedReconciliation.difference_minor} currency={reconciliationCurrency} />.</p>
+        <p className="field-hint">{historicalReconciliation
+          ? 'This is the result recorded against the original shared ledger.'
+          : 'This result compares ending balances. Use statement matching to verify individual entries.'}</p>
       </Card>}
 
       {/* Bank Account Overview Cards */}
@@ -213,12 +247,18 @@ export default function BankingIndex({
                   </div>
                 )}
                 <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--tsl-border)' }}>
-                  <span className="text-muted" style={{ fontSize: 11 }}>
-                    General Ledger Balance at {balanceDate}:
-                  </span>
-                  <div style={{ fontSize: 20, fontWeight: 800 }}>
-                    <Money amount={b.ledger_balance_minor} currency={b.currency} />
-                  </div>
+                  <p className="text-muted">{b.ledger_label}</p>
+                  {b.ledger_balance_minor !== null ? (
+                    <>
+                      <span className="text-muted" style={{ fontSize: 11 }}>{b.currency === baseCurrency ? 'General ledger balance' : 'Bank currency balance'} at {balanceDate}</span>
+                      <div style={{ fontSize: 20, fontWeight: 800 }}>
+                        <Money amount={b.ledger_balance_minor} currency={b.currency} />
+                      </div>
+                    </>
+                  ) : <strong>{b.shared_ledger ? 'Shared ledger' : 'Bank balance unavailable'}</strong>}
+                  {b.functional_ledger_balance_minor != null && (
+                    <p className="text-muted">Functional carrying amount <Money amount={b.functional_ledger_balance_minor} currency={baseCurrency} /></p>
+                  )}
                 </div>
               </div>
             );
@@ -230,7 +270,9 @@ export default function BankingIndex({
       {selectedBank && (
         <Card
           title={`Transactions: ${selectedBank.name}`}
-          subtitle={`Ledger balance at ${balanceDate}: ${minorToDecimal(selectedBank.ledger_balance_minor)} ${selectedBank.currency}`}
+          subtitle={selectedBalance !== null
+            ? `Ledger balance at ${balanceDate} · ${minorToDecimal(selectedBalance)} ${selectedBank.currency}`
+            : selectedBank.reconciliation_blocker || undefined}
           actions={
             <div style={{ display: 'flex', gap: 8 }}>
               <button
@@ -243,7 +285,7 @@ export default function BankingIndex({
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
-                disabled={!can('banking.reconcile')} onClick={() => setShowReconcileModal(true)}
+                disabled={!canReconcile} onClick={() => setShowReconcileModal(true)}
               >
                 <Scale size={13} /> Reconcile
               </button>
@@ -277,6 +319,7 @@ export default function BankingIndex({
                       <th>Source</th>
                       <th className="text-right">Amount</th>
                       <th>Status</th>
+                      {canReconcile && <th>Statement match</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -298,6 +341,13 @@ export default function BankingIndex({
                         <td>
                           <StatusBadge value={tx.status} />
                         </td>
+                        {canReconcile && <td>{(selectedBank.ledger_opened_on && tx.transaction_date < selectedBank.ledger_opened_on) ? 'Before ledger opening' :
+                          (tx.status === 'unmatched' || ['journal_line', 'journal_lines'].includes(tx.matched_type || '')) && <button
+                          type="button" className="btn btn-outline btn-sm"
+                          onClick={() => router.get('/banking', { bank_account: selectedBank.id, period_end: balanceDate, match_row: tx.id },
+                            { preserveScroll: true, preserveState: true })}>
+                          {tx.status === 'unmatched' ? 'Match row' : 'Remove match'}
+                        </button>}</td>}
                       </tr>
                     ))}
                   </tbody>
@@ -333,6 +383,9 @@ export default function BankingIndex({
               ))}
             </select>
             <FieldError error={createForm.errors.ledger_account_id} />
+            <p className="field-hint">{ledgerAccounts.length
+              ? 'Choose an unused cash or bank ledger for this profile.'
+              : 'Set up a dedicated cash or bank ledger in Accounting first.'}</p>
           </div>
 
           <div className="form-group">
@@ -376,15 +429,16 @@ export default function BankingIndex({
 
           <div className="form-group">
             <label htmlFor="currency">Currency</label>
-            <input
+            <select
               id="currency"
-              type="text"
               value={createForm.data.currency}
-              readOnly
-              style={{ background: 'var(--tsl-surface-soft)' }}
-            />
+              onChange={e => createForm.setData('currency', e.target.value)}
+            >
+              {bankCurrencies.map(currency => <option key={currency} value={currency}>{currency}</option>)}
+            </select>
+            <FieldError error={createForm.errors.currency} />
             <span className="field-hint">
-              Bank accounts must match company functional currency ({baseCurrency}).
+              Choose the currency used on this bank statement.
             </span>
           </div>
 
@@ -469,7 +523,7 @@ export default function BankingIndex({
 
       {/* Bank Reconciliation Modal */}
       <Modal
-        isOpen={showReconcileModal}
+        isOpen={showReconcileModal && canReconcile}
         onClose={() => setShowReconcileModal(false)}
         title={`Bank Reconciliation: ${selectedBank?.name || ''}`}
       >
@@ -485,8 +539,7 @@ export default function BankingIndex({
               color: 'var(--tsl-text-muted)',
             }}
           >
-            Functional currency reconciliation compares your authentic bank statement ending
-            balance against your general ledger balance at the specified period end.
+            Enter the ending balance from your bank statement in {selectedBank?.currency || baseCurrency}.
           </div>
 
           <div className="form-group">
@@ -580,7 +633,7 @@ export default function BankingIndex({
             <button
               type="submit"
               className="btn btn-primary"
-              disabled={reconcileForm.processing || !can('banking.reconcile') || !balanceLoaded || statementAmount === null}
+              disabled={reconcileForm.processing || !canReconcile || !balanceLoaded || statementAmount === null}
             >
               {reconcileForm.processing ? 'Recording Reconciliation...' : 'Confirm Reconciliation'}
             </button>

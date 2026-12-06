@@ -1,0 +1,58 @@
+
+  [90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Unit\PortabilityArchiveSecurityTest[22m [90m>[39m manifest types versions inventory and u… [41;1m AssertionFailedError [49;22m  
+[39;1m  Unsafe package was accepted.[39;22m
+
+  at [32mtests\Unit\PortabilityArchiveSecurityTest.php[39m:[32m97[39m
+     93▕     private function reject(string $path, ?string $message = null): void
+     94▕     {
+     95▕         try {
+     96▕             (new PackageInspector)->inspect($path);
+  ➜  97▕             self::fail('Unsafe package was accepted.');
+     98▕         } catch (DomainException $exception) {
+     99▕             self::assertNotSame('', $exception->getMessage());
+    100▕             self::assertStringNotContainsString($this->directory, $exception->getMessage());
+    101▕             if ($message !== null) {
+
+  [33m1   [39m[39;1mtests\Unit\PortabilityArchiveSecurityTest.php[39;22m:[39;1m97[39;22m
+  [33m2   [39m[39;1mtests\Unit\PortabilityArchiveSecurityTest.php[39;22m:[39;1m223[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Unit\PortabilityArchiveSecurityTest[22m [90m>[39m unknown composite sources are provenance onl… [41;1m DomainException [49;22m  
+[39;1m  A record has an unresolved or incorrectly typed source reference: journal_entries.source_id.[39;22m
+
+  at [32mapp\Services\Portability\PackageInspector.php[39m:[32m674[39m
+    670▕     }
+    671▕ 
+    672▕     private function fail(string $message): never
+    673▕     {
+  ➜ 674▕         throw new DomainException($message);
+    675▕     }
+    676▕ }
+    677▕
+
+  [33m1   [39m[39;1mapp\Services\Portability\PackageInspector.php[39;22m:[39;1m674[39;22m
+  [33m2   [39m[39;1mapp\Services\Portability\PackageInspector.php[39;22m:[39;1m426[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CompanyPortabilityTest[22m [90m>[39m company export manifest checksums counts and secret exclusions are…   
+[39;1m  Failed asserting that 2 is identical to 1.[39;22m
+
+  at [32mtests\Feature\CompanyPortabilityTest.php[39m:[32m137[39m
+    133▕         $artifact = app(CompanyExport::class)->create($company, $owner, 'company');
+    134▕         self::assertSame($before, $this->businessState());
+    135▕         $package = $this->package($artifact);
+    136▕         self::assertSame('tsl-business-portability', $package['manifest']['format']);
+  ➜ 137▕         self::assertSame(1, $package['manifest']['schema_version']);
+    138▕         self::assertSame(1, $package['manifest']['counts']['business_documents']);
+    139▕         self::assertSame(1, $package['manifest']['counts']['journal_entries']);
+    140▕         self::assertNotEmpty($package['manifest']['excluded_sections']);
+    141▕         $text = implode("\n", $package['contents']);
+
+  [33m1   [39m[39;1mtests\Feature\CompanyPortabilityTest.php[39;22m:[39;1m137[39;22m
+
+
+  [90mTests:[39m    [31;1m3 failed[39;22m[90m,[39m[39m [39m[32;1m110 passed[39;22m[90m (1219 assertions)[39m
+  [90mDuration:[39m [39m39.24s[39m
+

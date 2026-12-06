@@ -1,6 +1,6 @@
 /* Public assets only. Accounting pages and writes always require the server. */
 const CACHE_PREFIX = 'tsl-business-';
-const CACHE_NAME = `${CACHE_PREFIX}public-v4`;
+const CACHE_NAME = `${CACHE_PREFIX}public-v5`;
 const PUBLIC_ASSETS = [
     '/offline.html',
     '/favicon.svg',
@@ -66,7 +66,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
     if (event.data && event.data.type === 'PUBLIC_CACHE_STATUS' && event.ports?.[0]) {
-        event.ports[0].postMessage({ cache_name: CACHE_NAME, version: 'public-v4' });
+        event.ports[0].postMessage({ cache_name: CACHE_NAME, version: 'public-v5' });
     }
     if (event.data && event.data.type === 'SKIP_WAITING') {
         self.skipWaiting();

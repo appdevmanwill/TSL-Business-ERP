@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "browser": "BrowserOS Neo",
+  "date": "2026-10-22",
+  "scope": "Synthetic local runtime only",
+  "observed": [
+    "Actual owner login through UI",
+    "Manual customer and taxable line entered through UI",
+    "Server preview displayed Quotation, NGN774000 total and54000VAT",
+    "Existing approved quotation output inspected through actual browser",
+    "Shared DejaVu fonts loaded",
+    "Paper content measured680.3125CSS pixels (180mm)"
+  ],
+  "viewport_width": 1366,
+  "screenshot_capture": "NOT AVAILABLE - BrowserOS CDP screenshot timed out twice; clean Chromium screenshots and rendered PDFs provide visual evidence.",
+  "production_accessed": false
+}

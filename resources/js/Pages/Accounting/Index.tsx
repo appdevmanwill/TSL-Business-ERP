@@ -41,19 +41,23 @@ import {
 } from 'lucide-react';
 
 interface AccountingIndexProps {
+  dimensionOptions?: ClassificationOptions;
   accounts: Account[];
   journals: PageList<JournalEntry>;
   trialBalance: TrialBalanceRow[];
   periods: Period[];
   to: string;
+  actionReviewRequired?: boolean;
 }
 
 export default function AccountingIndex({
+  dimensionOptions,
   accounts = [],
   journals,
   trialBalance = [],
   periods = [],
   to,
+  actionReviewRequired = false,
 }: AccountingIndexProps) {
   const { company, auth } = usePage<SharedProps>().props;
   const can = (permission: string) => auth.permissions.includes(permission);
@@ -98,8 +102,8 @@ export default function AccountingIndex({
     description: '',
     idempotency_key: journalIdempotencyKey,
     lines: [
-      { account_id: '', debit: '0.00', credit: '0.00', memo: '' },
-      { account_id: '', debit: '0.00', credit: '0.00', memo: '' },
+      { account_id: '', debit: '0.00', credit: '0.00', memo: '', ...emptyClassification },
+      { account_id: '', debit: '0.00', credit: '0.00', memo: '', ...emptyClassification },
     ],
   });
 
@@ -112,7 +116,7 @@ export default function AccountingIndex({
   const addJournalLine = () => {
     journalForm.setData('lines', [
       ...journalForm.data.lines,
-      { account_id: '', debit: '0.00', credit: '0.00', memo: '' },
+      { account_id: '', debit: '0.00', credit: '0.00', memo: '', ...emptyClassification },
     ]);
   };
 
@@ -175,6 +179,7 @@ export default function AccountingIndex({
     e.preventDefault();
     if (!reversingJournal || !can('journals.post')) return;
 
+    reverseForm.transform(data => ({ ...data, request_review: actionReviewRequired }));
     reverseForm.post(`/accounting/journals/${reversingJournal.id}/reverse`, {
       headers: {
         'Idempotency-Key': reversalIdempotencyKey,
@@ -231,6 +236,10 @@ export default function AccountingIndex({
         sub="Review the trial balance, accounts, posted journals and supporting ledger entries."
         actions={
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <Link className="btn btn-secondary" href="/accounting/budgets">Annual budgets</Link>
+            {can('journals.post') && (
+              <Link className="btn btn-secondary" href="/accounting/action-review">Accounting Action Review</Link>
+            )}
             <button
               type="button"
               className="btn btn-primary"
@@ -407,7 +416,7 @@ export default function AccountingIndex({
                   <tbody>
                     {journals.data.map(j => {
                       const isExpanded = expandedJournal === j.id;
-                      const canReverse = can('journals.post') && j.status === 'posted' && (!j.source_type || j.source_type === 'manual_journal') && !j.reverses_entry_id;
+                      const canReverse = can('journals.post') && j.status === 'posted' && (!j.source_type || ['manual_journal', 'bank_transfer'].includes(j.source_type)) && !j.reverses_entry_id;
 
                       return (
                         <React.Fragment key={j.id}>
@@ -706,10 +715,26 @@ export default function AccountingIndex({
               <input
                 id="subtype"
                 type="text"
+                list="account-subtypes"
                 value={accountForm.data.subtype}
                 onChange={e => accountForm.setData('subtype', e.target.value)}
                 placeholder="e.g. current_asset, operating"
               />
+              <datalist id="account-subtypes">
+                {accountForm.data.type === "expense" && <option value="current_tax_expense">Current tax expense</option>}
+                {accountForm.data.type === "asset" && <option value="deferred_tax_asset">Deferred tax asset</option>}
+                {accountForm.data.type === "expense" && <option value="deferred_tax_expense">Deferred tax expense</option>}
+                {accountForm.data.type === "equity" && <>
+                  <option value="deferred_tax_oci">Deferred tax recognised in OCI</option>
+                  <option value="deferred_tax_equity">Deferred tax recognised directly in equity</option>
+                </>}
+                {accountForm.data.type === "liability" && <>
+                  <option value="current_cit_payable">Company income tax payable</option>
+                  <option value="development_levy_payable">Development levy payable</option>
+                  <option value="effective_tax_payable">Effective tax top-up payable</option>
+                  <option value="deferred_tax_liability">Deferred tax liability</option>
+                </>}
+              </datalist>
             </div>
           </div>
 
@@ -831,6 +856,8 @@ export default function AccountingIndex({
                         placeholder="Memo..."
                         aria-label={`Journal line ${idx + 1} memo`}
                       />
+                      <FinancialClassification options={dimensionOptions} value={line}
+                        select={(field, value) => updateJournalLine(idx, field, value)} />
                     </td>
                     <td style={{ textAlign: 'center' }}>
                       {journalForm.data.lines.length > 2 && (
@@ -918,8 +945,9 @@ export default function AccountingIndex({
               color: 'var(--tsl-warning-dark)',
             }}
           >
-            A reversal creates an opposite debit/credit journal entry on the specified date.
-            Original entries remain permanently in the audit trail.
+            {actionReviewRequired
+              ? 'An authorised colleague reviews this request before the reversal can post.'
+              : 'A reversal creates an opposite debit/credit journal entry on the specified date. The original entry remains in the audit trail.'}
           </div>
 
           <div className="form-group">
@@ -962,7 +990,7 @@ export default function AccountingIndex({
               className="btn btn-danger"
               disabled={reverseForm.processing || reverseForm.data.reason.trim().length < 8 || !can('journals.post')}
             >
-              {reverseForm.processing ? 'Reversing...' : 'Post Reversing Journal'}
+              {reverseForm.processing ? 'Saving...' : actionReviewRequired ? 'Request Journal Reversal' : 'Post Reversing Journal'}
             </button>
           </div>
         </form>
@@ -1040,3 +1068,4 @@ export default function AccountingIndex({
     </AppLayout>
   );
 }
+import { FinancialClassification, emptyClassification, type ClassificationOptions } from '@/Components/FinancialClassification';

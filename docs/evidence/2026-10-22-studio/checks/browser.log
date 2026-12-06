@@ -1,0 +1,28 @@
+PASS Synthetic local owner signs in through the actual UI
+PASS Company document identity saves through Settings
+PASS Desktop Settings has no horizontal page overflow
+PASS Authorised signatory is managed in Settings without a signature image
+PASS Exact manual exchange rate is saved with history
+PASS Tablet Settings has no horizontal page overflow
+PASS Phone Settings saves 70/30, VAT and signatory defaults plus a named template
+PASS Phone Settings has no horizontal page overflow
+PASS Help search opens the exact exchange-rate topic
+PASS Phone Help has no horizontal page overflow
+PASS Context help supports keyboard focus, hover, click and Escape with exact topic link
+PASS Optional guided tour targets actual controls and remembers dismissal
+PASS Phone Studio item cards edit, reorder and remove without page overflow
+PASS Phone save action is fully reachable above persistent navigation
+PASS Phone item cards support add/reorder/remove, brand, UOM and custom column
+PASS Phone exact paper preview is contained within the page
+PASS Tablet Studio has no horizontal page overflow
+PASS Desktop Studio has no horizontal page overflow
+PASS Server preview matches sample totals 720000 +54000 =774000 with exact70/30 amounts
+PASS Unsaved exact PDF pagination proof and shared DejaVu font are available
+PASS Saved draft edits use the document-specific authoritative preview
+PASS Quotation approval succeeds through explicit confirmation
+PASS Approved quotation PDF is generated as a real PDF
+PASS Quote converts to a separate draft invoice without retyping
+PASS Transactions and payments prefill configured rates and preserve explicit overrides
+PASS Manual customer was saved as a reusable contact
+PASS Phone touch help opens and dismisses by tap
+Evidence: docs\evidence\2026-10-22-studio\automated; PASS; 27 checks

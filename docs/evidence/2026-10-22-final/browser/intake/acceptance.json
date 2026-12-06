@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Seven actual source formats retain exact private bytes, yield ten review candidates and scanned PDF uses local OCR",
+      "status": "PASS"
+    },
+    {
+      "name": "Reviewed expense candidate creates evidence-backed draft, then posts only through separate normal approval",
+      "status": "PASS"
+    },
+    {
+      "name": "Dated transaction correction retains original posted source and creates controlled reversal",
+      "status": "PASS"
+    },
+    {
+      "name": "Reviewed income candidate creates evidence-backed draft, then posts only through separate normal approval",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "started_at": "2026-10-22T18:46:44.972Z"
+}

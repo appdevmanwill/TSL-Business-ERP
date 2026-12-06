@@ -1,0 +1,14 @@
+PASS Isolated synthetic owner signs in
+PASS Project created with budget, contract and linked-document controls
+PASS Approved quotation converts once to linked Pending Approval invoice with project and PO
+PASS Combined approval and actual full receipt completes through phone UI
+PASS Internal comment and flag stay out of customer preview
+PASS Paid invoice preview and PDF download preserve output workflow
+PASS Proforma conversion, draft archive and safe reconversion preserve lineage
+PASS Real local receipt OCR reviewed and creates unposted bill draft with private evidence
+PASS Project actuals, aging, prospective sales and cash/accrual analysis render after actual workflows
+{
+  "status": "PASS",
+  "checks": 9,
+  "errors": []
+}

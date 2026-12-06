@@ -1,0 +1,3 @@
+# Current state
+
+VERIFIED authorized preview release `2026.12.05-erp.1` (`erp1-20261205T143117Z`) is deployed to https://playfutures.eu.org; database ledger 75 migrations (156 tables), MariaDB audit triggers active and verified, maintenance/debug off, AI off. Original 1,167 rows across 71 tables and 5 durable files preserved; 22 live routes verified via BrowserOS Neo. See `WORKING/releases/erp.1/live-acceptance.json`, `HOSTINGER_DEPLOYMENT.md`, and `docs/handoff/ANTIGRAVITY_COMPLETION_REPORT.md`. Prior `documents.3` archives preserved untouched. Git dirty on `codex/master-integration` at `22c2950de432a30e1d0857352e6566424dc6edda`.

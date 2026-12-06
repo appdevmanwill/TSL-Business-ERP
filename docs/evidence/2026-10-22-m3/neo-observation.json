@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "observed_date": "2026-10-22",
+  "browser": "BrowserOS Neo",
+  "origin": "http://127.0.0.1:8023",
+  "page": "/admin/settings/portability",
+  "synthetic_only": true,
+  "observations": [
+    "Authenticated Synthetic Studio Company portability interface displayed",
+    "Own, selected company user and full company export scope options displayed",
+    "Prepared ZIP download and share/download controls displayed",
+    "Upload inspection controls and prior inspection report links displayed",
+    "Backup, export, file safety and synced-folder Help controls displayed"
+  ],
+  "limitations": [
+    "Readback observation only; counted executable acceptance and screenshots use isolated Chromium",
+    "Native OS share destinations and hosted acceptance not verified"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "DEFECT_FOUND",
+  "checked": 13,
+  "errors": [
+    {
+      "url": "/tax",
+      "width": 320,
+      "issue": "horizontal overflow",
+      "size": {
+        "viewport": 320,
+        "document": 337
+      }
+    }
+  ]
+}

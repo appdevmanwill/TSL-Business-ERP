@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Asset class policy created and versioned through phone Settings flow",
+      "status": "PASS"
+    },
+    {
+      "name": "Cash acquisition posts once, binds capitalisation and freezes book policy",
+      "status": "PASS"
+    },
+    {
+      "name": "Depreciation, reversible archive and retirement retain original cost and depreciation history",
+      "status": "PASS"
+    },
+    {
+      "name": "Tax calculation saved from explicit reviewed inputs without posting",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual saved JSON reproduces the reviewed CIT and development levy",
+      "status": "PASS"
+    },
+    {
+      "name": "Company role editor creates a finite individual permission grant and preserves protected roles",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "started_at": "2026-10-22T18:44:53.707Z"
+}

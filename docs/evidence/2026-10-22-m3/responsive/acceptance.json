@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "1440px actual own-record export and ZIP download",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px actual upload, inspected duplicate review, explicit dry-run mapping, freshness check and report download",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px no horizontal page overflow and no executable import",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px private exports and inspection records stay outside service-worker caches",
+      "status": "PASS"
+    },
+    {
+      "name": "768px actual own-record export and ZIP download",
+      "status": "PASS"
+    },
+    {
+      "name": "768px actual upload, inspected duplicate review, explicit dry-run mapping, freshness check and report download",
+      "status": "PASS"
+    },
+    {
+      "name": "768px no horizontal page overflow and no executable import",
+      "status": "PASS"
+    },
+    {
+      "name": "768px private exports and inspection records stay outside service-worker caches",
+      "status": "PASS"
+    },
+    {
+      "name": "390px actual own-record export and ZIP download",
+      "status": "PASS"
+    },
+    {
+      "name": "390px actual upload, inspected duplicate review, explicit dry-run mapping, freshness check and report download",
+      "status": "PASS"
+    },
+    {
+      "name": "390px no horizontal page overflow and no executable import",
+      "status": "PASS"
+    },
+    {
+      "name": "390px private exports and inspection records stay outside service-worker caches",
+      "status": "PASS"
+    },
+    {
+      "name": "320px actual own-record export and ZIP download",
+      "status": "PASS"
+    },
+    {
+      "name": "320px actual upload, inspected duplicate review, explicit dry-run mapping, freshness check and report download",
+      "status": "PASS"
+    },
+    {
+      "name": "320px no horizontal page overflow and no executable import",
+      "status": "PASS"
+    },
+    {
+      "name": "320px private exports and inspection records stay outside service-worker caches",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "widths": [
+    1440,
+    768,
+    390,
+    320
+  ]
+}

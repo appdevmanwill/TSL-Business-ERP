@@ -9,7 +9,10 @@ const pages = import.meta.glob('./Pages/**/*.tsx');
 startInstallPromptCapture();
 
 createInertiaApp({
-    title: (title) => (title ? `${title} · TSL Business` : 'TSL Business'),
+    title: (title) => {
+        const pageTitle = title.replace(/(?:\s*[—–·|\-]\s*TSL Business)+\s*$/i, '').trim();
+        return pageTitle ? `${pageTitle} · TSL Business` : 'TSL Business';
+    },
     resolve: async (name) => {
         const page = (await (pages[`./Pages/${name}.tsx`] as any)()).default;
         return page;

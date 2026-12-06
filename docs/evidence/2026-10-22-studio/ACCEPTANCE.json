@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "date": "2026-10-22",
+  "sqlite": {
+    "tests": 183,
+    "assertions": 2358
+  },
+  "mysql": {
+    "tests": 183,
+    "assertions": 2358
+  },
+  "browser_checks": 27,
+  "private_branding_ui": "PASS",
+  "pdf_cases": {
+    "sample_pages": 1,
+    "multipage_rows": 60,
+    "multipage_pages": 5,
+    "printable_text_bounds": "PASS"
+  },
+  "npm_production_vulnerabilities": 0,
+  "composer_advisory_packages": 0,
+  "production_deployed": false,
+  "head": "22c2950de432a30e1d0857352e6566424dc6edda",
+  "source_state": "uncommitted working-tree review candidate"
+}

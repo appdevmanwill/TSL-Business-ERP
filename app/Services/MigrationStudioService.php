@@ -17,7 +17,6 @@ use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Reader\Csv;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
-use Smalot\PdfParser\Parser;
 
 class MigrationStudioService
 {
@@ -53,24 +52,7 @@ class MigrationStudioService
 
     private function inspectArchive(string $path): void
     {
-        $zip = new \ZipArchive;
-        if ($zip->open($path) !== true) {
-            throw new DomainException('Invalid document archive.');
-        }
-        try {
-            $expanded = 0;
-            if ($zip->numFiles > 2000) {
-                throw new DomainException('Document archive contains too many entries.');
-            }
-            for ($index = 0; $index < $zip->numFiles; $index++) {
-                $expanded += $zip->statIndex($index)['size'];
-                if ($expanded > 100 * 1024 * 1024) {
-                    throw new DomainException('Expanded document is too large.');
-                }
-            }
-        } finally {
-            $zip->close();
-        }
+        app(OfficeArchiveGuard::class)->inspect($path);
     }
 
     private function classify(string $title): string
@@ -234,11 +216,11 @@ class MigrationStudioService
 
     private function pdf(string $path): array
     {
-        $pdf = (new Parser)->parseFile($path);
-        $text = trim($pdf->getText());
+        $pdf = app(LocalPdfText::class)->extract($path);
+        $text = $pdf['text'];
         preg_match_all('/\b(?:19|20)\d{2}\b/', $text, $matches);
 
-        return ['sheet_count' => count($pdf->getPages()), 'years' => array_values(array_unique(array_map('intval', $matches[0]))), 'text_preview' => mb_substr($text, 0, 8000), 'scanned_or_low_text' => mb_strlen($text) < 100, 'requires_review' => true, 'message' => 'Evidence retained; no authoritative financial values inferred from narrative.'];
+        return ['sheet_count' => $pdf['pages'], 'years' => array_values(array_unique(array_map('intval', $matches[0]))), 'text_preview' => mb_substr($text, 0, 8000), 'scanned_or_low_text' => mb_strlen($text) < 100, 'truncated' => $pdf['truncated'], 'requires_review' => true, 'message' => 'Evidence retained; bounded text preview only. Review all pages; no authoritative financial values inferred from narrative.'];
     }
 
     public function validation(MigrationJob $job): array
@@ -251,9 +233,9 @@ class MigrationStudioService
         return ['debit_minor' => $debit, 'credit_minor' => $credit, 'difference_minor' => SupportedMinor::difference($debit, $credit), 'unmapped' => $unmapped, 'balanced' => $items->isNotEmpty() && $debit === $credit && $unmapped === 0 && empty($job->summary['warnings']) && empty($job->summary['broken_references'])];
     }
 
-    public function import(MigrationJob $job, string $date, int $userId, JournalService $ledger): void
+    public function import(MigrationJob $job, string $date, int $userId, JournalService $ledger, ?array $historicalSource = null): void
     {
-        DB::transaction(function () use ($job, $date, $userId, $ledger) {
+        DB::transaction(function () use ($job, $date, $userId, $ledger, $historicalSource) {
             Company::lockForUpdate()->findOrFail($job->company_id);
             $job = MigrationJob::where('company_id', $job->company_id)->lockForUpdate()->findOrFail($job->id);
             if ($job->status !== 'review') {
@@ -278,7 +260,30 @@ class MigrationStudioService
             $lines = $job->items->map(fn ($item) => ['account_id' => $item->mapped_account_id, 'debit_minor' => (int) $item->debit_minor, 'credit_minor' => (int) $item->credit_minor, 'memo' => 'Historical: '.$item->source_label])->all();
             LedgerInvariant::assertBalanced($lines);
             DB::table('migration_imports')->insert(['company_id' => $job->company_id, 'source_sha256' => $job->source_sha256, 'migration_job_id' => $job->id, 'created_at' => now()]);
-            $ledger->post($job->company_id, $date, 'Historical migration '.$job->name, $lines, 'migration_job', $job->id, $userId, ['source_sha256' => $job->source_sha256]);
+            $sourceType = 'migration_job';
+            $sourceId = $job->id;
+            if ($historicalSource !== null) {
+                if ($job->source_type !== 'portability_history' || ($job->summary['policy'] ?? null) !== 'verified_recorded_history') {
+                    throw new DomainException('Recorded source binding requires a verified portability migration job.');
+                }
+                $sourceType = $historicalSource['type'];
+                $sourceId = (int) $historicalSource['id'];
+                $table = match ($sourceType) {
+                    'business_document' => 'business_documents', 'payment' => 'payments', 'quick_transaction', 'quick_transaction_reversal' => 'quick_transactions',
+                    'fixed_asset_acquisition','fixed_asset_disposal','fixed_asset_depreciation' => 'fixed_assets',
+                    'journal_reversal' => 'journal_entries', default => null,
+                };
+                if ($table === null || ! DB::table($table)->where('company_id', $job->company_id)->where('id', $sourceId)->exists()) {
+                    throw new DomainException('The recorded historical source must resolve inside the target company.');
+                }
+                if ($sourceType === 'fixed_asset_depreciation') {
+                    if (($historicalSource['period'] ?? null) !== substr($date, 0, 7)) {
+                        throw new DomainException('Recorded depreciation period must match the journal date.');
+                    }$sourceId = $sourceId * 1000000 + (int) str_replace('-', '', $historicalSource['period']);
+                }
+            }
+            $ledger->post($job->company_id, $date, 'Historical migration '.$job->name, $lines, $sourceType, $sourceId, $userId,
+                ['source_sha256' => $job->source_sha256, 'migration_job_id' => $job->id, 'recorded_history' => $historicalSource !== null]);
             $job->update(['status' => 'imported', 'approved_at' => now(), 'approved_by' => $userId]);
         });
     }

@@ -1,0 +1,9 @@
+PASS Three uniquely labelled synthetic transactions posted through the canonical service endpoint
+PASS Server search, date, type and currency filters narrow results and survive reload
+PASS Downloaded XLSX contains exact matching rows, separate NGN/USD summaries and saved rate
+PASS Downloaded PDF contains the exact applied dates, matching synthetic rows and separate currencies
+PASS desktop: no horizontal page overflow, comfortable controls and actual XLSX/PDF downloads
+PASS tablet: no horizontal page overflow, comfortable controls and actual XLSX/PDF downloads
+PASS phone: no horizontal page overflow, comfortable controls and actual XLSX/PDF downloads
+PASS touch320: no horizontal page overflow, comfortable controls and actual XLSX/PDF downloads
+PASS Touch help opens the exact transaction-export tutorial

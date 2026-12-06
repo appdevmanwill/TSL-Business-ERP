@@ -1,0 +1,10 @@
+PHPUnit 12.5.40 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.24
+Configuration: C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\phpunit.xml
+
+.....................                                             21 / 21 (100%)
+
+Time: 00:08.648, Memory: 88.00 MB
+
+[30;42mOK (21 tests, 106 assertions)[0m

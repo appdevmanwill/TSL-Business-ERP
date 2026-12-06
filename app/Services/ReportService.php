@@ -39,6 +39,8 @@ class ReportService
             $summary->setCellValueExplicit('A2', $company->name, DataType::TYPE_STRING);
             $summary->setCellValueExplicit('A3', 'Period', DataType::TYPE_STRING);
             $summary->setCellValueExplicit('B3', $from.' to '.$to, DataType::TYPE_STRING);
+            $income = $data['income'];
+            $margin = $income['gross_margin_percent'] === null ? 'Unavailable' : number_format($income['gross_margin_percent'], 1, '.', '').'%';
             $summaryRow = 5;
             foreach (['Revenue' => $data['income']['revenue'], 'Expenses' => $data['income']['expenses'],
                 'Profit' => $data['income']['profit_minor'], 'Assets' => $data['balance']['assets_minor']] as $label => $minor) {
@@ -47,6 +49,21 @@ class ReportService
                 $summary->setCellValueExplicit('B'.$summaryRow, Money::toDecimal($minor), DataType::TYPE_STRING);
                 $summaryRow++;
             }
+            foreach ($income['sections'] as $key => $section) {
+                if ($key === 'net_profit') {
+                    continue;
+                }
+                $summary->setCellValueExplicit('A'.$summaryRow, $section['label'], DataType::TYPE_STRING);
+                $summary->setCellValueExplicit('B'.$summaryRow, Money::toDecimal($section['total_minor']), DataType::TYPE_STRING);
+                $summaryRow++;
+                if ($key === 'gross_profit') {
+                    $summary->setCellValueExplicit('A'.$summaryRow, 'Gross margin', DataType::TYPE_STRING);
+                    $summary->setCellValueExplicit('B'.$summaryRow, $margin, DataType::TYPE_STRING);
+                    $summaryRow++;
+                }
+            }
+            $summary->getColumnDimension('A')->setWidth(42);
+            $summary->getColumnDimension('B')->setWidth(28);
             $trial = $book->createSheet();
             $trial->setTitle('Trial Balance');
             $trial->fromArray([['Code', 'Account', 'Type', 'Debit', 'Credit', 'Balance']]);
@@ -62,15 +79,15 @@ class ReportService
                 $row++;
             }
             $incomeRows = [];
-            foreach ($data['income']['rev'] as $item) {
-                $incomeRows[] = [$item['name'], $item['credit_minor'] - $item['debit_minor']];
+            foreach ($income['sections'] as $key => $section) {
+                foreach ($section['rows'] as $item) {
+                    $incomeRows[] = [$item['name'], $item['balance_minor']];
+                }
+                $incomeRows[] = [$section['label'], $section['total_minor']];
+                if ($key === 'gross_profit') {
+                    $incomeRows[] = ['Gross margin', $margin];
+                }
             }
-            $incomeRows[] = ['Total revenue', $data['income']['revenue']];
-            foreach ($data['income']['exp'] as $item) {
-                $incomeRows[] = [$item['name'], $item['debit_minor'] - $item['credit_minor']];
-            }
-            $incomeRows[] = ['Total expenses', $data['income']['expenses']];
-            $incomeRows[] = ['Net profit', $data['income']['profit_minor']];
             $this->statementSheet($book, 'Income Statement', $incomeRows);
             $balanceRows = [];
             foreach (['asset', 'liability', 'equity'] as $type) {
@@ -83,7 +100,9 @@ class ReportService
             }
             $this->statementSheet($book, 'Balance Sheet', $balanceRows);
             $cashRows = [];
-            foreach (['opening_cash_minor' => 'Opening cash', 'operating' => 'Operating cash flow', 'investing' => 'Investing cash flow', 'financing' => 'Financing cash flow', 'unclassified' => 'Unclassified cash flow - review required', 'net_change_minor' => 'Net cash movement', 'closing_cash_minor' => 'Closing cash'] as $key => $label) {
+            foreach (['opening_cash_minor' => 'Opening cash', 'operating' => 'Operating cash flow', 'investing' => 'Investing cash flow', 'financing' => 'Financing cash flow', 'unclassified' => 'Unclassified cash flow - review required',
+                'net_change_minor' => 'Net cash movement', 'closing_cash_minor' => 'Closing cash',
+                'net_cash_flows_minor' => 'Net cash flows', 'exchange_effect_minor' => 'Effect of exchange rates on cash'] as $key => $label) {
                 $cashRows[] = [$label, $data['cashflow'][$key]];
             }
             $cashSheet = $this->statementSheet($book, 'Cash Flow', $cashRows);
@@ -98,13 +117,14 @@ class ReportService
 
     public function csv(Company $company, string $from, string $to, string $path): string
     {
+        $rows = $this->data($company, $from, $to)['trial_balance'];
         $handle = fopen($path, 'w');
         if ($handle === false) {
             throw new \RuntimeException('Report destination is unavailable.');
         }
         try {
             fputcsv($handle, ['Code', 'Account', 'Type', 'Debit', 'Credit', 'Balance'], ',', '"', '');
-            foreach ($this->data($company, $from, $to)['trial_balance'] as $item) {
+            foreach ($rows as $item) {
                 fputcsv($handle, [$this->csvLabel($item['code']), $this->csvLabel($item['name']), $this->csvLabel($item['type']),
                     Money::toDecimal($item['debit_minor']), Money::toDecimal($item['credit_minor']), Money::toDecimal($item['balance_minor'])], ',', '"', '');
             }
@@ -125,10 +145,10 @@ class ReportService
         $sheet = $book->createSheet();
         $sheet->setTitle($title);
         $sheet->fromArray([['Ledger-derived '.$title, 'Amount']]);
-        foreach ($rows as $index => [$label, $minor]) {
+        foreach ($rows as $index => [$label, $value]) {
             $sheet->setCellValueExplicit('A'.($index + 2), $label, DataType::TYPE_STRING);
             // Decimal strings preserve exact minor-unit amounts, including values above Excel's numeric precision.
-            $sheet->setCellValueExplicit('B'.($index + 2), Money::toDecimal($minor), DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('B'.($index + 2), is_int($value) ? Money::toDecimal($value) : $value, DataType::TYPE_STRING);
         }
         $sheet->getColumnDimension('A')->setWidth(62);
         $sheet->getColumnDimension('B')->setWidth(24);

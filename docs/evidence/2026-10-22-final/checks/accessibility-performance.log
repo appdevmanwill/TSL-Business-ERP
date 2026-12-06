@@ -1,0 +1,8 @@
+PASS Context Help opens by keyboard, closes with Escape and retains trigger focus
+PASS Project form reflows at 200 percent zoom
+PASS Thirteen screens in light and dark have labelled visible controls, touch-sized form actions, readable sampled contrast and no page overflow
+PASS Read-only local route performance measured
+{
+  "status": "PASS",
+  "checks": 4
+}

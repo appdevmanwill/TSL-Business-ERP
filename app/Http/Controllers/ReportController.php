@@ -7,6 +7,8 @@ use App\Services\FinancialHealthService;
 use App\Services\FinancialStatementService;
 use App\Services\ReportService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 class ReportController extends Controller
@@ -37,7 +39,7 @@ class ReportController extends Controller
         $r->validate(['from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
         $f = $r->input('from', $c->localNow()->startOfYear()->toDateString());
         $t = $r->input('to', $c->localNow()->toDateString());
-        $p = storage_path('app/private/report-'.uniqid().'.xlsx');
+        $p = $this->exportPath('xlsx');
         $s->xlsx($c, $f, $t, $p);
 
         return response()->download($p, 'TSL-Management-Accounts-'.$t.'.xlsx')->deleteFileAfterSend(true);
@@ -49,9 +51,17 @@ class ReportController extends Controller
         $r->validate(['from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
         $f = $r->input('from', $c->localNow()->startOfYear()->toDateString());
         $t = $r->input('to', $c->localNow()->toDateString());
-        $p = storage_path('app/private/report-'.uniqid().'.csv');
+        $p = $this->exportPath('csv');
         $s->csv($c, $f, $t, $p);
 
         return response()->download($p, 'TSL-Trial-Balance-'.$t.'.csv')->deleteFileAfterSend(true);
+    }
+
+    private function exportPath(string $extension): string
+    {
+        $directory = storage_path('app/private');
+        File::ensureDirectoryExists($directory);
+
+        return $directory.'/report-'.Str::uuid().'.'.$extension;
     }
 }

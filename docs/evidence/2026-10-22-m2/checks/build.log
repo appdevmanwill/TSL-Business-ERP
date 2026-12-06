@@ -1,0 +1,72 @@
+
+> build
+> tsc --noEmit && vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 2468 modules transformed.
+rendering chunks...
+computing gzip size...
+public/build/manifest.json                          23.40 kB │ gzip:   2.20 kB
+public/build/assets/Index-DkL8Xt1b.css               1.09 kB │ gzip:   0.36 kB
+public/build/assets/DocumentSettings-D91TXwuF.css    4.06 kB │ gzip:   1.08 kB
+public/build/assets/help-CCBTQP8q.css                4.92 kB │ gzip:   1.32 kB
+public/build/assets/DocumentStudio-Bezu_LI8.css      6.65 kB │ gzip:   1.71 kB
+public/build/assets/app-vTmjyulS.css                25.10 kB │ gzip:   5.55 kB
+public/build/assets/index-DZFJgIsE.js                0.09 kB │ gzip:   0.10 kB
+public/build/assets/currency-rates-ywd_j76U.js       0.15 kB │ gzip:   0.14 kB
+public/build/assets/plus-BC3fgfca.js                 0.17 kB │ gzip:   0.16 kB
+public/build/assets/arrow-right-BGyuGvnx.js          0.18 kB │ gzip:   0.17 kB
+public/build/assets/arrow-left-k65VpOlx.js           0.18 kB │ gzip:   0.17 kB
+public/build/assets/search-CObeOCaF.js               0.18 kB │ gzip:   0.17 kB
+public/build/assets/circle-check-CSOuC6gA.js         0.19 kB │ gzip:   0.18 kB
+public/build/assets/rotate-ccw-D7jp4gW_.js           0.21 kB │ gzip:   0.19 kB
+public/build/assets/mail-BzFf81DF.js                 0.23 kB │ gzip:   0.21 kB
+public/build/assets/eye-BtUPMMIz.js                  0.26 kB │ gzip:   0.21 kB
+public/build/assets/calendar-TmpHXTYr.js             0.27 kB │ gzip:   0.21 kB
+public/build/assets/send-CrPrJshi.js                 0.30 kB │ gzip:   0.24 kB
+public/build/assets/trash-2-B9ljvFgQ.js              0.34 kB │ gzip:   0.23 kB
+public/build/assets/calendar-B8lpDNcW.js             0.34 kB │ gzip:   0.26 kB
+public/build/assets/x-CXCM7jxJ.js                    0.36 kB │ gzip:   0.26 kB
+public/build/assets/file-spreadsheet-BhMgmu3T.js     0.39 kB │ gzip:   0.24 kB
+public/build/assets/eye-off-BQbbvJ4W.js              0.44 kB │ gzip:   0.28 kB
+public/build/assets/save-B0Sl9SEh.js                 0.57 kB │ gzip:   0.34 kB
+public/build/assets/Form-D7LXxerc.js                 0.66 kB │ gzip:   0.41 kB
+public/build/assets/FinancialRange-C8oD9sV8.js       0.72 kB │ gzip:   0.44 kB
+public/build/assets/earth-D0h_zWzE.js                0.74 kB │ gzip:   0.39 kB
+public/build/assets/DocumentStatus-67qQiqak.js       0.94 kB │ gzip:   0.53 kB
+public/build/assets/createLucideIcon-D8YlnsFU.js     1.17 kB │ gzip:   0.69 kB
+public/build/assets/ForgotPassword-BW1owC_1.js       1.67 kB │ gzip:   0.92 kB
+public/build/assets/AuthLayout-DsioljNG.js           1.82 kB │ gzip:   0.69 kB
+public/build/assets/ResetPassword-Brt91HCj.js        2.77 kB │ gzip:   1.14 kB
+public/build/assets/Login-B8s_O2bK.js                3.33 kB │ gzip:   1.37 kB
+public/build/assets/Index-BIXaJVvd.js                3.78 kB │ gzip:   1.69 kB
+public/build/assets/Register-BaVqzgNU.js             4.26 kB │ gzip:   1.39 kB
+public/build/assets/StudioActions-CBDKmQLo.js        4.45 kB │ gzip:   2.01 kB
+public/build/assets/Index-CUlBnTRv.js                5.57 kB │ gzip:   2.02 kB
+public/build/assets/ContextHelp-DDdA8oim.js          5.62 kB │ gzip:   2.50 kB
+public/build/assets/Index-DcSbZ3dk.js                5.66 kB │ gzip:   1.85 kB
+public/build/assets/Index-DfyoHgJi.js                6.40 kB │ gzip:   2.05 kB
+public/build/assets/Edit-BvyvCSvv.js                 7.07 kB │ gzip:   2.16 kB
+public/build/assets/DailyActions-DywwmsTo.js         7.38 kB │ gzip:   2.65 kB
+public/build/assets/Index-Dx5JMZcr.js                8.17 kB │ gzip:   2.77 kB
+public/build/assets/Users-C5p1eF3l.js                8.48 kB │ gzip:   2.81 kB
+public/build/assets/Show-DsNESwGo.js                 8.91 kB │ gzip:   3.24 kB
+public/build/assets/Show-w8ki6RHa.js                 8.95 kB │ gzip:   2.72 kB
+public/build/assets/Index-BQjnxljM.js               10.57 kB │ gzip:   3.43 kB
+public/build/assets/Close-BaboJTX2.js               10.77 kB │ gzip:   3.58 kB
+public/build/assets/Index-o9fMTCyi.js               11.18 kB │ gzip:   3.09 kB
+public/build/assets/Dashboard-D_YkbzRx.js           11.29 kB │ gzip:   3.44 kB
+public/build/assets/Index-C8ewR3V_.js               12.46 kB │ gzip:   3.90 kB
+public/build/assets/Index-B-YWxkD5.js               13.34 kB │ gzip:   4.05 kB
+public/build/assets/Index-CHoemBrQ.js               13.90 kB │ gzip:   4.05 kB
+public/build/assets/LegacyForm-BcNP_N50.js          14.39 kB │ gzip:   4.31 kB
+public/build/assets/Index-BseFshKW.js               17.28 kB │ gzip:   4.55 kB
+public/build/assets/Index-B5mPjtpz.js               19.92 kB │ gzip:   4.05 kB
+public/build/assets/Index-Bc6__N3e.js               21.35 kB │ gzip:   5.35 kB
+public/build/assets/DocumentStudio-DEZq1emC.js      32.29 kB │ gzip:   9.70 kB
+public/build/assets/DocumentSettings-BmjjQZFo.js    32.35 kB │ gzip:   8.37 kB
+public/build/assets/AppLayout-RSMjTStJ.js           34.86 kB │ gzip:  11.64 kB
+public/build/assets/Settings-f0Bliu_o.js            37.66 kB │ gzip:  10.08 kB
+public/build/assets/app-DiynWYip.js                444.54 kB │ gzip: 143.82 kB
+✓ built in 12.97s

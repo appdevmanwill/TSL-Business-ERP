@@ -1,266 +1,148 @@
-import React, { useState } from 'react';
-import { Head, useForm, usePage } from '@inertiajs/react';
-import AppLayout from '@/Layouts/AppLayout';
-import {
-  Title,
-  Card,
-  StatCard,
-  Money,
-  StatusBadge,
-  Modal,
-  ErrorSummary,
-  FieldError,
-  EmptyState,
-} from '@/Components/UI';
-import { Project, Contact, SharedProps, ALLOWED_CURRENCIES } from '@/types';
-import { FolderKanban, Plus, Briefcase, DollarSign } from 'lucide-react';
-
-interface ProjectsIndexProps {
-  projects: Project[];
-  customers: Contact[];
-}
-
-export default function ProjectsIndex({
-  projects = [],
-  customers = [],
-}: ProjectsIndexProps) {
-  const { company, auth } = usePage<SharedProps>().props;
-  const canManage = auth.permissions.includes('projects.manage');
-  const baseCurrency = company?.base_currency || 'NGN';
-
-  const [showCreateModal, setShowCreateModal] = useState(false);
-
-  const form = useForm({
-    code: '',
-    name: '',
-    contact_id: '',
-    currency: baseCurrency,
-    budget: '',
-    contract_value: '',
-  });
-
-  const handleCreate = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!canManage) return;
-    form.post('/projects', {
-      onSuccess: () => {
-        setShowCreateModal(false);
-        form.reset();
-      },
-    });
-  };
-
-  // Aggregates
-  const totals = new Map<string,{contract:bigint;budget:bigint}>();
-  projects.forEach(p => {
-    const group = totals.get(p.currency) || {contract:0n,budget:0n};
-    group.contract += BigInt(p.contract_value_minor);
-    group.budget += BigInt(p.budget_minor);
-    totals.set(p.currency, group);
-  });
-
+import React, { useState } from "react";
+import { Head, Link, router, usePage } from "@inertiajs/react";
+import AppLayout from "@/Layouts/AppLayout";
+import { Card, Money, Title } from "@/Components/UI";
+import { SharedProps } from "@/types";
+import "../../../css/business-workflows.css";
+type Row = {
+  id: number;
+  code: string;
+  name: string;
+  currency: string;
+  status: string;
+  contract_value_minor: number;
+  budget_minor: number;
+  ends_on?: string;
+  contact?: { name: string };
+  manager?: { name: string };
+};
+export default function Projects({
+  projects,
+  filters,
+  totals,
+  statuses,
+}: {
+  projects: { data: Row[]; current_page: number; last_page: number };
+  filters: { search?: string; status?: string };
+  totals: { currency: string; contract_minor: number; budget_minor: number }[];
+  statuses: string[];
+}) {
+  const { auth } = usePage<SharedProps>().props;
+  const [search, setSearch] = useState(filters.search || ""),
+    [status, setStatus] = useState(filters.status || "");
+  const load = (page = 1) =>
+    router.get("/projects", { search, status, page }, { preserveState: true });
   return (
     <AppLayout>
-      <Head title="Projects & Contracts — TSL Business" />
-
-      <Title
-        title="Projects & Contracts"
-        sub="Register projects, customer links, budgets and contract values by currency."
-        actions={canManage &&
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => setShowCreateModal(true)}
-          >
-            <Plus size={14} /> Create Project
-          </button>
-        }
-      />
-
-      <ErrorSummary errors={form.errors} />
-
-      <div className="grid grid-cols-3" style={{ marginBottom: 20 }}>
-        <StatCard
-          label="Registered Projects"
-          value={String(projects.length)}
-          isMoney={false}
-          meta={<span className="text-muted">Project register</span>}
+      <Head title="Projects & Contracts" />
+      <div className="workflow-section">
+        <Title
+          title="Projects & Contracts"
+          sub="Plan work, track deadlines and compare posted costs and collections with your budget."
+          actions={
+            <div className="workflow-actions">
+              {auth.permissions.includes("reports.view") && auth.permissions.includes("contacts.view") && (
+                <Link className="btn btn-secondary" href="/reports/project-profitability">
+                  Project and client margin
+                </Link>
+              )}
+              {auth.permissions.includes("projects.manage") && (
+                <Link className="btn btn-primary" href="/projects/create">
+                  Create project
+                </Link>
+              )}
+            </div>
+          }
         />
-        <Card title="Contract Values by Currency">{Array.from(totals, ([currency,total]) => <p key={currency}><Money amount={total.contract.toString()} currency={currency}/></p>)}</Card>
-        <Card title="Budgets by Currency">{Array.from(totals, ([currency,total]) => <p key={currency}><Money amount={total.budget.toString()} currency={currency}/></p>)}</Card>
-      </div>
-
-      <Card>
-        {projects.length === 0 ? (
-          <EmptyState
-            title="No Projects Configured"
-            description="Create a project with its customer, budget and contract value. Time tracking and profitability reports are unavailable."
-            action={canManage &&
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                onClick={() => setShowCreateModal(true)}
-              >
-                <Plus size={14} /> Create Project
-              </button>
-            }
-            icon={FolderKanban}
-          />
-        ) : (
-          <div className="table-wrapper">
-            <table>
-              <thead>
-                <tr>
-                  <th>Code</th>
-                  <th>Project Name</th>
-                  <th>Customer</th>
-                  <th className="text-right">Budget</th>
-                  <th className="text-right">Contract Value</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {projects.map(p => (
-                  <tr key={p.id}>
-                    <td className="font-semibold">{p.code}</td>
-                    <td>
-                      <div className="font-semibold">{p.name}</div>
-                    </td>
-                    <td>{p.contact?.name || 'Internal / General'}</td>
-                    <td className="text-right font-medium tabular">
-                      <Money amount={p.budget_minor} currency={p.currency} />
-                    </td>
-                    <td className="text-right font-bold tabular text-primary">
-                      <Money amount={p.contract_value_minor} currency={p.currency} />
-                    </td>
-                    <td>
-                      <StatusBadge value={p.status} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Card>
-
-      {/* Create Project Modal */}
-      <Modal
-        isOpen={showCreateModal && canManage}
-        onClose={() => setShowCreateModal(false)}
-        title="Create New Project"
-      >
-        <ErrorSummary errors={form.errors} />
-        <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div className="grid grid-cols-2">
-            <div className="form-group">
-              <label htmlFor="code">Project Code</label>
-              <input
-                id="code"
-                type="text"
-                value={form.data.code}
-                onChange={e => form.setData('code', e.target.value)}
-                placeholder="e.g. PRJ-2026-001"
-                required
-              />
-              <FieldError error={form.errors.code} />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="currency">Currency</label>
-              <select
-                id="currency"
-                value={form.data.currency}
-                onChange={e => form.setData('currency', e.target.value)}
-              >
-                {ALLOWED_CURRENCIES.map(curr => (
-                  <option key={curr} value={curr}>
-                    {curr}
-                  </option>
-                ))}
-              </select>
-              <FieldError error={form.errors.currency} />
-            </div>
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="name">Project Name</label>
+        <form
+          className="workflow-form workflow-grid"
+          onSubmit={(e) => {
+            e.preventDefault();
+            load();
+          }}
+        >
+          <label>
+            Find project
             <input
-              id="name"
-              type="text"
-              value={form.data.name}
-              onChange={e => form.setData('name', e.target.value)}
-              placeholder="e.g. ERP Implementation Phase 1"
-              required
+              value={search}
+              maxLength={100}
+              onChange={(e) => setSearch(e.target.value)}
             />
-            <FieldError error={form.errors.name} />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="contact_id">Client / Customer (Optional)</label>
-            <select
-              id="contact_id"
-              value={form.data.contact_id}
-              onChange={e => form.setData('contact_id', e.target.value)}
-            >
-              <option value="">Internal / Unassigned</option>
-              {customers.map(c => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
+          </label>
+          <label>
+            Status
+            <select value={status} onChange={(e) => setStatus(e.target.value)}>
+              <option value="">All statuses</option>
+              {statuses.map((s) => (
+                <option key={s} value={s}>
+                  {s.replaceAll("_", " ")}
                 </option>
               ))}
             </select>
-            <FieldError error={form.errors.contact_id} />
-          </div>
-
-          <div className="grid grid-cols-2">
-            <div className="form-group">
-              <label htmlFor="budget">Budget ({form.data.currency})</label>
-              <input
-                id="budget"
-                type="number"
-                step="0.01"
-                min="0"
-                value={form.data.budget}
-                onChange={e => form.setData('budget', e.target.value)}
-                placeholder="0.00"
-              />
-              <FieldError error={form.errors.budget} />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="contract_value">Contract Value ({form.data.currency})</label>
-              <input
-                id="contract_value"
-                type="number"
-                step="0.01"
-                min="0"
-                value={form.data.contract_value}
-                onChange={e => form.setData('contract_value', e.target.value)}
-                placeholder="0.00"
-              />
-              <FieldError error={form.errors.contract_value} />
-            </div>
-          </div>
-
-          <div className="modal-footer">
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => setShowCreateModal(false)}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="btn btn-primary"
-              disabled={form.processing}
-            >
-              {form.processing ? 'Creating...' : 'Create Project'}
-            </button>
-          </div>
+          </label>
+          <button className="btn btn-secondary">Apply filters</button>
         </form>
-      </Modal>
+        <div className="workflow-grid">
+          {totals.map((t) => (
+            <Card key={t.currency} title={`${t.currency} · filtered register`}>
+              <p>
+                Contract value{" "}
+                <Money amount={t.contract_minor} currency={t.currency} />
+              </p>
+              <p>
+                Budget <Money amount={t.budget_minor} currency={t.currency} />
+              </p>
+            </Card>
+          ))}
+        </div>
+        <div className="workflow-grid">
+          {projects.data.map((p) => (
+            <Card key={p.id} title={p.name}>
+              <p>
+                {p.code} · {p.status.replaceAll("_", " ")}
+              </p>
+              <p>Customer: {p.contact?.name || "Unassigned"}</p>
+              <p>Manager: {p.manager?.name || "Unassigned"}</p>
+              <p>
+                Contract{" "}
+                <Money amount={p.contract_value_minor} currency={p.currency} />{" "}
+                · Budget <Money amount={p.budget_minor} currency={p.currency} />
+              </p>
+              {p.ends_on && <p>Target: {p.ends_on.slice(0, 10)}</p>}
+              <Link className="btn btn-secondary" href={`/projects/${p.id}`}>
+                Open actuals & timeline
+              </Link>
+            </Card>
+          ))}
+        </div>
+        {!projects.data.length && (
+          <Card title="No matching projects">
+            <p>
+              Create a project to connect quotations, invoices and costs to one
+              job.
+            </p>
+          </Card>
+        )}
+        <div className="workflow-actions">
+          <button
+            className="btn btn-secondary"
+            disabled={projects.current_page <= 1}
+            onClick={() => load(projects.current_page - 1)}
+          >
+            Previous projects
+          </button>
+          <span>
+            Page {projects.current_page} of {projects.last_page}
+          </span>
+          <button
+            className="btn btn-secondary"
+            disabled={projects.current_page >= projects.last_page}
+            onClick={() => load(projects.current_page + 1)}
+          >
+            Next projects
+          </button>
+        </div>
+      </div>
     </AppLayout>
   );
 }

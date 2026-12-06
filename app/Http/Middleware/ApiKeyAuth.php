@@ -1,2 +1,30 @@
 <?php
-namespace App\Http\Middleware; use App\Models\ApiKey; use Closure; use Illuminate\Http\Request; class ApiKeyAuth{public function handle(Request$r,Closure$next,?string$ability=null){$t=$r->bearerToken();if(!$t||!str_starts_with($t,'tsl_'))abort(401);$k=ApiKey::where('token_hash',hash('sha256',$t))->where('active',true)->first();if(!$k||($k->expires_at&&$k->expires_at->isPast()))abort(401);if($ability&&!in_array('*',$k->abilities??[])&&!in_array($ability,$k->abilities??[]))abort(403);$k->update(['last_used_at'=>now()]);$r->attributes->set('company_id',$k->company_id);return$next($r);}}
+
+namespace App\Http\Middleware;
+
+use App\Models\ApiKey;
+use App\Models\Company;
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+final class ApiKeyAuth
+{
+    public function handle(Request $request, Closure $next, string $scope): Response
+    {
+        $token = $request->bearerToken();
+        abort_unless(is_string($token) && preg_match('/\Atsl_[0-9a-f]{64}\z/', $token), 401);
+        $key = ApiKey::where('token_hash', hash('sha256', $token))->where('active', true)->first();
+        abort_unless($key && $key->expires_at?->isFuture(), 401);
+        $company = Company::where('active', true)->find($key->company_id);
+        abort_unless($company, 401);
+        abort_unless(in_array($scope, $key->abilities ?? [], true), 403);
+
+        if (! $key->last_used_at || $key->last_used_at->lt(now()->subMinute())) {
+            $key->update(['last_used_at' => now()]);
+        }
+        $request->attributes->set('integration_company', $company);
+
+        return $next($request);
+    }
+}

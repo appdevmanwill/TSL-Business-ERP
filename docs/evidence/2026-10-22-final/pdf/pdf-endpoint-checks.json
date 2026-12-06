@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "syntheticOnly": true,
+  "sample": {
+    "subtotal_minor": 72000000,
+    "tax_minor": 5400000,
+    "total_minor": 77400000,
+    "payment_schedule": [
+      {
+        "label": "Advance on confirmation of order",
+        "percentage": "70.00",
+        "amount_minor": 54180000
+      },
+      {
+        "label": "Balance on successful completion of job",
+        "percentage": "30.00",
+        "amount_minor": 23220000
+      }
+    ]
+  },
+  "browserFontLoaded": true,
+  "widths": {
+    "paper": 793.6875,
+    "content": 680.3125
+  },
+  "multiPageRows": 60
+}

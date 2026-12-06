@@ -1,0 +1,152 @@
+{
+  "origin": "http://127.0.0.1:8024",
+  "status": "PASS",
+  "checks": [
+    {
+      "url": "/dashboard",
+      "status": "PASS",
+      "heading": [
+        "Financial Management Dashboard"
+      ]
+    },
+    {
+      "url": "/intake",
+      "status": "PASS",
+      "heading": [
+        "Review Inbox"
+      ]
+    },
+    {
+      "url": "/projects",
+      "status": "PASS",
+      "heading": [
+        "Projects & Contracts"
+      ]
+    },
+    {
+      "url": "/projects/create",
+      "status": "PASS",
+      "heading": [
+        "Create project"
+      ]
+    },
+    {
+      "url": "/reports/business",
+      "status": "PASS",
+      "heading": [
+        "Business analysis"
+      ]
+    },
+    {
+      "url": "/admin/roles",
+      "status": "PASS",
+      "heading": [
+        "Roles & delegated permissions"
+      ]
+    },
+    {
+      "url": "/admin/settings/finance",
+      "status": "PASS",
+      "heading": [
+        "Finance defaults & TaxCodes"
+      ]
+    },
+    {
+      "url": "/assets",
+      "status": "PASS",
+      "heading": [
+        "Assets & class policies"
+      ]
+    },
+    {
+      "url": "/tax",
+      "status": "PASS",
+      "heading": [
+        "Tax & capital allowances"
+      ]
+    },
+    {
+      "url": "/admin/settings/portability",
+      "status": "PASS",
+      "heading": [
+        "Backup & Data Portability"
+      ]
+    },
+    {
+      "url": "/admin/settings",
+      "status": "PASS",
+      "heading": [
+        "Company Settings & System Preferences"
+      ]
+    },
+    {
+      "url": "/profile",
+      "status": "PASS",
+      "heading": [
+        "User Profile & Security"
+      ]
+    },
+    {
+      "url": "/help/restore-execution",
+      "status": "PASS",
+      "heading": [
+        "Help & Tutorials"
+      ]
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "dashboard-1280.png",
+    "dashboard-768.png",
+    "dashboard-390.png",
+    "dashboard-320.png",
+    "intake-1280.png",
+    "intake-768.png",
+    "intake-390.png",
+    "intake-320.png",
+    "projects-1280.png",
+    "projects-768.png",
+    "projects-390.png",
+    "projects-320.png",
+    "projects-create-1280.png",
+    "projects-create-768.png",
+    "projects-create-390.png",
+    "projects-create-320.png",
+    "reports-business-1280.png",
+    "reports-business-768.png",
+    "reports-business-390.png",
+    "reports-business-320.png",
+    "admin-roles-1280.png",
+    "admin-roles-768.png",
+    "admin-roles-390.png",
+    "admin-roles-320.png",
+    "admin-settings-finance-1280.png",
+    "admin-settings-finance-768.png",
+    "admin-settings-finance-390.png",
+    "admin-settings-finance-320.png",
+    "assets-1280.png",
+    "assets-768.png",
+    "assets-390.png",
+    "assets-320.png",
+    "tax-1280.png",
+    "tax-768.png",
+    "tax-390.png",
+    "tax-320.png",
+    "admin-settings-portability-1280.png",
+    "admin-settings-portability-768.png",
+    "admin-settings-portability-390.png",
+    "admin-settings-portability-320.png",
+    "admin-settings-1280.png",
+    "admin-settings-768.png",
+    "admin-settings-390.png",
+    "admin-settings-320.png",
+    "profile-1280.png",
+    "profile-768.png",
+    "profile-390.png",
+    "profile-320.png",
+    "help-restore-execution-1280.png",
+    "help-restore-execution-768.png",
+    "help-restore-execution-390.png",
+    "help-restore-execution-320.png"
+  ]
+}

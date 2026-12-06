@@ -1,0 +1,145 @@
+.workflow-section {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 1rem;
+  min-width: 0;
+}
+.workflow-form {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.workflow-form label {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.workflow-form input:not([type="checkbox"]),
+.workflow-form select,
+.workflow-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+.workflow-form textarea {
+  min-height: 100px;
+}
+.workflow-section .btn,
+.workflow-actions .btn {
+  min-height: 44px;
+  white-space: normal;
+}
+.workflow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.workflow-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.7rem;
+}
+.workflow-facts dt,
+.workflow-facts dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.workflow-row {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.workflow-row:last-child {
+  border-bottom: 0;
+}
+.workflow-section pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.workflow-section :focus-visible {
+  outline: 3px solid var(--primary, #3985ff);
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .workflow-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workflow-actions > .btn {
+    flex: 1 1 130px;
+  }
+}
+.workflow-form input:not([type="checkbox"]),
+.workflow-form select,
+.workflow-form textarea {
+  box-sizing: border-box;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--tsl-border, #35516b);
+  border-radius: var(--tsl-radius-input, 8px);
+  background: var(--tsl-surface-soft, #13263a);
+  color: var(--tsl-text, #eef5ff);
+  font: inherit;
+}
+.workflow-section fieldset {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--tsl-border, #35516b);
+  border-radius: 8px;
+}
+.workflow-section legend,
+.workflow-section summary,
+.workflow-section a {
+  overflow-wrap: anywhere;
+}
+.workflow-section summary {
+  min-height: 44px;
+  padding-block: 0.65rem;
+  cursor: pointer;
+}
+.workflow-form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+.workflow-form input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.workflow-section select {
+  max-width: 100%;
+}
+@media (max-width: 480px) {
+  .workflow-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+  .workflow-facts dt {
+    margin-top: 0.6rem;
+    font-weight: 600;
+  }
+  .workflow-section .money {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .workflow-actions {
+    min-width: 0;
+  }
+  .workflow-actions > select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+  }
+}
+.workflow-section {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,33 @@
+{
+  "total_tests": 224,
+  "classes": {
+    "Tests.Unit.LedgerInvariantTest": 3,
+    "Tests.Unit.SupportedMinorTest": 14,
+    "Tests.Feature.AccountingEdgesTest": 8,
+    "Tests.Feature.AccountingRegressionTest": 15,
+    "Tests.Feature.CalendarDateContractTest": 1,
+    "Tests.Feature.CompanyCalendarTest": 2,
+    "Tests.Feature.CompanyLogoTest": 7,
+    "Tests.Feature.ContactManagementTest": 7,
+    "Tests.Feature.CurrencyConfigurationTest": 1,
+    "Tests.Feature.DemoSafeguardsTest": 5,
+    "Tests.Feature.DocumentActionSecurityTest": 7,
+    "Tests.Feature.DocumentDailyWorkflowTest": 7,
+    "Tests.Feature.DocumentSearchTest": 11,
+    "Tests.Feature.DocumentSettingsTest": 13,
+    "Tests.Feature.DocumentStudioTest": 22,
+    "Tests.Feature.FinancialAggregateContractTest": 10,
+    "Tests.Feature.FinancialControlsTest": 7,
+    "Tests.Feature.FinancialFrontendContractTest": 5,
+    "Tests.Feature.HelpFoundationTest": 7,
+    "Tests.Feature.HistoryPrivacyTest": 8,
+    "Tests.Feature.HostingerDemoProvisioningTest": 8,
+    "Tests.Feature.IntegratedWorkflowsTest": 11,
+    "Tests.Feature.PwaManifestTest": 9,
+    "Tests.Feature.SecurityControlsTest": 15,
+    "Tests.Feature.SettingsLifecycleTest": 12,
+    "Tests.Feature.TransactionExportTest": 9
+  },
+  "m2_added_tests": 41,
+  "m1_baseline_tests": 183
+}

@@ -1,0 +1,154 @@
+{
+  "label": "Automated QA 20261022124120",
+  "origin": "http://127.0.0.1:8022",
+  "startedAt": "2026-10-22T12:41:20.588Z",
+  "checks": [
+    {
+      "name": "Synthetic local owner signs in through the actual UI",
+      "status": "PASS"
+    },
+    {
+      "name": "Company document identity saves through Settings",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop Settings has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 1440,
+      "document": 1425
+    },
+    {
+      "name": "Authorised signatory is managed in Settings without a signature image",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact manual exchange rate is saved with history",
+      "status": "PASS"
+    },
+    {
+      "name": "Tablet Settings has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 768,
+      "document": 753
+    },
+    {
+      "name": "Phone Settings saves 70/30, VAT and signatory defaults plus a named template",
+      "status": "PASS"
+    },
+    {
+      "name": "Phone Settings has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 390,
+      "document": 375
+    },
+    {
+      "name": "Help search opens the exact exchange-rate topic",
+      "status": "PASS"
+    },
+    {
+      "name": "Phone Help has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 390,
+      "document": 375
+    },
+    {
+      "name": "Context help supports keyboard focus, hover, click and Escape with exact topic link",
+      "status": "PASS"
+    },
+    {
+      "name": "Optional guided tour targets actual controls and remembers dismissal",
+      "status": "PASS"
+    },
+    {
+      "name": "Phone Studio item cards edit, reorder and remove without page overflow",
+      "status": "PASS",
+      "viewport": 390,
+      "document": 375
+    },
+    {
+      "name": "Phone save action is fully reachable above persistent navigation",
+      "status": "PASS",
+      "saveBottom": 733,
+      "navTop": 784
+    },
+    {
+      "name": "Phone item cards support add/reorder/remove, brand, UOM and custom column",
+      "status": "PASS"
+    },
+    {
+      "name": "Phone exact paper preview is contained within the page",
+      "status": "PASS",
+      "viewport": 390,
+      "document": 375
+    },
+    {
+      "name": "Tablet Studio has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 768,
+      "document": 753
+    },
+    {
+      "name": "Desktop Studio has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 1440,
+      "document": 1425
+    },
+    {
+      "name": "Server preview matches sample totals 720000 +54000 =774000 with exact70/30 amounts",
+      "status": "PASS"
+    },
+    {
+      "name": "Unsaved exact PDF pagination proof and shared DejaVu font are available",
+      "status": "PASS"
+    },
+    {
+      "name": "Saved draft edits use the document-specific authoritative preview",
+      "status": "PASS"
+    },
+    {
+      "name": "Quotation approval succeeds through explicit confirmation",
+      "status": "PASS"
+    },
+    {
+      "name": "Approved quotation PDF is generated as a real PDF",
+      "status": "PASS",
+      "bytes": 27758
+    },
+    {
+      "name": "Quote converts to a separate draft invoice without retyping",
+      "status": "PASS"
+    },
+    {
+      "name": "Transactions and payments prefill configured rates and preserve explicit overrides",
+      "status": "PASS"
+    },
+    {
+      "name": "Manual customer was saved as a reusable contact",
+      "status": "PASS"
+    },
+    {
+      "name": "Phone touch help opens and dismisses by tap",
+      "status": "PASS"
+    }
+  ],
+  "documents": {
+    "quoteUrl": "http://127.0.0.1:8022/documents/view/7",
+    "quoteId": 7,
+    "invoiceUrl": "http://127.0.0.1:8022/documents/view/8/edit",
+    "invoiceId": 8
+  },
+  "screenshots": [
+    "settings-desktop-branding.png",
+    "settings-tablet-currencies.png",
+    "settings-phone-defaults.png",
+    "help-phone-exchange-rates.png",
+    "studio-phone-items.png",
+    "studio-phone-preview.png",
+    "studio-tablet-preview.png",
+    "studio-desktop-preview.png",
+    "approved-quotation-desktop.png"
+  ],
+  "consoleErrors": [],
+  "status": "PASS",
+  "finishedAt": "2026-10-22T12:43:30.761Z"
+}

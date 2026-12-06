@@ -1,0 +1,212 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Context Help opens by keyboard, closes with Escape and retains trigger focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Project form reflows at 200 percent zoom",
+      "status": "PASS"
+    },
+    {
+      "name": "Thirteen screens in light and dark have labelled visible controls, touch-sized form actions, readable sampled contrast and no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Read-only local route performance measured",
+      "status": "PASS",
+      "requests": 26,
+      "median_ttfb_ms": 923,
+      "max_ttfb_ms": 1270,
+      "scope": "Loopback synthetic fixture; hosted/mobile-network performance remains a release acceptance gate."
+    }
+  ],
+  "errors": [],
+  "started_at": "2026-10-22T19:16:08.260Z",
+  "measurements": [
+    {
+      "route": "/dashboard",
+      "theme": "light",
+      "elapsed_ms": 2012,
+      "ttfb_ms": 1270,
+      "dom_nodes": 756
+    },
+    {
+      "route": "/intake",
+      "theme": "light",
+      "elapsed_ms": 2290,
+      "ttfb_ms": 743,
+      "dom_nodes": 1772
+    },
+    {
+      "route": "/projects",
+      "theme": "light",
+      "elapsed_ms": 1982,
+      "ttfb_ms": 1215,
+      "dom_nodes": 316
+    },
+    {
+      "route": "/projects/create",
+      "theme": "light",
+      "elapsed_ms": 1706,
+      "ttfb_ms": 1000,
+      "dom_nodes": 333
+    },
+    {
+      "route": "/reports/business",
+      "theme": "light",
+      "elapsed_ms": 1679,
+      "ttfb_ms": 973,
+      "dom_nodes": 467
+    },
+    {
+      "route": "/admin/roles",
+      "theme": "light",
+      "elapsed_ms": 1746,
+      "ttfb_ms": 1053,
+      "dom_nodes": 559
+    },
+    {
+      "route": "/admin/settings/finance",
+      "theme": "light",
+      "elapsed_ms": 1527,
+      "ttfb_ms": 817,
+      "dom_nodes": 328
+    },
+    {
+      "route": "/assets",
+      "theme": "light",
+      "elapsed_ms": 1662,
+      "ttfb_ms": 963,
+      "dom_nodes": 497
+    },
+    {
+      "route": "/tax",
+      "theme": "light",
+      "elapsed_ms": 1528,
+      "ttfb_ms": 844,
+      "dom_nodes": 334
+    },
+    {
+      "route": "/admin/settings/portability",
+      "theme": "light",
+      "elapsed_ms": 1675,
+      "ttfb_ms": 862,
+      "dom_nodes": 1055
+    },
+    {
+      "route": "/admin/settings",
+      "theme": "light",
+      "elapsed_ms": 2140,
+      "ttfb_ms": 769,
+      "dom_nodes": 378
+    },
+    {
+      "route": "/profile",
+      "theme": "light",
+      "elapsed_ms": 1344,
+      "ttfb_ms": 659,
+      "dom_nodes": 316
+    },
+    {
+      "route": "/help/restore-execution",
+      "theme": "light",
+      "elapsed_ms": 1696,
+      "ttfb_ms": 1006,
+      "dom_nodes": 436
+    },
+    {
+      "route": "/dashboard",
+      "theme": "dark",
+      "elapsed_ms": 1840,
+      "ttfb_ms": 1179,
+      "dom_nodes": 764
+    },
+    {
+      "route": "/intake",
+      "theme": "dark",
+      "elapsed_ms": 2690,
+      "ttfb_ms": 923,
+      "dom_nodes": 1780
+    },
+    {
+      "route": "/projects",
+      "theme": "dark",
+      "elapsed_ms": 1544,
+      "ttfb_ms": 803,
+      "dom_nodes": 324
+    },
+    {
+      "route": "/projects/create",
+      "theme": "dark",
+      "elapsed_ms": 1431,
+      "ttfb_ms": 733,
+      "dom_nodes": 341
+    },
+    {
+      "route": "/reports/business",
+      "theme": "dark",
+      "elapsed_ms": 1475,
+      "ttfb_ms": 820,
+      "dom_nodes": 475
+    },
+    {
+      "route": "/admin/roles",
+      "theme": "dark",
+      "elapsed_ms": 1710,
+      "ttfb_ms": 1015,
+      "dom_nodes": 567
+    },
+    {
+      "route": "/admin/settings/finance",
+      "theme": "dark",
+      "elapsed_ms": 1645,
+      "ttfb_ms": 943,
+      "dom_nodes": 336
+    },
+    {
+      "route": "/assets",
+      "theme": "dark",
+      "elapsed_ms": 1428,
+      "ttfb_ms": 732,
+      "dom_nodes": 505
+    },
+    {
+      "route": "/tax",
+      "theme": "dark",
+      "elapsed_ms": 1422,
+      "ttfb_ms": 685,
+      "dom_nodes": 342
+    },
+    {
+      "route": "/admin/settings/portability",
+      "theme": "dark",
+      "elapsed_ms": 1615,
+      "ttfb_ms": 894,
+      "dom_nodes": 1063
+    },
+    {
+      "route": "/admin/settings",
+      "theme": "dark",
+      "elapsed_ms": 2495,
+      "ttfb_ms": 1021,
+      "dom_nodes": 386
+    },
+    {
+      "route": "/profile",
+      "theme": "dark",
+      "elapsed_ms": 1342,
+      "ttfb_ms": 673,
+      "dom_nodes": 324
+    },
+    {
+      "route": "/help/restore-execution",
+      "theme": "dark",
+      "elapsed_ms": 1678,
+      "ttfb_ms": 993,
+      "dom_nodes": 444
+    }
+  ],
+  "findings": []
+}

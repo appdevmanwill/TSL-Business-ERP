@@ -66,7 +66,8 @@ class HandleInertiaRequests extends Middleware
         }
 
         return parent::share($request) + [
-            'auth' => ['user' => $user?->only(['id', 'name', 'display_name', 'username', 'email', 'phone', 'job_title', 'avatar_path', 'status', 'preferences']), 'roles' => $roles, 'permissions' => $permissions],
+            'auth' => ['user' => $user?->only(['id', 'name', 'display_name', 'username', 'email', 'phone', 'job_title', 'avatar_path', 'status', 'preferences']),
+                'roles' => $roles, 'permissions' => $permissions, 'platform_audit' => $user?->isPlatformAdministrator() ?? false],
             'company' => $company ? $company->only(['id', 'name', 'slug', 'base_currency', 'country_code', 'timezone'])
                 + ['logo_url' => $company->logoUrl(), 'today' => $company->localNow()->toDateString()] + $companyPreferences : null,
             'companies' => $user && $user->status === 'active' ? $user->companies()->wherePivot('status', 'active')->where('companies.active', true)->get(['companies.id', 'companies.name', 'companies.slug']) : [],

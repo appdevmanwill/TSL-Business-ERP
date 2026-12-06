@@ -6,7 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class JournalLine extends Model
 {
-    protected $fillable = ['journal_entry_id', 'account_id', 'branch_id', 'department_id', 'cost_centre_id', 'debit_minor', 'credit_minor', 'memo'];
+    protected $fillable = ['journal_entry_id', 'account_id', 'branch_id', 'department_id', 'cost_centre_id', 'cost_code_id', 'debit_minor', 'credit_minor', 'memo', 'native_currency', 'native_amount_minor', 'purchase_bill_match_order_id'];
+
+    protected function casts(): array
+    {
+        return ['native_amount_minor' => 'integer'];
+    }
 
     protected static function booted(): void
     {

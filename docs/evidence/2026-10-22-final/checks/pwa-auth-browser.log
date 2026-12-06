@@ -1,0 +1,12 @@
+PASS Profile password fields reveal independently by keyboard, reset on clearing and offer 44px touch targets
+PASS Actual company switch changes active books and returns safely
+PASS Waiting worker activates only after explicit reload confirmation
+PASS Actual worker version, manifest and cache contain only public assets
+PASS Offline navigation shows generic public shell and reconnect returns online
+PASS Logout and back navigation cannot retrieve protected pages
+PASS Second account in the same browser cannot read first-company document or offline financial content
+PASS Recovery interface gives a generic account-safe response using local mail configuration
+{
+  "status": "PASS",
+  "checks": 8
+}

@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "milestone": "M3 secure portability and inspection only",
+  "reconciled_at": "2026-10-22T16:04:11.217197+00:00",
+  "programme_complete": false,
+  "production_authorised": false,
+  "deployment_performed": false,
+  "committed": false,
+  "newly_completed_modernised_ids": [
+    "E05",
+    "E06",
+    "E07",
+    "E09",
+    "E11"
+  ],
+  "partial_ids": [
+    "E08"
+  ],
+  "remaining_programme_ids": [
+    "A04",
+    "A05",
+    "A07",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "D36",
+    "D37",
+    "D38",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B12",
+    "B13",
+    "B14",
+    "F02",
+    "F05",
+    "F07",
+    "F08",
+    "F10",
+    "F11",
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "E08",
+    "P02"
+  ],
+  "sqlite": {
+    "tests": 332,
+    "assertions": 4355,
+    "status": "PASS"
+  },
+  "mysql": {
+    "tests": 332,
+    "assertions": 4355,
+    "status": "PASS"
+  },
+  "browser": {
+    "portability": {
+      "status": "PASS",
+      "checks": 29,
+      "evidence": "browser/portability-browser-acceptance.json"
+    },
+    "responsive": {
+      "status": "PASS",
+      "checks": 16,
+      "evidence": "responsive/acceptance.json"
+    },
+    "transaction_exports": {
+      "status": "PASS",
+      "checks": 9,
+      "evidence": "transactions/results.json"
+    }
+  },
+  "build": "PASS",
+  "pdf_regression": "PASS",
+  "privacy_tests": 8,
+  "pint": "PASS",
+  "npm_production_vulnerabilities": 0,
+  "composer_production_advisories": 0,
+  "inspection_business_records_created": 0,
+  "inspection_journals_posted": 0,
+  "import_execution_available": false,
+  "preservation": {
+    "status": "PASS",
+    "head": "22c2950de432a30e1d0857352e6566424dc6edda",
+    "branch": "codex/master-integration",
+    "preexisting_tracked_deletions_preserved": 857,
+    "m1_archive_unchanged": true,
+    "m2_archive_unchanged": true,
+    "before_M3_archive_hash_rechecked": true,
+    "baseline_and_outcome_register_rows": 230,
+    "ordinary_database_migration_performed": false,
+    "production_mutation_performed": false
+  },
+  "limitations": [
+    "Inspection and dry-run plan only; execution deferred",
+    "First 200 mapping candidates",
+    "Unencrypted ZIP; finite projections exclude unsupported JSON/security/server recovery material",
+    "Local synthetic acceptance, not hosted acceptance",
+    "Native OS share destinations and physical devices unverified",
+    "Production HTTPS, cron pruning and operator recovery unverified"
+  ]
+}

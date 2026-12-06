@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "head": "22c2950de432a30e1d0857352e6566424dc6edda",
+  "branch": "codex/master-integration",
+  "preexisting_tracked_deletions_preserved": 857,
+  "m1_archive_unchanged": true,
+  "m2_archive_unchanged": true,
+  "before_M3_archive_hash_rechecked": true,
+  "baseline_and_outcome_register_rows": 230,
+  "ordinary_database_migration_performed": false,
+  "production_mutation_performed": false
+}

@@ -1,0 +1,27 @@
+PHPUnit Started (PHPUnit 12.5.40 using PHP 8.4.24 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor/autoload.php)
+Event Facade Sealed
+Test Suite Loaded (5 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (1 test)
+Test Runner Execution Started (1 test)
+Test Suite Started (Tests\Feature\ControlledRestoreTest, 1 test)
+Test Preparation Started (Tests\Feature\ControlledRestoreTest::test_master_restore_and_repeat_execution_do_not_duplicate_known_source_identity)
+Before Test Method Called (Tests\Feature\ControlledRestoreTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ControlledRestoreTest::setUp
+Test Prepared (Tests\Feature\ControlledRestoreTest::test_master_restore_and_repeat_execution_do_not_duplicate_known_source_identity)
+After Test Method Called (Tests\Feature\ControlledRestoreTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ControlledRestoreTest::tearDown
+Test Passed (Tests\Feature\ControlledRestoreTest::test_master_restore_and_repeat_execution_do_not_duplicate_known_source_identity)
+Test Finished (Tests\Feature\ControlledRestoreTest::test_master_restore_and_repeat_execution_do_not_duplicate_known_source_identity)
+After Last Test Method Called (Tests\Feature\ControlledRestoreTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\ControlledRestoreTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\ControlledRestoreTest, 1 test)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)

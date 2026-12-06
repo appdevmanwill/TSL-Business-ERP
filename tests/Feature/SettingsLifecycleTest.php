@@ -273,7 +273,8 @@ final class SettingsLifecycleTest extends TestCase
         $second->users()->attach($owner->id, ['status' => 'active']);
         $company->users()->updateExistingPivot($owner->id, ['status' => 'suspended']);
         $this->actingAs($owner)->withSession(['company_id' => $company->id]);
-        $this->post('/companies/'.$second->id.'/switch')->assertRedirect('/dashboard')->assertSessionHas('company_id', $second->id);
+        $this->post('/companies/'.$second->id.'/switch')->assertRedirect('/profile')->assertSessionHas('company_id', $second->id);
+        $this->get('/profile')->assertOk();
         $this->withSession(['company_id' => $company->id])->post('/logout')->assertRedirect('/login');
         $this->assertGuest();
     }

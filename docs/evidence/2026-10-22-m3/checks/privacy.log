@@ -1,0 +1,17 @@
+✔ auth/company boundary discards another tab history and reloads once (9.437ms)
+✔ reload acknowledgement prevents cross-tab rebroadcast loops (5.3001ms)
+✔ ordinary visits do not invalidate other tabs (18.2641ms)
+✔ a frozen page invalidates on pageshow after missing the boundary event (3.3257ms)
+✔ cleanup detaches storage and navigation listeners (22.6223ms)
+✔ offline Inertia network rejection clears history and opens only the public offline page (2.1912ms)
+✔ online network and offline response or programming errors are not suppressed (1.8331ms)
+PASS: native install event retention, installation reset, scoped public-cache cleanup, current/private/unrelated cache preservation, and idempotent cleanup.
+✔ scripts\pwa_management_test.mjs (19044.6861ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20319.9678

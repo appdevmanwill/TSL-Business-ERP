@@ -1,0 +1,155 @@
+{
+  "startedAt": "2026-10-22T15:16:44.147Z",
+  "origin": "http://127.0.0.1:8022",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Synthetic owner signs in through actual local UI",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop: add-contact modal has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 1440,
+      "page": 1425
+    },
+    {
+      "name": "desktop: contact creation saves bounded details through the UI",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop: edited contact cards and document actions have no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 1440,
+      "page": 1425
+    },
+    {
+      "name": "desktop: edit persists contact details and exposes quotation, proforma and invoice actions",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop: quotation started from contact has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 1440,
+      "page": 1425
+    },
+    {
+      "name": "desktop: Create quote preselects the exact customer and due-on-issue date",
+      "status": "PASS"
+    },
+    {
+      "name": "tablet: add-contact modal has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 768,
+      "page": 753
+    },
+    {
+      "name": "tablet: contact creation saves bounded details through the UI",
+      "status": "PASS"
+    },
+    {
+      "name": "tablet: edited contact cards and document actions have no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 768,
+      "page": 753
+    },
+    {
+      "name": "tablet: edit persists contact details and exposes quotation, proforma and invoice actions",
+      "status": "PASS"
+    },
+    {
+      "name": "tablet: quotation started from contact has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 768,
+      "page": 753
+    },
+    {
+      "name": "tablet: Create quote preselects the exact customer and due-on-issue date",
+      "status": "PASS"
+    },
+    {
+      "name": "phone: add-contact modal has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 390,
+      "page": 375
+    },
+    {
+      "name": "phone: contact creation saves bounded details through the UI",
+      "status": "PASS"
+    },
+    {
+      "name": "phone: edited contact cards and document actions have no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 390,
+      "page": 375
+    },
+    {
+      "name": "phone: edit persists contact details and exposes quotation, proforma and invoice actions",
+      "status": "PASS"
+    },
+    {
+      "name": "phone: quotation started from contact has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 390,
+      "page": 375
+    },
+    {
+      "name": "phone: Create quote preselects the exact customer and due-on-issue date",
+      "status": "PASS"
+    },
+    {
+      "name": "narrow-touch: add-contact modal has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 320,
+      "page": 320
+    },
+    {
+      "name": "narrow-touch: contact creation saves bounded details through the UI",
+      "status": "PASS"
+    },
+    {
+      "name": "narrow-touch: edited contact cards and document actions have no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 320,
+      "page": 320
+    },
+    {
+      "name": "narrow-touch: edit persists contact details and exposes quotation, proforma and invoice actions",
+      "status": "PASS"
+    },
+    {
+      "name": "narrow-touch: quotation started from contact has no horizontal page overflow",
+      "status": "PASS",
+      "viewport": 320,
+      "page": 320
+    },
+    {
+      "name": "narrow-touch: Create quote preselects the exact customer and due-on-issue date",
+      "status": "PASS"
+    },
+    {
+      "name": "All four viewports complete without uncaught browser errors",
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    "desktop-add-contact.png",
+    "desktop-edit-contact.png",
+    "desktop-directory.png",
+    "desktop-quote-prefilled.png",
+    "tablet-add-contact.png",
+    "tablet-edit-contact.png",
+    "tablet-directory.png",
+    "tablet-quote-prefilled.png",
+    "phone-add-contact.png",
+    "phone-edit-contact.png",
+    "phone-directory.png",
+    "phone-quote-prefilled.png",
+    "narrow-touch-add-contact.png",
+    "narrow-touch-edit-contact.png",
+    "narrow-touch-directory.png",
+    "narrow-touch-quote-prefilled.png"
+  ],
+  "consoleErrors": [],
+  "finishedAt": "2026-10-22T15:18:23.853Z"
+}

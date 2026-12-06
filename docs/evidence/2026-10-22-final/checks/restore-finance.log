@@ -1,0 +1,42 @@
+
+  [90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Unit\PortabilityArchiveSecurityTest[22m [90m>[39m manifest types versions inventory and u… [41;1m AssertionFailedError [49;22m  
+[39;1m  Unsafe package was accepted.[39;22m
+
+  at [32mtests\Unit\PortabilityArchiveSecurityTest.php[39m:[32m97[39m
+     93▕     private function reject(string $path, ?string $message = null): void
+     94▕     {
+     95▕         try {
+     96▕             (new PackageInspector)->inspect($path);
+  ➜  97▕             self::fail('Unsafe package was accepted.');
+     98▕         } catch (DomainException $exception) {
+     99▕             self::assertNotSame('', $exception->getMessage());
+    100▕             self::assertStringNotContainsString($this->directory, $exception->getMessage());
+    101▕             if ($message !== null) {
+
+  [33m1   [39m[39;1mtests\Unit\PortabilityArchiveSecurityTest.php[39;22m:[39;1m97[39;22m
+  [33m2   [39m[39;1mtests\Unit\PortabilityArchiveSecurityTest.php[39;22m:[39;1m223[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\ControlledRestoreTest[22m [90m>[39m operational draft mode uses normal document ru… [41;1m ValidationException [49;22m  
+[39;1m  The customer field is required. (and 1 more error)[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Validation\Validator.php[39m:[32m611[39m
+    607▕      */
+    608▕     public function validate()
+    609▕     {
+    610▕         if ($this->fails()) {
+  ➜ 611▕             throw is_string($this->exception) ? new $this->exception($this) : $this->exception;
+    612▕         }
+    613▕ 
+    614▕         return $this->validated();
+    615▕     }
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Validation\Validator.php[39;22m:[39;1m611[39;22m
+  [33m2   [39m[39;1mapp\Services\DocumentPresentationService.php[39;22m:[39;1m162[39;22m
+
+
+  [90mTests:[39m    [31;1m2 failed[39;22m[90m,[39m[39m [39m[32;1m100 passed[39;22m[90m (1043 assertions)[39m
+  [90mDuration:[39m [39m31.60s[39m
+

@@ -1,0 +1,13 @@
+PASS Isolated synthetic owner signs in
+PASS Project created with budget, contract and linked-document controls
+PASS Approved quotation converts once to linked Pending Approval invoice with project and PO
+PASS Combined approval and actual full receipt completes through phone UI
+PASS Internal comment and flag stay out of customer preview
+PASS Paid invoice preview and PDF download preserve output workflow
+PASS Proforma conversion, draft archive and safe reconversion preserve lineage
+{
+  "status": "FAIL",
+  "checks": 7,
+  "failure": "locator.selectOption: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Intake purpose', { exact: true })\u001b[22m\n\n    at C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Laravel\\scripts\\final_workflow_acceptance.mjs:26:75",
+  "errors": []
+}

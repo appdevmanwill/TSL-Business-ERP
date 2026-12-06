@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Models\Account;
 use App\Models\FixedAsset;
-use App\Models\JournalEntry;
+use Carbon\CarbonImmutable;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 
@@ -16,7 +16,10 @@ class FixedAssetService
     {
         return DB::transaction(function () use ($asset, $date, $userId) {
             $asset = FixedAsset::lockForUpdate()->findOrFail($asset->id);
-            if ($asset->status !== 'active' || $asset->acquired_on->toDateString() > $date) {
+            if ($asset->acquisition_mode === 'opening_register' && ! $asset->acquisition_line_id) {
+                throw new DomainException('Link the recorded capitalisation before posting depreciation for this opening-register asset.');
+            }
+            if (! in_array($asset->status, ['active', 'archived'], true) || $asset->acquired_on->toDateString() > $date) {
                 throw new DomainException('Asset must be active and acquired before depreciation.');
             }
             if ($asset->method !== 'straight_line' || $asset->useful_life_months < 1 || $asset->residual_value_minor < 0 || $asset->residual_value_minor > $asset->cost_minor) {
@@ -30,8 +33,8 @@ class FixedAssetService
             $depreciable = $asset->cost_minor - $asset->residual_value_minor;
             // Full-month straight line with catch-up: acquisition month is month one.
             // Elapsed months advance even when a rounded monthly amount is zero.
-            $postingMonth = \Carbon\CarbonImmutable::parse($date)->startOfMonth();
-            $acquisitionMonth = \Carbon\CarbonImmutable::parse($asset->acquired_on)->startOfMonth();
+            $postingMonth = CarbonImmutable::parse($date)->startOfMonth();
+            $acquisitionMonth = CarbonImmutable::parse($asset->acquired_on)->startOfMonth();
             $elapsed = (int) $acquisitionMonth->diffInMonths($postingMonth) + 1;
             $next = min($asset->useful_life_months, $elapsed);
             $target = Money::proportion($depreciable, $next, $asset->useful_life_months);

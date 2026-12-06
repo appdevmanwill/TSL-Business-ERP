@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Company;
 use App\Models\User;
+use App\Services\AuditService;
 use App\Services\CompanyBootstrapService;
+use App\Services\CompanyContext;
 use App\Services\SettingService;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\Request;
@@ -28,17 +30,21 @@ class AuthController extends Controller
         return Inertia::render('Auth/Login', ['registrationEnabled' => $this->registrationEnabled()]);
     }
 
-    public function login(Request $request)
+    public function login(Request $request, AuditService $audit, CompanyContext $companies)
     {
         $data = $request->validate(['login' => 'required|string|max:255', 'password' => 'required|string|max:255', 'remember' => 'sometimes|boolean']);
         $key = Str::lower($data['login']).'|'.$request->ip();
         if (RateLimiter::tooManyAttempts($key, 5)) {
+            RateLimiter::attempt('audit:login:'.hash('sha256', $key), 1,
+                fn () => $audit->record('auth.login.failed', meta: ['outcome' => 'rate_limited'], r: $request), 60);
+
             return back()->withErrors(['login' => 'Too many attempts. Try again shortly.']);
         }
         $field = filter_var($data['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
         $user = User::where($field, $data['login'])->first();
         if (! $user || $user->status !== 'active' || ! Hash::check($data['password'], $user->password)) {
             RateLimiter::hit($key, 60);
+            $audit->record('auth.login.failed', meta: ['outcome' => 'invalid_credentials'], userId: $user?->id, r: $request);
 
             return back()->withErrors(['login' => 'Invalid credentials or unavailable account.']);
         }
@@ -47,9 +53,11 @@ class AuthController extends Controller
         $request->session()->regenerate();
         $request->session()->forget('company_id');
         $user->update(['last_login_at' => now()]);
+        $company = $companies->defaultCompany($user);
+        $audit->record('auth.login.succeeded', companyId: $company?->id, userId: $user->id, r: $request);
         Inertia::clearHistory();
 
-        return redirect()->intended('/dashboard');
+        return redirect()->intended($companies->landingPath($user, $company));
     }
 
     public function registerForm()
@@ -121,8 +129,9 @@ class AuthController extends Controller
             : back()->withErrors(['email' => 'Reset failed or the link has expired.']);
     }
 
-    public function logout(Request $request)
+    public function logout(Request $request, AuditService $audit)
     {
+        $audit->record('auth.logout', companyId: $request->attributes->get('audit.company_id'), userId: $request->user()->id, r: $request);
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

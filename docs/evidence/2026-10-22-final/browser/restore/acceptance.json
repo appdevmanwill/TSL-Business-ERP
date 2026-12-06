@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Unsaved mapping guard prevents losing reviewed choices",
+      "status": "PASS"
+    },
+    {
+      "name": "Complete paginated UI reviews and saves all 225 contacts beyond the old 200-record overview",
+      "status": "PASS"
+    },
+    {
+      "name": "Interrupted import resumes at durable checkpoints, completed retry adds nothing, and an actual import report is downloadable",
+      "status": "PASS",
+      "created": 225,
+      "units": 3,
+      "journals": 0
+    }
+  ],
+  "errors": [],
+  "started_at": "2026-10-22T18:43:32.863Z"
+}

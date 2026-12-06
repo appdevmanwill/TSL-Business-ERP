@@ -1,3 +1,10 @@
-# TSL Business — external incoming files
+# Current private input
 
-Drop owner-provided instructions, verified fixture workbooks or other data needed by agents here. Preserve originals and keep financial data outside public Git. The previously claimed FY2023 workbook was **not** part of the uploaded source ZIP and must be sourced/verified separately. This directory is INPUT only; deliver work products to `hands-off to ChatGPT/`.
+hostinger details.txt is the active private Hostinger configuration. Git ignores
+this file. Never publish it, include it in an application ZIP or copy it to public_html.
+
+Completed instructions, earlier screenshots and input packs are preserved at:
+
+C:/Users/NTK/Projects/TSL-Nsikan/TSL_Business_Archive/2026-10-22/inputs-history
+
+Use ../START_HERE.md and the current handoff for ongoing work.

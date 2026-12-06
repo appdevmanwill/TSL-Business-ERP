@@ -1,0 +1,197 @@
+{
+  "startedAt": "2026-10-22T18:49:35.852Z",
+  "checks": [
+    {
+      "name": "Administrator delegates signatory authority through Settings",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px search controls fit",
+      "status": "PASS",
+      "viewport": 1440,
+      "page": 1425
+    },
+    {
+      "name": "1440px hidden reference remains searchable and absent from client output",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px sign review fits",
+      "status": "PASS",
+      "viewport": 1440,
+      "page": 1425
+    },
+    {
+      "name": "1440px authorised signature finalises real invoice posting",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px payment controls fit",
+      "status": "PASS",
+      "viewport": 1440,
+      "page": 1425
+    },
+    {
+      "name": "1440px final actions fit",
+      "status": "PASS",
+      "viewport": 1440,
+      "page": 1425
+    },
+    {
+      "name": "1440px output action touch targets are at least44px",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px partial then full receipt uses fresh retry key and exact remaining kobo",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px paid invoice PDF downloads",
+      "status": "PASS"
+    },
+    {
+      "name": "768px search controls fit",
+      "status": "PASS",
+      "viewport": 768,
+      "page": 753
+    },
+    {
+      "name": "768px hidden reference remains searchable and absent from client output",
+      "status": "PASS"
+    },
+    {
+      "name": "768px sign review fits",
+      "status": "PASS",
+      "viewport": 768,
+      "page": 753
+    },
+    {
+      "name": "768px authorised signature finalises real invoice posting",
+      "status": "PASS"
+    },
+    {
+      "name": "768px payment controls fit",
+      "status": "PASS",
+      "viewport": 768,
+      "page": 753
+    },
+    {
+      "name": "768px final actions fit",
+      "status": "PASS",
+      "viewport": 768,
+      "page": 753
+    },
+    {
+      "name": "768px output action touch targets are at least44px",
+      "status": "PASS"
+    },
+    {
+      "name": "768px partial then full receipt uses fresh retry key and exact remaining kobo",
+      "status": "PASS"
+    },
+    {
+      "name": "768px paid invoice PDF downloads",
+      "status": "PASS"
+    },
+    {
+      "name": "390px search controls fit",
+      "status": "PASS",
+      "viewport": 390,
+      "page": 375
+    },
+    {
+      "name": "390px hidden reference remains searchable and absent from client output",
+      "status": "PASS"
+    },
+    {
+      "name": "390px sign review fits",
+      "status": "PASS",
+      "viewport": 390,
+      "page": 375
+    },
+    {
+      "name": "390px authorised signature finalises real invoice posting",
+      "status": "PASS"
+    },
+    {
+      "name": "390px payment controls fit",
+      "status": "PASS",
+      "viewport": 390,
+      "page": 375
+    },
+    {
+      "name": "390px final actions fit",
+      "status": "PASS",
+      "viewport": 390,
+      "page": 375
+    },
+    {
+      "name": "390px output action touch targets are at least44px",
+      "status": "PASS"
+    },
+    {
+      "name": "390px partial then full receipt uses fresh retry key and exact remaining kobo",
+      "status": "PASS"
+    },
+    {
+      "name": "390px paid invoice PDF downloads",
+      "status": "PASS"
+    },
+    {
+      "name": "320px search controls fit",
+      "status": "PASS",
+      "viewport": 320,
+      "page": 305
+    },
+    {
+      "name": "320px hidden reference remains searchable and absent from client output",
+      "status": "PASS"
+    },
+    {
+      "name": "320px sign review fits",
+      "status": "PASS",
+      "viewport": 320,
+      "page": 305
+    },
+    {
+      "name": "320px authorised signature finalises real invoice posting",
+      "status": "PASS"
+    },
+    {
+      "name": "320px payment controls fit",
+      "status": "PASS",
+      "viewport": 320,
+      "page": 305
+    },
+    {
+      "name": "320px final actions fit",
+      "status": "PASS",
+      "viewport": 320,
+      "page": 305
+    },
+    {
+      "name": "320px output action touch targets are at least44px",
+      "status": "PASS"
+    },
+    {
+      "name": "320px partial then full receipt uses fresh retry key and exact remaining kobo",
+      "status": "PASS"
+    },
+    {
+      "name": "320px paid invoice PDF downloads",
+      "status": "PASS"
+    },
+    {
+      "name": "320px touch actions and preview work",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "documents": [
+    43,
+    44,
+    45,
+    46
+  ],
+  "status": "PASS"
+}

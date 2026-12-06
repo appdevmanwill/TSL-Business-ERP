@@ -1,0 +1,5 @@
+PASS Real local receipt OCR reviewed and creates unposted bill draft with private evidence
+{
+  "status": "PASS",
+  "checks": 1
+}

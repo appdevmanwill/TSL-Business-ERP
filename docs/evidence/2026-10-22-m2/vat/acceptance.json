@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Configured VAT toggle clears and applies the real TaxCode to all current lines",
+      "status": "PASS"
+    },
+    {
+      "name": "Server preview uses configured TaxCode, exact subtotal20000 tax1500 total21500 minor units",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,931 @@
+{
+  "counts": {
+    "total": 115,
+    "implemented": 87,
+    "preserved_stronger_equivalents": 28,
+    "externally_blocked_engineering_ids": 0,
+    "remaining_engineering_ids": []
+  },
+  "features": [
+    {
+      "id": "A01",
+      "meaning": "Named profiles, sign-in, lock/switch/resume",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Secure native server equivalent retained; named profiles, sign-in, lock/switch/resume. Tenant permissions and privacy boundaries remain authoritative.",
+      "evidence": "SecurityControlsTest; full regression; established M1/M2/M3 evidence; final pwa-auth and responsive checks",
+      "help": "account-security"
+    },
+    {
+      "id": "A02",
+      "meaning": "Administrator-created staff accounts",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Secure native server equivalent retained; administrator-created staff accounts. Tenant permissions and privacy boundaries remain authoritative.",
+      "evidence": "SecurityControlsTest; full regression; established M1/M2/M3 evidence; final pwa-auth and responsive checks",
+      "help": "account-security"
+    },
+    {
+      "id": "A03",
+      "meaning": "Super administrator / admin / user roles and permission display",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Secure native server equivalent retained; super administrator / admin / user roles and permission display. Tenant permissions and privacy boundaries remain authoritative.",
+      "evidence": "SecurityControlsTest; full regression; established M1/M2/M3 evidence; final pwa-auth and responsive checks",
+      "help": "account-security"
+    },
+    {
+      "id": "A04",
+      "meaning": "Change role and toggle individual delegated permissions",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Company custom roles, held-permission ceiling, assignment, protected owner/system roles and last-active-owner guard.",
+      "evidence": "ProjectRoleCollaborationTest; browser/governance",
+      "help": "role-delegation"
+    },
+    {
+      "id": "A05",
+      "meaning": "Forgotten PIN reset and personal PIN change/removal",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Server password recovery/change, independent visibility controls and session revocation replace local PIN removal; no passwordless staff access.",
+      "evidence": "SecurityControlsTest; browser/pwa-auth",
+      "help": "account-security"
+    },
+    {
+      "id": "A06",
+      "meaning": "Shared company visibility with restricted writes / creator attribution",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Secure native server equivalent retained; shared company visibility with restricted writes / creator attribution. Tenant permissions and privacy boundaries remain authoritative.",
+      "evidence": "SecurityControlsTest; full regression; established M1/M2/M3 evidence; final pwa-auth and responsive checks",
+      "help": "account-security"
+    },
+    {
+      "id": "A07",
+      "meaning": "Cross-user transaction comments and flags",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Private company record notes/flags, resolution permissions, paging and audit; customer outputs omit them.",
+      "evidence": "ProjectRoleCollaborationTest; browser/workflows",
+      "help": "comments-flags"
+    },
+    {
+      "id": "A08",
+      "meaning": "Change default NGN/USD currency",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements change default ngn/usd currency. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "exchange-rates"
+    },
+    {
+      "id": "A09",
+      "meaning": "Light/dark theme",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Secure native server equivalent retained; light/dark theme. Tenant permissions and privacy boundaries remain authoritative.",
+      "evidence": "SecurityControlsTest; full regression; established M1/M2/M3 evidence; final pwa-auth and responsive checks",
+      "help": "account-security"
+    },
+    {
+      "id": "A10",
+      "meaning": "Dashboard income/expense/net grouped by currency",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Original-currency cash receipts/payments/net remain separate from functional-currency accrual results.",
+      "evidence": "BusinessAnalysisTest; browser/workflows",
+      "help": "cash-accrual"
+    },
+    {
+      "id": "A11",
+      "meaning": "Dashboard top expense categories",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Top eight posted expense accounts, exact base amounts and traceable report drilldown.",
+      "evidence": "BusinessAnalysisTest; browser/smoke",
+      "help": "cash-accrual"
+    },
+    {
+      "id": "A12",
+      "meaning": "Dashboard receivables/payables and prospective quote/proforma totals",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Dated native-currency AR/AP and prospective sales are separate summaries; quotes never enter AR/revenue.",
+      "evidence": "BusinessAnalysisTest; browser/workflows",
+      "help": "aging / sales-pipeline"
+    },
+    {
+      "id": "A13",
+      "meaning": "Recent transactions with paging",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Eight-row dashboard recent pager with full Transactions history and permission-gated links.",
+      "evidence": "ProjectRoleCollaborationTest; browser/smoke",
+      "help": "transaction-export"
+    },
+    {
+      "id": "A14",
+      "meaning": "Team activity feed across transactions/documents/projects",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Paged finite company activity projections, module permissions, source attribution and safe links; no raw audit payload.",
+      "evidence": "ProjectRoleCollaborationTest; browser/smoke",
+      "help": "comments-flags"
+    },
+    {
+      "id": "A15",
+      "meaning": "Transaction history with creator/source and deletion",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Transaction details expose creator/source/evidence; dated exact correction reversals preserve posted history and original-period cash.",
+      "evidence": "BusinessAnalysisTest; SourceIntakeTest; browser/intake",
+      "help": "safe-corrections"
+    },
+    {
+      "id": "T01",
+      "meaning": "Manual income/expense with account/category, date, currency, note",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Native authorised transaction/attachment services retained; manual income/expense with account/category, date, currency, note. Actual private bytes and balanced posting remain server-controlled.",
+      "evidence": "Accounting/payment/security/full regression; final transaction/export and intake journeys",
+      "help": "transaction-export"
+    },
+    {
+      "id": "T02",
+      "meaning": "Project assignment on income/expense",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Native authorised transaction/attachment services retained; project assignment on income/expense. Actual private bytes and balanced posting remain server-controlled.",
+      "evidence": "Accounting/payment/security/full regression; final transaction/export and intake journeys",
+      "help": "transaction-export"
+    },
+    {
+      "id": "T03",
+      "meaning": "Receipt attachment",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Native authorised transaction/attachment services retained; receipt attachment. Actual private bytes and balanced posting remain server-controlled.",
+      "evidence": "Accounting/payment/security/full regression; final transaction/export and intake journeys",
+      "help": "transaction-export"
+    },
+    {
+      "id": "T04",
+      "meaning": "Take camera photo / upload receipt images and OCR",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Private camera/image input and real local Windows OCR adapter; uncertainty is explicit. Physical camera permission/shutter acceptance remains device-specific.",
+      "evidence": "SourceIntakeTest; browser/receipt-bill",
+      "help": "receipt-scanning"
+    },
+    {
+      "id": "T05",
+      "meaning": "PDF text extraction with scanned first-page OCR fallback",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Bounded isolated PDF text extraction and first-page local OCR fallback; remaining pages require human review.",
+      "evidence": "SourceIntakeTest; browser/intake",
+      "help": "receipt-scanning"
+    },
+    {
+      "id": "T06",
+      "meaning": "DOCX text extraction and useful unsupported-format errors",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Safe DOCX XML extraction and clear format errors reuse private intake evidence, archive guards and manual review.",
+      "evidence": "SourceIntakeTest; browser/intake",
+      "help": "receipt-scanning"
+    },
+    {
+      "id": "T07",
+      "meaning": "XLSX/XLS column-aware bank/transaction parsing",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "XLSX/XLS/CSV header-aware candidates, Excel dates, debit/credit direction advice; formulas never execute and transfers are not inferred as revenue.",
+      "evidence": "SourceIntakeTest; browser/intake",
+      "help": "receipt-scanning"
+    },
+    {
+      "id": "T08",
+      "meaning": "Multi-file upload and multi-transaction detection",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Ten-file/25MiB capture, 500-candidate batch limit, independent cards and pagination; seven real formats yield ten candidates in QA.",
+      "evidence": "SourceIntakeTest; browser/intake",
+      "help": "receipt-scanning"
+    },
+    {
+      "id": "T09",
+      "meaning": "Deterministic amount/date/type/category/narration suggestions",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Reviewable amount/date/direction/narration extraction and company account defaults; incomplete/ambiguous data cannot post.",
+      "evidence": "SourceIntakeTest; browser/intake",
+      "help": "receipt-scanning"
+    },
+    {
+      "id": "T10",
+      "meaning": "Review queue: include/exclude/remove, edit fields, add more, confirm",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Include/exclude/edit/add lines/save/reject, indexed duplicate warnings with explicit override, source review and revision guard; drafts only.",
+      "evidence": "SourceIntakeTest; browser/intake",
+      "help": "import-conflicts"
+    },
+    {
+      "id": "T11",
+      "meaning": "Vendor bill scan, review extracted text, edit and accept",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Vendor/reference/date/due/currency/lines/tax/account/private evidence review creates a native unposted bill draft through DocumentService.",
+      "evidence": "SourceIntakeTest; browser/receipt-bill",
+      "help": "vendor-bill-review"
+    },
+    {
+      "id": "D01",
+      "meaning": "Sales invoice, quotation, proforma, vendor bill",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Current native Document Studio/Settings/Help implements sales invoice, quotation, proforma, vendor bill. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D02",
+      "meaning": "Quote/proforma excluded from receivables/revenue until accepted invoice",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Current native Document Studio/Settings/Help implements quote/proforma excluded from receivables/revenue until accepted invoice. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D03",
+      "meaning": "Create customer/vendor directly while creating a document",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements create customer/vendor directly while creating a document. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "customers"
+    },
+    {
+      "id": "D04",
+      "meaning": "Document-level customer/address/contact/email snapshot",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements document-level customer/address/contact/email snapshot. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "snapshots"
+    },
+    {
+      "id": "D05",
+      "meaning": "Select existing contact and autofill",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements select existing contact and autofill. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "customers"
+    },
+    {
+      "id": "D06",
+      "meaning": "Custom document title, distinct from document type",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements custom document title, distinct from document type. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "templates"
+    },
+    {
+      "id": "D07",
+      "meaning": "Issue/due date and currency",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Current native Document Studio/Settings/Help implements issue/due date and currency. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D08",
+      "meaning": "Client purchase-order/reference field and optional display",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements client purchase-order/reference field and optional display. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "document-search"
+    },
+    {
+      "id": "D09",
+      "meaning": "Show/hide TIN and VAT number appropriately",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements show/hide tin and vat number appropriately. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "templates"
+    },
+    {
+      "id": "D10",
+      "meaning": "VAT toggle and company rate; subtotal/VAT/grand-total",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements vat toggle and company rate; subtotal/vat/grand-total. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "vat"
+    },
+    {
+      "id": "D11",
+      "meaning": "Multi-line description, quantity, unit price and totals",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Current native Document Studio/Settings/Help implements multi-line description, quantity, unit price and totals. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D12",
+      "meaning": "User-defined item extra text columns before/after quantity",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements user-defined item extra text columns before/after quantity. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "line-items"
+    },
+    {
+      "id": "D13",
+      "meaning": "UOM/Brand commonly useful columns",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements uom/brand commonly useful columns. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "line-items"
+    },
+    {
+      "id": "D14",
+      "meaning": "Optional notes and terms/conditions default plus override",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements optional notes and terms/conditions default plus override. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "payment-terms"
+    },
+    {
+      "id": "D15",
+      "meaning": "Percentage advance/balance payment terms",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements percentage advance/balance payment terms. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "payment-terms"
+    },
+    {
+      "id": "D16",
+      "meaning": "Payment terms monetary sentence computed from grand total",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements payment terms monetary sentence computed from grand total. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "payment-terms"
+    },
+    {
+      "id": "D17",
+      "meaning": "Select one or multiple bank accounts for client document",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements select one or multiple bank accounts for client document. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "banks"
+    },
+    {
+      "id": "D18",
+      "meaning": "Company logo upload and reset",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Current native Document Studio/Settings/Help implements company logo upload and reset. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D19",
+      "meaning": "Letterhead upload/reset with aspect-ratio preservation",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements letterhead upload/reset with aspect-ratio preservation. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "templates"
+    },
+    {
+      "id": "D20",
+      "meaning": "PDF for invoice, quote, proforma and bill",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements pdf for invoice, quote, proforma and bill. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D21",
+      "meaning": "Amount in words NGN/USD",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements amount in words ngn/usd. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D22",
+      "meaning": "Signature selection by authorized profile",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements signature selection by authorized profile. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "document-signing"
+    },
+    {
+      "id": "D23",
+      "meaning": "Signatory name/office/optional signature image",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements signatory name/office/optional signature image. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "document-signing"
+    },
+    {
+      "id": "D24",
+      "meaning": "Client and company representative signature areas",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements client and company representative signature areas. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "document-signing"
+    },
+    {
+      "id": "D25",
+      "meaning": "Professional client output excluding internal staff attribution",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements professional client output excluding internal staff attribution. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D26",
+      "meaning": "Page-aware item table, totals, terms, banks, signature blocks",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements page-aware item table, totals, terms, banks, signature blocks. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D27",
+      "meaning": "Search documents by number, party and issue/due dates",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements search documents by number, party and issue/due dates. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "document-search"
+    },
+    {
+      "id": "D28",
+      "meaning": "Edit unpaid document and preserve identity",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements edit unpaid document and preserve identity. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "posted-record-protection"
+    },
+    {
+      "id": "D29",
+      "meaning": "Duplicate document without signed/paid state",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements duplicate document without signed/paid state. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "document-types"
+    },
+    {
+      "id": "D30",
+      "meaning": "Convert quote/proforma into invoice with provenance",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements convert quote/proforma into invoice with provenance. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "quote-conversion / proforma-conversion"
+    },
+    {
+      "id": "D31",
+      "meaning": "Mark invoice/bill paid and reflect ledger",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Current native Document Studio/Settings/Help implements mark invoice/bill paid and reflect ledger. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D32",
+      "meaning": "Pay quote/proforma directly without conversion",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements pay quote/proforma directly without conversion. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "approve-paid"
+    },
+    {
+      "id": "D33",
+      "meaning": "Paid/unpaid/overdue document visibility",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Current native Document Studio/Settings/Help implements paid/unpaid/overdue document visibility. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D34",
+      "meaning": "Company-wide document numbering",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Current native Document Studio/Settings/Help implements company-wide document numbering. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "D35",
+      "meaning": "Document numbering prefixes/settings",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements document numbering prefixes/settings. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "document-numbering"
+    },
+    {
+      "id": "D36",
+      "meaning": "Aging buckets current/1\u201330/31\u201360/61\u201390/90+ by currency",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Inclusive native-currency aging, dated payments and credits, no-due/current buckets, full totals and 50-row details; prospects excluded.",
+      "evidence": "BusinessAnalysisTest; browser/workflows",
+      "help": "aging"
+    },
+    {
+      "id": "D37",
+      "meaning": "Prospective income shown separately from confirmed AR",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Unconverted quote/proforma pipeline, age/validity, conversion ratio and currency totals are prospective only.",
+      "evidence": "BusinessAnalysisTest; browser/workflows",
+      "help": "sales-pipeline"
+    },
+    {
+      "id": "D38",
+      "meaning": "Delete documents",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Audited unposted cancellation retains number/lines/evidence and releases conversion lineage. Posted sources use supported outstanding-balance credits; paid/allocated cash history is protected, never hard-deleted. This is not a refund/credit-on-account engine.",
+      "evidence": "FinalDocumentLifecycleTest; DocumentDailyWorkflowTest; browser/workflows; daily",
+      "help": "delete-draft / safe-corrections"
+    },
+    {
+      "id": "B01",
+      "meaning": "Customer/vendor register and manual creation",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Existing tenant-scoped contact/accounting/depreciation implementation preserved and reviewed; customer/vendor register and manual creation.",
+      "evidence": "Full SQLite/MySQL regression; established M1/M2/M3 evidence; final asset/contact/document paths",
+      "help": "contact-management"
+    },
+    {
+      "id": "B02",
+      "meaning": "Edit customer/vendor details",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Existing tenant-scoped contact/accounting/depreciation implementation preserved and reviewed; edit customer/vendor details.",
+      "evidence": "Full SQLite/MySQL regression; established M1/M2/M3 evidence; final asset/contact/document paths",
+      "help": "contact-management"
+    },
+    {
+      "id": "B03",
+      "meaning": "Start document directly from customer/vendor card",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Existing tenant-scoped contact/accounting/depreciation implementation preserved and reviewed; start document directly from customer/vendor card.",
+      "evidence": "Full SQLite/MySQL regression; established M1/M2/M3 evidence; final asset/contact/document paths",
+      "help": "contact-management"
+    },
+    {
+      "id": "B04",
+      "meaning": "Project customer, budget, contract value and currency",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Project customer, reference, description, manager, native budget/contract and explicitly saved planning FX.",
+      "evidence": "ProjectRoleCollaborationTest; browser/workflows",
+      "help": "projects"
+    },
+    {
+      "id": "B05",
+      "meaning": "Project start/end dates, notes, deadline/overdue",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Start/target/completion dates, notes and real cutoff-date deadline/overdue indicators.",
+      "evidence": "ProjectRoleCollaborationTest; browser/workflows",
+      "help": "projects"
+    },
+    {
+      "id": "B06",
+      "meaning": "Change project status active/on hold/completed/cancelled",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Audited controlled status transitions: draft/active/on hold/completed/cancelled/archived.",
+      "evidence": "ProjectRoleCollaborationTest; browser/workflows",
+      "help": "projects"
+    },
+    {
+      "id": "B07",
+      "meaning": "Budget-versus-spend, remaining, over-budget indication",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Posted source-journal costs versus base planning budget, remaining/over-budget flags; missing legacy FX remains unknown.",
+      "evidence": "ProjectRoleCollaborationTest; browser/workflows",
+      "help": "project-actuals"
+    },
+    {
+      "id": "B08",
+      "meaning": "Contract-versus-revenue-collected percentage and net position",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Ledger revenue/cost/profit, invoice/credit native totals, recorded collections, margin and contract collection percentage; conversion retains project.",
+      "evidence": "ProjectRoleCollaborationTest; BusinessAnalysisTest; browser/workflows",
+      "help": "project-actuals"
+    },
+    {
+      "id": "B09",
+      "meaning": "Delete projects with appropriate write ownership",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Delete only an unused draft project without financial/evidence/collaboration dependencies; archive financially used work.",
+      "evidence": "ProjectRoleCollaborationTest; browser/workflows",
+      "help": "projects"
+    },
+    {
+      "id": "B10",
+      "meaning": "Fixed asset register cost/class/date/depreciation/carrying value",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Paged native/base asset register, frozen policy, recorded depreciation and retained disposed history; exact aggregate strings.",
+      "evidence": "AssetLifecycleTest; FinancialAggregateContractTest; browser/governance",
+      "help": "asset-lifecycle"
+    },
+    {
+      "id": "B11",
+      "meaning": "Straight-line prorated depreciation beyond first year",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Existing tenant-scoped contact/accounting/depreciation implementation preserved and reviewed; straight-line prorated depreciation beyond first year.",
+      "evidence": "Full SQLite/MySQL regression; established M1/M2/M3 evidence; final asset/contact/document paths",
+      "help": "asset-lifecycle"
+    },
+    {
+      "id": "B12",
+      "meaning": "Asset purchase creates balanced acquisition journal",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Confirmed cash acquisition posts once with retry protection, or link an existing exact capitalisation line without reposting; explicit unposted opening mode.",
+      "evidence": "AssetLifecycleTest; browser/governance",
+      "help": "asset-lifecycle"
+    },
+    {
+      "id": "B13",
+      "meaning": "Configurable asset-class accounting/initial/annual allowance defaults",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Versioned effective-dated company asset-class life and researched tax-class suggestion; existing snapshots unchanged. Current statutory initial allowance remains zero.",
+      "evidence": "AssetLifecycleTest; StatutoryTaxPolicyTest; browser/governance",
+      "help": "asset-policies"
+    },
+    {
+      "id": "B14",
+      "meaning": "Asset deletion",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Archive/reactivate or controlled disposal/retirement with gain/loss journal, retained cost/depreciation and no hard deletion.",
+      "evidence": "AssetLifecycleTest; browser/governance",
+      "help": "asset-lifecycle"
+    },
+    {
+      "id": "F01",
+      "meaning": "Double-entry journals, trial balance and balance check",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Authoritative posted-ledger statements and exact integer accounting retained; double-entry journals, trial balance and balance check. No computed overlay or load-time posting.",
+      "evidence": "FinancialAggregateContractTest; accounting/payment/full regression; management export and PDF checks",
+      "help": "equity-notes"
+    },
+    {
+      "id": "F02",
+      "meaning": "Cash vs accrual profit shown side-by-side with explanation",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Accrual result versus cash operating result and total cash movement, native receipt/payment groups and transparent coverage/reconciliation warnings.",
+      "evidence": "BusinessAnalysisTest; browser/workflows",
+      "help": "cash-accrual"
+    },
+    {
+      "id": "F03",
+      "meaning": "Income statement by period, category detail",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Authoritative posted-ledger statements and exact integer accounting retained; income statement by period, category detail. No computed overlay or load-time posting.",
+      "evidence": "FinancialAggregateContractTest; accounting/payment/full regression; management export and PDF checks",
+      "help": "equity-notes"
+    },
+    {
+      "id": "F04",
+      "meaning": "Balance sheet / financial position / accounting identity",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Authoritative posted-ledger statements and exact integer accounting retained; balance sheet / financial position / accounting identity. No computed overlay or load-time posting.",
+      "evidence": "FinancialAggregateContractTest; accounting/payment/full regression; management export and PDF checks",
+      "help": "equity-notes"
+    },
+    {
+      "id": "F05",
+      "meaning": "Statement of changes in equity",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Opening equity + posted contributions/drawings/other movements + period profit reconciles to closing balance sheet.",
+      "evidence": "BusinessAnalysisTest; browser/workflows",
+      "help": "equity-notes"
+    },
+    {
+      "id": "F06",
+      "meaning": "Historical cash flow / reconciliation",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Authoritative posted-ledger statements and exact integer accounting retained; historical cash flow / reconciliation. No computed overlay or load-time posting.",
+      "evidence": "FinancialAggregateContractTest; accounting/payment/full regression; management export and PDF checks",
+      "help": "equity-notes"
+    },
+    {
+      "id": "F07",
+      "meaning": "Financial notes for revenue/direct cost/staff/opex/PPE",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Traceable revenue/direct/staff/operating/PPE/other-assets/liabilities/equity notes, unclosed earnings and 50-row private account ledgers. Categories partition the statement without double counting.",
+      "evidence": "BusinessAnalysisTest; browser/workflows",
+      "help": "equity-notes"
+    },
+    {
+      "id": "F08",
+      "meaning": "Monthly/quarterly/yearly period selector",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current/previous month, quarter/year and flexible explicit reporting dates retain inclusive end dates.",
+      "evidence": "BusinessAnalysisTest; browser/smoke",
+      "help": "cash-accrual"
+    },
+    {
+      "id": "F09",
+      "meaning": "Trial balance with recent journals and recorded-by",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Authoritative posted-ledger statements and exact integer accounting retained; trial balance with recent journals and recorded-by. No computed overlay or load-time posting.",
+      "evidence": "FinancialAggregateContractTest; accounting/payment/full regression; management export and PDF checks",
+      "help": "equity-notes"
+    },
+    {
+      "id": "F10",
+      "meaning": "Company editable category-to-classification mapping",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Company defaults point to validated existing classified accounts and are snapshotted on new lines; existing selections/postings stay unchanged. Chart-of-accounts classification is authoritative.",
+      "evidence": "FinanceControlTest; browser/smoke",
+      "help": "finance-defaults"
+    },
+    {
+      "id": "F11",
+      "meaning": "Idempotent legacy ledger backfill",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Exact original meaning: idempotent legacy ledger backfill. Source-journal discrepancy review leads to existing source-hashed, mapped and balanced Migration Studio import; no app-load automatic reposting.",
+      "evidence": "Migration tests; BusinessAnalysisTest; browser/workflows",
+      "help": "equity-notes / equity-notes"
+    },
+    {
+      "id": "X01",
+      "meaning": "Configurable CIT company-size thresholds and rates",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Central effective-dated verified statutory policy registry and UI policy selection replace arbitrary staff rate edits. Each saved report freezes rules/inputs; a new law needs a reviewed new version.",
+      "evidence": "StatutoryTaxPolicyTest; browser/governance; STATUTORY_SOURCE_EVIDENCE_2026-10-22.md",
+      "help": "statutory-tax"
+    },
+    {
+      "id": "X02",
+      "meaning": "Tax computation: depreciation add-back, capital allowance restriction",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Transparent NGN accounting profit, labelled adjustments, depreciation add-back, loss then allowance utilisation/carry-forward; no journal or filing.",
+      "evidence": "StatutoryTaxPolicyTest; browser/governance",
+      "help": "statutory-tax"
+    },
+    {
+      "id": "X03",
+      "meaning": "Initial/annual asset capital allowances and capital-allowance note",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current ordinary-policy annual classes, qualification/in-use/share, prior relief, short-period and transitional residue schedules with carry-forward. Current initial allowance is zero; legacy PWA rates are not copied.",
+      "evidence": "StatutoryTaxPolicyTest; browser/governance",
+      "help": "statutory-tax"
+    },
+    {
+      "id": "X04",
+      "meaning": "Education/minimum tax and small-company exemption",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Verified current ordinary-company exemption/development levy and covered-large-company effective-tax floor replace historical education/minimum defaults. Specialist/cross-regime scopes are explicit exclusions.",
+      "evidence": "StatutoryTaxPolicyTest; browser/governance; official-source evidence",
+      "help": "statutory-tax"
+    },
+    {
+      "id": "X05",
+      "meaning": "Company TIN/VAT registration identities",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements company tin/vat registration identities. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "templates"
+    },
+    {
+      "id": "E01",
+      "meaning": "Transaction report Excel with Transactions and currency Summary sheets",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current authorised portability/report workflow implements transaction report excel with transactions and currency summary sheets. Security/server credentials and destructive reset authority remain excluded; downloads do not claim cloud integration.",
+      "evidence": "CompanyPortabilityTest; PortabilityWorkflowTest; report export tests; established M3 acceptance; final export/privacy regressions",
+      "help": "transaction-export"
+    },
+    {
+      "id": "E02",
+      "meaning": "Transaction report PDF with rows and currency totals",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current authorised portability/report workflow implements transaction report pdf with rows and currency totals. Security/server credentials and destructive reset authority remain excluded; downloads do not claim cloud integration.",
+      "evidence": "CompanyPortabilityTest; PortabilityWorkflowTest; report export tests; established M3 acceptance; final export/privacy regressions",
+      "help": "transaction-export"
+    },
+    {
+      "id": "E03",
+      "meaning": "Report quick ranges today/last seven days/current month/all",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current authorised portability/report workflow implements report quick ranges today/last seven days/current month/all. Security/server credentials and destructive reset authority remain excluded; downloads do not claim cloud integration.",
+      "evidence": "CompanyPortabilityTest; PortabilityWorkflowTest; report export tests; established M3 acceptance; final export/privacy regressions",
+      "help": "transaction-export"
+    },
+    {
+      "id": "E04",
+      "meaning": "Management reports PDF/XLSX/CSV",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Current authorised portability/report workflow implements management reports pdf/xlsx/csv. Security/server credentials and destructive reset authority remain excluded; downloads do not claim cloud integration.",
+      "evidence": "CompanyPortabilityTest; PortabilityWorkflowTest; report export tests; established M3 acceptance; final export/privacy regressions",
+      "help": "backup-basics"
+    },
+    {
+      "id": "E05",
+      "meaning": "Profile transaction JSON backup and restore",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current authorised portability/report workflow implements profile transaction json backup and restore. Security/server credentials and destructive reset authority remain excluded; downloads do not claim cloud integration.",
+      "evidence": "CompanyPortabilityTest; PortabilityWorkflowTest; report export tests; established M3 acceptance; final export/privacy regressions",
+      "help": "backup-basics"
+    },
+    {
+      "id": "E06",
+      "meaning": "Admin one-user backup including contacts/docs/projects",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current authorised portability/report workflow implements admin one-user backup including contacts/docs/projects. Security/server credentials and destructive reset authority remain excluded; downloads do not claim cloud integration.",
+      "evidence": "CompanyPortabilityTest; PortabilityWorkflowTest; report export tests; established M3 acceptance; final export/privacy regressions",
+      "help": "backup-basics"
+    },
+    {
+      "id": "E07",
+      "meaning": "Full app/company backup including profiles/config/signatories",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current authorised portability/report workflow implements full app/company backup including profiles/config/signatories. Security/server credentials and destructive reset authority remain excluded; downloads do not claim cloud integration.",
+      "evidence": "CompanyPortabilityTest; PortabilityWorkflowTest; report export tests; established M3 acceptance; final export/privacy regressions",
+      "help": "backup-basics"
+    },
+    {
+      "id": "E08",
+      "meaning": "Merge restore with IDs and existing-data preservation",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Complete 50-row mapping pages, conflict/actor mapping, dry run, exact target-name confirmation, finite master/draft/historical adapters, atomic coherent units, provenance, durable resume and actual reports; no overwrite or authority import.",
+      "evidence": "ControlledRestoreTest; PortabilityFinancialSafetyTest; browser/restore (225 contacts, 3 checkpoints)",
+      "help": "restore-execution / import-conflicts"
+    },
+    {
+      "id": "E09",
+      "meaning": "Automatic backup before clearing user/all data",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Current authorised portability/report workflow implements automatic backup before clearing user/all data. Security/server credentials and destructive reset authority remain excluded; downloads do not claim cloud integration.",
+      "evidence": "CompanyPortabilityTest; PortabilityWorkflowTest; report export tests; established M3 acceptance; final export/privacy regressions",
+      "help": "backup-file-safety"
+    },
+    {
+      "id": "E10",
+      "meaning": "Device-native file share with download fallback",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current authorised portability/report workflow implements device-native file share with download fallback. Security/server credentials and destructive reset authority remain excluded; downloads do not claim cloud integration.",
+      "evidence": "CompanyPortabilityTest; PortabilityWorkflowTest; report export tests; established M3 acceptance; final export/privacy regressions",
+      "help": "backup-file-safety"
+    },
+    {
+      "id": "E11",
+      "meaning": "Save backup into synced Drive/Dropbox/OneDrive folder",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current authorised portability/report workflow implements save backup into synced drive/dropbox/onedrive folder. Security/server credentials and destructive reset authority remain excluded; downloads do not claim cloud integration.",
+      "evidence": "CompanyPortabilityTest; PortabilityWorkflowTest; report export tests; established M3 acceptance; final export/privacy regressions",
+      "help": "backup-file-safety"
+    },
+    {
+      "id": "E12",
+      "meaning": "Print business document",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements print business document. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "P01",
+      "meaning": "Installable standalone manifest and home-screen icon",
+      "status": "PRESERVED_STRONGER_EQUIVALENT",
+      "implementation": "Secure native server equivalent retained; installable standalone manifest and home-screen icon. Tenant permissions and privacy boundaries remain authoritative.",
+      "evidence": "SecurityControlsTest; full regression; established M1/M2/M3 evidence; final pwa-auth and responsive checks",
+      "help": "offline-pwa"
+    },
+    {
+      "id": "P02",
+      "meaning": "Offline local data entry/storage",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Modern privacy equivalent: public static offline shell, online state/reconnect, explicit waiting-worker update, zero private-response cache and no offline posting; same-browser account/company boundaries tested.",
+      "evidence": "privacy_boundary_test; service_worker_test; pwa_management_test; browser/pwa-auth",
+      "help": "offline-pwa"
+    },
+    {
+      "id": "P03",
+      "meaning": "Responsive phone/tablet/desktop navigation",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements responsive phone/tablet/desktop navigation. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "P04",
+      "meaning": "Novice readable labels, transaction review and confirmations",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements novice readable labels, transaction review and confirmations. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "studio"
+    },
+    {
+      "id": "H01",
+      "meaning": "Contextual accessible help/tooltips/tutorials",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements contextual accessible help/tooltips/tutorials. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "studio"
+    },
+    {
+      "id": "H02",
+      "meaning": "Optional guided real-control walkthrough with per-user completion",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements optional guided real-control walkthrough with per-user completion. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "studio"
+    },
+    {
+      "id": "H03",
+      "meaning": "Configurable reusable templates/layout blocks/order/visibility",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements configurable reusable templates/layout blocks/order/visibility. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "templates"
+    },
+    {
+      "id": "H04",
+      "meaning": "Realistic pre-export WYSIWYG Studio preview",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements realistic pre-export wysiwyg studio preview. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "preview-export"
+    },
+    {
+      "id": "H05",
+      "meaning": "Manual exchange-rate settings/history/enabled currencies",
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "implementation": "Current native Document Studio/Settings/Help implements manual exchange-rate settings/history/enabled currencies. Server rules, company permissions and immutable issued snapshots remain authoritative.",
+      "evidence": "DocumentStudioTest; DocumentDailyWorkflowTest; established M1/M2/M3 acceptance; final daily and PDF regressions",
+      "help": "exchange-rates"
+    }
+  ]
+}

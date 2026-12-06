@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "pages": 2,
+  "embedded_images": [
+    {
+      "page": 1,
+      "source_ratio": 6.923076923076923,
+      "pdf_ratio": 6.9230542486095175
+    },
+    {
+      "page": 2,
+      "source_ratio": 3.6,
+      "pdf_ratio": 3.6000389198024765
+    }
+  ]
+}

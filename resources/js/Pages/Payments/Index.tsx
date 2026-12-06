@@ -1,3 +1,4 @@
+import { configuredRate, CurrencyConfiguration } from '@/currency-rates';
 import { companyToday } from '@/calendar';
 import React, { useState, useMemo } from 'react';
 import { Head, useForm, usePage, Link } from '@inertiajs/react';
@@ -34,28 +35,44 @@ import {
   AlertCircle,
   FileText,
 } from 'lucide-react';
+import { WithholdingDraft, WithholdingFields, WithholdingRule, withholdingMinor } from './WithholdingFields';
+
+type AllocationInput = {
+  document_id: number;
+  document_amount: string;
+  payment_amount: string;
+  withholding?: WithholdingDraft | null;
+};
 
 interface PaymentsIndexProps {
   payments: PageList<Payment>;
+  reviewRequired: boolean;
+  currencyConfiguration?: CurrencyConfiguration;
   contacts: Contact[];
   cashAccounts: Account[];
   documents: BusinessDocument[];
+  withholdingRules?: WithholdingRule[];
 }
 
 export default function PaymentsIndex({
   payments,
+  reviewRequired,
   contacts = [],
+  currencyConfiguration,
   cashAccounts = [],
   documents = [],
+  withholdingRules = [],
 }: PaymentsIndexProps) {
   const page = usePage<SharedProps>();
   const { company, auth } = page.props;
   const canPost = auth.permissions.includes('payments.post');
+  const canPrepare = auth.permissions.includes('payments.prepare');
   const baseCurrency = company?.base_currency || 'NGN';
   const initialQuery = new URLSearchParams(page.url.split('?')[1] || '');
   const initialDocument = documents.find(doc => String(doc.id) === initialQuery.get('document_id'));
   const initialContact = initialDocument?.contact_id || contacts.find(contact => String(contact.id) === initialQuery.get('contact_id'))?.id;
 
+  const [manualRate, setManualRate] = useState(false);
   const [idempotencyKey, setIdempotencyKey] = useState(() => generateUUID());
   const [showConfirm, setShowConfirm] = useState(false);
 
@@ -69,12 +86,29 @@ export default function PaymentsIndex({
     cash_account_id: '',
     reference: '',
     idempotency_key: idempotencyKey,
-    allocations: [] as {
-      document_id: number;
-      document_amount: string;
-      payment_amount: string;
-    }[],
+    allocations: [] as AllocationInput[],
   });
+  const hasWithholding = form.data.allocations.some(allocation => !!allocation.withholding);
+  const prepareOnly = reviewRequired || hasWithholding || (canPrepare && !canPost);
+  const canSubmit = prepareOnly ? canPrepare : canPost;
+  const canEdit = canPrepare || (!reviewRequired && canPost);
+  const usableRules = useMemo(() => withholdingRules.filter(rule => rule.direction === form.data.direction
+    && rule.effective_from <= form.data.payment_date && (!rule.effective_to || rule.effective_to >= form.data.payment_date)),
+  [withholdingRules, form.data.direction, form.data.payment_date]);
+
+  const applyAllocation = (doc: BusinessDocument, allocation: AllocationInput) => {
+    if (doc.currency === form.data.currency) {
+      const gross = decimalToMinor(allocation.document_amount);
+      const rule = usableRules.find(item => String(item.id) === allocation.withholding?.rule_id);
+      const withheld = allocation.withholding ? withholdingMinor(rule, allocation.withholding.basis) : 0n;
+      allocation.payment_amount = allocation.withholding
+        ? (gross !== null && gross > withheld ? minorToDecimal((gross - withheld).toString()) : '')
+        : allocation.document_amount;
+    }
+    const existing = form.data.allocations.filter(item => item.document_id !== doc.id);
+    if (allocation.document_amount !== '' || allocation.payment_amount !== '') existing.push(allocation);
+    form.setData('allocations', existing);
+  };
 
   // Filter contacts by direction
   const eligibleContacts = useMemo(() => {
@@ -102,14 +136,8 @@ export default function PaymentsIndex({
   // Update allocation for a document
   const handleAllocationChange = (doc: BusinessDocument, field: 'document_amount' | 'payment_amount', value: string) => {
     const previous = form.data.allocations.find(a => a.document_id === doc.id);
-    const allocation = { document_id: doc.id, document_amount: previous?.document_amount || '', payment_amount: previous?.payment_amount || '', [field]: value };
-    if (doc.currency === form.data.currency) {
-      allocation.document_amount = value;
-      allocation.payment_amount = value;
-    }
-    const existing = form.data.allocations.filter(a => a.document_id !== doc.id);
-    if (allocation.document_amount !== '' || allocation.payment_amount !== '') existing.push(allocation);
-    form.setData('allocations', existing);
+    applyAllocation(doc, { document_id: doc.id, document_amount: previous?.document_amount || '',
+      payment_amount: previous?.payment_amount || '', withholding: previous?.withholding, [field]: value });
   };
 
   const allocateFull = (doc: BusinessDocument) => {
@@ -125,6 +153,16 @@ export default function PaymentsIndex({
       const amount = decimalToMinor(allocation.payment_amount);
       const documentAmount = decimalToMinor(allocation.document_amount);
       if (amount === null || documentAmount === null || amount <= BigInt(0) || documentAmount <= BigInt(0)) valid = false;
+      if (allocation.withholding) {
+        const document = documents.find(item => item.id === allocation.document_id);
+        const rule = usableRules.find(item => String(item.id) === allocation.withholding?.rule_id);
+        const withheld = withholdingMinor(rule, allocation.withholding.basis);
+        const basis = decimalToMinor(allocation.withholding.basis);
+        if (!rule || !allocation.withholding.evidence_reference.trim() || !basis || basis > (documentAmount || 0n) || withheld <= 0n
+          || withheld >= (documentAmount || 0n)
+          || (document?.currency === form.data.currency && amount !== (documentAmount || 0n) - withheld)
+          || (document?.currency !== form.data.currency && document?.currency !== baseCurrency && !allocation.withholding.exchange_rate)) valid = false;
+      }
       totalAllocated += amount || BigInt(0);
     }
     const unallocated = (paymentTotal || BigInt(0)) - totalAllocated;
@@ -134,16 +172,17 @@ export default function PaymentsIndex({
       unallocated: unallocated.toString(),
       valid: valid && unallocated >= BigInt(0),
     };
-  }, [form.data.amount, form.data.allocations]);
+  }, [form.data.amount, form.data.allocations, documents, usableRules, form.data.currency, baseCurrency]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canPost || !allocationSummary.valid) return;
+    if (!canSubmit || !allocationSummary.valid) return;
     setShowConfirm(true);
   };
 
   const postPayment = () => {
-    if (!canPost || !allocationSummary.valid) return;
+    if (!canSubmit || !allocationSummary.valid) return;
+    form.transform(data => ({ ...data, request_review: prepareOnly }));
     form.post('/payments', {
       headers: {
         'Idempotency-Key': idempotencyKey,
@@ -165,6 +204,10 @@ export default function PaymentsIndex({
       <Title
         title="Payments & Allocations"
         sub="Settle customer receivables and supplier payables with accurate partial allocations."
+        actions={<div className="workflow-actions">
+          <Link className="btn btn-secondary" href="/payments/review">Payment Review</Link>
+          <Link className="btn btn-secondary" href="/payments/supplier-recoveries">Supplier recoveries</Link>
+        </div>}
       />
 
       <ErrorSummary errors={form.errors} />
@@ -172,11 +215,11 @@ export default function PaymentsIndex({
       <div className="grid grid-cols-2" style={{ alignItems: 'flex-start' }}>
         {/* Record Payment Form */}
         <Card
-          title="Record Payment"
-          subtitle="Settlement without revenue reposting or ledger duplication"
+          title={prepareOnly ? 'Prepare Payment' : 'Record Payment'}
+          subtitle={prepareOnly ? 'An authorised colleague reviews the payment before posting.' : 'Apply a receipt or supplier payment to its open balances.'}
         >
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <fieldset disabled={!canPost || form.processing} style={{ border: 0, padding: 0, margin: 0, display: 'contents' }}>
+            <fieldset disabled={!canEdit || form.processing} style={{ border: 0, padding: 0, margin: 0, display: 'contents' }}>
             <div className="grid grid-cols-2">
               <div className="form-group">
                 <label htmlFor="direction">Direction</label>
@@ -224,7 +267,7 @@ export default function PaymentsIndex({
                   id="payment_date"
                   type="date"
                   value={form.data.payment_date}
-                  onChange={e => form.setData('payment_date', e.target.value)}
+                  onChange={e => { form.setData('payment_date', e.target.value); if (!manualRate) form.setData('exchange_rate', configuredRate(currencyConfiguration, baseCurrency, form.data.currency, e.target.value)); }}
                   required
                 />
                 <FieldError error={form.errors.payment_date} />
@@ -256,10 +299,11 @@ export default function PaymentsIndex({
                     const c = e.target.value;
                     form.setData('currency', c);
                     form.setData('allocations', []);
-                    if (c === baseCurrency) form.setData('exchange_rate', '1.00000000');
+                    setManualRate(false);
+                    form.setData('exchange_rate', configuredRate(currencyConfiguration, baseCurrency, c, form.data.payment_date));
                   }}
                 >
-                  {ALLOWED_CURRENCIES.map(curr => (
+                  {(currencyConfiguration?.enabledCurrencies || ALLOWED_CURRENCIES).map(curr => (
                     <option key={curr} value={curr}>
                       {curr}
                     </option>
@@ -291,7 +335,7 @@ export default function PaymentsIndex({
               <label htmlFor="exchange_rate">Exchange Rate: 1 {form.data.currency} in {baseCurrency}</label>
               <input id="exchange_rate" type="number" step="0.00000001" min="0.00000001" required
                 readOnly={form.data.currency === baseCurrency} value={form.data.exchange_rate}
-                onChange={e => form.setData('exchange_rate', e.target.value)} />
+                onChange={e => { setManualRate(true); form.setData('exchange_rate', e.target.value); }} />
               <FieldError error={form.errors.exchange_rate} />
               <p className="field-hint">Review the actual settlement rate. Original document carrying values and realized FX are calculated by the server.</p>
             </div>
@@ -399,6 +443,17 @@ export default function PaymentsIndex({
                   </table>
                 </div>
               )}
+              {form.data.allocations.map((allocation, index) => {
+                const doc = eligibleDocuments.find(item => item.id === allocation.document_id);
+                if (!doc || (!usableRules.length && !allocation.withholding)) return null;
+                return <WithholdingFields key={doc.id} documentNo={doc.number} currency={doc.currency} paymentCurrency={form.data.currency}
+                  baseCurrency={baseCurrency} rules={usableRules} value={allocation.withholding ?? null}
+                  change={withholding => applyAllocation(doc, { ...allocation, withholding })}
+                  errors={Object.fromEntries(['rule_id', 'basis', 'evidence_reference', 'exchange_rate'].map(field => [
+                    field, (form.errors as Record<string, string>)[`allocations.${index}.withholding.${field}`],
+                  ]))} />;
+              })}
+              {hasWithholding && <p className="field-hint">A different authorized user reviews and posts settlements that include withholding.</p>}
             </div>
 
             {/* Allocation Summary */}
@@ -418,7 +473,7 @@ export default function PaymentsIndex({
                 </span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                <span>Total Allocated to Documents:</span>
+                <span>Cash Allocated to Documents:</span>
                 <span className="font-semibold tabular text-primary">
                   <Money amount={allocationSummary.totalAllocated} currency={form.data.currency} />
                 </span>
@@ -442,12 +497,14 @@ export default function PaymentsIndex({
             <button
               type="submit"
               className="btn btn-primary btn-lg"
-              disabled={form.processing || !canPost || !allocationSummary.valid}
+              disabled={form.processing || !canSubmit || !allocationSummary.valid}
               style={{ width: '100%', marginTop: 6 }}
             >
-              {form.processing ? 'Posting Payment...' : 'Review & Post Payment'}
+              {form.processing ? 'Saving...' : prepareOnly ? 'Review Payment Details' : 'Review & Post Payment'}
             </button>
-            {!canPost && <p role="status">Your role can view payments but cannot post them.</p>}
+            {!canSubmit && <p role="status">{hasWithholding
+              ? 'A user with payment preparation access must send this withholding settlement for review.'
+              : 'Your role can view recorded payments and use Payment Review to see available actions.'}</p>}
             {!allocationSummary.valid && <p className="field-hint">Enter positive payment and allocation amounts. Allocations in payment currency cannot exceed the payment total.</p>}
             </fieldset>
           </form>
@@ -525,13 +582,17 @@ export default function PaymentsIndex({
         </Card>
       </div>
       <ConfirmDialog isOpen={showConfirm} onClose={() => !form.processing && setShowConfirm(false)} onConfirm={postPayment}
-        title="Confirm Payment Posting" confirmLabel="Post Payment" isLoading={form.processing}
-        message={<div><ErrorSummary errors={form.errors} /><p>Post <Money amount={allocationSummary.paymentTotal} currency={form.data.currency} /> on {form.data.payment_date} at rate {form.data.exchange_rate} {baseCurrency} per {form.data.currency}.</p>
+        title={prepareOnly ? 'Confirm Payment Details' : 'Confirm Payment Posting'} confirmLabel={prepareOnly ? 'Send Payment for Review' : 'Post Payment'} isLoading={form.processing}
+        message={<div><ErrorSummary errors={form.errors} /><p>{prepareOnly ? 'Prepare' : 'Post'} <Money amount={allocationSummary.paymentTotal} currency={form.data.currency} /> on {form.data.payment_date} at rate {form.data.exchange_rate} {baseCurrency} per {form.data.currency}.</p>
           <ul>{form.data.allocations.map(allocation => {
             const document = documents.find(item => item.id === allocation.document_id);
-            return <li key={allocation.document_id}>{document?.number || `Document #${allocation.document_id}`}: settle <Money amount={allocation.document_amount} currency={document?.currency} isMinor={false} /> using <Money amount={allocation.payment_amount} currency={form.data.currency} isMinor={false} />.</li>;
+            const rule = usableRules.find(item => String(item.id) === allocation.withholding?.rule_id);
+            return <li key={allocation.document_id}>{document?.number || `Document #${allocation.document_id}`} settles <Money amount={allocation.document_amount} currency={document?.currency} isMinor={false} /> with <Money amount={allocation.payment_amount} currency={form.data.currency} isMinor={false} /> in cash
+              {allocation.withholding && <> and <Money amount={withholdingMinor(rule, allocation.withholding.basis).toString()} currency={document?.currency} /> in withholding</>}.</li>;
           })}</ul>
-          <p>Unallocated deposit or advance: <Money amount={allocationSummary.unallocated} currency={form.data.currency} />. The server validates carrying values and realized FX before posting.</p></div>} />
+          <p>Unallocated deposit or advance: <Money amount={allocationSummary.unallocated} currency={form.data.currency} />. {prepareOnly
+            ? 'The ledger and outstanding balances update when an authorised colleague posts this payment.'
+            : 'The server validates carrying values and realized FX before posting.'}</p></div>} />
     </AppLayout>
   );
 }

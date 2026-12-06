@@ -1,0 +1,30 @@
+PASS Synthetic owner signs in on the separate M3 runtime
+PASS own: archive prepared through authorised UI and downloaded as an actual ZIP
+PASS user: archive prepared through authorised UI and downloaded as an actual ZIP
+PASS company: archive prepared through authorised UI and downloaded as an actual ZIP
+PASS Desktop export workspace has no horizontal page overflow
+PASS Desktop export workspace visible controls meet 44px height
+PASS Downloaded company archive uploads and produces a real inventory and duplicate inspection
+PASS Inspection visibly preserves zero ledger impact and disables executable import
+PASS All displayed candidates save explicit skip mappings with zero created records or journals
+PASS Dry-run plan fingerprint recheck succeeds against unchanged target state
+PASS Inspection report downloads as parseable JSON with explicit zero journal result
+PASS tablet inspection and export workspace has no horizontal page overflow
+PASS tablet inspection and export workspace visible controls meet 44px height
+PASS tablet: export scopes and user selector remain usable
+PASS tablet: contextual help uses exact deep link and keyboard or tap dismissal
+PASS phone inspection and export workspace has no horizontal page overflow
+PASS phone inspection and export workspace visible controls meet 44px height
+PASS phone: export scopes and user selector remain usable
+PASS phone: contextual help uses exact deep link and keyboard or tap dismissal
+PASS Unavailable native file sharing falls back to an actual browser ZIP download
+PASS touch320 inspection and export workspace has no horizontal page overflow
+PASS touch320 inspection and export workspace visible controls meet 44px height
+PASS touch320: export scopes and user selector remain usable
+PASS touch320: contextual help uses exact deep link and keyboard or tap dismissal
+PASS 320px malformed archive report has no horizontal page overflow
+PASS Malformed archive receives blocking inspection report without an import action
+PASS All ten portability Help topics open their exact deep links
+PASS 320px portability Help has no horizontal page overflow
+PASS No uncaught browser runtime errors across all portability journeys
+PASS: 29 checks. Evidence: docs\evidence\2026-10-22-m3\browser

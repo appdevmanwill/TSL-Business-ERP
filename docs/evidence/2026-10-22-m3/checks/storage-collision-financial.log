@@ -1,0 +1,33 @@
+PHPUnit 12.5.40 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.24
+Configuration: C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\phpunit.xml
+
+E.E...                                                              6 / 6 (100%)
+
+Time: 00:15.793, Memory: 72.00 MB
+
+There were 2 errors:
+
+1) Tests\Feature\PortabilityFinancialSafetyTest::test_valid_tax_identity_is_business_text_and_not_a_foreign_identifier
+ErrorException: ZipArchive::close(): Can't open file: No such file or directory
+
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php:265
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\CompanyExport.php:118
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\DatabaseManager.php:502
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\CompanyExport.php:30
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\PortabilityFinancialSafetyTest.php:46
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\PortabilityFinancialSafetyTest.php:86
+
+2) Tests\Feature\PortabilityFinancialSafetyTest::test_recorded_document_item_totals_are_checked_without_retaining_current_tax_rules
+ErrorException: unlink(C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\storage\framework/testing/disks/local\companies/1/portability/b8ac50b1-f613-4494-a076-8e60951bf0ed/actors.jsonl): No such file or directory
+
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php:265
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\CompanyExport.php:146
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\PortabilityFinancialSafetyTest.php:46
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\PortabilityFinancialSafetyTest.php:104
+
+ERRORS!
+Tests: 6, Assertions: 15, Errors: 2.

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Domain\Accounting\SupportedMinor;
 use App\Models\JournalLine;
 use App\Services\CompanyContext;
+use App\Services\CurrentTaxPostings;
+use App\Services\DeferredTaxReviews;
 use Illuminate\Http\Request;
 
 class LedgerEvidenceController extends Controller
@@ -12,7 +14,7 @@ class LedgerEvidenceController extends Controller
     public function __invoke(Request $request, CompanyContext $context)
     {
         $company = $context->current($request);
-        $data = $request->validate(['metric' => 'required|in:revenue,expenses,profit,assets,cash', 'from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
+        $data = $request->validate(['metric' => 'required|in:revenue,expenses,profit,assets,cash,cost_of_sales,gross_profit,operating_expenses', 'from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d|after_or_equal:from']);
         $from = $data['from'] ?? $company->localNow()->startOfYear()->toDateString();
         $to = $data['to'] ?? $company->localNow()->toDateString();
         $query = JournalLine::join('journal_entries', 'journal_entries.id', '=', 'journal_lines.journal_entry_id')->join('accounts', 'accounts.id', '=', 'journal_lines.account_id')
@@ -27,9 +29,15 @@ class LedgerEvidenceController extends Controller
             $query->whereDate('journal_entries.entry_date', '>=', $from)->whereIn('accounts.type', match ($metric) {
                 'revenue' => ['income', 'other_income'], 'expenses' => ['expense', 'cost_of_sales'],
                 'profit' => ['income', 'other_income', 'expense', 'cost_of_sales'],
+                'cost_of_sales' => ['cost_of_sales'], 'gross_profit' => ['income', 'cost_of_sales'],
+                'operating_expenses' => ['expense'],
             });
+            if ($metric === 'operating_expenses') {
+                $query->where(fn ($filter) => $filter->whereNull('accounts.subtype')->orWhereNotIn('accounts.subtype',
+                    [CurrentTaxPostings::ACCOUNTS['expense'], DeferredTaxReviews::ACCOUNTS['expense']]));
+            }
         }
-        $sign = in_array($metric, ['revenue', 'profit'], true) ? 'journal_lines.credit_minor-journal_lines.debit_minor' : 'journal_lines.debit_minor-journal_lines.credit_minor';
+        $sign = in_array($metric, ['revenue', 'profit', 'gross_profit'], true) ? 'journal_lines.credit_minor-journal_lines.debit_minor' : 'journal_lines.debit_minor-journal_lines.credit_minor';
         $aggregate = (clone $query)->selectRaw("COALESCE(SUM({$sign}),0) value, COALESCE(SUM(journal_lines.debit_minor),0) debit, COALESCE(SUM(journal_lines.credit_minor),0) credit")->first();
         SupportedMinor::amount($aggregate->debit);
         SupportedMinor::amount($aggregate->credit);

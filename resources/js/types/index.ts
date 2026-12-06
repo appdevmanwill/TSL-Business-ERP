@@ -61,6 +61,7 @@ export type SharedProps = {
     user: AuthUser | null;
     roles: string[];
     permissions: Permission[];
+    platform_audit?: boolean;
   };
   company: Company | null;
   companies: { id: Id; name: string; slug: string }[];
@@ -86,6 +87,7 @@ export type Account = {
 };
 
 export type Contact = {
+  payment_terms_days?: number | null;
   id: Id;
   type: 'customer' | 'supplier' | 'both';
   name: string;
@@ -104,6 +106,9 @@ export type TaxCode = {
   output_account_id: Id | null;
   input_account_id: Id | null;
   active: boolean | number;
+  usage?: "sales" | "purchase" | "both";
+  effective_from?: string | null;
+  effective_to?: string | null;
 };
 
 export type Project = {
@@ -182,6 +187,7 @@ export type QuickTransaction = {
   status: string;
   contact?: Contact | null;
   category_account?: Account;
+  cash_account?: Pick<Account, 'id' | 'name'>;
   attachments?: Attachment[];
 };
 
@@ -226,6 +232,9 @@ export type Income = {
   revenue: Minor;
   expenses: Minor;
   profit_minor: Minor;
+  sections: Record<'sales' | 'cost_of_sales' | 'gross_profit' | 'other_income' | 'operating_expenses' | 'net_profit',
+    { label: string; rows: TrialBalanceRow[]; total_minor: Minor }>;
+  gross_margin_percent: number | null;
 };
 
 export type Balance = {
@@ -247,6 +256,8 @@ export type Cashflow = {
   financing: Minor;
   unclassified: Minor;
   net_change_minor: Minor;
+  net_cash_flows_minor: Minor;
+  exchange_effect_minor: Minor;
   opening_cash_minor: Minor;
   closing_cash_minor: Minor;
   reconciled: boolean;
@@ -307,12 +318,18 @@ export type JournalEntry = {
 
 export type BankAccount = {
   id: Id;
+  active: boolean;
   ledger_account_id: Id;
   name: string;
   bank_name: string | null;
   account_number: string | null;
   currency: string;
-  ledger_balance_minor: Minor;
+  ledger_balance_minor: Minor | null;
+  functional_ledger_balance_minor?: Minor | null;
+  ledger_label: string | null;
+  shared_ledger: boolean;
+  ledger_opened_on?: string | null;
+  reconciliation_blocker: string | null;
 };
 
 export type BankTransaction = {
@@ -324,6 +341,7 @@ export type BankTransaction = {
   currency: string;
   source: string;
   status: string;
+  matched_type?: string | null;
 };
 
 export type MigrationItem = {
@@ -432,8 +450,11 @@ export type AIActivity = {
   created_at: string;
 };
 
+export type FinancialMetric = 'revenue' | 'expenses' | 'profit' | 'assets' | 'cash'
+  | 'cost_of_sales' | 'gross_profit' | 'operating_expenses';
+
 export type ExplainResponse = {
-  metric: 'revenue' | 'expenses' | 'profit' | 'assets' | 'cash';
+  metric: FinancialMetric;
   currency: string;
   from: string | null;
   to: string;

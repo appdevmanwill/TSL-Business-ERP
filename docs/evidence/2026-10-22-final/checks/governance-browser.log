@@ -1,0 +1,10 @@
+PASS Asset class policy created and versioned through phone Settings flow
+PASS Cash acquisition posts once, binds capitalisation and freezes book policy
+PASS Depreciation, reversible archive and retirement retain original cost and depreciation history
+PASS Tax calculation saved from explicit reviewed inputs without posting
+PASS Actual saved JSON reproduces the reviewed CIT and development levy
+PASS Company role editor creates a finite individual permission grant and preserves protected roles
+{
+  "status": "PASS",
+  "checks": 6
+}

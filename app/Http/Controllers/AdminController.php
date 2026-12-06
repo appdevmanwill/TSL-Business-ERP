@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Permission;
 use App\Models\AIActivity;
+use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\AIEngineClient;
+use App\Services\AuditService;
 use App\Services\CompanyContext;
+use App\Services\IntegrationKeys;
 use App\Services\SettingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -43,7 +45,7 @@ class AdminController extends Controller
         ]);
     }
 
-    public function user(Request $request, CompanyContext $context)
+    public function user(Request $request, CompanyContext $context, AuditService $audit)
     {
         $company = $context->current($request);
         $data = $request->validate([
@@ -52,15 +54,20 @@ class AdminController extends Controller
             'role_id' => 'required|integer',
         ]);
         $role = Role::where('company_id', $company->id)->where('slug', '!=', 'super_admin')->with('permissions')->findOrFail($data['role_id']);
+        if ($role->slug === 'owner') {
+            abort_unless($request->user()->roles()->wherePivot('company_id', $company->id)->where('slug', 'owner')->exists(), 403, 'Only an existing owner may create another owner.');
+        }
         // Delegated user administrators cannot grant privileges they do not possess.
         foreach ($role->permissions as $permission) {
             abort_unless($request->user()->hasPermission($company->id, $permission->slug), 403);
         }
-        DB::transaction(function () use ($company, $data, $role) {
+        DB::transaction(function () use ($company, $data, $role, $request, $audit) {
             unset($data['role_id']);
             $user = User::create($data + ['status' => 'active']);
             $company->users()->attach($user->id, ['status' => 'active']);
             $user->roles()->attach($role->id, ['company_id' => $company->id]);
+            $audit->record('member.created', $user, after: ['role_id' => $role->id, 'status' => 'active'],
+                companyId: $company->id, userId: $request->user()->id, r: $request);
         });
 
         return back()->with('success', 'User created.');
@@ -71,18 +78,25 @@ class AdminController extends Controller
         $company = $context->current($request);
         $data = $request->validate(['status' => 'required|in:active,suspended,banned,inactive']);
         abort_if($u->id === $request->user()->id, 422, 'You cannot change your own membership status.');
-        DB::transaction(function () use ($company, $u, $data) {
+        DB::transaction(function () use ($company, $u, $data, $request) {
             // Serialize membership changes to preserve at least one active company owner.
             DB::table('companies')->where('id', $company->id)->lockForUpdate()->first();
             $membership = DB::table('company_user')->where('company_id', $company->id)->where('user_id', $u->id)->first();
             abort_unless($membership, 404);
             $isOwner = $u->roles()->wherePivot('company_id', $company->id)->where('slug', 'owner')->exists();
+            foreach ($u->roles()->wherePivot('company_id', $company->id)->with('permissions')->get()->flatMap(fn ($role) => $role->permissions)->pluck('slug')->unique() as $slug) {
+                abort_unless($request->user()->hasPermission($company->id, $slug), 403, 'You cannot change access above your permission ceiling.');
+            }
+            if ($isOwner) {
+                abort_unless($request->user()->roles()->wherePivot('company_id', $company->id)->where('slug', 'owner')->exists(), 403, 'Only an existing owner may change owner access.');
+            }
             if ($isOwner && $data['status'] !== 'active') {
                 $otherOwnerExists = $company->users()->where('users.status', 'active')->wherePivot('status', 'active')
                     ->where('users.id', '!=', $u->id)->whereHas('roles', fn ($query) => $query->where('role_user.company_id', $company->id)->where('slug', 'owner'))->exists();
                 abort_unless($otherOwnerExists, 422, 'The last active owner cannot be suspended.');
             }
             $company->users()->updateExistingPivot($u->id, ['status' => $data['status']]);
+            app(AuditService::class)->record('member.status_changed', $u, ['status' => $membership->status], $data, [], $company->id, $request->user()->id);
         });
 
         return back()->with('success', 'Company membership updated.');
@@ -112,6 +126,7 @@ class AdminController extends Controller
                 ? ['registration_enabled' => (bool) $settings->get(null, 'registration_enabled', config('tsl.registration_enabled'))] : [],
             'companyRecord' => $company->toArray() + ['logo_url' => $company->logoUrl()],
             'canManagePlatformRegistration' => $request->user()->isPlatformAdministrator(),
+            'canManageIntegrationKeys' => IntegrationKeys::canManage($company, $request->user()),
             'aiAvailableModes' => array_values(array_filter(['off', 'chat', 'assist'], fn ($mode) => $ai->effectiveMode($mode) === $mode)),
             'pwaBuild' => is_file(public_path('build/manifest.json')) ? substr(hash_file('sha256', public_path('build/manifest.json')), 0, 16) : null,
             'mailStatus' => [
@@ -131,7 +146,7 @@ class AdminController extends Controller
         ]);
     }
 
-    public function save(Request $request, CompanyContext $context, SettingService $settings)
+    public function save(Request $request, CompanyContext $context, SettingService $settings, AuditService $audit)
     {
         $company = $context->current($request);
         $data = $request->validate([
@@ -153,15 +168,21 @@ class AdminController extends Controller
         if (array_diff(array_keys($data['settings']), self::GROUP_KEYS[$data['group']])) {
             throw ValidationException::withMessages(['settings' => 'These settings do not belong to the selected group.']);
         }
-        DB::transaction(function () use ($company, $settings, $data) {
+        DB::transaction(function () use ($company, $settings, $data, $request, $audit) {
+            $keys = [];
             foreach ($data['settings'] as $key => $value) {
                 if ($key === 'smtp_password' && ($value === null || $value === '')) {
                     continue; // Blank secret fields preserve an existing privately stored credential.
                 }
                 $settings->set($company->id, $data['group'], $key, $value, $key === 'smtp_password');
+                $keys[] = $key;
             }
             if (isset($data['settings']['timezone'])) {
                 $company->update(['timezone' => $data['settings']['timezone']]);
+            }
+            if ($keys) {
+                $audit->record('company.settings.updated', $company, meta: ['group' => $data['group'], 'fields' => $keys],
+                    companyId: $company->id, userId: $request->user()->id, r: $request);
             }
         });
 
@@ -182,11 +203,15 @@ class AdminController extends Controller
         return back()->with('success', 'AI policy saved.');
     }
 
-    public function registration(Request $request, SettingService $settings)
+    public function registration(Request $request, SettingService $settings, AuditService $audit)
     {
         abort_unless($request->user()->isPlatformAdministrator(), 403);
         $data = $request->validate(['registration_enabled' => 'required|boolean']);
-        $settings->set(null, 'auth', 'registration_enabled', (bool) $data['registration_enabled']);
+        DB::transaction(function () use ($settings, $data, $request, $audit) {
+            $enabled = (bool) $data['registration_enabled'];
+            $settings->set(null, 'auth', 'registration_enabled', $enabled);
+            $audit->record('auth.registration_policy_updated', after: ['enabled' => $enabled], userId: $request->user()->id, r: $request);
+        });
 
         return back()->with('success', 'Platform registration policy saved.');
     }

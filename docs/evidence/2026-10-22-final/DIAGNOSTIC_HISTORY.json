@@ -1,0 +1,17 @@
+{
+  "scope": "Temporary untracked diagnostic scripts and obsolete failed screenshots retained outside the clean review package. Runtime source/database/access files remain private.",
+  "archive": "C:\\Users\\NTK\\Projects\\TSL-Nsikan\\TSL_Business_Archive\\2026-10-22\\final-campaign-diagnostics",
+  "moved": [
+    "scripts/final_tax_width_probe.mjs",
+    "scripts/final_intake_ocr_probe.mjs",
+    "docs/evidence/2026-10-22-final/browser/tax-width-probe.json",
+    "docs/evidence/2026-10-22-final/browser/accessibility-performance/failure.png",
+    "docs/evidence/2026-10-22-final/browser/governance/failure.png",
+    "docs/evidence/2026-10-22-final/browser/intake/failure.png",
+    "docs/evidence/2026-10-22-final/browser/ocr-probe/acceptance.json",
+    "docs/evidence/2026-10-22-final/browser/pwa-auth/failure.png",
+    "docs/evidence/2026-10-22-final/browser/receipt-bill/failure.png",
+    "docs/evidence/2026-10-22-final/browser/workflows/failure.png",
+    "docs/evidence/2026-10-22-final/checks/tax-width-probe.log"
+  ]
+}

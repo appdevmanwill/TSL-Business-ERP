@@ -11,7 +11,11 @@ class EnsureCompanyContext
 {
     public function handle(Request $request, Closure $next)
     {
+        $companyId = (int) $request->session()->get('company_id');
+        $request->attributes->set('audit.actor_id', $request->user()?->id);
+        $request->attributes->set('audit.company_id', $companyId ?: null);
         if ($request->user()?->status !== 'active') {
+            $request->attributes->set('audit.denial_reason', 'account_unavailable');
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
@@ -21,11 +25,14 @@ class EnsureCompanyContext
         if ($request->is('logout') || $request->is('companies/*/switch')) {
             return $next($request);
         }
-        $companyId = (int) $request->session()->get('company_id');
         if ($companyId) {
-            abort_unless($request->user()->isCompanyMember($companyId), 403, 'Company access is unavailable.');
+            if (! $request->user()->isCompanyMember($companyId)) {
+                $request->attributes->set('audit.denial_reason', 'company_access_unavailable');
+                abort(403, 'Company access is unavailable.');
+            }
         }
         $company = app(CompanyContext::class)->current($request);
+        $request->attributes->set('audit.company_id', $company->id);
         abort_unless($company->active, 403, 'This company is unavailable.');
 
         return $next($request);

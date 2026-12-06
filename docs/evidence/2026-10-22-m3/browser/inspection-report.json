@@ -1,0 +1,3110 @@
+{
+    "format": "tsl-business-inspection-report/v1",
+    "id": "494f8362-2689-4010-b0a7-333a1aaaeeca",
+    "status": "reviewed",
+    "generated_at": "2026-10-22T16:40:53+01:00",
+    "company": {
+        "name": "Synthetic Studio Company",
+        "base_currency": "NGN"
+    },
+    "actor": "Studio QA Owner",
+    "report": {
+        "manifest": {
+            "format": "tsl-business-portability",
+            "schema_version": 1,
+            "export_version": 1,
+            "package_id": "67fd6eb8-c99e-4b20-bb40-a701098b2a47",
+            "generated_at": "2026-10-22T16:40:44+01:00",
+            "application": {
+                "version": "M3",
+                "revision": "22c2950de432a30e1d0857352e6566424dc6edda + uncommitted M3"
+            },
+            "source_company": {
+                "ref": "companies:526b094505beaa2fec0e3b0c0205b651",
+                "name": "Synthetic Studio Company",
+                "base_currency": "NGN"
+            },
+            "scope": "company",
+            "subject_actor_ref": null,
+            "sections": [
+                "accounting_periods",
+                "accounts",
+                "actors",
+                "audit_events",
+                "bank_accounts",
+                "business_document_lines",
+                "business_documents",
+                "companies",
+                "contacts",
+                "currency_rates",
+                "document_templates",
+                "fiscal_years",
+                "journal_entries",
+                "journal_lines",
+                "number_sequences",
+                "payment_allocations",
+                "payments",
+                "quick_transactions",
+                "settings",
+                "signatories",
+                "tax_codes"
+            ],
+            "counts": {
+                "accounting_periods": 12,
+                "accounts": 18,
+                "actors": 1,
+                "audit_events": 180,
+                "bank_accounts": 1,
+                "business_document_lines": 44,
+                "business_documents": 20,
+                "companies": 1,
+                "contacts": 16,
+                "currency_rates": 5,
+                "document_templates": 4,
+                "fiscal_years": 1,
+                "journal_entries": 40,
+                "journal_lines": 80,
+                "number_sequences": 10,
+                "payment_allocations": 19,
+                "payments": 19,
+                "quick_transactions": 9,
+                "settings": 1,
+                "signatories": 12,
+                "tax_codes": 1
+            },
+            "files": [
+                {
+                    "path": "records/accounting_periods.jsonl",
+                    "kind": "records",
+                    "entity": "accounting_periods",
+                    "bytes": 3723,
+                    "sha256": "87bcf9285505f8310ffcf6242a040e38ec7cdc994af8143d4befd0b6614ebdf1",
+                    "records": 12
+                },
+                {
+                    "path": "records/accounts.jsonl",
+                    "kind": "records",
+                    "entity": "accounts",
+                    "bytes": 5247,
+                    "sha256": "a2129cd5ffd865ad4f5c4d98796c5c3c2b9cd9087525be702186cafa22835b6c",
+                    "records": 18
+                },
+                {
+                    "path": "records/actors.jsonl",
+                    "kind": "records",
+                    "entity": "actors",
+                    "bytes": 123,
+                    "sha256": "4ff55e7cf3f29911984231d35b5a88b17a76ccffa63e0a32fa273e421b583505",
+                    "records": 1
+                },
+                {
+                    "path": "records/audit_events.jsonl",
+                    "kind": "records",
+                    "entity": "audit_events",
+                    "bytes": 53496,
+                    "sha256": "c91e804a9c35a3026ee67e300e6c62b927a213bd24d4c57209244070ce0ac531",
+                    "records": 180
+                },
+                {
+                    "path": "records/bank_accounts.jsonl",
+                    "kind": "records",
+                    "entity": "bank_accounts",
+                    "bytes": 310,
+                    "sha256": "f5a53222142b54d3faf5d85db740899cd3bd008851c8bc19423977d26b59c911",
+                    "records": 1
+                },
+                {
+                    "path": "records/business_document_lines.jsonl",
+                    "kind": "records",
+                    "entity": "business_document_lines",
+                    "bytes": 25324,
+                    "sha256": "f048533dd6ca4be62b420e97c461e11266b5481a8fa09633364a3b068e1ba232",
+                    "records": 44
+                },
+                {
+                    "path": "records/business_documents.jsonl",
+                    "kind": "records",
+                    "entity": "business_documents",
+                    "bytes": 110229,
+                    "sha256": "a89525db716659507de03b405555251d5dec7355f45ca9f3da7c5c8f530fe3a4",
+                    "records": 20
+                },
+                {
+                    "path": "records/companies.jsonl",
+                    "kind": "records",
+                    "entity": "companies",
+                    "bytes": 527,
+                    "sha256": "ea617dfd24d8dd3f630626b036f07ef6d145a63b8d992882f8994f38fecc2378",
+                    "records": 1
+                },
+                {
+                    "path": "records/contacts.jsonl",
+                    "kind": "records",
+                    "entity": "contacts",
+                    "bytes": 7505,
+                    "sha256": "6cb8c065c4143a1b6db79a5002b430100f410501c039d3233fc827a0b831123a",
+                    "records": 16
+                },
+                {
+                    "path": "records/currency_rates.jsonl",
+                    "kind": "records",
+                    "entity": "currency_rates",
+                    "bytes": 1657,
+                    "sha256": "3989070a5f7281c5496a8a908e6a0a7aa77ea773f8243509569c0b0cbd28ec4a",
+                    "records": 5
+                },
+                {
+                    "path": "records/document_templates.jsonl",
+                    "kind": "records",
+                    "entity": "document_templates",
+                    "bytes": 4356,
+                    "sha256": "9633e2eb7ffa9adb1df0d751e53a6967e3cdd980a0979a41fa06418a0381ac64",
+                    "records": 4
+                },
+                {
+                    "path": "records/fiscal_years.jsonl",
+                    "kind": "records",
+                    "entity": "fiscal_years",
+                    "bytes": 234,
+                    "sha256": "9a8bc36e6eebe8a13702b571138ace5e1d4972f1dfbaf69e383a912952696413",
+                    "records": 1
+                },
+                {
+                    "path": "records/journal_entries.jsonl",
+                    "kind": "records",
+                    "entity": "journal_entries",
+                    "bytes": 19135,
+                    "sha256": "bf3f30f38de7eec3fe75e6d78e46485ddc1d0fa3bd47ce37bef88ed20180154b",
+                    "records": 40
+                },
+                {
+                    "path": "records/journal_lines.jsonl",
+                    "kind": "records",
+                    "entity": "journal_lines",
+                    "bytes": 27073,
+                    "sha256": "ef0158e93aa6c7042ad949d63910d387421381facaba03d0ee8ff97636b8e402",
+                    "records": 80
+                },
+                {
+                    "path": "records/number_sequences.jsonl",
+                    "kind": "records",
+                    "entity": "number_sequences",
+                    "bytes": 2269,
+                    "sha256": "6c05adcf97587786ca8ac2cd435efcf7a90deeff6ef698889ec822bfba3e4c0f",
+                    "records": 10
+                },
+                {
+                    "path": "records/payment_allocations.jsonl",
+                    "kind": "records",
+                    "entity": "payment_allocations",
+                    "bytes": 6518,
+                    "sha256": "cb75077362e909c9c46d60e065ef56a444c9a44bd99514087ea781e0753a3443",
+                    "records": 19
+                },
+                {
+                    "path": "records/payments.jsonl",
+                    "kind": "records",
+                    "entity": "payments",
+                    "bytes": 9852,
+                    "sha256": "87da48d930abfd30b1345eaa645f38802e1b8c79a1656fae8593629fe11359c2",
+                    "records": 19
+                },
+                {
+                    "path": "records/quick_transactions.jsonl",
+                    "kind": "records",
+                    "entity": "quick_transactions",
+                    "bytes": 5811,
+                    "sha256": "71d75fc6d5fbbab2dd43fb8324dea042af7afa9c97522827b16b6445f8d4bb0b",
+                    "records": 9
+                },
+                {
+                    "path": "records/settings.jsonl",
+                    "kind": "records",
+                    "entity": "settings",
+                    "bytes": 1433,
+                    "sha256": "a9eab348cfc435bb61e628bee8f4301867fe9c53e4a332c07d6e77c9d42664cb",
+                    "records": 1
+                },
+                {
+                    "path": "files/9715ff12-f0ce-4eb3-8cd3-11eb254ef5b9.png",
+                    "kind": "branding",
+                    "bytes": 2097,
+                    "sha256": "60a28ce0e181516a1775b697f90cfaad1f9153992c5b3703d62dc2cbb0585cc3",
+                    "mime_type": "image/png",
+                    "record_ref": "signatories:1",
+                    "role": "signature"
+                },
+                {
+                    "path": "records/signatories.jsonl",
+                    "kind": "records",
+                    "entity": "signatories",
+                    "bytes": 3101,
+                    "sha256": "ffd654b23bbf366a7f765c0b16414c8fb16cfaa9664db9ded98f5cd4cc8be9bd",
+                    "records": 12
+                },
+                {
+                    "path": "records/tax_codes.jsonl",
+                    "kind": "records",
+                    "entity": "tax_codes",
+                    "bytes": 292,
+                    "sha256": "39edfffc2f8cf1ec61db3ce67c1468f65c0752f18e7031077b9247374178268e",
+                    "records": 1
+                },
+                {
+                    "path": "files/d263296a-4de7-439f-8a8d-da2b7172df85.png",
+                    "kind": "branding",
+                    "bytes": 2529,
+                    "sha256": "cae06991c26148f9314c6cbae84f665311331341f77d36991f437e9639dc002a",
+                    "mime_type": "image/png",
+                    "record_ref": "companies:526b094505beaa2fec0e3b0c0205b651",
+                    "role": "letterhead"
+                }
+            ],
+            "excluded_sections": [
+                "Only actor name/display_name descriptors are portable; passwords, tokens, sessions and user security/preferences are excluded.",
+                "Company memberships, roles and permission grants are not portable authority.",
+                "Sessions, password resets, cache, queues, failures, notifications, posting receipts and migration schema state are excluded.",
+                "API keys, webhooks/deliveries, SMTP, AI, encrypted settings, global/platform configuration and private storage paths are excluded.",
+                "Unknown metadata, audit before/after/metadata/IP/user-agent, migration summary/provenance, tax calculations/regime rules, payroll breakdown and report definitions are excluded; structured business fields remain available.",
+                "Dormant polymorphic approval execution is unsupported; issued signature confirmation is historical context only.",
+                "Attachment/branding/signature bytes require separately verified managed-file inventory; raw disk/path fields are excluded.",
+                "This format supports data export and non-destructive inspection. It does not grant import, posting, signing, privilege or overwrite authority."
+            ],
+            "accounting_policy": "history-only; no posting authority"
+        },
+        "errors": [],
+        "warnings": [
+            "Checksums verify package integrity; they do not authenticate its author.",
+            "Inspection does not import records, grant permissions or post accounting entries.",
+            "The review shows the first 200 mapping candidates. All record counts and reference checks cover the complete package; execution is unavailable.",
+            "Historical posted documents, journals, payments, tax/rate snapshots and signatures are read-only source history. No overwrite, repost, sequence reset or account creation is available."
+        ],
+        "counts": {
+            "accounting_periods": 12,
+            "accounts": 18,
+            "actors": 1,
+            "audit_events": 180,
+            "bank_accounts": 1,
+            "business_document_lines": 44,
+            "business_documents": 20,
+            "companies": 1,
+            "contacts": 16,
+            "currency_rates": 5,
+            "document_templates": 4,
+            "fiscal_years": 1,
+            "journal_entries": 40,
+            "journal_lines": 80,
+            "number_sequences": 10,
+            "payment_allocations": 19,
+            "payments": 19,
+            "quick_transactions": 9,
+            "settings": 1,
+            "signatories": 12,
+            "tax_codes": 1
+        },
+        "attachments": [
+            {
+                "path": "files/9715ff12-f0ce-4eb3-8cd3-11eb254ef5b9.png",
+                "kind": "branding",
+                "bytes": 2097,
+                "sha256": "60a28ce0e181516a1775b697f90cfaad1f9153992c5b3703d62dc2cbb0585cc3",
+                "mime_type": "image/png",
+                "record_ref": "signatories:1",
+                "role": "signature"
+            },
+            {
+                "path": "files/d263296a-4de7-439f-8a8d-da2b7172df85.png",
+                "kind": "branding",
+                "bytes": 2529,
+                "sha256": "cae06991c26148f9314c6cbae84f665311331341f77d36991f437e9639dc002a",
+                "mime_type": "image/png",
+                "record_ref": "companies:526b094505beaa2fec0e3b0c0205b651",
+                "role": "letterhead"
+            }
+        ],
+        "entities": [
+            {
+                "entity": "accounting_periods",
+                "count": 12,
+                "new": 0,
+                "exact": 12,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "accounts",
+                "count": 18,
+                "new": 0,
+                "exact": 18,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "actors",
+                "count": 1,
+                "new": 1,
+                "exact": 0,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "audit_events",
+                "count": 180,
+                "new": 180,
+                "exact": 0,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "bank_accounts",
+                "count": 1,
+                "new": 0,
+                "exact": 1,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "business_document_lines",
+                "count": 44,
+                "new": 0,
+                "exact": 44,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "business_documents",
+                "count": 20,
+                "new": 0,
+                "exact": 20,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "companies",
+                "count": 1,
+                "new": 0,
+                "exact": 1,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "contacts",
+                "count": 16,
+                "new": 0,
+                "exact": 16,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "currency_rates",
+                "count": 5,
+                "new": 0,
+                "exact": 5,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "document_templates",
+                "count": 4,
+                "new": 0,
+                "exact": 4,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "fiscal_years",
+                "count": 1,
+                "new": 0,
+                "exact": 1,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "journal_entries",
+                "count": 40,
+                "new": 0,
+                "exact": 40,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "journal_lines",
+                "count": 80,
+                "new": 0,
+                "exact": 80,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "number_sequences",
+                "count": 10,
+                "new": 0,
+                "exact": 10,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "payment_allocations",
+                "count": 19,
+                "new": 0,
+                "exact": 19,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "payments",
+                "count": 19,
+                "new": 0,
+                "exact": 19,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "quick_transactions",
+                "count": 9,
+                "new": 0,
+                "exact": 9,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "settings",
+                "count": 1,
+                "new": 0,
+                "exact": 1,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "signatories",
+                "count": 12,
+                "new": 0,
+                "exact": 12,
+                "likely_duplicate": 0,
+                "conflict": 0
+            },
+            {
+                "entity": "tax_codes",
+                "count": 1,
+                "new": 0,
+                "exact": 1,
+                "likely_duplicate": 0,
+                "conflict": 0
+            }
+        ],
+        "candidates": [
+            {
+                "source_ref": "accounting_periods:1",
+                "entity": "accounting_periods",
+                "label": "Jan 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:1",
+                        "label": "Jan 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:1"
+                ]
+            },
+            {
+                "source_ref": "accounting_periods:2",
+                "entity": "accounting_periods",
+                "label": "Feb 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:2",
+                        "label": "Feb 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:2"
+                ]
+            },
+            {
+                "source_ref": "accounting_periods:3",
+                "entity": "accounting_periods",
+                "label": "Mar 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:3",
+                        "label": "Mar 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:3"
+                ]
+            },
+            {
+                "source_ref": "accounting_periods:4",
+                "entity": "accounting_periods",
+                "label": "Apr 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:4",
+                        "label": "Apr 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:4"
+                ]
+            },
+            {
+                "source_ref": "accounting_periods:5",
+                "entity": "accounting_periods",
+                "label": "May 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:5",
+                        "label": "May 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:5"
+                ]
+            },
+            {
+                "source_ref": "accounting_periods:6",
+                "entity": "accounting_periods",
+                "label": "Jun 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:6",
+                        "label": "Jun 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:6"
+                ]
+            },
+            {
+                "source_ref": "accounting_periods:7",
+                "entity": "accounting_periods",
+                "label": "Jul 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:7",
+                        "label": "Jul 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:7"
+                ]
+            },
+            {
+                "source_ref": "accounting_periods:8",
+                "entity": "accounting_periods",
+                "label": "Aug 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:8",
+                        "label": "Aug 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:8"
+                ]
+            },
+            {
+                "source_ref": "accounting_periods:9",
+                "entity": "accounting_periods",
+                "label": "Sep 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:9",
+                        "label": "Sep 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:9"
+                ]
+            },
+            {
+                "source_ref": "accounting_periods:10",
+                "entity": "accounting_periods",
+                "label": "Oct 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:10",
+                        "label": "Oct 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:10"
+                ]
+            },
+            {
+                "source_ref": "accounting_periods:11",
+                "entity": "accounting_periods",
+                "label": "Nov 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:11",
+                        "label": "Nov 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:11"
+                ]
+            },
+            {
+                "source_ref": "accounting_periods:12",
+                "entity": "accounting_periods",
+                "label": "Dec 2026",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounting_periods:12",
+                        "label": "Dec 2026"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounting_periods:12"
+                ]
+            },
+            {
+                "source_ref": "accounts:1",
+                "entity": "accounts",
+                "label": "Cash & Bank",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:1",
+                        "label": "Cash & Bank"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:1"
+                ]
+            },
+            {
+                "source_ref": "accounts:2",
+                "entity": "accounts",
+                "label": "Accounts Receivable",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:2",
+                        "label": "Accounts Receivable"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:2"
+                ]
+            },
+            {
+                "source_ref": "accounts:3",
+                "entity": "accounts",
+                "label": "Input VAT",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:3",
+                        "label": "Input VAT"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:3"
+                ]
+            },
+            {
+                "source_ref": "accounts:4",
+                "entity": "accounts",
+                "label": "Inventory",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:4",
+                        "label": "Inventory"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:4"
+                ]
+            },
+            {
+                "source_ref": "accounts:5",
+                "entity": "accounts",
+                "label": "Supplier Advances",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:5",
+                        "label": "Supplier Advances"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:5"
+                ]
+            },
+            {
+                "source_ref": "accounts:6",
+                "entity": "accounts",
+                "label": "Fixed Assets",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:6",
+                        "label": "Fixed Assets"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:6"
+                ]
+            },
+            {
+                "source_ref": "accounts:7",
+                "entity": "accounts",
+                "label": "Accumulated Depreciation",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:7",
+                        "label": "Accumulated Depreciation"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:7"
+                ]
+            },
+            {
+                "source_ref": "accounts:8",
+                "entity": "accounts",
+                "label": "Accounts Payable",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:8",
+                        "label": "Accounts Payable"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:8"
+                ]
+            },
+            {
+                "source_ref": "accounts:9",
+                "entity": "accounts",
+                "label": "Output VAT",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:9",
+                        "label": "Output VAT"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:9"
+                ]
+            },
+            {
+                "source_ref": "accounts:10",
+                "entity": "accounts",
+                "label": "Customer Deposits",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:10",
+                        "label": "Customer Deposits"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:10"
+                ]
+            },
+            {
+                "source_ref": "accounts:11",
+                "entity": "accounts",
+                "label": "Share Capital",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:11",
+                        "label": "Share Capital"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:11"
+                ]
+            },
+            {
+                "source_ref": "accounts:12",
+                "entity": "accounts",
+                "label": "Retained Earnings",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:12",
+                        "label": "Retained Earnings"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:12"
+                ]
+            },
+            {
+                "source_ref": "accounts:13",
+                "entity": "accounts",
+                "label": "Sales Revenue",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:13",
+                        "label": "Sales Revenue"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:13"
+                ]
+            },
+            {
+                "source_ref": "accounts:14",
+                "entity": "accounts",
+                "label": "Other Income",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:14",
+                        "label": "Other Income"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:14"
+                ]
+            },
+            {
+                "source_ref": "accounts:15",
+                "entity": "accounts",
+                "label": "Cost of Sales",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:15",
+                        "label": "Cost of Sales"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:15"
+                ]
+            },
+            {
+                "source_ref": "accounts:16",
+                "entity": "accounts",
+                "label": "Operating Expenses",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:16",
+                        "label": "Operating Expenses"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:16"
+                ]
+            },
+            {
+                "source_ref": "accounts:17",
+                "entity": "accounts",
+                "label": "Depreciation Expense",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:17",
+                        "label": "Depreciation Expense"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:17"
+                ]
+            },
+            {
+                "source_ref": "accounts:18",
+                "entity": "accounts",
+                "label": "FX Gain / Loss",
+                "classification": "exact",
+                "local_candidates": [
+                    {
+                        "ref": "accounts:18",
+                        "label": "FX Gain / Loss"
+                    }
+                ],
+                "allowed_choices": [
+                    "skip",
+                    "new",
+                    "accounts:18"
+                ]
+            },
+            {
+                "source_ref": "actors:1",
+                "entity": "actors",
+                "label": "Studio QA Owner",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:1",
+                "entity": "audit_events",
+                "label": "audit_events:1",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:2",
+                "entity": "audit_events",
+                "label": "audit_events:2",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:3",
+                "entity": "audit_events",
+                "label": "audit_events:3",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:4",
+                "entity": "audit_events",
+                "label": "audit_events:4",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:5",
+                "entity": "audit_events",
+                "label": "audit_events:5",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:6",
+                "entity": "audit_events",
+                "label": "audit_events:6",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:7",
+                "entity": "audit_events",
+                "label": "audit_events:7",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:8",
+                "entity": "audit_events",
+                "label": "audit_events:8",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:9",
+                "entity": "audit_events",
+                "label": "audit_events:9",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:10",
+                "entity": "audit_events",
+                "label": "audit_events:10",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:11",
+                "entity": "audit_events",
+                "label": "audit_events:11",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:12",
+                "entity": "audit_events",
+                "label": "audit_events:12",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:13",
+                "entity": "audit_events",
+                "label": "audit_events:13",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:14",
+                "entity": "audit_events",
+                "label": "audit_events:14",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:15",
+                "entity": "audit_events",
+                "label": "audit_events:15",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:16",
+                "entity": "audit_events",
+                "label": "audit_events:16",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:17",
+                "entity": "audit_events",
+                "label": "audit_events:17",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:18",
+                "entity": "audit_events",
+                "label": "audit_events:18",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:19",
+                "entity": "audit_events",
+                "label": "audit_events:19",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:20",
+                "entity": "audit_events",
+                "label": "audit_events:20",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:21",
+                "entity": "audit_events",
+                "label": "audit_events:21",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:22",
+                "entity": "audit_events",
+                "label": "audit_events:22",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:23",
+                "entity": "audit_events",
+                "label": "audit_events:23",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:24",
+                "entity": "audit_events",
+                "label": "audit_events:24",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:25",
+                "entity": "audit_events",
+                "label": "audit_events:25",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:26",
+                "entity": "audit_events",
+                "label": "audit_events:26",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:27",
+                "entity": "audit_events",
+                "label": "audit_events:27",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:28",
+                "entity": "audit_events",
+                "label": "audit_events:28",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:29",
+                "entity": "audit_events",
+                "label": "audit_events:29",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:30",
+                "entity": "audit_events",
+                "label": "audit_events:30",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:31",
+                "entity": "audit_events",
+                "label": "audit_events:31",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:32",
+                "entity": "audit_events",
+                "label": "audit_events:32",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:33",
+                "entity": "audit_events",
+                "label": "audit_events:33",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:34",
+                "entity": "audit_events",
+                "label": "audit_events:34",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:35",
+                "entity": "audit_events",
+                "label": "audit_events:35",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:36",
+                "entity": "audit_events",
+                "label": "audit_events:36",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:37",
+                "entity": "audit_events",
+                "label": "audit_events:37",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:38",
+                "entity": "audit_events",
+                "label": "audit_events:38",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:39",
+                "entity": "audit_events",
+                "label": "audit_events:39",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:40",
+                "entity": "audit_events",
+                "label": "audit_events:40",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:41",
+                "entity": "audit_events",
+                "label": "audit_events:41",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:42",
+                "entity": "audit_events",
+                "label": "audit_events:42",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:43",
+                "entity": "audit_events",
+                "label": "audit_events:43",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:44",
+                "entity": "audit_events",
+                "label": "audit_events:44",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:45",
+                "entity": "audit_events",
+                "label": "audit_events:45",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:46",
+                "entity": "audit_events",
+                "label": "audit_events:46",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:47",
+                "entity": "audit_events",
+                "label": "audit_events:47",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:48",
+                "entity": "audit_events",
+                "label": "audit_events:48",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:49",
+                "entity": "audit_events",
+                "label": "audit_events:49",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:50",
+                "entity": "audit_events",
+                "label": "audit_events:50",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:51",
+                "entity": "audit_events",
+                "label": "audit_events:51",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:52",
+                "entity": "audit_events",
+                "label": "audit_events:52",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:53",
+                "entity": "audit_events",
+                "label": "audit_events:53",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:54",
+                "entity": "audit_events",
+                "label": "audit_events:54",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:55",
+                "entity": "audit_events",
+                "label": "audit_events:55",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:56",
+                "entity": "audit_events",
+                "label": "audit_events:56",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:57",
+                "entity": "audit_events",
+                "label": "audit_events:57",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:58",
+                "entity": "audit_events",
+                "label": "audit_events:58",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:59",
+                "entity": "audit_events",
+                "label": "audit_events:59",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:60",
+                "entity": "audit_events",
+                "label": "audit_events:60",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:61",
+                "entity": "audit_events",
+                "label": "audit_events:61",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:62",
+                "entity": "audit_events",
+                "label": "audit_events:62",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:63",
+                "entity": "audit_events",
+                "label": "audit_events:63",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:64",
+                "entity": "audit_events",
+                "label": "audit_events:64",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:65",
+                "entity": "audit_events",
+                "label": "audit_events:65",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:66",
+                "entity": "audit_events",
+                "label": "audit_events:66",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:67",
+                "entity": "audit_events",
+                "label": "audit_events:67",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:68",
+                "entity": "audit_events",
+                "label": "audit_events:68",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:69",
+                "entity": "audit_events",
+                "label": "audit_events:69",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:70",
+                "entity": "audit_events",
+                "label": "audit_events:70",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:71",
+                "entity": "audit_events",
+                "label": "audit_events:71",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:72",
+                "entity": "audit_events",
+                "label": "audit_events:72",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:73",
+                "entity": "audit_events",
+                "label": "audit_events:73",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:74",
+                "entity": "audit_events",
+                "label": "audit_events:74",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:75",
+                "entity": "audit_events",
+                "label": "audit_events:75",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:76",
+                "entity": "audit_events",
+                "label": "audit_events:76",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:77",
+                "entity": "audit_events",
+                "label": "audit_events:77",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:78",
+                "entity": "audit_events",
+                "label": "audit_events:78",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:79",
+                "entity": "audit_events",
+                "label": "audit_events:79",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:80",
+                "entity": "audit_events",
+                "label": "audit_events:80",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:81",
+                "entity": "audit_events",
+                "label": "audit_events:81",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:82",
+                "entity": "audit_events",
+                "label": "audit_events:82",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:83",
+                "entity": "audit_events",
+                "label": "audit_events:83",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:84",
+                "entity": "audit_events",
+                "label": "audit_events:84",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:85",
+                "entity": "audit_events",
+                "label": "audit_events:85",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:86",
+                "entity": "audit_events",
+                "label": "audit_events:86",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:87",
+                "entity": "audit_events",
+                "label": "audit_events:87",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:88",
+                "entity": "audit_events",
+                "label": "audit_events:88",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:89",
+                "entity": "audit_events",
+                "label": "audit_events:89",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:90",
+                "entity": "audit_events",
+                "label": "audit_events:90",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:91",
+                "entity": "audit_events",
+                "label": "audit_events:91",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:92",
+                "entity": "audit_events",
+                "label": "audit_events:92",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:93",
+                "entity": "audit_events",
+                "label": "audit_events:93",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:94",
+                "entity": "audit_events",
+                "label": "audit_events:94",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:95",
+                "entity": "audit_events",
+                "label": "audit_events:95",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:96",
+                "entity": "audit_events",
+                "label": "audit_events:96",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:97",
+                "entity": "audit_events",
+                "label": "audit_events:97",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:98",
+                "entity": "audit_events",
+                "label": "audit_events:98",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:99",
+                "entity": "audit_events",
+                "label": "audit_events:99",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:100",
+                "entity": "audit_events",
+                "label": "audit_events:100",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:101",
+                "entity": "audit_events",
+                "label": "audit_events:101",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:102",
+                "entity": "audit_events",
+                "label": "audit_events:102",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:103",
+                "entity": "audit_events",
+                "label": "audit_events:103",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:104",
+                "entity": "audit_events",
+                "label": "audit_events:104",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:105",
+                "entity": "audit_events",
+                "label": "audit_events:105",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:106",
+                "entity": "audit_events",
+                "label": "audit_events:106",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:107",
+                "entity": "audit_events",
+                "label": "audit_events:107",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:108",
+                "entity": "audit_events",
+                "label": "audit_events:108",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:109",
+                "entity": "audit_events",
+                "label": "audit_events:109",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:110",
+                "entity": "audit_events",
+                "label": "audit_events:110",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:111",
+                "entity": "audit_events",
+                "label": "audit_events:111",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:112",
+                "entity": "audit_events",
+                "label": "audit_events:112",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:113",
+                "entity": "audit_events",
+                "label": "audit_events:113",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:114",
+                "entity": "audit_events",
+                "label": "audit_events:114",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:115",
+                "entity": "audit_events",
+                "label": "audit_events:115",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:116",
+                "entity": "audit_events",
+                "label": "audit_events:116",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:117",
+                "entity": "audit_events",
+                "label": "audit_events:117",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:118",
+                "entity": "audit_events",
+                "label": "audit_events:118",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:119",
+                "entity": "audit_events",
+                "label": "audit_events:119",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:120",
+                "entity": "audit_events",
+                "label": "audit_events:120",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:121",
+                "entity": "audit_events",
+                "label": "audit_events:121",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:122",
+                "entity": "audit_events",
+                "label": "audit_events:122",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:123",
+                "entity": "audit_events",
+                "label": "audit_events:123",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:124",
+                "entity": "audit_events",
+                "label": "audit_events:124",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:125",
+                "entity": "audit_events",
+                "label": "audit_events:125",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:126",
+                "entity": "audit_events",
+                "label": "audit_events:126",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:127",
+                "entity": "audit_events",
+                "label": "audit_events:127",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:128",
+                "entity": "audit_events",
+                "label": "audit_events:128",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:129",
+                "entity": "audit_events",
+                "label": "audit_events:129",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:130",
+                "entity": "audit_events",
+                "label": "audit_events:130",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:131",
+                "entity": "audit_events",
+                "label": "audit_events:131",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:132",
+                "entity": "audit_events",
+                "label": "audit_events:132",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:133",
+                "entity": "audit_events",
+                "label": "audit_events:133",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:134",
+                "entity": "audit_events",
+                "label": "audit_events:134",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:135",
+                "entity": "audit_events",
+                "label": "audit_events:135",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:136",
+                "entity": "audit_events",
+                "label": "audit_events:136",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:137",
+                "entity": "audit_events",
+                "label": "audit_events:137",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:138",
+                "entity": "audit_events",
+                "label": "audit_events:138",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:139",
+                "entity": "audit_events",
+                "label": "audit_events:139",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:140",
+                "entity": "audit_events",
+                "label": "audit_events:140",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:141",
+                "entity": "audit_events",
+                "label": "audit_events:141",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:142",
+                "entity": "audit_events",
+                "label": "audit_events:142",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:143",
+                "entity": "audit_events",
+                "label": "audit_events:143",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:144",
+                "entity": "audit_events",
+                "label": "audit_events:144",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:145",
+                "entity": "audit_events",
+                "label": "audit_events:145",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:146",
+                "entity": "audit_events",
+                "label": "audit_events:146",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:147",
+                "entity": "audit_events",
+                "label": "audit_events:147",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:148",
+                "entity": "audit_events",
+                "label": "audit_events:148",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:149",
+                "entity": "audit_events",
+                "label": "audit_events:149",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:150",
+                "entity": "audit_events",
+                "label": "audit_events:150",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:151",
+                "entity": "audit_events",
+                "label": "audit_events:151",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:152",
+                "entity": "audit_events",
+                "label": "audit_events:152",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:153",
+                "entity": "audit_events",
+                "label": "audit_events:153",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:154",
+                "entity": "audit_events",
+                "label": "audit_events:154",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:155",
+                "entity": "audit_events",
+                "label": "audit_events:155",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:156",
+                "entity": "audit_events",
+                "label": "audit_events:156",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:157",
+                "entity": "audit_events",
+                "label": "audit_events:157",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:158",
+                "entity": "audit_events",
+                "label": "audit_events:158",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:159",
+                "entity": "audit_events",
+                "label": "audit_events:159",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:160",
+                "entity": "audit_events",
+                "label": "audit_events:160",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:161",
+                "entity": "audit_events",
+                "label": "audit_events:161",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:162",
+                "entity": "audit_events",
+                "label": "audit_events:162",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:163",
+                "entity": "audit_events",
+                "label": "audit_events:163",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:164",
+                "entity": "audit_events",
+                "label": "audit_events:164",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:165",
+                "entity": "audit_events",
+                "label": "audit_events:165",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:166",
+                "entity": "audit_events",
+                "label": "audit_events:166",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:167",
+                "entity": "audit_events",
+                "label": "audit_events:167",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:168",
+                "entity": "audit_events",
+                "label": "audit_events:168",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            },
+            {
+                "source_ref": "audit_events:169",
+                "entity": "audit_events",
+                "label": "audit_events:169",
+                "classification": "new",
+                "local_candidates": [],
+                "allowed_choices": [
+                    "skip",
+                    "new"
+                ]
+            }
+        ],
+        "external_dependencies": [
+            "Only actor name/display_name descriptors are portable; passwords, tokens, sessions and user security/preferences are excluded.",
+            "Company memberships, roles and permission grants are not portable authority.",
+            "Sessions, password resets, cache, queues, failures, notifications, posting receipts and migration schema state are excluded.",
+            "API keys, webhooks/deliveries, SMTP, AI, encrypted settings, global/platform configuration and private storage paths are excluded.",
+            "Unknown metadata, audit before/after/metadata/IP/user-agent, migration summary/provenance, tax calculations/regime rules, payroll breakdown and report definitions are excluded; structured business fields remain available.",
+            "Dormant polymorphic approval execution is unsupported; issued signature confirmation is historical context only.",
+            "Attachment/branding/signature bytes require separately verified managed-file inventory; raw disk/path fields are excluded.",
+            "This format supports data export and non-destructive inspection. It does not grant import, posting, signing, privilege or overwrite authority."
+        ],
+        "plan": {
+            "fingerprint": "d479b0a99877ad861d0e563e3708009d622e8f026bafee650403886ed9f08af9",
+            "expires_at": "2026-10-22T17:11:08+01:00",
+            "summary": {
+                "created": 0,
+                "mapped": 0,
+                "skipped": 200,
+                "proposed_new": 0,
+                "journals_posted": 0
+            },
+            "choices": {
+                "accounting_periods:1": "skip",
+                "accounting_periods:10": "skip",
+                "accounting_periods:11": "skip",
+                "accounting_periods:12": "skip",
+                "accounting_periods:2": "skip",
+                "accounting_periods:3": "skip",
+                "accounting_periods:4": "skip",
+                "accounting_periods:5": "skip",
+                "accounting_periods:6": "skip",
+                "accounting_periods:7": "skip",
+                "accounting_periods:8": "skip",
+                "accounting_periods:9": "skip",
+                "accounts:1": "skip",
+                "accounts:10": "skip",
+                "accounts:11": "skip",
+                "accounts:12": "skip",
+                "accounts:13": "skip",
+                "accounts:14": "skip",
+                "accounts:15": "skip",
+                "accounts:16": "skip",
+                "accounts:17": "skip",
+                "accounts:18": "skip",
+                "accounts:2": "skip",
+                "accounts:3": "skip",
+                "accounts:4": "skip",
+                "accounts:5": "skip",
+                "accounts:6": "skip",
+                "accounts:7": "skip",
+                "accounts:8": "skip",
+                "accounts:9": "skip",
+                "actors:1": "skip",
+                "audit_events:1": "skip",
+                "audit_events:10": "skip",
+                "audit_events:100": "skip",
+                "audit_events:101": "skip",
+                "audit_events:102": "skip",
+                "audit_events:103": "skip",
+                "audit_events:104": "skip",
+                "audit_events:105": "skip",
+                "audit_events:106": "skip",
+                "audit_events:107": "skip",
+                "audit_events:108": "skip",
+                "audit_events:109": "skip",
+                "audit_events:11": "skip",
+                "audit_events:110": "skip",
+                "audit_events:111": "skip",
+                "audit_events:112": "skip",
+                "audit_events:113": "skip",
+                "audit_events:114": "skip",
+                "audit_events:115": "skip",
+                "audit_events:116": "skip",
+                "audit_events:117": "skip",
+                "audit_events:118": "skip",
+                "audit_events:119": "skip",
+                "audit_events:12": "skip",
+                "audit_events:120": "skip",
+                "audit_events:121": "skip",
+                "audit_events:122": "skip",
+                "audit_events:123": "skip",
+                "audit_events:124": "skip",
+                "audit_events:125": "skip",
+                "audit_events:126": "skip",
+                "audit_events:127": "skip",
+                "audit_events:128": "skip",
+                "audit_events:129": "skip",
+                "audit_events:13": "skip",
+                "audit_events:130": "skip",
+                "audit_events:131": "skip",
+                "audit_events:132": "skip",
+                "audit_events:133": "skip",
+                "audit_events:134": "skip",
+                "audit_events:135": "skip",
+                "audit_events:136": "skip",
+                "audit_events:137": "skip",
+                "audit_events:138": "skip",
+                "audit_events:139": "skip",
+                "audit_events:14": "skip",
+                "audit_events:140": "skip",
+                "audit_events:141": "skip",
+                "audit_events:142": "skip",
+                "audit_events:143": "skip",
+                "audit_events:144": "skip",
+                "audit_events:145": "skip",
+                "audit_events:146": "skip",
+                "audit_events:147": "skip",
+                "audit_events:148": "skip",
+                "audit_events:149": "skip",
+                "audit_events:15": "skip",
+                "audit_events:150": "skip",
+                "audit_events:151": "skip",
+                "audit_events:152": "skip",
+                "audit_events:153": "skip",
+                "audit_events:154": "skip",
+                "audit_events:155": "skip",
+                "audit_events:156": "skip",
+                "audit_events:157": "skip",
+                "audit_events:158": "skip",
+                "audit_events:159": "skip",
+                "audit_events:16": "skip",
+                "audit_events:160": "skip",
+                "audit_events:161": "skip",
+                "audit_events:162": "skip",
+                "audit_events:163": "skip",
+                "audit_events:164": "skip",
+                "audit_events:165": "skip",
+                "audit_events:166": "skip",
+                "audit_events:167": "skip",
+                "audit_events:168": "skip",
+                "audit_events:169": "skip",
+                "audit_events:17": "skip",
+                "audit_events:18": "skip",
+                "audit_events:19": "skip",
+                "audit_events:2": "skip",
+                "audit_events:20": "skip",
+                "audit_events:21": "skip",
+                "audit_events:22": "skip",
+                "audit_events:23": "skip",
+                "audit_events:24": "skip",
+                "audit_events:25": "skip",
+                "audit_events:26": "skip",
+                "audit_events:27": "skip",
+                "audit_events:28": "skip",
+                "audit_events:29": "skip",
+                "audit_events:3": "skip",
+                "audit_events:30": "skip",
+                "audit_events:31": "skip",
+                "audit_events:32": "skip",
+                "audit_events:33": "skip",
+                "audit_events:34": "skip",
+                "audit_events:35": "skip",
+                "audit_events:36": "skip",
+                "audit_events:37": "skip",
+                "audit_events:38": "skip",
+                "audit_events:39": "skip",
+                "audit_events:4": "skip",
+                "audit_events:40": "skip",
+                "audit_events:41": "skip",
+                "audit_events:42": "skip",
+                "audit_events:43": "skip",
+                "audit_events:44": "skip",
+                "audit_events:45": "skip",
+                "audit_events:46": "skip",
+                "audit_events:47": "skip",
+                "audit_events:48": "skip",
+                "audit_events:49": "skip",
+                "audit_events:5": "skip",
+                "audit_events:50": "skip",
+                "audit_events:51": "skip",
+                "audit_events:52": "skip",
+                "audit_events:53": "skip",
+                "audit_events:54": "skip",
+                "audit_events:55": "skip",
+                "audit_events:56": "skip",
+                "audit_events:57": "skip",
+                "audit_events:58": "skip",
+                "audit_events:59": "skip",
+                "audit_events:6": "skip",
+                "audit_events:60": "skip",
+                "audit_events:61": "skip",
+                "audit_events:62": "skip",
+                "audit_events:63": "skip",
+                "audit_events:64": "skip",
+                "audit_events:65": "skip",
+                "audit_events:66": "skip",
+                "audit_events:67": "skip",
+                "audit_events:68": "skip",
+                "audit_events:69": "skip",
+                "audit_events:7": "skip",
+                "audit_events:70": "skip",
+                "audit_events:71": "skip",
+                "audit_events:72": "skip",
+                "audit_events:73": "skip",
+                "audit_events:74": "skip",
+                "audit_events:75": "skip",
+                "audit_events:76": "skip",
+                "audit_events:77": "skip",
+                "audit_events:78": "skip",
+                "audit_events:79": "skip",
+                "audit_events:8": "skip",
+                "audit_events:80": "skip",
+                "audit_events:81": "skip",
+                "audit_events:82": "skip",
+                "audit_events:83": "skip",
+                "audit_events:84": "skip",
+                "audit_events:85": "skip",
+                "audit_events:86": "skip",
+                "audit_events:87": "skip",
+                "audit_events:88": "skip",
+                "audit_events:89": "skip",
+                "audit_events:9": "skip",
+                "audit_events:90": "skip",
+                "audit_events:91": "skip",
+                "audit_events:92": "skip",
+                "audit_events:93": "skip",
+                "audit_events:94": "skip",
+                "audit_events:95": "skip",
+                "audit_events:96": "skip",
+                "audit_events:97": "skip",
+                "audit_events:98": "skip",
+                "audit_events:99": "skip"
+            },
+            "status": "current",
+            "actor_id": 1,
+            "company_id": 1,
+            "target_fingerprint": "808f7620f9063a10b76292ad9515f220f0d5f14695607284883a81de382e5fd6",
+            "package_sha256": "a643b6cecd2fad9b0c6cd04832592ecfc7c17deb81601a2077a40f70b979fc1b",
+            "execution_available": false
+        },
+        "execution_available": false,
+        "accounting_impact": "0 journals, payments, allocations, contacts or documents created. Inspection only.",
+        "foreign_company": false
+    }
+}

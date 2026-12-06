@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Real local receipt OCR reviewed and creates unposted bill draft with private evidence",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "started_at": "2026-10-22T18:43:16.917Z",
+  "records": {
+    "intake": 39,
+    "bill": 42
+  }
+}

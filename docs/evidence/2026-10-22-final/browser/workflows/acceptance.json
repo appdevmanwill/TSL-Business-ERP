@@ -1,0 +1,54 @@
+{
+  "origin": "http://127.0.0.1:8024",
+  "label": "Final QA 1792697188654",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Isolated synthetic owner signs in",
+      "status": "PASS"
+    },
+    {
+      "name": "Project created with budget, contract and linked-document controls",
+      "status": "PASS"
+    },
+    {
+      "name": "Approved quotation converts once to linked Pending Approval invoice with project and PO",
+      "status": "PASS"
+    },
+    {
+      "name": "Combined approval and actual full receipt completes through phone UI",
+      "status": "PASS"
+    },
+    {
+      "name": "Internal comment and flag stay out of customer preview",
+      "status": "PASS"
+    },
+    {
+      "name": "Paid invoice preview and PDF download preserve output workflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Proforma conversion, draft archive and safe reconversion preserve lineage",
+      "status": "PASS"
+    },
+    {
+      "name": "Real local receipt OCR reviewed and creates unposted bill draft with private evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "Project actuals, aging, prospective sales and cash/accrual analysis render after actual workflows",
+      "status": "PASS"
+    }
+  ],
+  "records": {
+    "project": 5,
+    "quote": 47,
+    "invoice": 48,
+    "proforma": 49,
+    "cancelled": 50,
+    "replacement": 51,
+    "intake": 50,
+    "bill": 52
+  },
+  "errors": []
+}

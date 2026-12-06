@@ -27,10 +27,16 @@ class BankImportService
         }
 
         return DB::transaction(function () use ($account, $rows, $extension) {
-            BankAccount::lockForUpdate()->findOrFail($account->id);
+            $account = BankAccount::lockForUpdate()->findOrFail($account->id);
+            if (! $account->active) {
+                throw new DomainException('Bank account is inactive.');
+            }
             $imported = $duplicates = 0;
             $occurrences = [];
             foreach ($rows as $row) {
+                if (isset($row['currency']) && $row['currency'] !== $account->currency) {
+                    throw new DomainException('The statement declares a different currency from this bank profile.');
+                }
                 $row['date'] = $this->date($row['date']);
                 if ($row['amount_minor'] === 0) {
                     throw new DomainException('Zero-value statement rows require source correction.');
@@ -83,7 +89,8 @@ class BankImportService
                 }
                 $data = array_combine($header, $row);
                 $amount = isset($data['amount']) ? Money::fromDecimal($data['amount']) : Money::fromDecimal(($data['credit'] ?? '') === '' ? 0 : $data['credit']) - Money::fromDecimal(($data['debit'] ?? '') === '' ? 0 : $data['debit']);
-                $rows[] = ['date' => $data['date'] ?? $data['transaction date'], 'description' => mb_substr($data['description'] ?? $data['narration'] ?? 'Bank transaction', 0, 255), 'reference' => mb_substr($data['reference'] ?? '', 0, 255), 'amount_minor' => $amount];
+                $currency = strtoupper(trim($data['currency'] ?? ''));
+                $rows[] = ['date' => $data['date'] ?? $data['transaction date'], 'description' => mb_substr($data['description'] ?? $data['narration'] ?? 'Bank transaction', 0, 255), 'reference' => mb_substr($data['reference'] ?? '', 0, 255), 'amount_minor' => $amount, 'currency' => $currency !== '' ? $currency : null];
             }
 
             return $rows;
@@ -116,7 +123,14 @@ class BankImportService
     private function ofx(string $path): array
     {
         $rows = [];
-        preg_match_all('/<STMTTRN>(.*?)(?:<\/STMTTRN>|(?=<STMTTRN>|<\/BANKTRANLIST>))/is', file_get_contents($path), $matches);
+        $contents = file_get_contents($path);
+        preg_match_all('/<CURDEF>\s*([A-Z]{3})(?=[\s<]|$)/i', $contents, $defaults);
+        $currencies = array_unique(array_map('strtoupper', $defaults[1]));
+        if (count($currencies) > 1) {
+            throw new DomainException('Import one statement currency at a time.');
+        }
+        $currency = reset($currencies) ?: null;
+        preg_match_all('/<STMTTRN>(.*?)(?:<\/STMTTRN>|(?=<STMTTRN>|<\/BANKTRANLIST>))/is', $contents, $matches);
         foreach ($matches[1] as $block) {
             $get = fn ($tag) => preg_match('/<'.$tag.'>([^<\r\n]+)/i', $block, $match) ? trim($match[1]) : null;
             $date = $get('DTPOSTED');
@@ -125,7 +139,7 @@ class BankImportService
                 throw new DomainException('OFX transaction date or amount invalid.');
             }
             $iso = substr($date, 0, 4).'-'.substr($date, 4, 2).'-'.substr($date, 6, 2);
-            $rows[] = ['date' => $iso, 'description' => mb_substr(trim(($get('NAME') ?? '').' '.($get('MEMO') ?? '')) ?: 'OFX', 0, 255), 'reference' => $get('FITID'), 'amount_minor' => Money::fromDecimal($amount)];
+            $rows[] = ['date' => $iso, 'description' => mb_substr(trim(($get('NAME') ?? '').' '.($get('MEMO') ?? '')) ?: 'OFX', 0, 255), 'reference' => $get('FITID'), 'amount_minor' => Money::fromDecimal($amount), 'currency' => $currency];
         }
 
         return $rows;

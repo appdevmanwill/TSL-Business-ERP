@@ -1,0 +1,254 @@
+PHPUnit 12.5.40 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.24
+Configuration: C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\storage\framework\testing\phpunit.mysql.xml
+
+Time: 07:07.606, Memory: 154.00 MB
+
+There were 6 errors:
+
+1) Tests\Feature\ControlledRestoreTest::test_complete_mapping_pages_include_records_beyond_the_old_200_limit
+DomainException: Package, mappings or target records changed. Completed units remain recorded; reinspect and dry-run before continuing.
+
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:113
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\DatabaseManager.php:502
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:97
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:96
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:111
+
+2) Tests\Feature\ControlledRestoreTest::test_master_restore_and_repeat_execution_do_not_duplicate_known_source_identity
+DomainException: Package, mappings or target records changed. Completed units remain recorded; reinspect and dry-run before continuing.
+
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:113
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\DatabaseManager.php:502
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:97
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:96
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:120
+
+3) Tests\Feature\ControlledRestoreTest::test_recorded_invoice_payment_allocations_and_journals_restore_as_one_financial_unit
+DomainException: Package, mappings or target records changed. Completed units remain recorded; reinspect and dry-run before continuing.
+
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:113
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\DatabaseManager.php:502
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:97
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:96
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:135
+
+4) Tests\Feature\ControlledRestoreTest::test_historical_asset_acquisition_depreciation_and_private_source_line_restore_together
+DomainException: Package, mappings or target records changed. Completed units remain recorded; reinspect and dry-run before continuing.
+
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:113
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\DatabaseManager.php:502
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:97
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:96
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:183
+
+5) Tests\Feature\ControlledRestoreTest::test_historical_restore_retains_actual_private_attachment_bytes_without_source_paths
+DomainException: Package, mappings or target records changed. Completed units remain recorded; reinspect and dry-run before continuing.
+
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:113
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\DatabaseManager.php:502
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:97
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:96
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:198
+
+6) Tests\Feature\ControlledRestoreTest::test_operational_draft_mode_uses_normal_document_rules_without_restoring_posted_approval
+DomainException: Package, mappings or target records changed. Completed units remain recorded; reinspect and dry-run before continuing.
+
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:113
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Database\DatabaseManager.php:502
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\app\Services\Portability\RestoreExecution.php:97
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:96
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:218
+
+--
+
+There were 2 failures:
+
+1) Tests\Feature\ControlledRestoreTest::test_financial_unit_rolls_back_when_target_period_is_locked
+Failed asserting that 0 is identical to 1.
+
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\ControlledRestoreTest.php:161
+
+2) Tests\Feature\StatutoryTaxPolicyTest::test_saved_report_freezes_rules_and_inputs_and_retries_do_not_duplicate_or_post
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    'policy_version' => 'NG-CIT-2026-10-22-v1',
+-    'policy' => Array &1 [
+-        'country' => 'NG',
+-        'effective_from' => '2026-01-01',
+-        'effective_to' => null,
+-        'verified_on' => '2026-10-22',
+-        'status' => 'verified_source',
++    'notes' => Array &1 [
++        0 => 'Report only: no tax journal, filing or payment is created.',
++        1 => 'Carry-forward inputs must be supported, unrecovered, same-trade balances. Prior asset allowances include accrued allowances; unutilised allowance is entered separately only once.',
++        2 => 'Depreciation is added back separately; do not duplicate it in other adjustments. Non-deductible expenses and exempt income require reviewed supporting labels.',
++        3 => 'Current ordinary-company policy has annual allowances and development levy; legacy initial/education/minimum-turnover rates are not applied.',
++        4 => 'Small-company thresholds use reviewed annual gross turnover and total fixed assets. Specialist/MNE/incentive computations require a separate policy.',
++    ],
++    'inputs' => Array &2 [
++        'scope' => 'ordinary_resident_single_trade',
++        'assets' => Array &3 [],
++        'turnover' => '200000000',
++        'confirmed' => true,
++        'period_end' => '2026-12-31',
++        'adjustments' => Array &4 [],
++        'profit_mode' => 'reviewed_ngn',
++        'fixed_assets' => '1000000',
++        'period_start' => '2026-01-01',
++        'franked_income' => '0',
++        'policy_version' => 'NG-CIT-2026-10-22-v1',
++        'reviewed_profit' => '10000000',
++        'conversion_reason' => 'Synthetic reviewed NGN reconciliation',
++        'unrealised_net_gain' => '0',
++        'loss_brought_forward' => '0',
++        'loss_scope_confirmed' => true,
++        'reviewed_depreciation' => '1000000',
++        'allowance_brought_forward' => '0',
++    ],
++    'policy' => Array &5 [
+         'scope' => 'Ordinary Nigerian resident single-trade companies. Special regimes, MNE groups, incentives, petroleum, insurance, free zones and cross-regime basis periods require a separately verified policy.',
+         'source' => 'https://nass.gov.ng/documents/download/11249',
++        'status' => 'verified_source',
++        'country' => 'NG',
++        'cit_rate' => '0.30',
+         'references' => 'NTA 2025 sections 20,21,27,56,57,59,201; First Schedule Part I paragraphs 6-8,21-23, Table I',
+-        'small_turnover_minor' => 10000000000,
+-        'small_fixed_assets_minor' => 25000000000,
+-        'cit_rate' => '0.30',
+-        'small_cit_rate' => '0',
+-        'development_rate' => '0.04',
+-        'minimum_effective_rate' => '0.15',
+-        'minimum_turnover_minor' => 5000000000000,
+-        'annual_rates' => Array &2 [
++        'class_years' => Array &6 [
++            1 => 10,
++            2 => 5,
++            3 => 4,
++        ],
++        'verified_on' => '2026-10-22',
++        'annual_rates' => Array &7 [
+             1 => '0.10',
+             2 => '0.20',
+             3 => '0.25',
+         ],
+-        'class_years' => Array &3 [
+-            1 => 10,
+-            2 => 5,
+-            3 => 4,
+-        ],
++        'effective_to' => null,
+         'initial_rate' => '0',
++        'education_rate' => '0',
++        'effective_from' => '2026-01-01',
++        'small_cit_rate' => '0',
+         'allowance_limit' => 'available_profit_after_losses',
+-        'education_rate' => '0',
++        'development_rate' => '0.04',
++        'small_turnover_minor' => 10000000000,
++        'minimum_effective_rate' => '0.15',
++        'minimum_turnover_minor' => 5000000000000,
++        'small_fixed_assets_minor' => 25000000000,
+     ],
++    'cit_rate' => '0.30',
++    'currency' => 'NGN',
++    'cit_minor' => 330000000,
++    'adjustments' => Array &8 [],
+     'policy_sha256' => '030fc9062d6b82e5933eb7ad02ec4932d6b5f25a376b5be56d3203bd24186b9f',
+-    'inputs' => Array &4 [
+-        'policy_version' => 'NG-CIT-2026-10-22-v1',
+-        'period_start' => '2026-01-01',
+-        'period_end' => '2026-12-31',
+-        'scope' => 'ordinary_resident_single_trade',
+-        'turnover' => '200000000',
+-        'fixed_assets' => '1000000',
+-        'profit_mode' => 'reviewed_ngn',
+-        'reviewed_profit' => '10000000',
+-        'reviewed_depreciation' => '1000000',
+-        'conversion_reason' => 'Synthetic reviewed NGN reconciliation',
+-        'loss_brought_forward' => '0',
+-        'allowance_brought_forward' => '0',
+-        'franked_income' => '0',
+-        'unrealised_net_gain' => '0',
+-        'adjustments' => Array &5 [],
+-        'assets' => Array &6 [],
+-        'confirmed' => true,
+-        'loss_scope_confirmed' => true,
+-    ],
+-    'currency' => 'NGN',
++    'classification' => 'other',
++    'policy_version' => 'NG-CIT-2026-10-22-v1',
+     'ledger_currency' => 'NGN',
++    'loss_used_minor' => 0,
++    'minimum_applies' => false,
++    'tax_total_minor' => 374000000,
++    'deductions_minor' => 0,
++    'capital_allowances' => Array &9 [],
++    'source_fingerprint' => 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
++    'education_tax_minor' => 0,
+     'ledger_profit_minor' => 0,
+-    'accounting_profit_minor' => 1000000000,
+-    'depreciation_add_back_minor' => 100000000,
++    'allowance_used_minor' => 0,
++    'minimum_top_up_minor' => 0,
+     'other_add_back_minor' => 0,
+-    'deductions_minor' => 0,
+-    'adjustments' => Array &7 [],
++    'taxable_profit_minor' => 1100000000,
+     'adjusted_profit_minor' => 1100000000,
++    'development_levy_minor' => 44000000,
++    'accounting_profit_minor' => 1000000000,
++    'allowance_current_minor' => 0,
+     'assessable_profit_minor' => 1100000000,
+-    'loss_used_minor' => 0,
++    'minimum_net_income_minor' => 1000000000,
++    'allowance_available_minor' => 0,
+     'loss_carried_forward_minor' => 0,
+-    'allowance_current_minor' => 0,
+-    'allowance_available_minor' => 0,
+-    'allowance_used_minor' => 0,
++    'depreciation_add_back_minor' => 100000000,
++    'minimum_effective_amount_minor' => 0,
+     'allowance_carried_forward_minor' => 0,
+-    'taxable_profit_minor' => 1100000000,
+-    'classification' => 'other',
+-    'cit_rate' => '0.30',
+-    'cit_minor' => 330000000,
+-    'development_levy_minor' => 44000000,
+-    'education_tax_minor' => 0,
+-    'minimum_applies' => false,
+-    'minimum_net_income_minor' => 1000000000,
+-    'minimum_effective_amount_minor' => 0,
+-    'minimum_top_up_minor' => 0,
+-    'tax_total_minor' => 374000000,
+-    'capital_allowances' => Array &8 [],
+-    'source_fingerprint' => 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+-    'notes' => Array &9 [
+-        0 => 'Report only: no tax journal, filing or payment is created.',
+-        1 => 'Carry-forward inputs must be supported, unrecovered, same-trade balances. Prior asset allowances include accrued allowances; unutilised allowance is entered separately only once.',
+-        2 => 'Depreciation is added back separately; do not duplicate it in other adjustments. Non-deductible expenses and exempt income require reviewed supporting labels.',
+-        3 => 'Current ordinary-company policy has annual allowances and development levy; legacy initial/education/minimum-turnover rates are not applied.',
+-        4 => 'Small-company thresholds use reviewed annual gross turnover and total fixed assets. Specialist/MNE/incentive computations require a separate policy.',
+-    ],
+ ]
+
+C:\Users\NTK\Projects\TSL-Nsikan\TSL_Business_Laravel\tests\Feature\StatutoryTaxPolicyTest.php:115
+
+[37;41mERRORS![0m
+[37;41mTests: 394[0m[37;41m, Assertions: 4941[0m[37;41m, Errors: 6[0m[37;41m, Failures: 2[0m[37;41m.[0m
