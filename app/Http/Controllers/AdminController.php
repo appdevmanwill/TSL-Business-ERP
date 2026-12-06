@@ -12,6 +12,7 @@ use App\Services\CompanyContext;
 use App\Services\IntegrationKeys;
 use App\Services\PortalBranding;
 use App\Services\SettingService;
+use App\Services\TwoFactorService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -28,13 +29,16 @@ class AdminController extends Controller
         'mail' => ['smtp_host', 'smtp_port', 'smtp_username', 'smtp_password', 'from_email', 'from_name'],
     ];
 
-    public function users(Request $request, CompanyContext $context)
+    public function users(Request $request, CompanyContext $context, TwoFactorService $twoFactor)
     {
         $company = $context->current($request);
-        $users = $company->users()->withPivot('status')->with(['roles' => fn ($query) => $query->where('role_user.company_id', $company->id)])->paginate(50);
-        $users->through(function (User $user) {
+        $users = $company->users()->withPivot('status', 'two_factor_required')->with(['roles' => fn ($query) => $query->where('role_user.company_id', $company->id)])->paginate(50);
+        $users->through(function (User $user) use ($company, $twoFactor) {
             $user->setAttribute('account_status', $user->status);
             $user->setAttribute('status', $user->pivot->status);
+            $user->setAttribute('two_factor_enabled', $user->hasConfirmedTwoFactor());
+            $user->setAttribute('two_factor_required', (bool) $user->pivot->two_factor_required);
+            $user->setAttribute('two_factor_admin_exempt', $twoFactor->isAdminExempt($user, $company->id));
 
             return $user;
         });
@@ -43,6 +47,7 @@ class AdminController extends Controller
             'users' => $users,
             'roles' => Role::where('company_id', $company->id)->where('slug', '!=', 'super_admin')->with('permissions')->get(),
             'permissions' => Permission::orderBy('module')->get(),
+            'twoFactorPolicy' => $twoFactor->companyPolicy($company->id),
         ]);
     }
 
@@ -121,6 +126,12 @@ class AdminController extends Controller
         $values['ai_mode'] = $ai->effectiveMode($settings->get($company->id, 'ai_mode', 'off'));
         $values['ai_chat_enabled'] = (bool) $settings->get($company->id, 'ai_chat_enabled', true);
 
+        $twoFactor = app(TwoFactorService::class);
+        $twoFactorPolicy = $twoFactor->companyPolicy($company->id);
+        $activeMembers = $company->users()->wherePivot('status', 'active')->get();
+        $twoFactorPolicy['enrolled_users_count'] = $activeMembers->filter(fn (User $member) => $member->hasConfirmedTwoFactor())->count();
+        $twoFactorPolicy['total_users_count'] = $activeMembers->count();
+
         return Inertia::render('Admin/Settings', [
             'settings' => $values,
             'global' => $request->user()->isPlatformAdministrator()
@@ -128,6 +139,7 @@ class AdminController extends Controller
             'companyRecord' => $company->toArray() + ['logo_url' => $company->logoUrl()],
             'portalBranding' => app(PortalBranding::class)->publicProps(),
             'canManagePortalBranding' => app(PortalBranding::class)->canManage($company, $request->user()),
+            'twoFactorPolicy' => $twoFactorPolicy,
             'canManagePlatformRegistration' => $request->user()->isPlatformAdministrator(),
             'canManageIntegrationKeys' => IntegrationKeys::canManage($company, $request->user()),
             'aiAvailableModes' => array_values(array_filter(['off', 'chat', 'assist'], fn ($mode) => $ai->effectiveMode($mode) === $mode)),

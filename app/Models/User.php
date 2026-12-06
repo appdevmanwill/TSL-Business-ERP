@@ -12,16 +12,27 @@ class User extends Authenticatable
 
     protected $fillable = ['name', 'display_name', 'username', 'email', 'phone', 'job_title', 'avatar_path', 'status', 'preferences', 'password', 'last_login_at'];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = ['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'];
 
     protected function casts(): array
     {
-        return ['email_verified_at' => 'datetime', 'last_login_at' => 'datetime', 'preferences' => 'array', 'password' => 'hashed'];
+        return [
+            'email_verified_at' => 'datetime',
+            'last_login_at' => 'datetime',
+            'two_factor_confirmed_at' => 'datetime',
+            'preferences' => 'array',
+            'password' => 'hashed',
+        ];
+    }
+
+    public function hasConfirmedTwoFactor(): bool
+    {
+        return $this->two_factor_confirmed_at !== null && filled($this->two_factor_secret);
     }
 
     public function companies()
     {
-        return $this->belongsToMany(Company::class)->withPivot('is_default', 'status')->withTimestamps();
+        return $this->belongsToMany(Company::class)->withPivot('is_default', 'status', 'two_factor_required')->withTimestamps();
     }
 
     public function roles()

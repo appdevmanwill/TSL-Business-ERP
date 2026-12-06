@@ -95,6 +95,12 @@ interface Props {
   canManagePlatformRegistration?: boolean;
   canManageIntegrationKeys?: boolean;
   aiAvailableModes?: ("off" | "chat" | "assist")[];
+  twoFactorPolicy?: {
+    enabled: boolean;
+    required_for_non_admins: boolean;
+    enrolled_users_count: number;
+    total_users_count: number;
+  };
 }
 
 type SettingsTab =
@@ -121,6 +127,12 @@ export default function Settings({
   canManagePlatformRegistration = false,
   canManageIntegrationKeys = false,
   aiAvailableModes = ["off"],
+  twoFactorPolicy = {
+    enabled: false,
+    required_for_non_admins: false,
+    enrolled_users_count: 0,
+    total_users_count: 0,
+  },
 }: Props) {
   const { auth } = usePage<SharedProps>().props;
   const canManageAI = auth.permissions.includes("ai.manage");
@@ -313,6 +325,16 @@ export default function Settings({
   const regForm = useForm({
     registration_enabled: globalSettings?.registration_enabled !== false,
   });
+
+  const twoFactorForm = useForm({
+    enabled: twoFactorPolicy.enabled === true,
+    required_for_non_admins: twoFactorPolicy.required_for_non_admins === true,
+  });
+
+  const submitTwoFactorPolicy = (e: React.FormEvent) => {
+    e.preventDefault();
+    twoFactorForm.put("/admin/settings/two-factor", { preserveScroll: true });
+  };
 
   // Actions
   const submitGeneral = (e: React.FormEvent) => {
@@ -2174,6 +2196,121 @@ export default function Settings({
       {/* TAB 8: Account & Security */}
       {activeTab === "security" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <Card
+            title="Two-Factor Authentication (2FA) Policy"
+            subtitle="Control authenticator-app 2FA (Google Authenticator / Authy) for this company. Disabled by default; administrators are always exempt from compulsory 2FA."
+            actions={
+              <span
+                className={`badge ${
+                  twoFactorPolicy.enabled ? "badge-success" : "badge-neutral"
+                }`}
+              >
+                {!twoFactorPolicy.enabled
+                  ? "Disabled (Default)"
+                  : twoFactorPolicy.required_for_non_admins
+                    ? "Enabled · Compulsory for Non-Admins"
+                    : "Enabled · Optional"}
+              </span>
+            }
+          >
+            <ErrorSummary errors={twoFactorForm.errors} />
+            <form
+              onSubmit={submitTwoFactorPolicy}
+              style={{ display: "flex", flexDirection: "column", gap: 14 }}
+            >
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                <input
+                  id="two_factor_enabled"
+                  type="checkbox"
+                  checked={twoFactorForm.data.enabled}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    twoFactorForm.setData({
+                      enabled: checked,
+                      required_for_non_admins: checked
+                        ? twoFactorForm.data.required_for_non_admins
+                        : false,
+                    });
+                  }}
+                  style={{ marginTop: 3 }}
+                />
+                <label
+                  htmlFor="two_factor_enabled"
+                  style={{ margin: 0, cursor: "pointer" }}
+                >
+                  <strong>Enable Two-Factor Authentication (2FA) for this company</strong>
+                  <div className="field-hint">
+                    When disabled (default), no users are prompted for 2FA codes at sign-in and 2FA setup stays off.
+                  </div>
+                </label>
+              </div>
+
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: 10,
+                  opacity: twoFactorForm.data.enabled ? 1 : 0.55,
+                }}
+              >
+                <input
+                  id="two_factor_required_for_non_admins"
+                  type="checkbox"
+                  disabled={!twoFactorForm.data.enabled}
+                  checked={
+                    twoFactorForm.data.enabled &&
+                    twoFactorForm.data.required_for_non_admins
+                  }
+                  onChange={(e) =>
+                    twoFactorForm.setData(
+                      "required_for_non_admins",
+                      e.target.checked,
+                    )
+                  }
+                  style={{ marginTop: 3 }}
+                />
+                <label
+                  htmlFor="two_factor_required_for_non_admins"
+                  style={{ margin: 0, cursor: twoFactorForm.data.enabled ? "pointer" : "not-allowed" }}
+                >
+                  <strong>Make 2FA compulsory for all non-admin staff</strong>
+                  <div className="field-hint">
+                    Non-admin staff must set up an authenticator app before using workspace modules.{" "}
+                    <strong>Administrators and Company Owners remain exempt</strong> (optional only — never compulsory for admins). You can also require or reset 2FA per individual staff member in{" "}
+                    <Link href="/admin/users">Users &amp; Roles</Link>.
+                  </div>
+                </label>
+              </div>
+
+              <div
+                style={{
+                  fontSize: 13,
+                  color: "var(--tsl-text-muted)",
+                  padding: "10px 12px",
+                  background: "var(--tsl-surface-soft)",
+                  borderRadius: "var(--tsl-radius-input)",
+                }}
+              >
+                Enrolled active members:{" "}
+                <strong>
+                  {twoFactorPolicy.enrolled_users_count} of{" "}
+                  {twoFactorPolicy.total_users_count}
+                </strong>
+                . Cost: <strong>$0</strong> (standard offline TOTP; works with AI OFF).
+              </div>
+
+              <div>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={twoFactorForm.processing}
+                >
+                  {twoFactorForm.processing ? "Saving…" : "Save 2FA Policy"}
+                </button>
+              </div>
+            </form>
+          </Card>
+
           <Card
             title="Personal Account & Session Security"
             subtitle="Security controls for your personal login, active devices, and credentials."

@@ -32,12 +32,17 @@ interface UsersPageProps {
   users: PageList<AdminUser>;
   roles: Role[];
   permissions: PermissionRecord[];
+  twoFactorPolicy?: {
+    enabled: boolean;
+    required_for_non_admins: boolean;
+  };
 }
 
 export default function AdminUsers({
   users,
   roles = [],
   permissions = [],
+  twoFactorPolicy = { enabled: false, required_for_non_admins: false },
 }: UsersPageProps) {
   const { auth, company, errors } = usePage<SharedProps>().props;
   const assignableRoles = roles.filter((role) =>
@@ -85,6 +90,21 @@ export default function AdminUsers({
         onFinish: () => setUpdatingStatus(false),
       },
     );
+  };
+
+  const handleToggleUserTwoFactorRequired = (u: AdminUser) => {
+    router.put(
+      `/admin/users/${u.id}/two-factor-required`,
+      { required: !u.two_factor_required },
+      { preserveScroll: true },
+    );
+  };
+
+  const handleResetUserTwoFactor = (u: AdminUser) => {
+    if (!confirm(`Reset Two-Factor Authentication for ${u.name}? They will need to set it up again if required.`)) {
+      return;
+    }
+    router.delete(`/admin/users/${u.id}/two-factor`, { preserveScroll: true });
   };
 
   return (
@@ -144,6 +164,7 @@ export default function AdminUsers({
                   <th>Username</th>
                   <th>Assigned Company Role</th>
                   <th>Company Status</th>
+                  <th>2FA Status</th>
                   <th>Global Status</th>
                   <th>Actions</th>
                 </tr>
@@ -179,6 +200,33 @@ export default function AdminUsers({
                         <StatusBadge value={u.status} />
                       </td>
                       <td>
+                        {u.two_factor_admin_exempt ? (
+                          <span className="badge badge-neutral">
+                            {u.two_factor_enabled
+                              ? "Admin (Exempt · 2FA On)"
+                              : "Admin (Exempt)"}
+                          </span>
+                        ) : !twoFactorPolicy.enabled ? (
+                          <span className="badge badge-neutral">
+                            {u.two_factor_required
+                              ? "Marked Required (Policy Off)"
+                              : "Policy Off"}
+                          </span>
+                        ) : u.two_factor_enabled ? (
+                          <span className="badge badge-success">
+                            {twoFactorPolicy.required_for_non_admins || u.two_factor_required
+                              ? "Active (Required)"
+                              : "Active"}
+                          </span>
+                        ) : twoFactorPolicy.required_for_non_admins || u.two_factor_required ? (
+                          <span className="badge badge-warning">
+                            Required (Pending)
+                          </span>
+                        ) : (
+                          <span className="badge badge-neutral">Optional · Off</span>
+                        )}
+                      </td>
+                      <td>
                         <span className="badge badge-neutral uppercase">
                           {u.account_status || "Active"}
                         </span>
@@ -192,16 +240,38 @@ export default function AdminUsers({
                             Current User (Protected)
                           </span>
                         ) : (
-                          <button
-                            type="button"
-                            className="btn btn-outline btn-sm"
-                            onClick={() => {
-                              setStatusUser(u);
-                              setNewStatus(u.status || "active");
-                            }}
-                          >
-                            Change Status
-                          </button>
+                          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                            <button
+                              type="button"
+                              className="btn btn-outline btn-sm"
+                              onClick={() => {
+                                setStatusUser(u);
+                                setNewStatus(u.status || "active");
+                              }}
+                            >
+                              Change Status
+                            </button>
+                            {!u.two_factor_admin_exempt && (
+                              <button
+                                type="button"
+                                className="btn btn-outline btn-sm"
+                                onClick={() => handleToggleUserTwoFactorRequired(u)}
+                              >
+                                {u.two_factor_required
+                                  ? "Make 2FA Optional"
+                                  : "Require 2FA"}
+                              </button>
+                            )}
+                            {u.two_factor_enabled && (
+                              <button
+                                type="button"
+                                className="btn btn-outline btn-sm"
+                                onClick={() => handleResetUserTwoFactor(u)}
+                              >
+                                Reset 2FA
+                              </button>
+                            )}
+                          </div>
                         )}
                       </td>
                     </tr>

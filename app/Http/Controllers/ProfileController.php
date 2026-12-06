@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\CompanyContext;
+use App\Services\TwoFactorService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -10,10 +12,12 @@ use Inertia\Inertia;
 
 class ProfileController extends Controller
 {
-    public function edit(Request $request)
+    public function edit(Request $request, CompanyContext $context, TwoFactorService $twoFactor)
     {
+        $user = $request->user();
+        $company = $context->current($request);
         $currentSessionId = $request->session()->getId();
-        $sessions = DB::table('sessions')->where('user_id', $request->user()->id)
+        $sessions = DB::table('sessions')->where('user_id', $user->id)
             ->where('last_activity', '>=', now()->timestamp - (int) config('session.lifetime', 120) * 60)
             ->orderByDesc('last_activity')->get(['id', 'ip_address', 'user_agent', 'last_activity'])
             ->map(fn ($session) => [
@@ -23,8 +27,35 @@ class ProfileController extends Controller
                 'is_current' => hash_equals($currentSessionId, $session->id),
             ]);
 
+        $policy = $twoFactor->companyPolicy($company->id);
+        $pendingEnrollment = ! $user->hasConfirmedTwoFactor() && filled($user->two_factor_secret);
+        $setup = null;
+        if ($pendingEnrollment && $policy['enabled']) {
+            $secret = $twoFactor->decryptedSecret($user);
+            if ($secret) {
+                $setup = [
+                    'secret' => $secret,
+                    'otpauth_uri' => $twoFactor->provisioningUri($user, $secret, $company),
+                ];
+            }
+        }
+
         // Session identifiers are compared only on the server and never sent in props.
-        return Inertia::render('Profile/Edit', ['sessions' => $sessions]);
+        return Inertia::render('Profile/Edit', [
+            'sessions' => $sessions,
+            'twoFactor' => [
+                'company_enabled' => $policy['enabled'],
+                'company_requires_non_admins' => $policy['required_for_non_admins'],
+                'is_admin_exempt' => $twoFactor->isAdminExempt($user, $company->id),
+                'is_compulsory' => $twoFactor->isCompulsoryForUser($user, $company->id),
+                'enabled' => $user->hasConfirmedTwoFactor(),
+                'pending_enrollment' => $pendingEnrollment && $policy['enabled'],
+                'confirmed_at' => $user->two_factor_confirmed_at?->toIso8601String(),
+                'remaining_recovery_codes' => $user->hasConfirmedTwoFactor() ? $twoFactor->remainingRecoveryCodeCount($user) : 0,
+                'setup' => $setup,
+                'recovery_codes' => $request->session()->get('two_factor_recovery_codes'),
+            ],
+        ]);
     }
 
     public function update(Request $request)

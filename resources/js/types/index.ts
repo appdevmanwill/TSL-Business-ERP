@@ -489,6 +489,9 @@ export type AdminUser = {
   status: string; // company membership status
   account_status: string; // global platform status
   roles: Role[];
+  two_factor_enabled?: boolean;
+  two_factor_required?: boolean;
+  two_factor_admin_exempt?: boolean;
 };
 
 export const ALLOWED_CURRENCIES = [

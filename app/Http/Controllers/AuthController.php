@@ -9,6 +9,7 @@ use App\Services\CompanyBootstrapService;
 use App\Services\CompanyContext;
 use App\Services\PortalBranding;
 use App\Services\SettingService;
+use App\Services\TwoFactorService;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -53,13 +54,31 @@ class AuthController extends Controller
             return back()->withErrors(['login' => 'Invalid credentials or unavailable account.']);
         }
         RateLimiter::clear($key);
+        $company = $companies->defaultCompany($user);
+        $twoFactor = app(TwoFactorService::class);
+        if ($twoFactor->mustChallengeAtLogin($user, $company)) {
+            $request->session()->regenerate();
+            $request->session()->put([
+                'two_factor.login.user_id' => $user->id,
+                'two_factor.login.remember' => (bool) ($data['remember'] ?? false),
+                'two_factor.login.expires_at' => now()->addMinutes(10)->timestamp,
+            ]);
+            $audit->record('auth.two_factor.challenged', companyId: $company?->id, userId: $user->id, r: $request);
+
+            return redirect('/two-factor-challenge');
+        }
+
         Auth::login($user, (bool) ($data['remember'] ?? false));
         $request->session()->regenerate();
         $request->session()->forget('company_id');
         $user->update(['last_login_at' => now()]);
-        $company = $companies->defaultCompany($user);
         $audit->record('auth.login.succeeded', companyId: $company?->id, userId: $user->id, r: $request);
         Inertia::clearHistory();
+
+        if ($company && $twoFactor->requiresEnrollment($user, $company->id)) {
+            return redirect('/profile?two_factor_setup=1')
+                ->with('error', 'Your administrator requires Two-Factor Authentication for your account. Complete 2FA setup below to continue.');
+        }
 
         return redirect()->intended($companies->landingPath($user, $company));
     }

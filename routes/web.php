@@ -73,6 +73,7 @@ use App\Http\Controllers\ProcurementController;
 use App\Http\Controllers\OemLicenseController;
 use App\Http\Controllers\ProcurementRfqController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\TwoFactorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/pwa/manifest.json', [PwaController::class, 'manifest'])->name('pwa.manifest');
@@ -83,6 +84,8 @@ Route::get('/brand/logo', [PortalBrandingController::class, 'logo'])->name('bran
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
+    Route::get('/two-factor-challenge', [TwoFactorController::class, 'challengeForm'])->name('two-factor.login');
+    Route::post('/two-factor-challenge', [TwoFactorController::class, 'verifyChallenge'])->middleware('throttle:10,1');
     Route::get('/register', [AuthController::class, 'registerForm']);
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
     Route::get('/forgot-password', [AuthController::class, 'forgotForm']);
@@ -99,6 +102,11 @@ Route::middleware(['auth', 'auth.session', 'company'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit']);
     Route::put('/profile', [ProfileController::class, 'update']);
     Route::put('/profile/password', [ProfileController::class, 'password']);
+    Route::post('/profile/two-factor/begin', [TwoFactorController::class, 'begin']);
+    Route::post('/profile/two-factor/confirm', [TwoFactorController::class, 'confirm'])->middleware('throttle:10,1');
+    Route::post('/profile/two-factor/cancel', [TwoFactorController::class, 'cancelSetup']);
+    Route::post('/profile/two-factor/recovery-codes', [TwoFactorController::class, 'regenerateRecoveryCodes']);
+    Route::delete('/profile/two-factor', [TwoFactorController::class, 'disable']);
     Route::get('/payslips', [PayrollController::class, 'payslips']);
     Route::get('/payslips/{line}/pdf', [PayrollController::class, 'payslip'])->whereNumber('line')->middleware('throttle:60,1');
     Route::prefix('payroll')->middleware('permission:payroll.view')->group(function () {
@@ -459,6 +467,8 @@ Route::middleware(['auth', 'auth.session', 'company'])->group(function () {
     Route::patch('/collaboration/annotations/{annotation}', [AnnotationController::class, 'status'])->whereNumber('annotation');
     Route::post('/admin/users', [AdminController::class, 'user'])->middleware('permission:users.manage');
     Route::put('/admin/users/{u}/status', [AdminController::class, 'status'])->middleware('permission:users.manage');
+    Route::put('/admin/users/{u}/two-factor-required', [TwoFactorController::class, 'updateUserRequirement'])->whereNumber('u')->middleware('permission:users.manage');
+    Route::delete('/admin/users/{u}/two-factor', [TwoFactorController::class, 'adminResetUser'])->whereNumber('u')->middleware('permission:users.manage');
     Route::get('/help', [HelpController::class, 'index']);
     Route::get('/help/{topic}', [HelpController::class, 'show']);
     Route::patch('/profile/help-preferences', [HelpController::class, 'preferences']);
@@ -505,6 +515,7 @@ Route::middleware(['auth', 'auth.session', 'company'])->group(function () {
     Route::post('/admin/settings/portal-logo', [PortalBrandingController::class, 'storeLogo'])->middleware('permission:settings.manage');
     Route::delete('/admin/settings/portal-logo', [PortalBrandingController::class, 'destroyLogo'])->middleware('permission:settings.manage');
     Route::put('/admin/settings/portal-branding', [PortalBrandingController::class, 'update'])->middleware('permission:settings.manage');
+    Route::put('/admin/settings/two-factor', [TwoFactorController::class, 'updatePolicy'])->middleware('permission:settings.manage');
     Route::put('/admin/settings/ai', [AdminController::class, 'ai'])->middleware('permission:ai.manage');
     Route::put('/admin/settings/registration', [AdminController::class, 'registration'])->middleware('permission:auth.manage');
 });
