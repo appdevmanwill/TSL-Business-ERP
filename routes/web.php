@@ -46,6 +46,7 @@ use App\Http\Controllers\LedgerEvidenceController;
 use App\Http\Controllers\MigrationController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PaymentReviewController;
+use App\Http\Controllers\PortalBrandingController;
 use App\Http\Controllers\PortabilityController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectAssetController;
@@ -76,6 +77,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/pwa/manifest.json', [PwaController::class, 'manifest'])->name('pwa.manifest');
 Route::get('/platform/audit', [AuditController::class, 'platform'])->middleware(['auth', 'auth.session']);
+
+Route::get('/brand/logo', [PortalBrandingController::class, 'logo'])->name('brand.logo');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
@@ -499,6 +502,9 @@ Route::middleware(['auth', 'auth.session', 'company'])->group(function () {
     Route::put('/admin/settings', [AdminController::class, 'save'])->middleware('permission:settings.manage');
     Route::post('/admin/settings/company-logo', [CompanyLogoController::class, 'store'])->middleware('permission:settings.manage');
     Route::delete('/admin/settings/company-logo', [CompanyLogoController::class, 'destroy'])->middleware('permission:settings.manage');
+    Route::post('/admin/settings/portal-logo', [PortalBrandingController::class, 'storeLogo'])->middleware('permission:settings.manage');
+    Route::delete('/admin/settings/portal-logo', [PortalBrandingController::class, 'destroyLogo'])->middleware('permission:settings.manage');
+    Route::put('/admin/settings/portal-branding', [PortalBrandingController::class, 'update'])->middleware('permission:settings.manage');
     Route::put('/admin/settings/ai', [AdminController::class, 'ai'])->middleware('permission:ai.manage');
     Route::put('/admin/settings/registration', [AdminController::class, 'registration'])->middleware('permission:auth.manage');
 });

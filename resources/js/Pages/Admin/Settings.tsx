@@ -1,6 +1,10 @@
 import React, { useRef, useState, useEffect } from "react";
 import { Head, useForm, router, usePage, Link } from "@inertiajs/react";
 import { SharedProps } from "@/types";
+import {
+  DEFAULT_PORTAL_BRANDING,
+  PortalBrandingProps,
+} from "@/Layouts/AuthLayout";
 import "../../../css/business-workflows.css";
 import AppLayout from "@/Layouts/AppLayout";
 import {
@@ -86,6 +90,8 @@ interface Props {
     timezone: string;
     logo_url?: string | null;
   };
+  portalBranding?: Partial<PortalBrandingProps>;
+  canManagePortalBranding?: boolean;
   canManagePlatformRegistration?: boolean;
   canManageIntegrationKeys?: boolean;
   aiAvailableModes?: ("off" | "chat" | "assist")[];
@@ -110,6 +116,8 @@ export default function Settings({
   settings,
   global: globalSettings,
   companyRecord,
+  portalBranding,
+  canManagePortalBranding = false,
   canManagePlatformRegistration = false,
   canManageIntegrationKeys = false,
   aiAvailableModes = ["off"],
@@ -131,6 +139,23 @@ export default function Settings({
   const [activeTab, setActiveTab] = useState<SettingsTab>("branding");
   const logoInput = useRef<HTMLInputElement>(null);
   const logoForm = useForm<{ logo: File | null }>({ logo: null });
+  const portalLogoInput = useRef<HTMLInputElement>(null);
+  const portalLogoForm = useForm<{ logo: File | null }>({ logo: null });
+  const resolvedPortal: PortalBrandingProps = {
+    ...DEFAULT_PORTAL_BRANDING,
+    ...(portalBranding || {}),
+  };
+  const portalForm = useForm({
+    brand_name: resolvedPortal.brand_name,
+    login_layout: resolvedPortal.login_layout,
+    login_theme: resolvedPortal.login_theme,
+    login_heading: resolvedPortal.login_heading,
+    login_subtitle: resolvedPortal.login_subtitle,
+    hero_headline: resolvedPortal.hero_headline,
+    hero_description: resolvedPortal.hero_description,
+    footer_note: resolvedPortal.footer_note,
+    show_forgot_password: resolvedPortal.show_forgot_password,
+  });
 
   // PWA Diagnostic State
   const [isStandalone, setIsStandalone] = useState(false);
@@ -339,10 +364,40 @@ export default function Settings({
 
   const removeLogo = () => {
     if (
-      !confirm("Remove the company logo? Default initials will be displayed.")
+      !confirm("Remove the company logo? The default brand emblem will be displayed.")
     )
       return;
     router.delete("/admin/settings/company-logo");
+  };
+
+  const handlePortalLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    portalLogoForm.setData("logo", file);
+  };
+
+  const submitPortalLogo = (e: React.FormEvent) => {
+    e.preventDefault();
+    portalLogoForm.post("/admin/settings/portal-logo", {
+      forceFormData: true,
+      onSuccess: () => {
+        if (portalLogoInput.current) portalLogoInput.current.value = "";
+        portalLogoForm.reset();
+      },
+    });
+  };
+
+  const resetPortalLogo = () => {
+    if (
+      !confirm("Reset the site & login logo back to the default Technovative Solutions logo?")
+    )
+      return;
+    router.delete("/admin/settings/portal-logo");
+  };
+
+  const submitPortalBranding = (e: React.FormEvent) => {
+    e.preventDefault();
+    portalForm.put("/admin/settings/portal-branding");
   };
 
   const handleInstallClick = async () => {
@@ -652,9 +707,14 @@ export default function Settings({
                       }}
                     />
                   ) : (
-                    <Building2
-                      size={32}
-                      style={{ color: "var(--tsl-text-muted)" }}
+                    <img
+                      src={resolvedPortal.emblem_url}
+                      alt={resolvedPortal.brand_name}
+                      style={{
+                        width: "78%",
+                        height: "78%",
+                        objectFit: "contain",
+                      }}
                     />
                   )}
                 </div>
@@ -705,6 +765,272 @@ export default function Settings({
               </div>
             </form>
           </Card>
+
+          {canManagePortalBranding && (
+            <>
+              <Card
+                title="Site & Login Logo"
+                subtitle="Manage the main brand logo displayed on the Sign In, Registration, and Password Reset pages."
+              >
+                <form
+                  onSubmit={submitPortalLogo}
+                  style={{ display: "flex", flexDirection: "column", gap: 16 }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 20,
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    <div
+                      style={{
+                        minWidth: 200,
+                        maxWidth: 280,
+                        height: 84,
+                        padding: "10px 16px",
+                        borderRadius: "var(--tsl-radius-card)",
+                        border: "1px solid var(--tsl-border-strong)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        background: "#ffffff",
+                        overflow: "hidden",
+                      }}
+                    >
+                      <img
+                        src={resolvedPortal.logo_url}
+                        alt={resolvedPortal.brand_name}
+                        style={{
+                          maxWidth: "100%",
+                          maxHeight: "100%",
+                          objectFit: "contain",
+                        }}
+                      />
+                    </div>
+                    <div style={{ flex: 1, minWidth: 240 }}>
+                      <label
+                        htmlFor="portal_logo_input"
+                        style={{
+                          fontWeight: 600,
+                          display: "block",
+                          marginBottom: 4,
+                        }}
+                      >
+                        Upload Site / Login Logo
+                      </label>
+                      <input
+                        id="portal_logo_input"
+                        ref={portalLogoInput}
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp"
+                        onChange={handlePortalLogoUpload}
+                        style={{ fontSize: 13 }}
+                      />
+                      <div className="field-hint" style={{ marginTop: 4 }}>
+                        Transparent PNG recommended. Up to 2 MiB and 2048 × 2048 pixels.
+                      </div>
+                      <FieldError error={portalLogoForm.errors.logo} />
+                    </div>
+                  </div>
+
+                  <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                    <button
+                      type="submit"
+                      className="btn btn-primary"
+                      disabled={!portalLogoForm.data.logo || portalLogoForm.processing}
+                    >
+                      {portalLogoForm.processing ? "Uploading..." : "Save Site Logo"}
+                    </button>
+                    {resolvedPortal.has_custom_logo && (
+                      <button
+                        type="button"
+                        className="btn btn-outline"
+                        onClick={resetPortalLogo}
+                        style={{ color: "var(--tsl-danger)" }}
+                      >
+                        <Trash2 size={14} /> Reset to Default Logo
+                      </button>
+                    )}
+                  </div>
+                </form>
+              </Card>
+
+              <Card
+                title="Login Screen Management"
+                subtitle="Customize the Sign In screen layout, backdrop theme, headline, subtitle, and recovery options."
+              >
+                <form
+                  onSubmit={submitPortalBranding}
+                  style={{ display: "flex", flexDirection: "column", gap: 16 }}
+                >
+                  <div className="grid grid-cols-2" style={{ gap: 16 }}>
+                    <div className="form-group">
+                      <label htmlFor="portal_login_layout">Login Screen Layout</label>
+                      <select
+                        id="portal_login_layout"
+                        value={portalForm.data.login_layout}
+                        onChange={(e) =>
+                          portalForm.setData(
+                            "login_layout",
+                            e.target.value as "centered" | "split",
+                          )
+                        }
+                      >
+                        <option value="centered">Centered Card (Clean &amp; Executive)</option>
+                        <option value="split">Refined Split Screen (50/50)</option>
+                      </select>
+                      <FieldError error={portalForm.errors.login_layout} />
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="portal_login_theme">Backdrop Theme</label>
+                      <select
+                        id="portal_login_theme"
+                        value={portalForm.data.login_theme}
+                        onChange={(e) =>
+                          portalForm.setData(
+                            "login_theme",
+                            e.target.value as "slate" | "navy" | "ocean",
+                          )
+                        }
+                      >
+                        <option value="slate">Clean Slate (Light)</option>
+                        <option value="navy">Midnight Navy (Dark)</option>
+                        <option value="ocean">Subtle Ocean Gradient</option>
+                      </select>
+                      <FieldError error={portalForm.errors.login_theme} />
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="portal_brand_name">Portal Brand Name</label>
+                      <input
+                        id="portal_brand_name"
+                        type="text"
+                        value={portalForm.data.brand_name}
+                        onChange={(e) =>
+                          portalForm.setData("brand_name", e.target.value)
+                        }
+                        required
+                      />
+                      <FieldError error={portalForm.errors.brand_name} />
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="portal_login_heading">Sign-In Card Heading</label>
+                      <input
+                        id="portal_login_heading"
+                        type="text"
+                        value={portalForm.data.login_heading}
+                        onChange={(e) =>
+                          portalForm.setData("login_heading", e.target.value)
+                        }
+                        required
+                      />
+                      <FieldError error={portalForm.errors.login_heading} />
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="portal_login_subtitle">Sign-In Subtitle</label>
+                    <input
+                      id="portal_login_subtitle"
+                      type="text"
+                      value={portalForm.data.login_subtitle}
+                      onChange={(e) =>
+                        portalForm.setData("login_subtitle", e.target.value)
+                      }
+                      required
+                    />
+                    <FieldError error={portalForm.errors.login_subtitle} />
+                  </div>
+
+                  {portalForm.data.login_layout === "split" && (
+                    <div className="grid grid-cols-2" style={{ gap: 16 }}>
+                      <div className="form-group">
+                        <label htmlFor="portal_hero_headline">Split-Panel Headline</label>
+                        <input
+                          id="portal_hero_headline"
+                          type="text"
+                          value={portalForm.data.hero_headline}
+                          onChange={(e) =>
+                            portalForm.setData("hero_headline", e.target.value)
+                          }
+                          required
+                        />
+                        <FieldError error={portalForm.errors.hero_headline} />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor="portal_hero_description">Split-Panel Description</label>
+                        <input
+                          id="portal_hero_description"
+                          type="text"
+                          value={portalForm.data.hero_description}
+                          onChange={(e) =>
+                            portalForm.setData("hero_description", e.target.value)
+                          }
+                          required
+                        />
+                        <FieldError error={portalForm.errors.hero_description} />
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-2" style={{ gap: 16, alignItems: "center" }}>
+                    <div className="form-group">
+                      <label htmlFor="portal_footer_note">Footer / Copyright Note</label>
+                      <input
+                        id="portal_footer_note"
+                        type="text"
+                        value={portalForm.data.footer_note}
+                        onChange={(e) =>
+                          portalForm.setData("footer_note", e.target.value)
+                        }
+                      />
+                      <FieldError error={portalForm.errors.footer_note} />
+                    </div>
+                    <label
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 8,
+                        marginTop: 18,
+                        cursor: "pointer",
+                        fontSize: 13,
+                        fontWeight: 500,
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={portalForm.data.show_forgot_password}
+                        onChange={(e) =>
+                          portalForm.setData(
+                            "show_forgot_password",
+                            e.target.checked,
+                          )
+                        }
+                        style={{ width: "auto", minHeight: "auto" }}
+                      />
+                      Show “Forgot password?” link on Sign In
+                    </label>
+                  </div>
+
+                  <div style={{ display: "flex", gap: 10 }}>
+                    <button
+                      type="submit"
+                      className="btn btn-primary"
+                      disabled={portalForm.processing}
+                    >
+                      {portalForm.processing
+                        ? "Saving..."
+                        : "Save Login Screen Settings"}
+                    </button>
+                  </div>
+                </form>
+              </Card>
+            </>
+          )}
 
           <Card
             title="Company Details"

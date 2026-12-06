@@ -6,6 +6,9 @@ DirectoryIndex index.php
     Header always set X-Content-Type-Options "nosniff"
     Header always set Referrer-Policy "same-origin"
     Header always set X-Frame-Options "SAMEORIGIN"
+    <Files "sw.js">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </Files>
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -17,7 +20,7 @@ DirectoryIndex index.php
     RewriteRule (^|/)\. - [F,L]
     RewriteRule ^(?:_tsl_private_app|app|bootstrap|config|database|resources|routes|storage|vendor|tests|scripts|deployment|files|node_modules|\.git)(?:/|$) - [F,L,NC]
     RewriteRule ^(?:artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|vite\.config\.[^/]+|tsconfig\.json)(?:/|$) - [F,L,NC]
-    RewriteRule \.(?:zip|7z|rar|tar|gz|bz2|sql|sqlite|sqlite3|bak|old|log|ini|env|ya?ml|pem|key|phar|phtml|inc)(?:/|$) - [F,L,NC]
+    RewriteRule \.(?:zip|7z|rar|tar|gz|bz2|sql|sqlite|sqlite3|db|bak|old|log|ini|env|ya?ml|pem|key|phar|phtml|inc)(?:/|$) - [F,L,NC]
     RewriteRule ^(?!index\.php$).*\.php(?:/|$) - [F,L,NC]
 
     RewriteCond %{HTTP:Authorization} .
@@ -30,6 +33,6 @@ DirectoryIndex index.php
     RewriteRule ^ index.php [L]
 </IfModule>
 
-<FilesMatch "^(?:\.|artisan$|composer\.|package(?:-lock)?\.json$)|\.(?:zip|7z|rar|sql|sqlite3?|bak|log|env|ini|pem|key)$">
+<FilesMatch "^(?:\.|artisan$|composer\.|package(?:-lock)?\.json$)|\.(?:zip|7z|rar|sql|sqlite3?|db|bak|log|env|ini|pem|key)$">
     Require all denied
 </FilesMatch>

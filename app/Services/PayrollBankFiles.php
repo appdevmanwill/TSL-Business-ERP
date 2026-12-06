@@ -392,7 +392,7 @@ final class PayrollBankFiles
 
     private function lockCompany(Company $company): void
     {
-        Company::whereKey($company->id)->lockForUpdate()->firstOrFail();
+        CompanyLock::acquire($company->id);
     }
 
     private function event(PayrollBankFile $file, string $event, int $actor): void

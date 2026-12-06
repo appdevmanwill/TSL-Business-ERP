@@ -4,6 +4,7 @@ namespace App\Services;
 
 use DomainException;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Reader\Csv;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 
 /** Bounded source-to-candidate extraction. No accounting service is invoked here. */
@@ -193,10 +194,17 @@ class IntakeExtractor
 
     private function sheet(string $path, string $extension, array $warnings): array
     {
-        if ($extension === 'xlsx') {
+        $magic = @file_get_contents($path, false, null, 0, 4);
+        $isZip = is_string($magic) && in_array($magic, ["PK\x03\x04", "PK\x05\x06", "PK\x07\x08"], true);
+        if ($isZip || $extension === 'xlsx') {
             app(OfficeArchiveGuard::class)->inspect($path);
         }
-        $reader = IOFactory::createReaderForFile($path);
+        $reader = match ($extension) {
+            'xlsx' => IOFactory::createReader('Xlsx'),
+            'xls' => IOFactory::createReader('Xls'),
+            'csv' => new Csv,
+            default => throw new DomainException('Unsupported structured intake format.'),
+        };
         $reader->setReadDataOnly(false);
         $cells = 0;
         foreach ($reader->listWorksheetInfo($path) as $info) {

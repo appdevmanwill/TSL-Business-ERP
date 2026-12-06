@@ -64,7 +64,7 @@ class IdempotentPosting
                 DB::table('posting_request_receipts')->where('id', $receipt->id)->update(['response_status' => $response->getStatusCode(), 'response_location' => $response->headers->get('Location'), 'success_message' => $request->session()->get('success'), 'updated_at' => now()]);
 
                 return $response;
-            });
+            }, 3);
         } catch (UnsuccessfulPosting $failure) {
             return $failure->response;
         }

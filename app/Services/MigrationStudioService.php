@@ -26,7 +26,9 @@ class MigrationStudioService
         if (! in_array($extension, ['xlsx', 'xls', 'ods', 'csv', 'tsv', 'docx', 'pdf'], true) || $file->getSize() > 50 * 1024 * 1024) {
             throw new DomainException('Use a supported workbook, CSV/TSV, PDF or DOCX up to 50 MB.');
         }
-        if (in_array($extension, ['xlsx', 'ods', 'docx'], true)) {
+        $magic = @file_get_contents($file->getRealPath(), false, null, 0, 4);
+        $isZip = is_string($magic) && in_array($magic, ["PK\x03\x04", "PK\x05\x06", "PK\x07\x08"], true);
+        if ($isZip || in_array($extension, ['xlsx', 'ods', 'docx'], true)) {
             $this->inspectArchive($file->getRealPath());
         }
         $hash = hash_file('sha256', $file->getRealPath());
@@ -73,7 +75,13 @@ class MigrationStudioService
 
     private function sheet(MigrationJob $job, string $path): array
     {
-        $reader = in_array($job->source_type, ['csv', 'tsv'], true) ? new Csv : IOFactory::createReaderForFile($path);
+        $reader = match ($job->source_type) {
+            'csv', 'tsv' => new Csv,
+            'xlsx' => IOFactory::createReader('Xlsx'),
+            'xls' => IOFactory::createReader('Xls'),
+            'ods' => IOFactory::createReader('Ods'),
+            default => throw new DomainException('Unsupported spreadsheet format.'),
+        };
         if ($reader instanceof Csv) {
             $reader->setDelimiter($job->source_type === 'tsv' ? "\t" : ',');
         }
@@ -176,8 +184,11 @@ class MigrationStudioService
     private function cellMinor(Worksheet $sheet, int $column, int $row): int
     {
         $cell = $sheet->getCell([$column, $row]);
-        // Formula errors are review blockers, never silently converted into zero.
-        $value = $cell->getCalculatedValue();
+        // Untrusted spreadsheet formulas are never executed; replace formulas with reviewed values.
+        if ($cell->isFormula()) {
+            throw new DomainException('Formula cells are not executed during migration analysis. Replace formulas with reviewed values.');
+        }
+        $value = $cell->getValue();
         if ($value === null || $value === '') {
             return 0;
         }

@@ -16,7 +16,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-return Application::configure(basePath: dirname(__DIR__))->withRouting(web: __DIR__.'/../routes/web.php', api: __DIR__.'/../routes/api.php', commands: __DIR__.'/../routes/console.php', health: '/up')->withMiddleware(function (Middleware $m): void {
+$app = Application::configure(basePath: dirname(__DIR__))->withRouting(web: __DIR__.'/../routes/web.php', api: __DIR__.'/../routes/api.php', commands: __DIR__.'/../routes/console.php', health: '/up')->withMiddleware(function (Middleware $m): void {
     $m->prepend(DemoSafeguards::class);
     $m->append(AuditAccessDenial::class);
     // Recovery payloads preserve incomplete controls and intentional multiline whitespace.
@@ -51,3 +51,17 @@ return Application::configure(basePath: dirname(__DIR__))->withRouting(web: __DI
         return back()->withErrors(['accounting' => $exception->getMessage()]);
     });
 })->create();
+
+// Allow CLI artisan and Hostinger cron jobs to discover the protected sibling .tsl-config/.env automatically.
+if (! is_file(dirname(__DIR__).'/.env')) {
+    $hostingerConfig = dirname(__DIR__, 3).'/.tsl-config';
+    if (is_file($hostingerConfig.'/.env')) {
+        $app->useEnvironmentPath($hostingerConfig);
+    }
+    $hostingerPublic = dirname(__DIR__, 2);
+    if (basename(dirname(__DIR__)) === '_tsl_private_app' && is_file($hostingerPublic.'/index.php')) {
+        $app->usePublicPath($hostingerPublic);
+    }
+}
+
+return $app;

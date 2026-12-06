@@ -120,7 +120,7 @@ final class InventoryNrvReviews
             DB::table('inventory_nrv_reviews')->whereRaw('1 = 0')->update(['claim' => null]);
         }
 
-        return Company::whereKey($companyId)->lockForUpdate()->firstOrFail();
+        return CompanyLock::acquire($companyId);
     }
 
     private function measure(InventoryAccountingPolicy $policy, int $product, string $date, array $amounts, ?string $serial): array

@@ -25,7 +25,8 @@ class ReportService
 
     public function pdf(Company $company, string $from, string $to)
     {
-        return Pdf::loadView('reports.management', $this->data($company, $from, $to));
+        return Pdf::loadView('reports.management', $this->data($company, $from, $to))
+            ->setOptions(['isRemoteEnabled' => false, 'isPhpEnabled' => false, 'isJavascriptEnabled' => false]);
     }
 
     public function xlsx(Company $company, string $from, string $to, string $path): string

@@ -1,14 +1,16 @@
 import React, { useState } from "react";
 import { Head, Link, useForm } from "@inertiajs/react";
-import AuthLayout from "@/Layouts/AuthLayout";
+import AuthLayout, { PortalBrandingProps } from "@/Layouts/AuthLayout";
 import { Eye, EyeOff } from "lucide-react";
 
 export default function ResetPassword({
   token,
   email,
+  portalBranding,
 }: {
   token: string;
   email: string;
+  portalBranding?: Partial<PortalBrandingProps> | null;
 }) {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -25,7 +27,7 @@ export default function ResetPassword({
   };
 
   return (
-    <AuthLayout>
+    <AuthLayout branding={portalBranding}>
       <Head title="Reset Password — TSL Business" />
 
       <h2>Choose a New Password</h2>

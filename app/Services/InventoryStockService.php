@@ -44,7 +44,7 @@ final class InventoryStockService
         abort_unless($actor->hasPermission($company->id, 'inventory.prepare'), 403);
 
         return DB::transaction(function () use ($company, $actor, $values) {
-            Company::whereKey($company->id)->lockForUpdate()->firstOrFail();
+            CompanyLock::acquire($company->id);
             $lines = collect($values['items']);
             $products = Product::where('company_id', $company->id)->whereKey($lines->pluck('product_id')->all())
                 ->orderBy('id')->lockForUpdate()->get()->keyBy('id');
@@ -72,7 +72,7 @@ final class InventoryStockService
             $kind = $values['kind'];
             $supplierReturn = in_array($kind, ['supplier_return', BilledSupplierReturns::KIND], true);
             if ($supplierReturn) {
-                Company::whereKey($company->id)->lockForUpdate()->firstOrFail();
+                CompanyLock::acquire($company->id);
             }
             $product = Product::where('company_id', $company->id)->lockForUpdate()->findOrFail($product->id);
             if (! preg_match(self::QUANTITY_PATTERN, (string) $values['quantity'])) {
@@ -131,7 +131,7 @@ final class InventoryStockService
     {
         abort_unless($actor->hasPermission($company->id, 'inventory.review') && $dispatch->company_id === $company->id, 403);
         DB::transaction(function () use ($company, $actor, $dispatch, $approve, $note) {
-            Company::whereKey($company->id)->lockForUpdate()->firstOrFail();
+            CompanyLock::acquire($company->id);
             $lines = $dispatch->operations()->where('company_id', $company->id)->orderBy('product_id')->get();
             if ($lines->isEmpty() || $lines->count() !== $dispatch->item_count) {
                 throw new DomainException('The dispatch does not contain all of its original stock movements.');
@@ -148,7 +148,7 @@ final class InventoryStockService
     {
         abort_unless($actor->hasPermission($company->id, 'inventory.review') && $operation->company_id === $company->id, 403);
         DB::transaction(function () use ($company, $actor, $operation, $approve, $note, $dispatch) {
-            Company::whereKey($company->id)->lockForUpdate()->firstOrFail();
+            CompanyLock::acquire($company->id);
             $product = Product::where('company_id', $company->id)->lockForUpdate()->findOrFail($operation->product_id);
             $operation = InventoryOperation::where('company_id', $company->id)->lockForUpdate()->findOrFail($operation->id);
             abort_unless($operation->inventory_dispatch_id === $dispatch?->id, 403, 'Review all items on the delivery dispatch page.');
@@ -197,7 +197,7 @@ final class InventoryStockService
 
     public function completeBilledReturn(InventoryOperation $operation, string $date, User $actor): int
     {
-        $company = Company::whereKey($operation->company_id)->lockForUpdate()->firstOrFail();
+        $company = CompanyLock::acquire($operation->company_id);
         $product = Product::where('company_id', $company->id)->lockForUpdate()->findOrFail($operation->product_id);
         $policy = InventoryAccountingPolicy::forCompany($company->id, lock: true);
         if (! $policy || $date < $policy->effective_on) {

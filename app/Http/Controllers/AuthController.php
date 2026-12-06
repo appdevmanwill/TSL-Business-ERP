@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\AuditService;
 use App\Services\CompanyBootstrapService;
 use App\Services\CompanyContext;
+use App\Services\PortalBranding;
 use App\Services\SettingService;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\Request;
@@ -25,9 +26,12 @@ class AuthController extends Controller
         return (bool) app(SettingService::class)->get(null, 'registration_enabled', config('tsl.registration_enabled'));
     }
 
-    public function loginForm()
+    public function loginForm(PortalBranding $branding)
     {
-        return Inertia::render('Auth/Login', ['registrationEnabled' => $this->registrationEnabled()]);
+        return Inertia::render('Auth/Login', [
+            'registrationEnabled' => $this->registrationEnabled(),
+            'portalBranding' => $branding->publicProps(),
+        ]);
     }
 
     public function login(Request $request, AuditService $audit, CompanyContext $companies)
@@ -60,11 +64,11 @@ class AuthController extends Controller
         return redirect()->intended($companies->landingPath($user, $company));
     }
 
-    public function registerForm()
+    public function registerForm(PortalBranding $branding)
     {
         abort_unless($this->registrationEnabled(), 404);
 
-        return Inertia::render('Auth/Register');
+        return Inertia::render('Auth/Register', ['portalBranding' => $branding->publicProps()]);
     }
 
     public function register(Request $request)
@@ -92,9 +96,9 @@ class AuthController extends Controller
         return redirect('/dashboard');
     }
 
-    public function forgotForm()
+    public function forgotForm(PortalBranding $branding)
     {
-        return Inertia::render('Auth/ForgotPassword');
+        return Inertia::render('Auth/ForgotPassword', ['portalBranding' => $branding->publicProps()]);
     }
 
     public function forgot(Request $request)
@@ -105,9 +109,13 @@ class AuthController extends Controller
         return back()->with('success', 'If the address exists, a reset link has been sent.');
     }
 
-    public function resetForm(Request $request, string $token)
+    public function resetForm(Request $request, string $token, PortalBranding $branding)
     {
-        return Inertia::render('Auth/ResetPassword', ['token' => $token, 'email' => (string) $request->string('email')]);
+        return Inertia::render('Auth/ResetPassword', [
+            'token' => $token,
+            'email' => (string) $request->string('email'),
+            'portalBranding' => $branding->publicProps(),
+        ]);
     }
 
     public function reset(Request $request)

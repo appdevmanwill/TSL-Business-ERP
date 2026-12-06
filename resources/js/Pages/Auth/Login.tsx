@@ -1,13 +1,24 @@
 import React, { useState } from "react";
 import { Head, Link, useForm } from "@inertiajs/react";
-import AuthLayout from "@/Layouts/AuthLayout";
-import { Eye, EyeOff, Lock, User, ArrowRight } from "lucide-react";
+import AuthLayout, {
+  DEFAULT_PORTAL_BRANDING,
+  PortalBrandingProps,
+} from "@/Layouts/AuthLayout";
+import { Eye, EyeOff } from "lucide-react";
 
 interface LoginProps {
   registrationEnabled: boolean;
+  portalBranding?: Partial<PortalBrandingProps> | null;
 }
 
-export default function Login({ registrationEnabled }: LoginProps) {
+export default function Login({
+  registrationEnabled,
+  portalBranding,
+}: LoginProps) {
+  const b: PortalBrandingProps = {
+    ...DEFAULT_PORTAL_BRANDING,
+    ...(portalBranding || {}),
+  };
   const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm({
@@ -22,16 +33,16 @@ export default function Login({ registrationEnabled }: LoginProps) {
   };
 
   return (
-    <AuthLayout>
-      <Head title="Sign In — TSL Business" />
+    <AuthLayout branding={b}>
+      <Head title={`Sign In — ${b.brand_name}`} />
 
-      <h2>Welcome Back</h2>
-      <p>Sign in to access your company ledger, invoices and reports.</p>
+      <h2>{b.login_heading}</h2>
+      <p>{b.login_subtitle}</p>
 
       {form.errors.login && (
         <div
           className="flash-banner error"
-          style={{ padding: "8px 12px", fontSize: 12 }}
+          style={{ padding: "10px 12px", fontSize: 13, marginBottom: 16 }}
         >
           {form.errors.login}
         </div>
@@ -72,16 +83,18 @@ export default function Login({ registrationEnabled }: LoginProps) {
             <label htmlFor="password" style={{ margin: 0 }}>
               Password
             </label>
-            <Link
-              href="/forgot-password"
-              style={{
-                fontSize: 12,
-                color: "var(--tsl-blue)",
-                fontWeight: 600,
-              }}
-            >
-              Forgot password?
-            </Link>
+            {b.show_forgot_password && (
+              <Link
+                href="/forgot-password"
+                style={{
+                  fontSize: 12,
+                  color: "var(--tsl-blue)",
+                  fontWeight: 600,
+                }}
+              >
+                Forgot password?
+              </Link>
+            )}
           </div>
           <div style={{ position: "relative" }}>
             <input
@@ -100,7 +113,7 @@ export default function Login({ registrationEnabled }: LoginProps) {
               onClick={() => setShowPassword(!showPassword)}
               style={{
                 position: "absolute",
-                right: 8,
+                right: 6,
                 top: "50%",
                 transform: "translateY(-50%)",
                 background: "none",
@@ -109,9 +122,10 @@ export default function Login({ registrationEnabled }: LoginProps) {
                 cursor: "pointer",
                 display: "flex",
                 alignItems: "center",
+                justifyContent: "center",
                 padding: 4,
-                minWidth: 44,
-                minHeight: 44,
+                minWidth: 40,
+                minHeight: 40,
               }}
               aria-pressed={showPassword}
               aria-label={showPassword ? "Hide password" : "Show password"}
@@ -144,7 +158,7 @@ export default function Login({ registrationEnabled }: LoginProps) {
           type="submit"
           className="btn btn-primary btn-lg"
           disabled={form.processing}
-          style={{ width: "100%", marginTop: 8 }}
+          style={{ width: "100%", marginTop: 6 }}
         >
           {form.processing ? "Signing In..." : "Sign In"}
         </button>
@@ -153,7 +167,7 @@ export default function Login({ registrationEnabled }: LoginProps) {
       {registrationEnabled && (
         <div
           style={{
-            marginTop: 24,
+            marginTop: 22,
             paddingTop: 16,
             borderTop: "1px solid var(--tsl-border)",
             textAlign: "center",
@@ -161,7 +175,7 @@ export default function Login({ registrationEnabled }: LoginProps) {
             color: "var(--tsl-text-muted)",
           }}
         >
-          New to TSL Business?{" "}
+          New to {b.brand_name}?{" "}
           <Link
             href="/register"
             style={{ color: "var(--tsl-blue)", fontWeight: 600 }}

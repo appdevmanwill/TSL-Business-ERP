@@ -37,7 +37,7 @@ final class ProcurementService
     {
         abort_unless(app(FinanceReviewSettings::class)->canManage($company, $actor), 403);
         DB::transaction(function () use ($company, $actor, $required) {
-            Company::whereKey($company->id)->lockForUpdate()->firstOrFail();
+            CompanyLock::acquire($company->id);
             $before = $this->matchingRequired($company->id);
             if ($before === $required) {
                 return;
@@ -335,7 +335,7 @@ final class ProcurementService
         abort_unless($actor->hasPermission($company->id, 'procurement.receive'), 403);
 
         return DB::transaction(function () use ($company, $actor, $order, $data) {
-            Company::whereKey($company->id)->lockForUpdate()->firstOrFail();
+            CompanyLock::acquire($company->id);
             $order = PurchaseOrder::where('company_id', $company->id)->lockForUpdate()->findOrFail($order->id);
             abort_if(! $order->issued_by || $order->issued_by === $actor->id, 403, 'A different user must confirm receipt.');
             if ($order->closed_at || $data['received_on'] < $order->issued_on->toDateString() || $data['received_on'] > $company->localNow()->toDateString()) {

@@ -87,7 +87,7 @@ final class InventoryAccounting
     {
         abort_unless($actor->hasPermission($company->id, 'inventory.review') && $actor->hasPermission($company->id, 'journals.post'), 403);
         DB::transaction(function () use ($company, $actor, $operation, $invoiceId) {
-            Company::whereKey($company->id)->lockForUpdate()->firstOrFail();
+            CompanyLock::acquire($company->id);
             $policy = InventoryAccountingPolicy::forCompany($company->id, lock: true);
             $operation = InventoryOperation::where('company_id', $company->id)->where('kind', 'issue')->where('status', 'posted')
                 ->lockForUpdate()->findOrFail($operation->id);

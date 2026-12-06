@@ -64,6 +64,7 @@ final class LeasePayments
             if ($posted) {
                 $date = $payment->paid_on->toDateString();
                 $this->assertDate($company, $lease, $date);
+                app(PeriodLockService::class)->assertOpen($company->id, $date);
                 $cash = $this->bank($company, $payment->cash_account_id, lock: true);
                 $receipt = hash('sha256', $company->id.'|'.$cash->id.'|'.mb_strtolower(trim($payment->reference)));
                 if (LeasePayment::where('confirmed_receipt_key', $receipt)->lockForUpdate()->first(['id'])) {

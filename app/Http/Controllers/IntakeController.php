@@ -80,10 +80,23 @@ class IntakeController extends Controller
     {
         abort_unless($source->company_id === $context->current($request)->id, 404);
         $path = $service->sourcePath($source);
-        if (str_starts_with($source->mime, 'image/')) {
-            return response()->file($path, ['Content-Type' => $source->mime, 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+        $allowedInline = ['image/png', 'image/jpeg', 'image/webp'];
+        $image = in_array($source->mime, $allowedInline, true) ? @getimagesize($path) : false;
+        if ($image && in_array($image['mime'] ?? '', $allowedInline, true) && $image['mime'] === $source->mime) {
+            return response()->file($path, [
+                'Content-Type' => $source->mime,
+                'Content-Disposition' => 'inline',
+                'Cache-Control' => 'private, no-store',
+                'X-Content-Type-Options' => 'nosniff',
+                'Content-Security-Policy' => "default-src 'none'; sandbox",
+            ]);
         }
 
-        return response()->download($path, $source->original_name, ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+        return response()->download($path, $source->original_name, [
+            'Content-Type' => 'application/octet-stream',
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+            'Content-Security-Policy' => "default-src 'none'; sandbox",
+        ]);
     }
 }

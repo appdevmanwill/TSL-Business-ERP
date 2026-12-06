@@ -179,7 +179,7 @@ final class PayrollSettlements
             if ($approve) {
                 $this->lockPosting($company, $date);
             } else {
-                Company::whereKey($company->id)->lockForUpdate()->firstOrFail();
+                CompanyLock::acquire($company->id);
             }
             $settlement = PayrollSettlement::where('company_id', $company->id)->lockForUpdate()->findOrFail($settlement->id);
             abort_if(! $settlement->prepared_by || $settlement->prepared_by === $actor->id, 403, 'An independent Finance user must review the settlement.');
@@ -391,8 +391,8 @@ final class PayrollSettlements
         if ($company->base_currency !== 'NGN' || $date > $company->localNow()->toDateString()) {
             throw new DomainException('Use NGN payroll and a confirmed bank date through today.');
         }
+        CompanyLock::acquire($company->id);
         app(PeriodLockService::class)->assertOpen($company->id, $date);
-        Company::whereKey($company->id)->lockForUpdate()->firstOrFail();
     }
 
     private function bank(Company $company, int $id): BankAccount

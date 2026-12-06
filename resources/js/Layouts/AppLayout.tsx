@@ -495,9 +495,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 onError={() => setFailedLogo(logoUrl)}
               />
             ) : (
-              <span className="tsl-brand-mark" aria-hidden="true">
-                {company?.name?.trim().charAt(0).toUpperCase() || "T"}
-              </span>
+              <img
+                src="/brand/tsl-emblem.png"
+                alt=""
+                className="tsl-company-logo tsl-brand-emblem"
+              />
             )}
             <span className="tsl-brand-name">
               {company?.name || "TSL Business"}

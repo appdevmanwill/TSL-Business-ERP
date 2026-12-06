@@ -330,7 +330,7 @@ final class PayrollRegister
 
     private function lockCompany(int $company): void
     {
-        Company::whereKey($company)->lockForUpdate()->firstOrFail();
+        CompanyLock::acquire($company);
     }
 
     private function run(Company $company, int $id): PayrollRun

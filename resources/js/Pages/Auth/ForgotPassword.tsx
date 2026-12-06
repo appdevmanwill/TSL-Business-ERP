@@ -1,9 +1,9 @@
 import React from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
-import AuthLayout from '@/Layouts/AuthLayout';
+import AuthLayout, { PortalBrandingProps } from '@/Layouts/AuthLayout';
 import { ArrowLeft } from 'lucide-react';
 
-export default function ForgotPassword() {
+export default function ForgotPassword({ portalBranding }: { portalBranding?: Partial<PortalBrandingProps> | null }) {
   const form = useForm({ email: '' });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -12,7 +12,7 @@ export default function ForgotPassword() {
   };
 
   return (
-    <AuthLayout>
+    <AuthLayout branding={portalBranding}>
       <Head title="Forgot Password — TSL Business" />
 
       <h2>Reset Your Password</h2>

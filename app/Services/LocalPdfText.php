@@ -10,6 +10,9 @@ class LocalPdfText
 {
     public function extract(string $path, bool $perPage = false, float $timeout = 30): array
     {
+        if (! is_callable('proc_open')) {
+            throw new DomainException('PDF text extraction is unavailable on this host. Review the retained PDF manually.');
+        }
         $command = [config('intake.php_cli'), '-d', 'memory_limit=128M', base_path('scripts/extract_pdf_text.php'), $path];
         if ($perPage) {
             $command[] = '--per-page';
@@ -18,7 +21,14 @@ class LocalPdfText
         $process->setTimeout(max(0.01, min(30, $timeout)));
         try {
             $process->mustRun();
-            $result = json_decode($process->getOutput(), true, 8, JSON_THROW_ON_ERROR);
+            $output = trim($process->getOutput());
+            if ($output !== '' && $output[0] !== '{') {
+                $jsonStart = strpos($output, '{');
+                if ($jsonStart !== false) {
+                    $output = substr($output, $jsonStart);
+                }
+            }
+            $result = json_decode($output, true, 8, JSON_THROW_ON_ERROR);
         } catch (\Throwable) {
             throw new DomainException('PDF text extraction exceeded its safety limits or the local parser is unavailable. Review the retained PDF manually.');
         }

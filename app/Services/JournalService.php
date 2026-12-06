@@ -34,7 +34,7 @@ class JournalService
                 $accountIds[] = (int) $line['account_id'];
             }
             $accounts = Account::where('company_id', $companyId)->whereKey(array_values(array_unique($accountIds)))
-                ->orderBy('id')->sharedLock()->get()->keyBy('id');
+                ->orderBy('id')->lockForUpdate()->get()->keyBy('id');
             $purchaseScopes = null;
             foreach ($lines as $line) {
                 foreach (['debit_minor', 'credit_minor'] as $key) {

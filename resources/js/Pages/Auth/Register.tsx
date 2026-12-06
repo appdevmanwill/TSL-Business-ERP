@@ -1,9 +1,13 @@
 import React, { useState } from "react";
 import { Head, Link, useForm } from "@inertiajs/react";
-import AuthLayout from "@/Layouts/AuthLayout";
+import AuthLayout, { PortalBrandingProps } from "@/Layouts/AuthLayout";
 import { Eye, EyeOff } from "lucide-react";
 
-export default function Register() {
+export default function Register({
+  portalBranding,
+}: {
+  portalBranding?: Partial<PortalBrandingProps> | null;
+}) {
   const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm({
@@ -21,7 +25,7 @@ export default function Register() {
   };
 
   return (
-    <AuthLayout>
+    <AuthLayout branding={portalBranding}>
       <Head title="Create Account — TSL Business" />
 
       <h2>Create Your Account</h2>

@@ -41,7 +41,7 @@ final class RecurringInvoiceService
         abort_unless($this->canPrepare($company, $actor), 403);
 
         return DB::transaction(function () use ($company, $actor, $input) {
-            Company::whereKey($company->id)->lockForUpdate()->firstOrFail();
+            CompanyLock::acquire($company->id);
             $source = $this->source($company, (int) $input['source_document_id']);
             $date = CarbonImmutable::parse($input['starts_on']);
             $reference = mb_strtolower($input['reference']);
@@ -223,7 +223,21 @@ final class RecurringInvoiceService
         $lines = ($items ?? $source->lines()->get())->map(fn ($line) => $line->only(['account_id', 'tax_code_id', 'description', 'uom', 'brand',
             'quantity', 'unit_price_minor', 'discount_rate']) + ['custom_values' => $line->metadata['custom_values'] ?? []])->all();
 
-        return hash('sha256', json_encode([$fields, $lines], JSON_THROW_ON_ERROR));
+        $canonical = function (mixed $value) use (&$canonical): mixed {
+            if (! is_array($value)) {
+                return $value;
+            }
+            if (! array_is_list($value)) {
+                ksort($value);
+            }
+            foreach ($value as $k => $v) {
+                $value[$k] = $canonical($v);
+            }
+
+            return $value;
+        };
+
+        return hash('sha256', json_encode($canonical([$fields, $lines]), JSON_THROW_ON_ERROR));
     }
 
     private function reviewedSource(Company $company, InvoiceSchedule $schedule): BusinessDocument

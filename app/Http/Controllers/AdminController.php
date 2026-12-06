@@ -10,6 +10,7 @@ use App\Services\AIEngineClient;
 use App\Services\AuditService;
 use App\Services\CompanyContext;
 use App\Services\IntegrationKeys;
+use App\Services\PortalBranding;
 use App\Services\SettingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -125,6 +126,8 @@ class AdminController extends Controller
             'global' => $request->user()->isPlatformAdministrator()
                 ? ['registration_enabled' => (bool) $settings->get(null, 'registration_enabled', config('tsl.registration_enabled'))] : [],
             'companyRecord' => $company->toArray() + ['logo_url' => $company->logoUrl()],
+            'portalBranding' => app(PortalBranding::class)->publicProps(),
+            'canManagePortalBranding' => app(PortalBranding::class)->canManage($company, $request->user()),
             'canManagePlatformRegistration' => $request->user()->isPlatformAdministrator(),
             'canManageIntegrationKeys' => IntegrationKeys::canManage($company, $request->user()),
             'aiAvailableModes' => array_values(array_filter(['off', 'chat', 'assist'], fn ($mode) => $ai->effectiveMode($mode) === $mode)),
